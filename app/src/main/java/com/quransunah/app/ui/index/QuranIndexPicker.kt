@@ -83,6 +83,8 @@ import com.quransunah.app.ui.shell.TiledOrnamentBackground
 import com.quransunah.app.ui.theme.LocalAppFontFamily
 import com.quransunah.app.ui.theme.LocalNightMode
 import com.quransunah.app.ui.theme.LocalPaperColors
+import com.quransunah.app.ui.theme.LocalMadinahPicker
+import androidx.compose.material3.MaterialTheme
 import com.quransunah.app.ui.theme.PaperColors
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.yield
@@ -417,15 +419,17 @@ private fun IndexTabRow(
     modifier: Modifier = Modifier,
 ) {
     val paper = LocalPaperColors.current
+    val modern = LocalMadinahPicker.current
+    val colors = MaterialTheme.colorScheme
     val night = LocalNightMode.current
-    val track = if (night) paper.tone400.copy(alpha = 0.7f) else lerp(paper.surface, paper.chromeFill, 0.35f)
+    val track = if (modern) colors.surfaceVariant else if (night) paper.tone400.copy(alpha = 0.7f) else lerp(paper.surface, paper.chromeFill, 0.35f)
     Box(
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
             .background(track),
     ) {
-        TiledOrnamentBackground(Modifier.matchParentSize())
+        if (!modern) TiledOrnamentBackground(Modifier.matchParentSize())
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -444,7 +448,7 @@ private fun IndexTabRow(
                 )
                 Text(
                     text = label,
-                    color = if (active) paper.pageBackground else paper.textStrong,
+                    color = if (active && modern) colors.onPrimary else if (active) paper.pageBackground else paper.textStrong,
                     fontWeight = if (active) FontWeight.Bold else FontWeight.SemiBold,
                     fontSize = 12.sp,
                     textAlign = TextAlign.Center,
@@ -452,10 +456,10 @@ private fun IndexTabRow(
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier
                         .weight(1f)
-                        .clip(ChipShape)
+                        .clip(if (modern) RoundedCornerShape(12.dp) else ChipShape)
                         .background(if (active) paper.accent else Color.Transparent)
                         .clickable(role = Role.Button) { onTab(tab) }
-                        .heightIn(min = 40.dp)
+                        .heightIn(min = if (modern) 48.dp else 40.dp)
                         .padding(horizontal = 4.dp, vertical = 8.dp),
                 )
             }
@@ -977,7 +981,7 @@ private fun SajdaIndexCard(
             .goldCard(paper, active)
             .clickable(onClick = onClick),
     ) {
-        TiledOrnamentBackground(Modifier.matchParentSize())
+        if (!LocalMadinahPicker.current) TiledOrnamentBackground(Modifier.matchParentSize())
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -1057,7 +1061,7 @@ private fun HizbSectionCard(
             .clip(CardShape)
             .goldCard(paper, activeHizb),
     ) {
-        TiledOrnamentBackground(Modifier.matchParentSize())
+        if (!LocalMadinahPicker.current) TiledOrnamentBackground(Modifier.matchParentSize())
         Column(Modifier.fillMaxWidth()) {
         DivisionRow(
             number = section.hizb.number,
@@ -1220,7 +1224,14 @@ private fun IndexEmpty() {
     }
 }
 
+@Composable
 private fun Modifier.goldCard(paper: PaperColors, active: Boolean): Modifier {
+    if (LocalMadinahPicker.current) {
+        val colors = MaterialTheme.colorScheme
+        val shape = RoundedCornerShape(14.dp)
+        return background(if (active) colors.secondaryContainer else colors.surface, shape)
+            .border(1.dp, if (active) colors.primary else colors.outlineVariant, shape)
+    }
     return this
         .background(paper.pageBody.copy(alpha = if (active) 0.92f else 0.58f), CardShape)
         .border(if (active) 1.1.dp else ChromeTokens.GoldStroke, ChromeTokens.Gold, CardShape)

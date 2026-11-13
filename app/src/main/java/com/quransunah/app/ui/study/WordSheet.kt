@@ -3,16 +3,8 @@ package com.quransunah.app.ui.study
 import com.quransunah.app.share.ShareMushafLayout
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.material3.MaterialTheme
-import com.quransunah.app.ui.shell.GoldCornerFrame
-import com.quransunah.app.ui.shell.GoldCornerFrameShape
-import androidx.activity.compose.BackHandler
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.MutableTransitionState
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -25,15 +17,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -54,23 +43,20 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -79,7 +65,6 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextMeasurer
@@ -113,11 +98,9 @@ import com.quransunah.app.ui.mushaf.WordRecord
 import com.quransunah.app.ui.preview.ArabicPreviews
 import com.quransunah.app.ui.preview.PreviewFixtures
 import com.quransunah.app.ui.preview.PreviewTheme
-import com.quransunah.app.ui.shell.ChromeTokens
-import com.quransunah.app.ui.shell.TiledOrnamentBackground
 import com.quransunah.app.ui.theme.LocalNightMode
 import com.quransunah.app.ui.theme.LocalPaperColors
-import kotlinx.coroutines.delay
+import com.quransunah.app.ui.theme.ModernMadinahTheme
 import kotlinx.coroutines.launch
 
 private val ReciterFieldText = TextStyle(fontSize = 16.sp)
@@ -144,10 +127,6 @@ private fun ellipsizeReciterName(measurer: TextMeasurer, text: String, maxWidthP
     return best
 }
 
-private val CloseRedLight = Color(0xFFC53030)
-private val CloseRedDark = Color.White
-private val WordSheetShape = GoldCornerFrameShape(20.dp)
-private val WordSheetMotion = tween<Float>(durationMillis = 200)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -159,64 +138,26 @@ fun WordSheet(
     translationTag: String? = null,
     viewModel: StudyViewModel = hiltViewModel(),
 ) {
-    val paper = LocalPaperColors.current
     val ui by viewModel.uiState.collectAsStateWithLifecycle()
     val playback by viewModel.playback.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
     val inspection = LocalInspectionMode.current
-    val selected = ui.word ?: word
+    val selected = ui.word?.takeIf { it.surah == word.surah && it.ayah == word.ayah } ?: word
     var makerOpen by remember { mutableStateOf(false) }
-
-    val transitionState = remember { MutableTransitionState(false) }
-    var everOpened by remember { mutableStateOf(false) }
-    var closeDispatched by remember { mutableStateOf(false) }
-    fun finishClose() {
-        if (closeDispatched) return
-        closeDispatched = true
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val requestClose = {
         viewModel.onDismiss()
         onDismiss()
-    }
-    val requestClose = {
-        if (inspection) {
-            finishClose()
-        } else if (transitionState.targetState) {
-            transitionState.targetState = false
-            scope.launch {
-                delay(240)
-                finishClose()
-            }
-        }
     }
 
     LaunchedEffect(word.id, word.surah, word.ayah) {
         viewModel.bind(word)
     }
-    if (!inspection) {
-        BackHandler(onBack = requestClose)
-        LaunchedEffect(Unit) { transitionState.targetState = true }
-        LaunchedEffect(transitionState.targetState) {
-            if (transitionState.targetState) everOpened = true
-        }
-        LaunchedEffect(
-            everOpened,
-            transitionState.targetState,
-            transitionState.isIdle,
-            transitionState.currentState,
-        ) {
-            if (
-                everOpened &&
-                !transitionState.targetState &&
-                transitionState.isIdle &&
-                !transitionState.currentState
-            ) {
-                finishClose()
-            }
-        }
-    }
 
     val body = @Composable { contentModifier: Modifier ->
         WordSheetContent(
             word = selected,
+            ayahTools = word.isAyahMarker,
             ui = ui,
             playback = playback,
             fontManager = viewModel.fontManager,
@@ -252,81 +193,25 @@ fun WordSheet(
         )
     }
 
-    if (inspection) {
-        Box(Modifier.fillMaxSize().background(
-            Brush.verticalGradient(
-                colors = listOf(paper.chromeFill, paper.pageBody, paper.pageBackground),
-            ),
-        )) {
-            TiledOrnamentBackground(Modifier.matchParentSize())
-            Column(Modifier.fillMaxSize()) {
-                WordSheetHeader(onClose = requestClose)
+    ModernMadinahTheme {
+        val colors = MaterialTheme.colorScheme
+        val sheetContent: @Composable () -> Unit = {
+            Column(Modifier.fillMaxWidth().fillMaxHeight(0.84f)) {
+                WordSheetHeader(ayahTools = word.isAyahMarker, onClose = requestClose)
                 body(Modifier.weight(1f))
             }
         }
-    } else {
-        Box(modifier = Modifier.fillMaxSize()) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(Color(0x6B0F172A))
-                    .clickable(
-                        interactionSource = remember { MutableInteractionSource() },
-                        indication = null,
-                        onClick = requestClose,
-                    ),
+        if (inspection) {
+            sheetContent()
+        } else {
+            ModalBottomSheet(
+                onDismissRequest = requestClose,
+                sheetState = sheetState,
+                shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
+                containerColor = colors.surface,
+                contentColor = colors.onSurface,
+                content = { sheetContent() },
             )
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .statusBarsPadding()
-                    .navigationBarsPadding()
-                    .padding(vertical = 10.dp),
-            ) {
-                AnimatedVisibility(
-                    visibleState = transitionState,
-                    enter = fadeIn(WordSheetMotion) + scaleIn(
-                        initialScale = 0.96f,
-                        animationSpec = WordSheetMotion,
-                    ),
-                    exit = fadeOut(WordSheetMotion) + scaleOut(
-                        targetScale = 0.96f,
-                        animationSpec = WordSheetMotion,
-                    ),
-                    modifier = Modifier
-                        .align(Alignment.Center)
-                        .fillMaxWidth(0.94f)
-                        .fillMaxHeight(),
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .shadow(10.dp, WordSheetShape)
-                            .clip(WordSheetShape)
-                            .background(
-                                Brush.verticalGradient(
-                                    colors = listOf(
-                                        paper.chromeFill,
-                                            paper.pageBody,
-                                            paper.pageBackground,
-                                        ),
-                                    ),
-                            )
-                            .border(ChromeTokens.GoldStroke, ChromeTokens.Gold, WordSheetShape)
-                            .clickable(
-                                interactionSource = remember { MutableInteractionSource() },
-                                indication = null,
-                                onClick = {},
-                            ),
-                    ) {
-                        TiledOrnamentBackground(Modifier.matchParentSize())
-                        Column(Modifier.fillMaxSize()) {
-                            WordSheetHeader(onClose = requestClose)
-                            body(Modifier.weight(1f))
-                        }
-                    }
-                }
-            }
         }
     }
 
@@ -346,6 +231,8 @@ fun WordSheet(
             text = ui.tafsirText,
             error = ui.tafsirError,
             bodySizeSp = ui.tafsirSizeSp,
+            ayahText = ui.ayahText,
+            fontManager = viewModel.fontManager,
             onDismiss = viewModel::closeTafsir,
         )
     }
@@ -375,15 +262,17 @@ fun WordSheetContent(
     onSelectVideoReciter: (String) -> Unit,
     onShareVideo: () -> Unit,
     modifier: Modifier = Modifier,
+    ayahTools: Boolean = false,
 ) {
     val paper = LocalPaperColors.current
+    val colors = MaterialTheme.colorScheme
     val night = LocalNightMode.current
     val languageTag = ArabicRtl.currentTag(LocalContext.current)
     val reciterLabels = ui.reciters.map { reciter ->
         reciter.id to ReciterNames.display(languageTag, reciter.id, reciter.name)
     }
-    val closeColor = if (night) CloseRedDark else CloseRedLight
-    val onAccent = paper.pageBackground
+    val closeColor = colors.error
+    val onAccent = colors.onPrimary
     val bodyWords = ui.ayahWords.filter { !it.isAyahMarker }
     val wordIndex = bodyWords.indexOfFirst { it.id == word.id }
     val canPrev = wordIndex > 0 || SurahAyahCounts.previous(word.surah, word.ayah) != null
@@ -426,7 +315,7 @@ fun WordSheetContent(
                     label = stringResource(R.string.word_meta_ayah),
                     value = EasternArabic.format(word.ayah),
                 )
-                MetaChip(
+                if (!ayahTools) MetaChip(
                     label = stringResource(R.string.word_meta_word),
                     value = EasternArabic.format(word.position),
                     highlight = true,
@@ -438,7 +327,7 @@ fun WordSheetContent(
         if (ui.ayahWords.isNotEmpty()) {
             MushafAyahLine(
                 words = ui.ayahWords,
-                selectedWordId = word.id,
+                selectedWordId = if (ayahTools) 0 else word.id,
                 pageNumber = ui.pageNumber,
                 fontManager = fontManager,
                 onSelectWord = onSelectWord,
@@ -464,9 +353,9 @@ fun WordSheetContent(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(top = 3.dp),
-            verticalArrangement = Arrangement.spacedBy(3.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            SheetSection {
+            if (!ayahTools) SheetSection {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
@@ -474,7 +363,7 @@ fun WordSheetContent(
             ) {
                 Text(
                     text = stringResource(R.string.word_play_word),
-                    color = paper.textMuted,
+                    color = colors.onSurfaceVariant,
                     fontWeight = FontWeight.Bold,
                     fontSize = 14.sp,
                     modifier = Modifier.padding(end = 12.dp),
@@ -484,20 +373,20 @@ fun WordSheetContent(
                         CircleControl(
                             enabled = canNext,
                             onClick = onNextAyah,
-                            background = if (night) paper.pageBody else paper.surface,
-                            border = paper.accent.copy(alpha = if (night) 0.4f else 0.22f),
-                            size = 36.dp,
+                            background = colors.surface,
+                            border = colors.primary.copy(alpha = if (night) 0.4f else 0.22f),
+                            size = 48.dp,
                             contentDescription = stringResource(R.string.word_next_word),
                         ) {
-                            SkipControlIcon(pointingRight = false, tint = paper.accent)
+                            SkipControlIcon(pointingRight = false, tint = colors.primary)
                         }
                         Spacer(Modifier.size(8.dp))
                         CircleControl(
                             enabled = true,
                             onClick = onPlayWord,
-                            background = paper.accent,
+                            background = colors.primary,
                             border = Color.Transparent,
-                            size = 46.dp,
+                            size = 48.dp,
                         ) {
                             Icon(
                                 painter = painterResource(
@@ -518,19 +407,19 @@ fun WordSheetContent(
                         CircleControl(
                             enabled = canPrev,
                             onClick = onPrevAyah,
-                            background = if (night) paper.pageBody else paper.surface,
-                            border = paper.accent.copy(alpha = if (night) 0.4f else 0.22f),
-                            size = 36.dp,
+                            background = colors.surface,
+                            border = colors.primary.copy(alpha = if (night) 0.4f else 0.22f),
+                            size = 48.dp,
                             contentDescription = stringResource(R.string.word_prev_word),
                         ) {
-                            SkipControlIcon(pointingRight = true, tint = paper.accent)
+                            SkipControlIcon(pointingRight = true, tint = colors.primary)
                         }
                     }
                 }
             }
             }
 
-            SheetSection(compact = true) {
+            SheetSection(title = R.string.madinah_study_group) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -550,7 +439,7 @@ fun WordSheetContent(
             }
             }
 
-            SheetSection {
+            SheetSection(title = R.string.tab_listening) {
                 ReciterDropdown(
                     reciters = reciterLabels,
                     selectedId = ui.selectedReciterId,
@@ -571,14 +460,7 @@ fun WordSheetContent(
                     enabled = ui.surahReciters.isNotEmpty(),
                 )
             }
-            SheetSection {
-                AccentFillButton(
-                    label = stringResource(R.string.word_share_video),
-                    onClick = onShareVideo,
-                    enabled = !ui.sharing,
-                )
-            }
-            SheetSection {
+            SheetSection(title = R.string.madinah_share_group) {
                 var rangeFrom by remember(word.ayah) { mutableIntStateOf(word.ayah) }
                 var rangeTo by remember(word.ayah) { mutableIntStateOf(word.ayah) }
                 val imageRange = ShareMushafLayout.imageShareRange(rangeFrom, rangeTo, maxAyah)
@@ -587,7 +469,7 @@ fun WordSheetContent(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text(stringResource(R.string.word_share_from_ayah), color = paper.textMuted, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                        Text(stringResource(R.string.word_share_from_ayah), color = colors.onSurfaceVariant, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
                         VideoFromAyahDropdown(
                             fromAyah = rangeFrom,
                             maxAyah = maxAyah,
@@ -599,7 +481,7 @@ fun WordSheetContent(
                         )
                     }
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text(stringResource(R.string.word_share_to_ayah), color = paper.textMuted, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                        Text(stringResource(R.string.word_share_to_ayah), color = colors.onSurfaceVariant, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
                         VideoToAyahDropdown(
                             fromAyah = rangeFrom,
                             toAyah = imageRange.last,
@@ -611,7 +493,7 @@ fun WordSheetContent(
                 }
                 Text(
                     stringResource(R.string.word_share_image_max),
-                    color = paper.textMuted,
+                    color = colors.onSurfaceVariant,
                     fontSize = 11.sp,
                 )
                 Row(
@@ -633,13 +515,18 @@ fun WordSheetContent(
                         modifier = Modifier.weight(1f),
                     )
                 }
+                AccentFillButton(
+                    label = stringResource(R.string.word_share_video),
+                    onClick = onShareVideo,
+                    enabled = !ui.sharing,
+                )
             }
-            
+
             if (ui.sharing) {
                 LinearProgressIndicator(
                     modifier = Modifier.fillMaxWidth(),
-                    color = paper.accent,
-                    trackColor = paper.tone500.copy(alpha = 0.35f),
+                    color = colors.primary,
+                    trackColor = colors.surfaceVariant,
                 )
             }
             ui.shareError?.let { rawError ->
@@ -662,67 +549,41 @@ fun WordSheetContent(
 }
 
 @Composable
-private fun WordSheetHeader(onClose: () -> Unit) {
-    val paper = LocalPaperColors.current
-    val direction = uiLayoutDirection()
-    CompositionLocalProvider(LocalLayoutDirection provides direction) {
-        Column(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Box(
-                modifier = Modifier
-                    .padding(top = 6.dp)
-                    .size(width = 36.dp, height = 4.dp)
-                    .clip(RoundedCornerShape(999.dp))
-                    .background(paper.textMuted.copy(alpha = 0.45f))
-                    .clearAndSetSemantics { },
-            )
-            Box(modifier = Modifier.fillMaxWidth()) {
-                Text(
-                    text = stringResource(R.string.close),
-                    color = paper.textStrong,
-                    fontWeight = FontWeight.SemiBold,
-                    fontSize = 14.sp,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier
-                        .align(Alignment.CenterEnd)
-                        .minimumInteractiveComponentSize()
-                        .defaultMinSize(minWidth = 40.dp, minHeight = 40.dp)
-                        .clip(RoundedCornerShape(12.dp))
-                        .clickable(role = Role.Button, onClick = onClose)
-                        .padding(horizontal = 10.dp, vertical = 4.dp),
-                )
-            }
+private fun WordSheetHeader(ayahTools: Boolean, onClose: () -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            stringResource(if (ayahTools) R.string.madinah_ayah_tools else R.string.madinah_word_tools),
+            modifier = Modifier.weight(1f),
+            style = MaterialTheme.typography.titleLarge,
+        )
+        androidx.compose.material3.IconButton(onClick = onClose) {
+            Icon(painterResource(R.drawable.ic_close), stringResource(R.string.close))
         }
     }
 }
 
 @Composable
 private fun SheetSection(
-    compact: Boolean = false,
+    title: Int? = null,
     content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit,
 ) {
-    val paper = LocalPaperColors.current
-    val night = LocalNightMode.current
-    val shape = GoldCornerFrameShape(12.dp)
-    val pad = if (compact) 8.dp else 12.dp
+    val colors = MaterialTheme.colorScheme
+    val shape = RoundedCornerShape(16.dp)
     Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(shape)
-            .background(
-                if (night) {
-                    paper.tone400.copy(alpha = 0.78f)
-                } else {
-                    lerp(paper.surface, paper.chromeFill, 0.3f)
-                },
-            )
-            .border(1.dp, paper.accent.copy(alpha = if (night) 0.34f else 0.18f), shape)
-            .padding(pad),
-        verticalArrangement = Arrangement.spacedBy(if (compact) 3.dp else 5.dp),
-        content = content,
-    )
+        modifier = Modifier.fillMaxWidth().clip(shape)
+            .background(colors.surface)
+            .border(1.dp, colors.outlineVariant, shape)
+            .padding(12.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        title?.let {
+            Text(stringResource(it), color = colors.primary, style = MaterialTheme.typography.titleSmall)
+        }
+        content()
+    }
 }
 
 @Composable
@@ -731,15 +592,15 @@ private fun MetaChip(
     value: String,
     highlight: Boolean = false,
 ) {
-    val paper = LocalPaperColors.current
+    val colors = MaterialTheme.colorScheme
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Text(label, color = paper.textMuted, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+        Text(label, color = colors.onSurfaceVariant, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
         Text(
             text = value,
-            color = if (highlight) paper.accent else paper.textStrong,
+            color = if (highlight) colors.primary else colors.onSurface,
             fontWeight = FontWeight.Bold,
             fontSize = 14.sp,
         )
@@ -828,15 +689,15 @@ private fun SheetChipButton(
     emphasized: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    val paper = LocalPaperColors.current
-    val shape = GoldCornerFrameShape(12.dp)
-    val border = if (emphasized) paper.accent else paper.accent.copy(alpha = 0.28f)
-    val fill = if (emphasized) paper.accent.copy(alpha = 0.16f) else Color.Transparent
+    val colors = MaterialTheme.colorScheme
+    val shape = RoundedCornerShape(12.dp)
+    val border = if (emphasized) colors.primary else colors.primary.copy(alpha = 0.28f)
+    val fill = if (emphasized) colors.primary.copy(alpha = 0.16f) else Color.Transparent
     Box(
         modifier = modifier
             .minimumInteractiveComponentSize()
-            .heightIn(min = 40.dp)
-            .defaultMinSize(minHeight = 40.dp)
+            .heightIn(min = 48.dp)
+            .defaultMinSize(minHeight = 48.dp)
             .clip(shape)
             .border(1.dp, border, shape)
             .background(fill)
@@ -846,7 +707,7 @@ private fun SheetChipButton(
     ) {
         Text(
             text = label,
-            color = paper.textStrong,
+            color = colors.onSurface,
             fontWeight = FontWeight.Bold,
             fontSize = 14.sp,
             textAlign = TextAlign.Center,
@@ -864,7 +725,7 @@ private fun SheetChipButton(
     }
 }
 
-private val SelectorFieldHeight = 42.dp
+private val SelectorFieldHeight = 48.dp
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -875,15 +736,15 @@ private fun CompactSelectorField(
     trailingIcon: @Composable (() -> Unit)? = null,
     onClick: (() -> Unit)? = null,
 ) {
-    val paper = LocalPaperColors.current
+    val colors = MaterialTheme.colorScheme
     val interaction = remember { MutableInteractionSource() }
     val layoutDirection = LocalLayoutDirection.current
     val fieldDirection = if (layoutDirection == LayoutDirection.Ltr) TextDirection.Ltr else TextDirection.Rtl
-    val colors = OutlinedTextFieldDefaults.colors(
-        focusedTextColor = paper.textStrong,
-        unfocusedTextColor = paper.textPrimary,
-        focusedBorderColor = paper.accent,
-        unfocusedBorderColor = paper.tone500,
+    val fieldColors = OutlinedTextFieldDefaults.colors(
+        focusedTextColor = colors.onSurface,
+        unfocusedTextColor = colors.onSurface,
+        focusedBorderColor = colors.primary,
+        unfocusedBorderColor = colors.outlineVariant,
     )
     BasicTextField(
         value = value,
@@ -891,7 +752,7 @@ private fun CompactSelectorField(
         readOnly = true,
         singleLine = true,
         textStyle = LocalTextStyle.current.copy(
-            color = paper.textPrimary,
+            color = colors.onSurface,
             textAlign = TextAlign.Start,
             textDirection = fieldDirection,
         ),
@@ -918,7 +779,7 @@ private fun CompactSelectorField(
                 enabled = true,
                 isError = false,
                 interactionSource = interaction,
-                colors = colors,
+                colors = fieldColors,
                 contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp),
             )
         },
@@ -932,24 +793,23 @@ private fun AccentFillButton(
     enabled: Boolean = true,
     modifier: Modifier = Modifier,
 ) {
-    val paper = LocalPaperColors.current
-    val shape = GoldCornerFrameShape(12.dp)
+    val colors = MaterialTheme.colorScheme
+    val shape = RoundedCornerShape(12.dp)
     Box(
         modifier = modifier
             .fillMaxWidth()
             .minimumInteractiveComponentSize()
-            .heightIn(min = 40.dp)
-            .defaultMinSize(minHeight = 40.dp)
+            .heightIn(min = 48.dp)
+            .defaultMinSize(minHeight = 48.dp)
             .clip(shape)
-            .background(if (enabled) paper.accent else paper.accent.copy(alpha = 0.45f))
-            .border(ChromeTokens.GoldStroke, ChromeTokens.Gold, shape)
+            .background(if (enabled) colors.primary else colors.primary.copy(alpha = 0.45f))
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 8.dp),
         contentAlignment = Alignment.Center,
     ) {
         Text(
             text = label,
-            color = paper.pageBackground,
+            color = colors.onPrimary,
             fontWeight = FontWeight.Bold,
             fontSize = 15.sp,
             textAlign = TextAlign.Center,
@@ -1172,28 +1032,30 @@ private fun VideoToAyahDropdown(
 @Composable
 private fun WordSheetPreview() {
     PreviewTheme {
-        WordSheetContent(
-            word = PreviewFixtures.word,
-            ui = PreviewFixtures.studyUi,
-            playback = PreviewFixtures.playback,
-            fontManager = null,
-            onDismiss = {},
-            onPrevAyah = {},
-            onNextAyah = {},
-            onSelectWord = {},
-            onPlayWord = {},
-            onPlayAyah = {},
-            onReciterMenu = {},
-            onSelectReciter = {},
-            onOpenTafsir = {},
-            onToggleBookmark = {},
-            onShareImage = {},
-            onShareRangeImage = { _, _ -> },
-            onShareText = {},
-            onVideoFrom = {},
-            onVideoTo = {},
-            onSelectVideoReciter = {},
-            onShareVideo = {},
-        )
+        ModernMadinahTheme {
+            WordSheetContent(
+                word = PreviewFixtures.word,
+                ui = PreviewFixtures.studyUi,
+                playback = PreviewFixtures.playback,
+                fontManager = null,
+                onDismiss = {},
+                onPrevAyah = {},
+                onNextAyah = {},
+                onSelectWord = {},
+                onPlayWord = {},
+                onPlayAyah = {},
+                onReciterMenu = {},
+                onSelectReciter = {},
+                onOpenTafsir = {},
+                onToggleBookmark = {},
+                onShareImage = {},
+                onShareRangeImage = { _, _ -> },
+                onShareText = {},
+                onVideoFrom = {},
+                onVideoTo = {},
+                onSelectVideoReciter = {},
+                onShareVideo = {},
+            )
+        }
     }
 }

@@ -363,4 +363,16 @@
     <string name="video_swatch_red">أحمر</string>
     <string name="video_watermark">القرآن الكريم - تلاوة واستماع</string>
     <string name="video_preview_restart">إعادة المعاينة</string>
+    <string name="madinah_home_subtitle">مصحف المدينة النبوية</string>
+    <string name="madinah_last_read">آخر قراءة</string>
+    <string name="madinah_current_page">الصفحة %1$s</string>
+    <string name="madinah_reader_more">أدوات القراءة</string>
+    <string name="madinah_tajweed_off">إخفاء ألوان التجويد</string>
+    <string name="madinah_tajweed_on">إظهار ألوان التجويد</string>
+    <string name="madinah_ayah_tools">أدوات الآية</string>
+    <string name="madinah_word_tools">أدوات الكلمة</string>
+    <string name="madinah_study_group">الدراسة والحفظ</string>
+    <string name="madinah_share_group">مشاركة الآية</string>
+    <string name="madinah_listening_title">الاستماع إلى القرآن</string>
+    <string name="madinah_search_title">البحث في القرآن</string>
 </resources>

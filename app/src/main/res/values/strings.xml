@@ -365,4 +365,16 @@
     <string name="video_swatch_red">Red</string>
     <string name="video_watermark">Holy Quran - recitation and listening</string>
     <string name="video_preview_restart">Replay preview</string>
+    <string name="madinah_home_subtitle">Madinah Mushaf</string>
+    <string name="madinah_last_read">Last read</string>
+    <string name="madinah_current_page">Page %1$s</string>
+    <string name="madinah_reader_more">Reader tools</string>
+    <string name="madinah_tajweed_off">Hide tajweed colors</string>
+    <string name="madinah_tajweed_on">Show tajweed colors</string>
+    <string name="madinah_ayah_tools">Ayah tools</string>
+    <string name="madinah_word_tools">Word tools</string>
+    <string name="madinah_study_group">Study and bookmarks</string>
+    <string name="madinah_share_group">Share ayah</string>
+    <string name="madinah_listening_title">Listen to the Quran</string>
+    <string name="madinah_search_title">Search the Quran</string>
 </resources>

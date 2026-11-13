@@ -6,6 +6,8 @@ import android.graphics.Typeface
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -67,8 +69,8 @@ import com.quransunah.app.ui.mushaf.QcfGlyphText
 import com.quransunah.app.ui.theme.LocalNightMode
 import com.quransunah.app.ui.theme.LocalPaperColors
 
-private val DialogShape = GoldCornerFrameShape(16.dp)
-private val CardShape = GoldCornerFrameShape(11.dp)
+private val DialogShape = RoundedCornerShape(24.dp)
+private val CardShape = RoundedCornerShape(14.dp)
 private val Backdrop = Color(0x6B0F172A)
 
 @Composable
@@ -125,10 +127,10 @@ fun AudioSurahPicker(
                 .fillMaxWidth()
                 .padding(16.dp)
                 .heightIn(max = 576.dp)
-                .shadow(18.dp, DialogShape)
+                .shadow(4.dp, DialogShape)
                 .clip(DialogShape)
                 .background(paper.pageBody)
-                .border(ChromeTokens.GoldStroke, ChromeTokens.Gold, DialogShape)
+                .border(1.dp, paper.tone500, DialogShape)
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,
@@ -240,7 +242,7 @@ private fun AudioSurahCard(
             .heightIn(min = 56.dp)
             .clip(CardShape)
             .background(paper.pageBody.copy(alpha = 0.72f))
-            .border(if (active) 1.1.dp else ChromeTokens.GoldStroke, ChromeTokens.Gold, CardShape)
+            .border(1.dp, if (active) paper.accent else paper.tone500, CardShape)
             .clickable(onClick = onClick),
     ) {
         if (place != null) {
@@ -328,7 +330,7 @@ fun AudioReciterPicker(
                 .fillMaxWidth()
                 .padding(12.dp)
                 .heightIn(max = 448.dp)
-                .shadow(18.dp, DialogShape)
+                .shadow(4.dp, DialogShape)
                 .clip(DialogShape)
                 .background(paper.pageBody)
                 .clickable(
@@ -374,7 +376,8 @@ fun AudioReciterPicker(
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(12.dp))
                             .background(if (selected) paper.accent.copy(alpha = 0.12f) else Color.Transparent)
-                            .clickable { onSelect(reciter) }
+                            .heightIn(min = 48.dp)
+                            .selectable(selected, role = Role.RadioButton) { onSelect(reciter) }
                             .padding(horizontal = 14.dp, vertical = 12.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {

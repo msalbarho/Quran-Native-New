@@ -67,6 +67,8 @@ import com.quransunah.app.ui.settings.SettingsScreen
 import com.quransunah.app.ui.training.TrainingHistoryScreen
 import com.quransunah.app.ui.theme.LocalNightMode
 import com.quransunah.app.ui.theme.LocalPaperColors
+import com.quransunah.app.ui.theme.LocalMadinahPicker
+import com.quransunah.app.ui.theme.MadinahPickerTheme
 
 private val PickerBackdrop = Color(0x6B0F172A)
 private val SidePanelShape = GoldCornerFrameShape(ChromeTokens.SidePanelCorner)
@@ -95,37 +97,41 @@ fun ShellPickerHost(
     BackHandler(onBack = onClose)
 
     when (picker) {
-        ShellPicker.Index -> IndexModal(onClose = onClose) {
-            QuranIndexPicker(
-                initialTab = indexTab,
-                pageNumber = pageNumber,
-                currentJuz = currentJuz,
-                currentHizb = currentHizb,
-                currentSurah = currentSurah,
-                fontManager = fontManager,
-                onClose = onClose,
-                onSelectPage = onSelectIndexPage,
-                viewModel = indexViewModel,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f),
-            )
+        ShellPicker.Index -> MadinahPickerTheme {
+            IndexModal(onClose = onClose) {
+                QuranIndexPicker(
+                    initialTab = indexTab,
+                    pageNumber = pageNumber,
+                    currentJuz = currentJuz,
+                    currentHizb = currentHizb,
+                    currentSurah = currentSurah,
+                    fontManager = fontManager,
+                    onClose = onClose,
+                    onSelectPage = onSelectIndexPage,
+                    viewModel = indexViewModel,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f),
+                )
+            }
         }
-        ShellPicker.LastPosition -> CenteredPickerCard(
-            title = stringResource(R.string.last_position_title),
-            onClose = onClose,
-            minHeight = 420.dp,
-            maxHeight = 640.dp,
-        ) {
-            BookmarksScreen(
-                pageNumber = pageNumber,
-                preferredAyah = preferredAyah,
-                fontManager = fontManager,
-                onJump = onJumpBookmark,
-                onStartReading = onStartReading,
-                showTitle = false,
-                modifier = Modifier.fillMaxWidth().weight(1f),
-            )
+        ShellPicker.LastPosition -> MadinahPickerTheme {
+            CenteredPickerCard(
+                title = stringResource(R.string.last_position_title),
+                onClose = onClose,
+                minHeight = 420.dp,
+                maxHeight = 640.dp,
+            ) {
+                BookmarksScreen(
+                    pageNumber = pageNumber,
+                    preferredAyah = preferredAyah,
+                    fontManager = fontManager,
+                    onJump = onJumpBookmark,
+                    onStartReading = onStartReading,
+                    showTitle = false,
+                    modifier = Modifier.fillMaxWidth().weight(1f),
+                )
+            }
         }
         ShellPicker.Progress -> CenteredPickerCard(
             title = stringResource(R.string.training_progress_summary),
@@ -177,6 +183,8 @@ internal fun IndexModal(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val paper = LocalPaperColors.current
+    val modern = LocalMadinahPicker.current
+    val shape = if (modern) RoundedCornerShape(24.dp) else IndexModalShape
     Box(Modifier.fillMaxSize()) {
         Box(
             modifier = Modifier
@@ -200,8 +208,8 @@ internal fun IndexModal(
                     .align(Alignment.Center)
                     .fillMaxWidth(0.92f)
                     .fillMaxHeight(0.85f)
-                    .shadow(8.dp, IndexModalShape)
-                    .clip(IndexModalShape)
+                    .shadow(8.dp, shape)
+                    .clip(shape)
                     .background(
                         Brush.verticalGradient(
                             colors = listOf(
@@ -211,14 +219,14 @@ internal fun IndexModal(
                             ),
                         ),
                     )
-                    .border(ChromeTokens.GoldStroke, ChromeTokens.Gold, IndexModalShape)
+                    .border(1.dp, if (modern) paper.tone500 else ChromeTokens.Gold, shape)
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,
                         onClick = {},
                     ),
             ) {
-                TiledOrnamentBackground(Modifier.matchParentSize())
+                if (!modern) TiledOrnamentBackground(Modifier.matchParentSize())
                 Column(
                     modifier = Modifier.fillMaxSize(),
                     horizontalAlignment = Alignment.CenterHorizontally,
@@ -247,6 +255,8 @@ private fun CenteredPickerCard(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val paper = LocalPaperColors.current
+    val modern = LocalMadinahPicker.current
+    val shape = if (modern) RoundedCornerShape(24.dp) else SidePanelShape
     Box(Modifier.fillMaxSize()) {
         Box(
             modifier = Modifier
@@ -272,10 +282,10 @@ private fun CenteredPickerCard(
                         else -> Modifier
                     },
                 )
-                .shadow(18.dp, SidePanelShape)
-                .clip(SidePanelShape)
+                .shadow(if (modern) 4.dp else 18.dp, shape)
+                .clip(shape)
                 .background(paper.pageBody)
-                .border(ChromeTokens.GoldStroke, ChromeTokens.Gold, SidePanelShape)
+                .border(1.dp, if (modern) paper.tone500 else ChromeTokens.Gold, shape)
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,

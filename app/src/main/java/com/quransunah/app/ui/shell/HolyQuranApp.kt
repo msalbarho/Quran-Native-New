@@ -11,8 +11,6 @@ import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.border
 import androidx.compose.foundation.shape.CircleShape
@@ -84,6 +82,7 @@ import com.quransunah.app.core.uiLayoutDirection
 import com.quransunah.app.data.catalog.TranslationRegistry
 import com.quransunah.app.core.EasternArabic
 import com.quransunah.app.data.catalog.ReciterNames
+import com.quransunah.app.domain.model.LineType
 import com.quransunah.app.domain.model.AyahRef
 import com.quransunah.app.domain.model.PlaybackDomain
 import com.quransunah.app.domain.model.SurahRepeatMode
@@ -104,6 +103,7 @@ import com.quransunah.app.ui.mushaf.MeaningsPage
 import com.quransunah.app.ui.mushaf.MedinaPageFit
 import com.quransunah.app.ui.mushaf.MedinaCanvasPage
 import com.quransunah.app.ui.mushaf.PageHeaderBar
+import com.quransunah.app.ui.mushaf.ReaderToolbar
 import com.quransunah.app.ui.mushaf.TranslationLanguageDialog
 import com.quransunah.app.ui.mushaf.PageNumberBadge
 import com.quransunah.app.ui.mushaf.PagePickerDialog
@@ -123,6 +123,8 @@ import com.quransunah.app.ui.training.recognizedWordIds
 import com.quransunah.app.ui.training.trainingRangeValid
 import com.quransunah.app.ui.study.WordSheet
 import com.quransunah.app.ui.theme.HolyQuranTheme
+import com.quransunah.app.ui.theme.MadinahPickerTheme
+import androidx.compose.material3.MaterialTheme
 import com.quransunah.app.ui.theme.LocalPaperColors
 import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
@@ -575,8 +577,6 @@ private fun ReadyShell(viewModel: HolyQuranViewModel) {
             ?.firstOrNull { !it.isAyahMarker }
     }
     val currentSurahNumber = preferredAyah?.surah ?: currentLocationWord?.surah ?: 1
-    val currentSurahName = surahsByNumber[currentSurahNumber]?.nameArabic
-        ?: stringResource(R.string.surah_fallback, EasternArabic.format(currentSurahNumber))
     val currentAyah = preferredAyah?.ayah ?: currentLocationWord?.ayah ?: 1
     val currentPageAyahs = remember(page) {
         page?.lines.orEmpty()
@@ -785,23 +785,38 @@ val restoreBar = tab == AppTab.Reading || tab == AppTab.Training
             .background(paper.pageBackground),
     ) {
         when (tab) {
-            AppTab.Home -> HomeScreen(
-                currentSurah = currentSurahName,
-                currentSurahNumber = currentSurahNumber,
-                currentAyah = currentAyah,
-                onOpenReading = { viewModel.selectTab(AppTab.Reading) },
-                onOpenTraining = { viewModel.selectTab(AppTab.Training) },
-                onOpenListening = { viewModel.selectTab(AppTab.Listening) },
-                onOpenIndex = { viewModel.openIndexPicker(QuranIndexTab.Surah) },
-                onOpenSavedPlaces = viewModel::openLastPositionPicker,
-                onOpenSettings = viewModel::openSettingsPicker,
-                wirdPlan = viewModel.wirdPlan.collectAsStateWithLifecycle().value,
-                todayEpochDay = viewModel.todayEpochDay(),
-                onStartWird = viewModel::openTodayWird,
-                onSaveWird = viewModel::startWirdPlan,
-                onRemoveWird = viewModel::clearWirdPlan,
-                modifier = Modifier.fillMaxSize(),
-            )
+            AppTab.Home -> {
+                val readingPosition = if (page?.pageNumber == pageNumber) {
+                    val ayahWords = page?.lines.orEmpty().asSequence()
+                        .filter { it.lineType == LineType.AYAH }
+                        .flatMap { it.words.asSequence() }
+                        .filterNot { it.isAyahMarker }
+                    preferredAyah?.takeIf { ref ->
+                        ayahWords.any { it.surah == ref.surah && it.ayah == ref.ayah }
+                    } ?: ayahWords.firstOrNull()?.let { AyahRef(it.surah, it.ayah) }
+                } else {
+                    null
+                }
+                HomeScreen(
+                    currentSurah = readingPosition?.let { surahsByNumber[it.surah]?.nameArabic }.orEmpty(),
+                    currentSurahNumber = readingPosition?.surah,
+                    currentAyah = readingPosition?.ayah,
+                    currentPage = pageNumber,
+                    onOpenReading = { viewModel.selectTab(AppTab.Reading) },
+                    onOpenTraining = { viewModel.selectTab(AppTab.Training) },
+                    onOpenListening = { viewModel.selectTab(AppTab.Listening) },
+                    onOpenIndex = { viewModel.openIndexPicker(QuranIndexTab.Surah) },
+                    onOpenSavedPlaces = viewModel::openLastPositionPicker,
+                    onOpenSettings = viewModel::openSettingsPicker,
+                    onOpenSearch = viewModel::openSearch,
+                    wirdPlan = viewModel.wirdPlan.collectAsStateWithLifecycle().value,
+                    todayEpochDay = viewModel.todayEpochDay(),
+                    onStartWird = viewModel::openTodayWird,
+                    onSaveWird = viewModel::startWirdPlan,
+                    onRemoveWird = viewModel::clearWirdPlan,
+                    modifier = Modifier.fillMaxSize(),
+                )
+            }
             AppTab.Reading, AppTab.Training -> {
                 val pageContentDirection = LocalLayoutDirection.current
                 val meaningsPagerDirection = if (tab == AppTab.Reading && meaningsMode) {
@@ -983,21 +998,27 @@ val restoreBar = tab == AppTab.Reading || tab == AppTab.Training
             )
         }
 
-        if (chrome && tab == AppTab.Reading) {
-            PageHeaderBar(
+        AnimatedVisibility(
+            visible = chrome && tab == AppTab.Reading,
+            enter = fadeIn(tween(180)),
+            exit = fadeOut(tween(160)),
+            modifier = Modifier.align(Alignment.TopCenter).statusBarsPadding(),
+        ) {
+            ReaderToolbar(
+                page = page,
+                pageNumber = pageNumber,
+                hizbLabel = com.quransunah.app.ui.mushaf.localizedHeaderHizb(page, headerQuarters),
+                night = settings.nightMode,
                 tajweedEnabled = tajweedEnabled,
                 onToggleTajweed = { tajweedEnabled = !tajweedEnabled },
                 onTajweedGuide = { tajweedGuideOpen = true },
-                page = page,
-                pageNumber = pageNumber,
-                fontManager = viewModel.fontManager,
-                night = settings.nightMode,
                 onSearch = viewModel::openSearch,
                 onThemeToggle = { viewModel.setNightMode(!settings.nightMode) },
-                onOpenSurahIndex = { viewModel.openIndexPicker(QuranIndexTab.Surah) },
-                onOpenJuzIndex = { viewModel.openIndexPicker(QuranIndexTab.Juz) },
-                onOpenBookmarks = { studyViewModel.saveReadingPage(page, viewModel::openLastPositionPicker) },
-                showDivisionLabels = ArabicRtl.currentTag(LocalContext.current) == "ar",
+                onOpenSurahs = { viewModel.openIndexPicker(QuranIndexTab.Surah) },
+                onOpenJuz = { viewModel.openIndexPicker(QuranIndexTab.Juz) },
+                onSavePage = { studyViewModel.saveReadingPage(page, viewModel::openLastPositionPicker) },
+                onOpenBookmarks = viewModel::openLastPositionPicker,
+                onOpenPage = { pagePickerOpen = true },
                 meaningsSelected = meaningsMode,
                 onSelectMeanings = { selectMeanings ->
                     if (!selectMeanings) {
@@ -1017,7 +1038,6 @@ val restoreBar = tab == AppTab.Reading || tab == AppTab.Training
                         }
                     }
                 },
-                modifier = Modifier.align(Alignment.TopCenter).statusBarsPadding(),
                 surahNames = remember(surahsByNumber) {
                     surahsByNumber.mapValues { it.value.nameArabic }
                 },
@@ -1399,10 +1419,8 @@ val restoreBar = tab == AppTab.Reading || tab == AppTab.Training
         }
         AnimatedVisibility(
             visible = navVisible,
-            enter = fadeIn(tween(320, easing = FastOutSlowInEasing)) +
-                slideInVertically(tween(320, easing = FastOutSlowInEasing)) { it / 3 },
-            exit = fadeOut(tween(280, easing = FastOutSlowInEasing)) +
-                slideOutVertically(tween(280, easing = FastOutSlowInEasing)) { it / 3 },
+            enter = fadeIn(tween(180, easing = FastOutSlowInEasing)),
+            exit = fadeOut(tween(160, easing = FastOutSlowInEasing)),
             modifier = Modifier.align(Alignment.BottomCenter),
         ) {
             CurvedBottomNav(
@@ -1436,12 +1454,13 @@ val restoreBar = tab == AppTab.Reading || tab == AppTab.Training
             )
         }
         if (searchOpen) {
+            MadinahPickerTheme {
             val searchSheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
             ModalBottomSheet(
                 onDismissRequest = viewModel::closeSearch,
                 sheetState = searchSheet,
-                containerColor = paper.pageBackground,
-                contentColor = paper.textStrong,
+                containerColor = MaterialTheme.colorScheme.background,
+                contentColor = MaterialTheme.colorScheme.onBackground,
             ) {
                 SearchPane(
                     onSelectHit = viewModel::jumpToSearchHit,
@@ -1451,6 +1470,7 @@ val restoreBar = tab == AppTab.Reading || tab == AppTab.Training
                         .padding(bottom = 16.dp)
                         .height(560.dp),
                 )
+            }
             }
         }
 

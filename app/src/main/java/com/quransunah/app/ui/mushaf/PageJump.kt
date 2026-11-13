@@ -1,6 +1,7 @@
 package com.quransunah.app.ui.mushaf
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -45,8 +46,8 @@ import com.quransunah.app.core.AppConstants
 import com.quransunah.app.core.EasternArabic
 import com.quransunah.app.core.UiNumbers
 import com.quransunah.app.ui.shell.ChromeFrameDecor
-import com.quransunah.app.ui.shell.goldFrame
 import com.quransunah.app.ui.theme.LocalPaperColors
+import com.quransunah.app.ui.theme.MadinahPickerTheme
 
 private val PageNumberHeight = 24.dp
 private val PageNumberWidth = PageNumberHeight * 364f / 151f + 10.dp
@@ -94,6 +95,13 @@ fun PagePickerDialog(
     onDismiss: () -> Unit,
     onJump: (Int) -> Unit,
 ) {
+    MadinahPickerTheme {
+        PagePickerContent(pageNumber, onDismiss, onJump)
+    }
+}
+
+@Composable
+private fun PagePickerContent(pageNumber: Int, onDismiss: () -> Unit, onJump: (Int) -> Unit) {
     val paper = LocalPaperColors.current
     val focus = remember { FocusRequester() }
     var query by remember { mutableStateOf("") }
@@ -123,7 +131,7 @@ fun PagePickerDialog(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(paper.pageBody, RoundedCornerShape(16.dp))
-                .goldFrame(RoundedCornerShape(16.dp))
+                .border(1.dp, paper.tone500, RoundedCornerShape(16.dp))
                 .padding(horizontal = 16.dp, vertical = 14.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {

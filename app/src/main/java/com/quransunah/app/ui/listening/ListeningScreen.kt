@@ -84,11 +84,14 @@ import com.quransunah.app.ui.shell.ThemeToggle
 import com.quransunah.app.ui.theme.LocalAppFontFamily
 import com.quransunah.app.ui.theme.LocalDisplayFontFamily
 import com.quransunah.app.ui.theme.LocalNightMode
+import com.quransunah.app.ui.theme.MadinahPickerTheme
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.LinearProgressIndicator
 import com.quransunah.app.ui.theme.LocalPaperColors
 import com.quransunah.app.ui.theme.PaperColors
 
-private val PickerShape = GoldCornerFrameShape(16.dp)
-private val PlayShape = GoldCornerFrameShape(16.dp)
+private val PickerShape = RoundedCornerShape(16.dp)
+private val PlayShape = RoundedCornerShape(16.dp)
 
 private enum class ListeningPicker {
     Surah,
@@ -107,6 +110,7 @@ fun ListeningScreen(
     val ui by viewModel.uiState.collectAsStateWithLifecycle()
     val playback by viewModel.playback.collectAsStateWithLifecycle()
     val inspection = LocalInspectionMode.current
+    MadinahPickerTheme {
     ListeningScreenContent(
         ui = ui,
         playback = playback,
@@ -127,6 +131,7 @@ fun ListeningScreen(
         onSelectRepeat = viewModel::selectRepeatMode,
         modifier = modifier,
     )
+    }
 }
 
 @Composable
@@ -253,6 +258,7 @@ fun ListeningScreenContent(
                     downloadError = downloadError,
                     allCached = allCached,
                     downloading = downloading,
+                    downloadFraction = progress?.takeIf { it.running && it.total > 0 }?.let { it.done.toFloat() / it.total },
                     pending = pending,
                     downloadEnabled = ui.selectedMoshaf != null &&
                         ui.selectedReciter != null &&
@@ -346,19 +352,7 @@ private fun listeningSurahName(
     return SurahNames.displayName(languageTag, number, stripped)
 }
 
-private val SheetShape = GoldCornerFrameShape(20.dp)
-
-private fun listeningPlayerColor(paper: PaperColors, night: Boolean): Color {
-    return if (night) paper.pageBody else paper.pageBody
-}
-
-private fun listeningHeroTitle(paper: PaperColors, night: Boolean): Color {
-    return paper.textStrong
-}
-
-private fun listeningHeroMuted(paper: PaperColors, night: Boolean): Color {
-    return paper.textMuted
-}
+private val SheetShape = RoundedCornerShape(20.dp)
 
 @Composable
 private fun ListeningHeroPlayer(
@@ -383,15 +377,9 @@ private fun ListeningHeroPlayer(
     onSelectRepeat: (SurahRepeatMode) -> Unit,
 ) {
     val paper = LocalPaperColors.current
-    val player = listeningPlayerColor(paper, nightMode)
-    val heroMuted = listeningHeroMuted(paper, nightMode)
-    val heroArtInk = Color(0xFF25211D)
-    val heroBackdrop = if (nightMode) {
-        lerp(Color(0xFFFFF8F1), paper.accent, 0.18f)
-    } else {
-        paper.chromeFill
-    }
-    val duration = snapshot.durationMs.coerceAtLeast(0L)
+    val colors = MaterialTheme.colorScheme
+    val heroMuted = colors.inverseOnSurface
+    val duration = if (isCurrentTrackActive) snapshot.durationMs.coerceAtLeast(0L) else 0L
     val idle = snapshot.domain == PlaybackDomain.IDLE
     val buffering = snapshot.isBuffering
     var dragging by remember { mutableFloatStateOf(-1f) }
@@ -402,107 +390,40 @@ private fun ListeningHeroPlayer(
     } else {
         0f
     }
-    val imageHeight = (LocalConfiguration.current.screenHeightDp * 0.30f).dp.coerceIn(156.dp, 228.dp)
+    AudioScreenHeader(nightMode, onThemeToggle)
     Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(player),
+        Modifier.fillMaxWidth().padding(horizontal = 16.dp)
+            .clip(RoundedCornerShape(20.dp)).background(colors.inverseSurface),
     ) {
-        TiledOrnamentBackground(Modifier.matchParentSize())
         Column(Modifier.fillMaxWidth()) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(imageHeight)
-                .background(heroBackdrop),
-        ) {
-            Image(
-                painter = painterResource(R.drawable.home_listening),
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                alignment = Alignment.Center,
-                alpha = 0.8f,
-                modifier = Modifier.fillMaxSize(),
-            )
-            Box(
-                modifier = Modifier
-                    .matchParentSize()
-                    .background(
-                        Brush.verticalGradient(
-                            colorStops = if (nightMode) {
-                                arrayOf(
-                                    0f to Color.Transparent,
-                                    0.88f to Color.Transparent,
-                                    1f to player,
-                                )
-                            } else {
-                                arrayOf(
-                                    0f to Color.Transparent,
-                                    0.58f to Color.Transparent,
-                                    0.84f to player.copy(alpha = 0.78f),
-                                    1f to player,
-                                )
-                            },
-                        ),
-                    ),
-            )
             Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(horizontal = 16.dp, vertical = 12.dp),
+                Modifier.fillMaxWidth().padding(16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                ListeningHeroHeader(
-                    nightMode = nightMode,
-                    titleColor = if (nightMode) paper.pageBackground else paper.textStrong,
-                    onThemeToggle = onThemeToggle,
-                )
                 Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .weight(1f)
-                        .padding(top = 6.dp, bottom = 12.dp),
+                    Modifier.size(48.dp).background(colors.secondary, CircleShape),
+                    contentAlignment = Alignment.Center,
                 ) {
-                    val onVisualRight = LocalLayoutDirection.current == LayoutDirection.Rtl
-                    Column(
-                        modifier = Modifier
-                            .align(if (onVisualRight) Alignment.TopStart else Alignment.TopEnd)
-                            .fillMaxWidth(0.46f),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                    ) {
-                        SurahLigatureText(
-                            surahNumber = snapshot.surah ?: surahNumber,
-                            fontManager = fontManager,
-                            color = heroArtInk,
-                            fallback = snapshot.surahName ?: surahTitle,
-                            fontSize = 30.sp,
-                        )
-                        reciterName?.takeIf { it.isNotBlank() }?.let { name ->
-                            Text(
-                                text = name,
-                                color = heroArtInk,
-                                fontFamily = LocalAppFontFamily.current,
-                                fontSize = 14.sp,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                textAlign = TextAlign.Center,
-                                modifier = Modifier.fillMaxWidth(),
-                            )
-                        }
-                        snapshot.errorMessage?.let { message ->
-                            Text(
-                                text = message,
-                                color = Color(0xFFFFB4A8),
-                                fontSize = 12.sp,
-                                textAlign = TextAlign.Center,
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(top = 4.dp),
-                            )
-                        }
-                    }
+                    Icon(painterResource(R.drawable.ic_headset), null, tint = heroMuted)
                 }
+                SurahLigatureText(
+                    surahNumber = surahNumber,
+                    fontManager = fontManager,
+                    color = heroMuted,
+                    fallback = surahTitle,
+                    fontSize = 30.sp,
+                )
+                reciterName?.let { Text(it, color = heroMuted, style = MaterialTheme.typography.bodyMedium) }
+                if (isCurrentTrackActive) snapshot.ayah?.let {
+                    Text(
+                        stringResource(R.string.word_meta_ayah) + " " + EasternArabic.format(it),
+                        color = heroMuted,
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                }
+                snapshot.errorMessage?.let { Text(it, color = colors.tertiary) }
             }
-        }
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -514,7 +435,7 @@ private fun ListeningHeroPlayer(
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 Text(
-                    text = formatPlaybackClock(if (dragging >= 0f) (dragging * duration).toLong() else snapshot.positionMs),
+                    text = formatPlaybackClock(if (dragging >= 0f) (dragging * duration).toLong() else if (isCurrentTrackActive) snapshot.positionMs else 0L),
                     color = heroMuted,
                     fontFamily = LocalAppFontFamily.current,
                     fontSize = 12.sp,
@@ -537,12 +458,12 @@ private fun ListeningHeroPlayer(
                 },
                 enabled = !idle && !buffering && duration > 0L,
                 colors = SliderDefaults.colors(
-                    thumbColor = paper.accent,
-                    activeTrackColor = paper.accent,
-                    inactiveTrackColor = paper.accent.copy(alpha = if (nightMode) 0.22f else 0.16f),
-                    disabledThumbColor = paper.accent.copy(alpha = 0.4f),
-                    disabledActiveTrackColor = paper.accent.copy(alpha = 0.28f),
-                    disabledInactiveTrackColor = paper.accent.copy(alpha = 0.1f),
+                    thumbColor = colors.tertiary,
+                    activeTrackColor = colors.tertiary,
+                    inactiveTrackColor = colors.tertiary.copy(alpha = if (nightMode) 0.22f else 0.16f),
+                    disabledThumbColor = colors.tertiary.copy(alpha = 0.4f),
+                    disabledActiveTrackColor = colors.tertiary.copy(alpha = 0.28f),
+                    disabledInactiveTrackColor = colors.tertiary.copy(alpha = 0.1f),
                 ),
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -569,41 +490,6 @@ private fun ListeningHeroPlayer(
 }
 
 @Composable
-private fun ListeningHeroHeader(
-    nightMode: Boolean,
-    titleColor: Color,
-    onThemeToggle: () -> Unit,
-) {
-    val paper = LocalPaperColors.current
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Spacer(Modifier.width(40.dp))
-        Text(
-            text = stringResource(R.string.tab_listening),
-            color = titleColor,
-            fontFamily = LocalDisplayFontFamily.current,
-            fontWeight = FontWeight.Bold,
-            fontSize = 16.sp,
-            textAlign = TextAlign.Center,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f),
-        )
-        Box(
-            modifier = Modifier
-                .size(36.dp)
-                .clip(CircleShape)
-                .background(if (nightMode) paper.surface.copy(alpha = 0.88f) else Color.White.copy(alpha = 0.82f)),
-            contentAlignment = Alignment.Center,
-        ) {
-            ThemeToggle(night = nightMode, onToggle = onThemeToggle)
-        }
-    }
-}
-
-@Composable
 private fun ListeningTransport(
     playing: Boolean,
     buffering: Boolean,
@@ -616,24 +502,23 @@ private fun ListeningTransport(
     onNext: () -> Unit,
     onStop: () -> Unit,
 ) {
-    val paper = LocalPaperColors.current
-    val night = LocalNightMode.current
-    val ink = listeningHeroTitle(paper, night)
-    val onAccent = paper.pageBackground
-    val sideFill = if (night) paper.tone400 else paper.chromeFill
-    val sideBorder = paper.accent.copy(alpha = if (night) 0.34f else 0.2f)
-    val stop = if (night) Color(0xFFFF8A80) else Color(0xFFB42318)
+    val colors = MaterialTheme.colorScheme
+    val ink = colors.inverseOnSurface
+    val onAccent = colors.inverseSurface
+    val sideFill = colors.secondary
+    val sideBorder = Color.Transparent
+    val stop = colors.inverseOnSurface
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val previousIcon = if (rtl) R.drawable.ic_skip_next else R.drawable.ic_skip_previous
     val nextIcon = if (rtl) R.drawable.ic_skip_previous else R.drawable.ic_skip_next
     Row(
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
             HeroCircleButton(
                 onClick = onPrevious,
                 enabled = previousEnabled,
-                size = 46.dp,
+                size = 48.dp,
                 background = sideFill,
                 border = sideBorder,
             ) {
@@ -648,7 +533,7 @@ private fun ListeningTransport(
                 onClick = onPrimary,
                 enabled = primaryEnabled,
                 size = 68.dp,
-                background = paper.accent,
+                background = colors.tertiary,
                 border = Color.Transparent,
             ) {
                 if (buffering) {
@@ -669,7 +554,7 @@ private fun ListeningTransport(
             HeroCircleButton(
                 onClick = onNext,
                 enabled = nextEnabled,
-                size = 46.dp,
+                size = 48.dp,
                 background = sideFill,
                 border = sideBorder,
             ) {
@@ -683,7 +568,7 @@ private fun ListeningTransport(
             HeroCircleButton(
                 onClick = onStop,
                 enabled = stopEnabled,
-                size = 42.dp,
+                size = 48.dp,
                 background = stop.copy(alpha = 0.12f),
                 border = stop.copy(alpha = 0.7f),
             ) {
@@ -770,16 +655,16 @@ private fun RepeatModeButton(
 ) {
     val paper = LocalPaperColors.current
     val night = LocalNightMode.current
-    val mark = if (selected) paper.pageBackground else paper.textMuted
-    val shape = GoldCornerFrameShape(16.dp)
+    val mark = if (selected) MaterialTheme.colorScheme.onPrimary else paper.textMuted
+    val shape = RoundedCornerShape(16.dp)
     Column(
         modifier = modifier
-            .heightIn(min = 46.dp)
+            .heightIn(min = 48.dp)
             .clip(shape)
-            .background(if (selected) paper.accent else if (night) paper.surface else paper.surface)
+            .background(if (selected) paper.accent else paper.surface)
             .border(
                 width = 1.dp,
-                color = ChromeTokens.Gold,
+                color = paper.tone500,
                 shape = shape,
             )
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
@@ -822,6 +707,7 @@ private fun ListeningControlSheet(
     downloadError: Boolean,
     allCached: Boolean,
     downloading: Boolean,
+    downloadFraction: Float?,
     pending: Int,
     downloadEnabled: Boolean,
     hint: String,
@@ -833,9 +719,9 @@ private fun ListeningControlSheet(
 ) {
     val paper = LocalPaperColors.current
     val night = LocalNightMode.current
-    val sheetColor = if (night) paper.surface else paper.surface
-    val cardColor = if (night) paper.pageBody else paper.pageBody
-    val errorRed = Color(0xFFC53030)
+    val sheetColor = paper.surface
+    val cardColor = paper.pageBody
+    val errorRed = MaterialTheme.colorScheme.error
     val downloadBg = when {
         downloadError -> errorRed.copy(alpha = 0.08f)
         allCached -> paper.accent.copy(alpha = 0.08f)
@@ -850,24 +736,16 @@ private fun ListeningControlSheet(
     val downloadBorder = when {
         downloadError -> errorRed
         allCached -> paper.accent
-        else -> ChromeTokens.Gold
+        else -> paper.tone500
     }
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .offset(y = (-16).dp)
-            .shadow(
-                elevation = if (night) 4.dp else 10.dp,
-                shape = SheetShape,
-                clip = false,
-                ambientColor = paper.accent.copy(alpha = if (night) 0.22f else 0.12f),
-                spotColor = paper.accent.copy(alpha = if (night) 0.12f else 0.08f),
-            )
+            .padding(16.dp)
             .clip(SheetShape)
             .background(sheetColor)
-            .border(ChromeTokens.GoldStroke, ChromeTokens.Gold, SheetShape),
+            .border(1.dp, paper.tone500, SheetShape),
     ) {
-        TiledOrnamentBackground(Modifier.matchParentSize())
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -953,6 +831,12 @@ private fun ListeningControlSheet(
                 .clickable(enabled = downloadEnabled, onClick = onDownload)
                 .padding(vertical = 13.dp, horizontal = 16.dp),
         )
+        downloadFraction?.let {
+            LinearProgressIndicator(
+                progress = { it.coerceIn(0f, 1f) },
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
         Text(
             text = hint,
             color = paper.textMuted,
@@ -976,9 +860,11 @@ private fun AudioScreenHeader(nightMode: Boolean, onThemeToggle: () -> Unit) {
             .padding(top = 14.dp, bottom = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Spacer(Modifier.width(55.dp))
+        Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
+            Icon(painterResource(R.drawable.ic_headset), null, tint = paper.accent)
+        }
         Text(
-            text = stringResource(R.string.tab_listening),
+            text = stringResource(R.string.madinah_listening_title),
             color = paper.textStrong,
             fontSize = 18.sp,
             fontWeight = FontWeight.Bold,
@@ -1085,13 +971,13 @@ private fun RangePickerButton(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .shadow(1.dp, GoldCornerFrameShape(16.dp), clip = false)
-                .clip(GoldCornerFrameShape(16.dp))
+                .shadow(1.dp, RoundedCornerShape(16.dp), clip = false)
+                .clip(RoundedCornerShape(16.dp))
                 .background(if (LocalNightMode.current) paper.pageBody else paper.pageBody)
                 .border(
                     1.dp,
                     ChromeTokens.Gold,
-                    GoldCornerFrameShape(16.dp),
+                    RoundedCornerShape(16.dp),
                 )
                 .clickable(enabled = enabled, onClick = onClick)
                 .height(SelectorCardHeight)

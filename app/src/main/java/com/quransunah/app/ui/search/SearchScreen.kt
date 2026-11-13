@@ -50,7 +50,7 @@ import com.quransunah.app.domain.model.AyahSearchHit
 import com.quransunah.app.ui.preview.ArabicPreviews
 import com.quransunah.app.ui.preview.PreviewFixtures
 import com.quransunah.app.ui.preview.PreviewTheme
-import com.quransunah.app.ui.shell.goldFrame
+import androidx.compose.foundation.border
 import com.quransunah.app.ui.theme.LocalPaperColors
 
 @Composable
@@ -92,7 +92,7 @@ fun SearchPaneContent(
     ) {
         if (showTitle) {
             Text(
-                text = stringResource(R.string.search_title),
+                text = stringResource(R.string.madinah_search_title),
                 color = paper.textStrong,
                 fontSize = 22.sp,
                 modifier = Modifier
@@ -124,6 +124,7 @@ fun SearchPaneContent(
                         modifier = Modifier.fillMaxWidth().testTag("mushaf-search-placeholder"))
                 }
             },
+            shape = RoundedCornerShape(16.dp),
             singleLine = true,
             leadingIcon = {
                 Icon(
@@ -186,7 +187,7 @@ fun SearchPaneContent(
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(bottom = 24.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     items(ui.results, key = { "${it.surah}:${it.ayah}" }) { hit ->
                         SearchHitRow(hit = hit, onClick = { onSelectHit(hit) })
@@ -222,8 +223,8 @@ private fun SearchHitRow(hit: AyahSearchHit, onClick: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(paper.tone300)
-            .goldFrame(RoundedCornerShape(16.dp))
+            .background(paper.surface)
+            .border(1.dp, paper.tone500, RoundedCornerShape(16.dp))
             .clickable(onClick = onClick)
             .padding(14.dp),
     ) {

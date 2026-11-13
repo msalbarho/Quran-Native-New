@@ -9,12 +9,14 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -42,8 +44,8 @@ import com.quransunah.app.ui.theme.LocalAppFontFamily
 import com.quransunah.app.ui.theme.LocalDisplayFontFamily
 import com.quransunah.app.ui.theme.LocalPaperColors
 
-private val WirdShape = GoldCornerFrameShape(16.dp)
-private val WirdButtonShape = RoundedCornerShape(12.dp)
+private val WirdShape = RoundedCornerShape(20.dp)
+private val WirdButtonShape = RoundedCornerShape(14.dp)
 
 @Composable
 fun WirdCard(
@@ -53,20 +55,20 @@ fun WirdCard(
     onOpenSetup: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val paper = LocalPaperColors.current
+    val colors = MaterialTheme.colorScheme
     val app = LocalAppFontFamily.current
     Column(
         modifier = modifier
             .clip(WirdShape)
-            .background(paper.pageBody)
-            .border(ChromeTokens.GoldStroke, ChromeTokens.Gold, WirdShape)
+            .background(colors.surface)
+            .border(1.dp, colors.outlineVariant, WirdShape)
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = stringResource(R.string.wird_title),
-                color = paper.textStrong,
+                color = colors.onSurface,
                 fontFamily = LocalDisplayFontFamily.current,
                 fontWeight = FontWeight.Bold,
                 fontSize = 20.sp,
@@ -76,7 +78,7 @@ fun WirdCard(
                 val desc = stringResource(R.string.wird_change_plan)
                 Box(
                     modifier = Modifier
-                        .size(36.dp)
+                        .size(48.dp)
                         .clip(WirdButtonShape)
                         .semantics { contentDescription = desc }
                         .clickable(onClick = onOpenSetup),
@@ -85,7 +87,7 @@ fun WirdCard(
                     Icon(
                         painter = painterResource(R.drawable.ic_settings),
                         contentDescription = null,
-                        tint = paper.accent,
+                        tint = colors.primary,
                         modifier = Modifier.size(20.dp),
                     )
                 }
@@ -127,13 +129,13 @@ fun WirdCard(
 
         Text(
             text = body,
-            color = paper.textStrong,
+            color = colors.onSurface,
             fontFamily = app,
             fontWeight = FontWeight.Bold,
             fontSize = 16.sp,
         )
         status?.let {
-            Text(text = it, color = paper.accent, fontFamily = app, fontWeight = FontWeight.Medium, fontSize = 13.sp)
+            Text(text = it, color = colors.primary, fontFamily = app, fontWeight = FontWeight.Medium, fontSize = 13.sp)
         }
 
         if (state != null) {
@@ -142,14 +144,14 @@ fun WirdCard(
                     .fillMaxWidth()
                     .height(8.dp)
                     .clip(RoundedCornerShape(4.dp))
-                    .background(ChromeTokens.GoldInner.copy(alpha = 0.5f)),
+                    .background(colors.surfaceVariant),
             ) {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth(state.progress)
                         .height(8.dp)
                         .clip(RoundedCornerShape(4.dp))
-                        .background(ChromeTokens.Gold),
+                        .background(colors.primary),
                 )
             }
             Row(modifier = Modifier.fillMaxWidth()) {
@@ -159,7 +161,7 @@ fun WirdCard(
                         EasternArabic.format(state.completed),
                         EasternArabic.format(state.days),
                     ),
-                    color = paper.textMuted,
+                    color = colors.onSurfaceVariant,
                     fontFamily = app,
                     fontSize = 12.sp,
                     modifier = Modifier.weight(1f),
@@ -170,7 +172,7 @@ fun WirdCard(
                             R.string.wird_days_left,
                             EasternArabic.format(state.daysLeft(todayEpochDay).coerceAtLeast(1)),
                         ),
-                        color = paper.textMuted,
+                        color = colors.onSurfaceVariant,
                         fontFamily = app,
                         fontSize = 12.sp,
                     )
@@ -182,14 +184,13 @@ fun WirdCard(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(top = 4.dp)
-                .height(44.dp)
+                .heightIn(min = 48.dp)
                 .clip(WirdButtonShape)
-                .background(paper.accent)
-                .border(ChromeTokens.GoldStroke, ChromeTokens.Gold, WirdButtonShape)
+                .background(colors.primary)
                 .clickable(onClick = action),
             contentAlignment = Alignment.Center,
         ) {
-            Text(text = button, color = Color.White, fontFamily = app, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+            Text(text = button, color = colors.onPrimary, fontFamily = app, fontWeight = FontWeight.Bold, fontSize = 16.sp)
         }
     }
 }

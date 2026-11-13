@@ -3,6 +3,7 @@ package com.quransunah.app.ui.listening
 import com.quransunah.app.ui.shell.GoldCornerFrame
 import com.quransunah.app.ui.shell.GoldCornerFrameShape
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -25,6 +26,9 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import com.quransunah.app.ui.theme.ModernMadinahTheme
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
@@ -356,7 +360,8 @@ fun CompactPlaybackBar(
     onSelectReciter: (String) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
-    val paper = LocalPaperColors.current
+    ModernMadinahTheme {
+    val colors = MaterialTheme.colorScheme
     val density = LocalDensity.current
     val screen = LocalConfiguration.current
     val screenW = with(density) { screen.screenWidthDp.dp.toPx() }
@@ -382,9 +387,8 @@ fun CompactPlaybackBar(
                 barH.intValue = it.size.height
             }
             .fillMaxWidth()
-            .clip(BottomNavBracketShape)
-            .background(paper.chromeFill)
-            .border(ChromeTokens.GoldStroke, ChromeTokens.Gold, BottomNavBracketShape)
+            .clip(RoundedCornerShape(16.dp))
+            .background(colors.inverseSurface)
             .pointerInput(sessionKey) {
                 detectDragGestures { change, drag ->
                     change.consume()
@@ -394,20 +398,14 @@ fun CompactPlaybackBar(
                 }
             }
     ) {
-        TiledOrnamentBackground(Modifier.matchParentSize())
-        // Mosque ends use fillMaxHeight(); keep them bounded to the bar (matchParentSize) so the
-        // wrap-content bar is not stretched to the full screen height.
-        Box(Modifier.matchParentSize()) {
-            BottomNavMosqueEnd(alignStart = true)
-            BottomNavMosqueEnd(alignStart = false)
-        }
+        Column {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 2.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(1.dp),
     ) {
         CompactDragHandle(
-            tint = paper.textMuted,
+            tint = colors.inverseOnSurface,
             modifier = Modifier.pointerInput(sessionKey) {
                 detectDragGestures { change, drag ->
                     change.consume()
@@ -417,11 +415,11 @@ fun CompactPlaybackBar(
                 }
             },
         )
-        IconButton(onClick = onPrevious, modifier = Modifier.size(36.dp)) {
+        IconButton(onClick = onPrevious, modifier = Modifier.size(48.dp)) {
             Icon(
                 painter = painterResource(RtlPreviousIcon),
                 contentDescription = stringResource(R.string.audio_prev_surah),
-                tint = paper.textStrong,
+                tint = colors.inverseOnSurface,
             )
         }
         IconButton(
@@ -429,47 +427,56 @@ fun CompactPlaybackBar(
             modifier = Modifier
                 .size(40.dp)
                 .clip(CircleShape)
-                .background(paper.navBubble),
+                .background(colors.secondary),
         ) {
             if (snapshot.isBuffering) {
-                CircularProgressIndicator(modifier = Modifier.size(18.dp), color = paper.accent, strokeWidth = 2.dp)
+                CircularProgressIndicator(modifier = Modifier.size(18.dp), color = colors.tertiary, strokeWidth = 2.dp)
             } else {
                 Icon(
                     painter = painterResource(
                         if (snapshot.isPlaying) R.drawable.ic_pause else R.drawable.ic_play_arrow,
                     ),
-                    contentDescription = null,
-                    tint = paper.textStrong,
+                    contentDescription = stringResource(if (snapshot.isPlaying) R.string.audio_pause else R.string.audio_play),
+                    tint = colors.inverseOnSurface,
                 )
             }
         }
-        IconButton(onClick = onNext, modifier = Modifier.size(36.dp)) {
+        IconButton(onClick = onNext, modifier = Modifier.size(48.dp)) {
             Icon(
                 painter = painterResource(RtlNextIcon),
                 contentDescription = stringResource(R.string.audio_next_surah),
-                tint = paper.textStrong,
+                tint = colors.inverseOnSurface,
             )
         }
-        Box(
+        Column(
             modifier = Modifier
                 .weight(1f)
-                .clickable(onClick = onRestore),
+                .heightIn(min = 48.dp)
+                .clickable(
+                    onClickLabel = stringResource(R.string.madinah_listening_title),
+                    onClick = onRestore,
+                ),
+            verticalArrangement = Arrangement.Center,
         ) {
             SurahLigatureText(
                 surahNumber = snapshot.surah ?: 1,
                 fontManager = fontManager,
-                color = paper.textStrong,
+                color = colors.inverseOnSurface,
                 fallback = snapshot.surahName.orEmpty(),
-                fontSize = 20.sp,
+                fontSize = 17.sp,
             )
+            reciters.firstOrNull { it.id == selectedReciterId }?.name?.let { reciter ->
+                Text(reciter, color = colors.inverseOnSurface, style = MaterialTheme.typography.labelSmall,
+                    maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
         }
         if (reciters.isNotEmpty()) {
             Box {
-                IconButton(onClick = { reciterMenu = true }, modifier = Modifier.size(32.dp)) {
+                IconButton(onClick = { reciterMenu = true }, modifier = Modifier.size(48.dp)) {
                     Icon(
                         painter = painterResource(R.drawable.ic_record_voice_over),
                         contentDescription = stringResource(R.string.audio_reciter),
-                        tint = paper.accent,
+                        tint = colors.tertiary,
                         modifier = Modifier.size(18.dp),
                     )
                 }
@@ -482,7 +489,7 @@ fun CompactPlaybackBar(
                             text = {
                                 Text(
                                     text = reciter.name,
-                                    color = if (reciter.id == selectedReciterId) paper.accent else paper.textPrimary,
+                                    color = if (reciter.id == selectedReciterId) colors.primary else colors.onSurface,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
                                 )
@@ -496,12 +503,22 @@ fun CompactPlaybackBar(
                 }
             }
         }
-        IconButton(onClick = onStop, modifier = Modifier.size(36.dp)) {
+        IconButton(onClick = onStop, modifier = Modifier.size(48.dp)) {
             Icon(
                 painter = painterResource(R.drawable.ic_stop),
                 contentDescription = stringResource(R.string.audio_stop),
-                tint = paper.textStrong,
+                tint = colors.inverseOnSurface,
             )
+        }
+    }
+            if (snapshot.durationMs > 0L) {
+                LinearProgressIndicator(
+                    progress = { (snapshot.positionMs.toFloat() / snapshot.durationMs).coerceIn(0f, 1f) },
+                    modifier = Modifier.fillMaxWidth(),
+                    color = colors.tertiary,
+                    trackColor = colors.secondary,
+                )
+            }
         }
     }
     }
