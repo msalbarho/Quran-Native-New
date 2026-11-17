@@ -72,7 +72,7 @@ import com.quransunah.app.ui.theme.MadinahPickerTheme
 
 private val PickerBackdrop = Color(0x6B0F172A)
 private val SidePanelShape = GoldCornerFrameShape(ChromeTokens.SidePanelCorner)
-private val SettingsModalShape = GoldCornerFrameShape(20.dp)
+private val SettingsModalShape = RoundedCornerShape(24.dp)
 private val IndexModalShape = GoldCornerFrameShape(20.dp)
 
 @Composable
@@ -133,46 +133,52 @@ fun ShellPickerHost(
                 )
             }
         }
-        ShellPicker.Progress -> CenteredPickerCard(
-            title = stringResource(R.string.training_progress_summary),
-            onClose = onClose,
-            minHeight = 560.dp,
-            maxHeight = 760.dp,
-        ) {
-            MemorizationScreen(
-                fontManager = fontManager,
-                onJump = { item ->
-                    onJumpBookmark(
-                        ReadingBookmark(
-                            id = item.id,
-                            surah = item.surah,
-                            ayah = item.ayah,
-                            pageNumber = item.pageNumber,
-                            wordId = 0,
-                            wordIndex = 0,
-                            ayahText = item.ayahText,
-                            savedAt = item.updatedAt,
-                        ),
-                    )
-                },
-                onStartReading = onStartReading,
-                modifier = Modifier.fillMaxWidth().weight(1f),
-            )
+        ShellPicker.Progress -> MadinahPickerTheme {
+            CenteredPickerCard(
+                title = stringResource(R.string.training_progress_summary),
+                onClose = onClose,
+                minHeight = 560.dp,
+                maxHeight = 760.dp,
+            ) {
+                MemorizationScreen(
+                    fontManager = fontManager,
+                    onJump = { item ->
+                        onJumpBookmark(
+                            ReadingBookmark(
+                                id = item.id,
+                                surah = item.surah,
+                                ayah = item.ayah,
+                                pageNumber = item.pageNumber,
+                                wordId = 0,
+                                wordIndex = 0,
+                                ayahText = item.ayahText,
+                                savedAt = item.updatedAt,
+                            ),
+                        )
+                    },
+                    onStartReading = onStartReading,
+                    modifier = Modifier.fillMaxWidth().weight(1f),
+                )
+            }
         }
-        ShellPicker.TrainingHistory -> CenteredPickerCard(
-            title = stringResource(R.string.training_log),
-            onClose = onClose,
-            minHeight = 560.dp,
-            maxHeight = 760.dp,
-        ) {
-            TrainingHistoryScreen(
-                onResume = onResumeTraining,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f),
-            )
+        ShellPicker.TrainingHistory -> MadinahPickerTheme {
+            CenteredPickerCard(
+                title = stringResource(R.string.training_log),
+                onClose = onClose,
+                minHeight = 560.dp,
+                maxHeight = 760.dp,
+            ) {
+                TrainingHistoryScreen(
+                    onResume = onResumeTraining,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f),
+                )
+            }
         }
-        ShellPicker.Settings -> SettingsSideSheet(onClose = onClose, onOpenUserGuide = onOpenUserGuide)
+        ShellPicker.Settings -> MadinahPickerTheme {
+            SettingsSideSheet(onClose = onClose, onOpenUserGuide = onOpenUserGuide)
+        }
         ShellPicker.None -> Unit
     }
 }
@@ -338,25 +344,15 @@ private fun SettingsSideSheet(
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .shadow(10.dp, SettingsModalShape)
                         .clip(SettingsModalShape)
-                        .background(
-                            Brush.verticalGradient(
-                                colors = listOf(
-                                    paper.chromeFill,
-                                    paper.pageBody,
-                                    paper.pageBackground,
-                                ),
-                            ),
-                        )
-                        .border(ChromeTokens.GoldStroke, ChromeTokens.Gold, SettingsModalShape)
+                        .background(paper.pageBackground)
+                        .border(1.dp, paper.tone500, SettingsModalShape)
                         .clickable(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = null,
                             onClick = {},
                         ),
                 ) {
-                    TiledOrnamentBackground(Modifier.matchParentSize())
                     Column(Modifier.fillMaxSize()) {
                         SettingsPickerHeader(onClose = onClose)
                         SettingsScreen(

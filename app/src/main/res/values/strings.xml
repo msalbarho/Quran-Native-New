@@ -137,6 +137,8 @@
     <string name="tafsir_empty">No tafsir is available for this ayah</string>
     <string name="bookmarks_title">Last position</string>
     <string name="training_progress_summary">Progress summary</string>
+    <string name="memorization_loading">Loading memorization progress…</string>
+    <string name="memorization_progress_accessibility">%1$d percent memorized</string>
     <string name="training_rate_review">Needs review</string>
     <string name="training_show_all">Show all</string>
     <string name="training_hide_all">Hide all</string>
@@ -377,4 +379,6 @@
     <string name="madinah_share_group">Share ayah</string>
     <string name="madinah_listening_title">Listen to the Quran</string>
     <string name="madinah_search_title">Search the Quran</string>
+    <string name="madinah_image_title">Share ayahs as an image</string>
+    <string name="madinah_image_preview_error">Image preview unavailable.</string>
 </resources>

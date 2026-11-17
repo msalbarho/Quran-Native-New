@@ -365,6 +365,11 @@ class HolyQuranViewModel @Inject constructor(
         _picker.value = ShellPicker.LastPosition
     }
 
+    internal fun openTrainingPicker(picker: ShellPicker) {
+        require(picker == ShellPicker.Progress || picker == ShellPicker.TrainingHistory)
+        _picker.value = picker
+    }
+
     fun openSettingsPicker() {
         _searchOpen.value = false
         _picker.value = ShellPicker.Settings

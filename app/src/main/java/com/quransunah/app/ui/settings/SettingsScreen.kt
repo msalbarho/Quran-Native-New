@@ -166,9 +166,9 @@ fun SettingsScreenContent(
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(start = 14.dp, end = 14.dp, top = 4.dp, bottom = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(0.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        SettingsSection(title = stringResource(R.string.settings_appearance), showDivider = false) {
+        SettingsSection(title = stringResource(R.string.settings_appearance)) {
             SegmentedTwoOptions(
                 firstLabel = stringResource(R.string.settings_theme_light),
                 secondLabel = stringResource(R.string.settings_theme_dark),
@@ -189,7 +189,7 @@ fun SettingsScreenContent(
             Text(
                 text = stringResource(R.string.settings_selected_palette, stringResource(settings.palette.paletteLabelRes())),
                 color = paper.textMuted,
-                fontSize = 12.sp,
+                fontSize = 14.sp,
                 modifier = Modifier.padding(top = 3.dp),
             )
         }
@@ -200,7 +200,7 @@ fun SettingsScreenContent(
                 firstSelected = settings.medinaMode,
                 onFirst = { onMedinaMode(true) },
                 onSecond = { onMedinaMode(false) },
-                fitSingleLine = true,
+
                 compact = true,
             )
         }
@@ -209,7 +209,7 @@ fun SettingsScreenContent(
                 Text(
                     text = stringResource(R.string.settings_font_size_hint),
                     color = paper.textMuted,
-                    fontSize = 13.sp,
+                    fontSize = 14.sp,
                     fontWeight = FontWeight.Bold,
                     lineHeight = 18.sp,
                 )
@@ -270,14 +270,14 @@ private fun LanguageSettingRow(selected: String?, onSelect: (String?) -> Unit) {
     }
     val currentMark = selectedLanguage?.flag ?: DEVICE_LANGUAGE_ICON
     val night = LocalNightMode.current
-    val rowShape = GoldCornerFrameShape(16.dp)
+    val rowShape = RoundedCornerShape(16.dp)
     val rowFill = if (night) paper.tone400 else lerp(paper.surface, paper.chromeFill, 0.28f)
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .clip(rowShape)
             .background(rowFill)
-            .border(ChromeTokens.GoldStroke, ChromeTokens.Gold, rowShape)
+            .border(1.dp, paper.tone500, rowShape)
             .heightIn(min = 36.dp)
             .clickable(role = Role.Button) { dialogOpen = true }
             .padding(horizontal = 10.dp, vertical = 4.dp),
@@ -325,7 +325,7 @@ private fun LanguagePickerDialog(
     }
     val showDevice = query.isBlank() || deviceLabel.lowercase().contains(query.trim().lowercase())
     val night = LocalNightMode.current
-    val fieldShape = GoldCornerFrameShape(14.dp)
+    val fieldShape = RoundedCornerShape(14.dp)
     val fieldFill = if (night) paper.tone400.copy(alpha = 0.72f) else lerp(paper.surface, paper.chromeFill, 0.28f)
     CompositionLocalProvider(LocalLayoutDirection provides uiLayoutDirection()) {
         ThemedListDialog(
@@ -441,7 +441,7 @@ internal fun PaletteOption(
 ) {
     val paper = LocalPaperColors.current
     val night = LocalNightMode.current
-    val shape = GoldCornerFrameShape(16.dp)
+    val shape = RoundedCornerShape(16.dp)
     val resting = if (night) {
         paper.tone400.copy(alpha = 0.72f)
     } else {
@@ -453,7 +453,7 @@ internal fun PaletteOption(
             .background(if (active) paper.accent.copy(alpha = 0.12f) else resting)
             .border(
                 width = if (active) 1.7.dp else 1.dp,
-                color = ChromeTokens.Gold,
+                color = paper.tone500,
                 shape = shape,
             )
             .clickable(onClick = onClick)
@@ -474,7 +474,7 @@ internal fun PaletteOption(
                     text = "✓",
                     color = Color.White,
                     fontWeight = FontWeight.Bold,
-                    fontSize = 13.sp,
+                    fontSize = 14.sp,
                     modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp),
                 )
             }
@@ -482,10 +482,9 @@ internal fun PaletteOption(
         Text(
             text = label,
             color = paper.textStrong,
-            fontSize = 11.sp,
+            fontSize = 14.sp,
             fontWeight = if (active) FontWeight.Bold else FontWeight.Normal,
             textAlign = TextAlign.Center,
-            maxLines = 1,
             modifier = Modifier.padding(top = 4.dp),
         )
     }
@@ -494,21 +493,18 @@ internal fun PaletteOption(
 @Composable
 private fun SettingsSection(
     title: String,
-    showDivider: Boolean = true,
     content: @Composable () -> Unit,
 ) {
     val paper = LocalPaperColors.current
     Column(
-        modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        modifier = Modifier.fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .background(paper.surface)
+            .border(1.dp, paper.tone500, RoundedCornerShape(16.dp))
+            .padding(12.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
         horizontalAlignment = Alignment.Start,
     ) {
-        if (showDivider) {
-            HorizontalDivider(
-                modifier = Modifier.padding(top = 6.dp, bottom = 2.dp),
-                color = paper.tone500.copy(alpha = 0.72f),
-            )
-        }
         Text(
             text = title,
             color = paper.textStrong,
@@ -526,18 +522,17 @@ private fun SegmentedTwoOptions(
     firstSelected: Boolean,
     onFirst: () -> Unit,
     onSecond: () -> Unit,
-    fitSingleLine: Boolean = false,
     compact: Boolean = false,
 ) {
     val paper = LocalPaperColors.current
     val night = LocalNightMode.current
-    val shape = GoldCornerFrameShape(12.dp)
+    val shape = RoundedCornerShape(12.dp)
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .clip(shape)
             .background(if (night) paper.tone400 else lerp(paper.surface, paper.chromeFill, 0.35f))
-            .border(ChromeTokens.GoldStroke, ChromeTokens.Gold, shape)
+            .border(1.dp, paper.tone500, shape)
             .padding(if (compact) 2.dp else 4.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
@@ -545,7 +540,7 @@ private fun SegmentedTwoOptions(
             label = firstLabel,
             selected = firstSelected,
             onClick = onFirst,
-            fitSingleLine = fitSingleLine,
+
             compact = compact,
             modifier = Modifier.weight(1f),
         )
@@ -553,7 +548,7 @@ private fun SegmentedTwoOptions(
             label = secondLabel,
             selected = !firstSelected,
             onClick = onSecond,
-            fitSingleLine = fitSingleLine,
+
             compact = compact,
             modifier = Modifier.weight(1f),
         )
@@ -566,23 +561,18 @@ private fun SegmentedOption(
     selected: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    fitSingleLine: Boolean = false,
     compact: Boolean = false,
 ) {
     val paper = LocalPaperColors.current
-    var fontSize by remember(label) { mutableStateOf(MushafOptionFont) }
-    val shape = GoldCornerFrameShape(12.dp)
+    val shape = RoundedCornerShape(12.dp)
     Text(
         text = label,
         color = if (selected) paper.pageBackground else paper.textStrong,
-        fontSize = if (fitSingleLine) fontSize else MushafOptionFont,
+        fontSize = MushafOptionFont,
         fontWeight = FontWeight.Bold,
         textAlign = TextAlign.Center,
-        maxLines = if (fitSingleLine) 1 else Int.MAX_VALUE,
-        softWrap = !fitSingleLine,
-        overflow = TextOverflow.Clip,
         style = TextStyle(
-            fontSize = if (fitSingleLine) fontSize else MushafOptionFont,
+            fontSize = MushafOptionFont,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
             lineHeight = MushafOptionLine,
@@ -592,28 +582,18 @@ private fun SegmentedOption(
             ),
             platformStyle = PlatformTextStyle(includeFontPadding = false),
         ),
-        onTextLayout = if (fitSingleLine) {
-            { result ->
-                if (result.didOverflowWidth && fontSize > MushafOptionMinFont) {
-                    fontSize *= 0.92f
-                }
-            }
-        } else {
-            null
-        },
         modifier = modifier
             .clip(shape)
             .background(if (selected) paper.accent else Color.Transparent)
-            .then(if (compact) Modifier.heightIn(min = 36.dp) else Modifier.minimumInteractiveComponentSize())
+            .heightIn(min = 48.dp)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = if (compact) 8.dp else 10.dp, vertical = if (compact) 6.dp else 8.dp)
             .wrapContentHeight(align = Alignment.CenterVertically),
     )
 }
 
-private val MushafOptionFont = 12.sp
-private val MushafOptionLine = 16.sp
-private val MushafOptionMinFont = 8.sp
+private val MushafOptionFont = 14.sp
+private val MushafOptionLine = 20.sp
 
 @Composable
 private fun FontSizeSlider(
@@ -647,8 +627,8 @@ private fun FontSizeSlider(
             ),
         )
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(stringResource(R.string.settings_font_small), color = paper.textMuted, fontSize = 12.sp)
-            Text(stringResource(R.string.settings_font_large), color = paper.textMuted, fontSize = 12.sp)
+            Text(stringResource(R.string.settings_font_small), color = paper.textMuted, fontSize = 14.sp)
+            Text(stringResource(R.string.settings_font_large), color = paper.textMuted, fontSize = 14.sp)
         }
         TextMushafSizePreview(sizeSp = local)
     }
@@ -708,15 +688,15 @@ private fun AboutAppDialog(onClose: () -> Unit) {
     val email = stringResource(R.string.settings_contact_email)
     val githubUrl = stringResource(R.string.settings_about_github_url)
     val privacyUrl = stringResource(R.string.settings_about_privacy_url)
-    val displayedVersionName = BuildConfig.VERSION_NAME.removeSuffix("-debug")
+    val displayedVersionName = BuildConfig.VERSION_NAME
     Dialog(onDismissRequest = onClose) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .shadow(18.dp, GoldCornerFrameShape(16.dp))
-                .clip(GoldCornerFrameShape(16.dp))
+
+                .clip(RoundedCornerShape(16.dp))
                 .background(paper.pageBody)
-                .border(ChromeTokens.GoldStroke, ChromeTokens.Gold, GoldCornerFrameShape(16.dp)),
+                .border(1.dp, paper.tone500, RoundedCornerShape(16.dp)),
         ) {
             CompositionLocalProvider(LocalLayoutDirection provides uiLayoutDirection()) {
             Row(
@@ -772,7 +752,7 @@ private fun AboutAppDialog(onClose: () -> Unit) {
                 Text(
                     text = stringResource(R.string.settings_about_open_source_text),
                     color = paper.textPrimary,
-                    fontSize = 13.sp,
+                    fontSize = 14.sp,
                     lineHeight = 20.sp,
                     textAlign = TextAlign.Start,
                     style = TextStyle(textDirection = bodyScript),
@@ -892,15 +872,13 @@ private fun CompactSettingsLink(
     modifier: Modifier = Modifier,
 ) {
     val paper = LocalPaperColors.current
-    val shape = GoldCornerFrameShape(10.dp)
+    val shape = RoundedCornerShape(10.dp)
     Text(
         text = label,
         color = paper.textStrong,
-        fontSize = 13.sp,
+        fontSize = 14.sp,
         fontWeight = FontWeight.SemiBold,
         textAlign = TextAlign.Center,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
         style = TextStyle(
             textAlign = TextAlign.Center,
             lineHeightStyle = LineHeightStyle(
@@ -911,10 +889,10 @@ private fun CompactSettingsLink(
         ),
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = 40.dp)
+            .heightIn(min = 48.dp)
             .clip(shape)
             .background(paper.tone300)
-            .border(ChromeTokens.GoldStroke, ChromeTokens.Gold.copy(alpha = 0.6f), shape)
+            .border(1.dp, paper.tone500.copy(alpha = 0.6f), shape)
             .clickable(onClick = onClick)
             .padding(vertical = 8.dp, horizontal = 10.dp)
             .wrapContentHeight(align = Alignment.CenterVertically),

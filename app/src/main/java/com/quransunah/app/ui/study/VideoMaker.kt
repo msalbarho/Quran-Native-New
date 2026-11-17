@@ -31,6 +31,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.layout.defaultMinSize
+import com.quransunah.app.ui.theme.MadinahPickerTheme
 import com.quransunah.app.ui.theme.LocalPaperColors
 import com.quransunah.app.ui.shell.ChromeTokens
 import androidx.compose.foundation.layout.safeDrawingPadding
@@ -99,6 +100,14 @@ import java.io.File
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun VideoMaker(viewModel: StudyViewModel, ui: StudyUiState, onClose: () -> Unit) {
+    MadinahPickerTheme {
+        VideoMakerContent(viewModel, ui, onClose)
+    }
+}
+
+@Composable
+@OptIn(ExperimentalMaterial3Api::class)
+private fun VideoMakerContent(viewModel: StudyViewModel, ui: StudyUiState, onClose: () -> Unit) {
     val paper = LocalPaperColors.current
     val MakerGold = paper.accent
     val MakerPaper = paper.pageBackground
@@ -371,7 +380,6 @@ fun VideoMaker(viewModel: StudyViewModel, ui: StudyUiState, onClose: () -> Unit)
                     .fillMaxSize()
                     .background(MakerPaper),
             ) {
-                TiledOrnamentBackground(Modifier.matchParentSize().alpha(0.14f))
                 Column(
                     Modifier
                         .fillMaxSize()
@@ -384,7 +392,7 @@ fun VideoMaker(viewModel: StudyViewModel, ui: StudyUiState, onClose: () -> Unit)
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                        Text(stringResource(R.string.video_new), fontWeight = FontWeight.Bold, color = MakerGold)
+                        Text(stringResource(R.string.video_new), Modifier.weight(1f), style = MaterialTheme.typography.titleLarge, color = paper.textStrong)
                         TextButton(onClick = { if (!busy) onClose() }, enabled = !busy, contentPadding = PaddingValues(0.dp)) { Text(stringResource(R.string.video_cancel), color = MakerGold) }
                     }
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
@@ -404,9 +412,9 @@ fun VideoMaker(viewModel: StudyViewModel, ui: StudyUiState, onClose: () -> Unit)
                                     "${if (step == index) "●" else if (step > index) "✓" else "○"} ${stringResource(name)}",
                                     color = MakerGold,
                                     fontWeight = if (step == index) FontWeight.Bold else FontWeight.Normal,
-                                    fontSize = 13.sp,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
+                                    fontSize = 14.sp,
+
+
                                     textAlign = TextAlign.Center,
                                 )
                             }
@@ -425,8 +433,8 @@ fun VideoMaker(viewModel: StudyViewModel, ui: StudyUiState, onClose: () -> Unit)
                                         color = MakerGold,
                                         fontWeight = FontWeight.Bold,
                                         fontSize = 15.sp,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
+
+
                                         modifier = Modifier.weight(1f),
                                     )
                                     MakerNumber(stringResource(R.string.video_from_ayah), ui.videoFromAyah, 1..SurahAyahCounts.ayahCount(ui.word?.surah ?: 1), Modifier.weight(1f), viewModel::setVideoFrom)
@@ -442,7 +450,7 @@ fun VideoMaker(viewModel: StudyViewModel, ui: StudyUiState, onClose: () -> Unit)
                                     Text(stringResource(R.string.video_reciter), color = MakerGold, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(0.35f))
                                     OutlinedButton(
                                         onClick = { reciters = true },
-                                        modifier = Modifier.weight(1f).heightIn(min = 40.dp),
+                                        modifier = Modifier.weight(1f).heightIn(min = 48.dp),
                                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
                                         shape = GoldCornerFrameShape(10.dp),
                                     ) {
@@ -450,8 +458,8 @@ fun VideoMaker(viewModel: StudyViewModel, ui: StudyUiState, onClose: () -> Unit)
                                             (ui.videoReciters.ifEmpty { ui.reciters }).firstOrNull { it.id == ui.videoReciterId }?.let { ReciterNames.display(uiLanguage, it.id, it.name) }
                                                 ?: stringResource(R.string.video_choose_reciter),
                                             color = MakerGold,
-                                            fontSize = 13.sp,
-                                            maxLines = 1,
+                                            fontSize = 14.sp,
+
                                         )
                                     }
                                 }
@@ -496,7 +504,7 @@ fun VideoMaker(viewModel: StudyViewModel, ui: StudyUiState, onClose: () -> Unit)
                         2 -> Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             MakerPreviewOrLoading(preview, previewStamp, options, geometry, step, busy, Modifier.fillMaxWidth().weight(1f)) { options = it }
                             PreviewTransport(previewPlaying, { previewPlaying = !previewPlaying }, { previewRestart += 1 })
-                            Text(stringResource(R.string.video_drag_hint), color=MakerGold, fontSize = 10.sp, lineHeight = 12.sp)
+                            Text(stringResource(R.string.video_drag_hint), color=MakerGold, fontSize = 14.sp, lineHeight = 20.sp)
                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                                 listOf(
                                     R.string.video_tab_font,
@@ -529,7 +537,7 @@ fun VideoMaker(viewModel: StudyViewModel, ui: StudyUiState, onClose: () -> Unit)
                                                 }
                                             }
                                         }
-                                        Text(stringResource(R.string.video_highlight_color), fontSize = 12.sp, color = MakerGold)
+                                        Text(stringResource(R.string.video_highlight_color), fontSize = 14.sp, color = MakerGold)
                                         val swatches = videoSwatches()
                                         swatches.take(4).let { row ->
                                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -554,7 +562,7 @@ fun VideoMaker(viewModel: StudyViewModel, ui: StudyUiState, onClose: () -> Unit)
                                     3 -> Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                         MakerToggle(stringResource(R.string.video_surah_name), options.showTitle) { options = options.copy(showTitle = it) }
                                         if (options.showTitle) {
-                                            Text(stringResource(R.string.video_name_frame), fontSize = 12.sp, color = MakerGold)
+                                            Text(stringResource(R.string.video_name_frame), fontSize = 14.sp, color = MakerGold)
                                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                                                 listOf(R.string.video_frame_mushaf, R.string.video_frame_ornate).forEachIndexed { i, label ->
                                                     MakerChoice(stringResource(label), options.titleFrame == i, Modifier.weight(1f)) {
@@ -608,14 +616,14 @@ fun VideoMaker(viewModel: StudyViewModel, ui: StudyUiState, onClose: () -> Unit)
                         } else {
                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 Button(onClick = { export() }, enabled = !busy && content!=null, modifier = Modifier.weight(1f).minimumInteractiveComponentSize().heightIn(min = 42.dp).defaultMinSize(minHeight = 40.dp),
-                                    shape = GoldCornerFrameShape(10.dp), colors = ButtonDefaults.buttonColors(containerColor = MakerGold),
+                                    shape = GoldCornerFrameShape(10.dp), colors = ButtonDefaults.buttonColors(containerColor = MakerGold, contentColor = MaterialTheme.colorScheme.onPrimary),
                                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)) {
-                                    Text(if(busy && !sharing) stringResource(R.string.video_preparing) else stringResource(R.string.video_save), fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                                    Text(if(busy && !sharing) stringResource(R.string.video_preparing) else stringResource(R.string.video_save), fontWeight = FontWeight.Bold, fontSize = 14.sp)
                                 }
                                 Button(onClick = { export(share=true) }, enabled = !busy && content!=null, modifier = Modifier.weight(1f).minimumInteractiveComponentSize().heightIn(min = 42.dp).defaultMinSize(minHeight = 40.dp),
-                                    shape = GoldCornerFrameShape(10.dp), colors = ButtonDefaults.buttonColors(containerColor = MakerGold),
+                                    shape = GoldCornerFrameShape(10.dp), colors = ButtonDefaults.buttonColors(containerColor = MakerGold, contentColor = MaterialTheme.colorScheme.onPrimary),
                                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)) {
-                                    Text(if(busy && sharing) stringResource(R.string.video_preparing) else stringResource(R.string.video_share), fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                                    Text(if(busy && sharing) stringResource(R.string.video_preparing) else stringResource(R.string.video_share), fontWeight = FontWeight.Bold, fontSize = 14.sp)
                                 }
                             }
                             TextButton(onClick = { step-- }, enabled = !busy) { Text(stringResource(R.string.video_back_style), color = MakerGold) }
@@ -629,7 +637,7 @@ fun VideoMaker(viewModel: StudyViewModel, ui: StudyUiState, onClose: () -> Unit)
                     items(ui.videoReciters.ifEmpty { ui.reciters }, key = { it.id }) { reciter ->
                         ListItem(headlineContent = { Text(ReciterNames.display(uiLanguage, reciter.id, reciter.name)) },
                             supportingContent = if (QulRecitations.hasWordTimingCatalog(reciter.id)) {
-                                { Text(stringResource(R.string.video_word_by_word), color = MakerGold, fontSize = 12.sp) }
+                                { Text(stringResource(R.string.video_word_by_word), color = MakerGold, fontSize = 14.sp) }
                             } else null,
                             trailingContent = { if (reciter.id == ui.videoReciterId) Text("✓", color = MakerGold) },
                             colors = ListItemDefaults.colors(containerColor = MakerPaper),
@@ -852,7 +860,7 @@ private data class PreviewClip(
     val shape = GoldCornerFrameShape(8.dp)
     Box(
         modifier
-            .heightIn(min = 36.dp)
+            .heightIn(min = 48.dp)
             .defaultMinSize(minHeight = 40.dp)
             .background(if (selected) paper.accent else paper.pageBody, shape)
             .border(ChromeTokens.GoldStroke, ChromeTokens.Gold.copy(alpha = if (selected) 1f else 0.55f), shape)
@@ -864,9 +872,9 @@ private data class PreviewClip(
             label,
             color = if (selected) paper.pageBackground else paper.accent,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
-            fontSize = 12.sp,
+            fontSize = 14.sp,
             textAlign = TextAlign.Center,
-            maxLines = 1,
+
             style = TextStyle(
                 textAlign = TextAlign.Center,
                 lineHeightStyle = LineHeightStyle(
@@ -895,10 +903,10 @@ private data class PreviewClip(
         Text(
             text = label,
             color = MakerGold.copy(alpha = 0.78f),
-            fontSize = 11.sp,
+            fontSize = 14.sp,
             fontWeight = FontWeight.SemiBold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+
+
             modifier = Modifier.padding(bottom = 4.dp),
             style = labelStyle,
         )
@@ -918,15 +926,15 @@ private data class PreviewClip(
                     color = MakerGold,
                     fontWeight = FontWeight.Bold,
                     fontSize = 18.sp,
-                    maxLines = 1,
+
                     textAlign = TextAlign.Center,
                     style = labelStyle,
                 )
                 Text(
                     text = " ▾",
                     color = MakerGold.copy(alpha = 0.9f),
-                    fontSize = 12.sp,
-                    maxLines = 1,
+                    fontSize = 14.sp,
+
                     style = labelStyle,
                 )
             }

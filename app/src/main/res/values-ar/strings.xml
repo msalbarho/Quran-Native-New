@@ -137,6 +137,8 @@
     <string name="tafsir_empty">لا يوجد تفسير متاح لهذه الآية</string>
     <string name="bookmarks_title">آخر موضع</string>
     <string name="training_progress_summary">ملخص التقدم</string>
+    <string name="memorization_loading">جارٍ تحميل تقدم الحفظ…</string>
+    <string name="memorization_progress_accessibility">نسبة الحفظ %1$d٪</string>
     <string name="training_rate_review">تحتاج مراجعة</string>
     <string name="training_show_all">إظهار الكل</string>
     <string name="training_hide_all">إخفاء الكل</string>
@@ -375,4 +377,6 @@
     <string name="madinah_share_group">مشاركة الآية</string>
     <string name="madinah_listening_title">الاستماع إلى القرآن</string>
     <string name="madinah_search_title">البحث في القرآن</string>
+    <string name="madinah_image_title">مشاركة آيات بصورة</string>
+    <string name="madinah_image_preview_error">تعذّرت معاينة الصورة.</string>
 </resources>

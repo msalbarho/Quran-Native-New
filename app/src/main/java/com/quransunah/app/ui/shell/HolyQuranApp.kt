@@ -1252,6 +1252,7 @@ val restoreBar = tab == AppTab.Reading || tab == AppTab.Training
             when {
                 recite.phase == TrainingPhase.During -> TrainingRecordingStrip(
                     elapsedMs = recite.elapsedMs,
+                    listening = recite.listening,
                     onStop = recitationViewModel::stop,
                     modifier = Modifier.align(Alignment.BottomCenter),
                 )
@@ -1402,6 +1403,14 @@ val restoreBar = tab == AppTab.Reading || tab == AppTab.Training
                         trainingScope.launch { viewModel.showAyahKeepingTab(viewModel.trainingAyahPage(from.first, from.second)) }
                         true
                     }
+                },
+                onOpenHistory = {
+                    trainingSelectOpen = false
+                    viewModel.openTrainingPicker(ShellPicker.TrainingHistory)
+                },
+                onOpenProgress = {
+                    trainingSelectOpen = false
+                    viewModel.openTrainingPicker(ShellPicker.Progress)
                 },
                 onDismiss = { trainingSelectOpen = false },
             )

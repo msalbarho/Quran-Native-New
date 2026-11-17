@@ -1,8 +1,9 @@
 package com.quransunah.app.ui.training
 
-import com.quransunah.app.ui.shell.GoldCornerFrame
-import com.quransunah.app.ui.shell.GoldCornerFrameShape
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -35,12 +36,11 @@ import com.quransunah.app.domain.model.TrainingAssessmentEvent
 import com.quransunah.app.domain.model.TrainingAssessmentResult
 import com.quransunah.app.domain.model.TrainingSession
 import com.quransunah.app.domain.model.TrainingSessionStatus
-import com.quransunah.app.ui.shell.ChromeTokens
 import com.quransunah.app.ui.theme.LocalPaperColors
 import java.text.DateFormat
 import java.util.Date
 
-private val CardShape = GoldCornerFrameShape(16.dp)
+private val CardShape = RoundedCornerShape(16.dp)
 
 @Composable
 fun TrainingHistoryScreen(
@@ -81,31 +81,29 @@ private fun TrainingHistoryList(
     modifier: Modifier = Modifier,
 ) {
     val paper = LocalPaperColors.current
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 16.dp, vertical = 8.dp),
+    LazyColumn(
+        modifier = modifier.fillMaxSize(),
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
     ) {
         if (loaded && sessions.isEmpty()) {
-            Text(
-                text = stringResource(R.string.training_history_empty),
-                color = paper.textMuted,
-                fontSize = 15.sp,
-                textAlign = TextAlign.Center,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 36.dp),
-            )
+            item {
+                Text(
+                    text = stringResource(R.string.training_history_empty),
+                    color = paper.textMuted,
+                    fontSize = 15.sp,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth().padding(top = 36.dp),
+                )
+            }
         }
-        sessions.forEach { session ->
+        items(sessions) { session ->
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(bottom = 8.dp)
                     .clip(CardShape)
                     .background(paper.chromeFill)
-                    .border(ChromeTokens.GoldStroke, ChromeTokens.Gold, CardShape)
+                    .border(1.dp, paper.tone500, CardShape)
                     .clickable(role = Role.Button) { onOpen(session) }
                     .padding(horizontal = 12.dp, vertical = 10.dp),
             ) {
@@ -153,7 +151,7 @@ private fun TrainingHistoryDetail(
             fontWeight = FontWeight.SemiBold,
             fontSize = 14.sp,
             modifier = Modifier
-                .clip(GoldCornerFrameShape(10.dp))
+                .clip(RoundedCornerShape(10.dp))
                 .clickable(role = Role.Button, onClick = onBack)
                 .padding(vertical = 6.dp),
         )
@@ -202,7 +200,7 @@ private fun TrainingHistoryDetail(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(top = 16.dp)
-                .clip(GoldCornerFrameShape(14.dp))
+                .clip(RoundedCornerShape(14.dp))
                 .background(paper.accent)
                 .clickable(role = Role.Button, onClick = onResume)
                 .padding(vertical = 12.dp),

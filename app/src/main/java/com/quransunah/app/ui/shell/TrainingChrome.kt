@@ -18,6 +18,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
@@ -39,6 +41,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -51,14 +55,15 @@ import com.quransunah.app.R
 import com.quransunah.app.core.EasternArabic
 import com.quransunah.app.recitation.RecitationEngineId
 import com.quransunah.app.ui.mushaf.TrainingWordMark
-import com.quransunah.app.ui.mushaf.trainingMarkColor
+import com.quransunah.app.ui.theme.LocalNightMode
 import com.quransunah.app.ui.theme.LocalPaperColors
+import com.quransunah.app.ui.theme.MadinahPickerTheme
 import com.quransunah.app.ui.training.TrainingPhase
 import com.quransunah.app.ui.training.TrainingReciteScope
 import com.quransunah.app.ui.training.TrainingReciteSummary
 import com.quransunah.app.ui.training.parseTrainingNumber
 
-internal fun trainingPageTopInset(): Dp = 54.dp
+internal fun trainingPageTopInset(): Dp = 120.dp
 
 internal fun trainingPageBottomInset(
     phase: TrainingPhase,
@@ -71,42 +76,53 @@ internal fun trainingPageBottomInset(
     else -> 60.dp
 }
 
-private val BarShape = GoldCornerFrameShape(16.dp)
+private val BarShape = RoundedCornerShape(16.dp)
+private val TrainingSurfaceShape = RoundedCornerShape(20.dp)
+
+internal fun trainingFeedbackColor(mark: TrainingWordMark, neutral: Color, night: Boolean): Color = when (mark) {
+    TrainingWordMark.Correct -> if (night) Color(0xFF80C8AD) else Color(0xFF176D58)
+    TrainingWordMark.PossibleError, TrainingWordMark.Missing -> if (night) Color(0xFFFFB4AB) else Color(0xFFB3261E)
+    TrainingWordMark.Uncertain, TrainingWordMark.Unread -> neutral
+}
 
 /** Training top bar on the same ornamented gold plaque as the mushaf header (SurahFrameBackground). */
 @Composable
 private fun TrainingTopSurface(modifier: Modifier, content: @Composable () -> Unit) {
-    Box(
-        modifier = modifier
-            .statusBarsPadding()
-            .padding(horizontal = ChromeTokens.HorizontalInset)
-            .padding(top = 4.dp, bottom = 2.dp)
-            .fillMaxWidth()
-            .height(46.dp),
-    ) {
-        com.quransunah.app.ui.mushaf.SurahFrameBackground(Modifier.matchParentSize())
-        content()
+    MadinahPickerTheme {
+        val paper = LocalPaperColors.current
+        Box(
+            modifier = modifier
+                .statusBarsPadding()
+                .padding(horizontal = ChromeTokens.HorizontalInset)
+                .padding(top = 4.dp, bottom = 2.dp)
+                .fillMaxWidth()
+                .height(112.dp)
+                .clip(TrainingSurfaceShape)
+                .background(paper.surface)
+                .border(1.dp, paper.tone500, TrainingSurfaceShape),
+        ) {
+            content()
+        }
     }
 }
 
 /** Training bottom bars on the same bracket shape, tiled ornament and mosque ends as the main bottom nav. */
 @Composable
 internal fun TrainingBottomSurface(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
-    val paper = LocalPaperColors.current
-    Box(
-        modifier = modifier
-            .navigationBarsPadding()
-            .padding(horizontal = ChromeTokens.HorizontalInset)
-            .fillMaxWidth()
-            .height(BottomNavBarHeight)
-            .clip(BottomNavBracketShape)
-            .background(paper.chromeFill)
-            .border(ChromeTokens.GoldStroke, ChromeTokens.Gold, BottomNavBracketShape),
-    ) {
-        TiledOrnamentBackground(Modifier.matchParentSize())
-        BottomNavMosqueEnd(alignStart = true)
-        BottomNavMosqueEnd(alignStart = false)
-        content()
+    MadinahPickerTheme {
+        val paper = LocalPaperColors.current
+        Box(
+            modifier = modifier
+                .navigationBarsPadding()
+                .padding(horizontal = ChromeTokens.HorizontalInset)
+                .fillMaxWidth()
+                .height(BottomNavBarHeight)
+                .clip(TrainingSurfaceShape)
+                .background(paper.surface)
+                .border(1.dp, paper.tone500, TrainingSurfaceShape),
+        ) {
+            content()
+        }
     }
 }
 
@@ -120,22 +136,57 @@ internal fun TrainingTopBar(
     modifier: Modifier = Modifier,
 ) {
     TrainingTopSurface(modifier) {
-    Row(
-        modifier = Modifier
-            .padding(horizontal = 6.dp)
-            .padding(top = 4.dp, bottom = 2.dp)
-            .fillMaxWidth()
-            .fillMaxSize()
-            .padding(horizontal = 16.dp, vertical = 2.dp),
-        horizontalArrangement = Arrangement.spacedBy(1.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        TrainingAction(R.drawable.ic_skip_next, stringResource(R.string.training_next_word), true, onNextWord, Modifier.weight(1.1f))
-        TrainingAction(R.drawable.ic_guide_touch, stringResource(R.string.training_hint), true, onHint, Modifier.weight(0.9f))
-        TrainingAction(R.drawable.ic_visibility, stringResource(R.string.training_show_all), true, onRevealAll, Modifier.weight(1f))
-        TrainingAction(R.drawable.ic_visibility_off_eye, stringResource(R.string.training_hide_all), true, onHideAll, Modifier.weight(1f))
-        TrainingAction(R.drawable.ic_visibility, stringResource(R.string.training_show_ayah), true, onShowAyah, Modifier.weight(0.95f))
-    }
+        val paper = LocalPaperColors.current
+        Column(
+            modifier = Modifier.fillMaxSize().padding(horizontal = 12.dp, vertical = 6.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth().weight(1f),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(
+                    modifier = Modifier.size(36.dp).clip(CircleShape).background(paper.accent),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Image(
+                        painter = painterResource(R.drawable.ic_record_voice_over),
+                        contentDescription = null,
+                        colorFilter = ColorFilter.tint(paper.pageBackground),
+                        modifier = Modifier.size(20.dp),
+                    )
+                }
+                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+                    Text(
+                        text = stringResource(R.string.training_screen_title),
+                        color = paper.textStrong,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 15.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Text(
+                        text = stringResource(R.string.training_screen_description),
+                        color = paper.textMuted,
+                        fontSize = 11.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                horizontalArrangement = Arrangement.spacedBy(1.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                TrainingAction(R.drawable.ic_skip_next, stringResource(R.string.training_next_word), true, onNextWord, Modifier.weight(1.1f))
+                TrainingAction(R.drawable.ic_guide_touch, stringResource(R.string.training_hint), true, onHint, Modifier.weight(0.9f))
+                TrainingAction(R.drawable.ic_visibility, stringResource(R.string.training_show_all), true, onRevealAll, Modifier.weight(1f))
+                TrainingAction(R.drawable.ic_visibility_off_eye, stringResource(R.string.training_hide_all), true, onHideAll, Modifier.weight(1f))
+                TrainingAction(R.drawable.ic_visibility, stringResource(R.string.training_show_ayah), true, onShowAyah, Modifier.weight(0.95f))
+            }
+        }
     }
 }
 
@@ -149,7 +200,6 @@ internal fun TrainingBottomBar(
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val paper = LocalPaperColors.current
     TrainingBottomSurface(modifier) {
     Row(
         modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 3.dp),
@@ -188,42 +238,54 @@ internal fun TrainingSingleAyahNavigation(
 @Composable
 internal fun TrainingRecordingStrip(
     elapsedMs: Long,
+    listening: Boolean,
     onStop: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val paper = LocalPaperColors.current
-    Row(
-        modifier = modifier
-            .navigationBarsPadding()
-            .padding(horizontal = 10.dp, vertical = 4.dp)
-            .fillMaxWidth()
-            .clip(BarShape)
-            .background(paper.chromeFill)
-            .border(ChromeTokens.GoldStroke, ChromeTokens.Gold, BarShape)
-            .padding(horizontal = 10.dp, vertical = 5.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        Text(
-            text = stringResource(R.string.training_recording),
-            color = paper.textStrong,
-            fontSize = 12.sp,
-            fontWeight = FontWeight.Medium,
-        )
-        Text(
-            text = formatTrainingClock(elapsedMs),
-            color = paper.textStrong,
-            fontSize = 16.sp,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.weight(1f),
-        )
-        TrainingAction(
-            iconRes = R.drawable.ic_stop,
-            label = stringResource(R.string.training_stop_recite),
-            enabled = true,
-            onClick = onStop,
-            modifier = Modifier.width(64.dp),
-        )
+    MadinahPickerTheme {
+        val paper = LocalPaperColors.current
+        val status = stringResource(if (listening) R.string.training_recording else R.string.training_session_starting)
+        Row(
+            modifier = modifier
+                .navigationBarsPadding()
+                .padding(horizontal = 10.dp, vertical = 4.dp)
+                .fillMaxWidth()
+                .clip(BarShape)
+                .background(paper.surface)
+                .border(1.dp, paper.tone500, BarShape)
+                .padding(horizontal = 10.dp, vertical = 5.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Box(
+                Modifier.size(10.dp).clip(CircleShape)
+                    .background(if (listening) Color(0xFFB3261E) else paper.textMuted),
+            )
+            Text(
+                text = status,
+                color = paper.textStrong,
+                fontSize = 13.sp,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.semantics {
+                    liveRegion = LiveRegionMode.Polite
+                    contentDescription = status
+                },
+            )
+            Text(
+                text = formatTrainingClock(elapsedMs),
+                color = paper.textStrong,
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.weight(1f),
+            )
+            TrainingAction(
+                iconRes = R.drawable.ic_stop,
+                label = stringResource(R.string.training_stop_recite),
+                enabled = true,
+                onClick = onStop,
+                modifier = Modifier.width(72.dp),
+            )
+        }
     }
 }
 
@@ -236,55 +298,60 @@ internal fun TrainingResultsPanel(
     onContinue: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val paper = LocalPaperColors.current
-    val closeLabel = stringResource(R.string.training_close)
-    Column(
-        modifier = modifier
-            .navigationBarsPadding()
-            .padding(horizontal = 10.dp, vertical = 4.dp)
-            .fillMaxWidth()
-            .heightIn(max = 154.dp)
-            .clip(BarShape)
-            .background(paper.chromeFill)
-            .border(ChromeTokens.GoldStroke, ChromeTokens.Gold, BarShape)
-            .padding(horizontal = 8.dp, vertical = 6.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-            Text(
-                text = stringResource(R.string.training_results),
-                color = paper.textStrong,
-                fontWeight = FontWeight.Bold,
-                fontSize = 14.sp,
-                modifier = Modifier.weight(1f),
-            )
-            Text(
-                text = formatTrainingClock(summary.durationMs),
-                color = paper.textStrong,
-                fontWeight = FontWeight.Bold,
-                fontSize = 14.sp,
-                modifier = Modifier.padding(horizontal = 8.dp),
-            )
-            Text(
-                text = "Ã—",
-                color = paper.accent,
-                fontSize = 20.sp,
-                modifier = Modifier
-                    .clickable(role = Role.Button, onClick = onClose)
-                    .semantics { contentDescription = closeLabel }
-                    .padding(horizontal = 8.dp, vertical = 2.dp),
-            )
-        }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-            StatChip(stringResource(R.string.training_correct), summary.correct, trainingMarkColor(TrainingWordMark.Correct))
-            StatChip(stringResource(R.string.training_possible_error), summary.possibleErrors, trainingMarkColor(TrainingWordMark.PossibleError))
-            StatChip(stringResource(R.string.training_uncertain), summary.uncertain, trainingMarkColor(TrainingWordMark.Uncertain))
-            StatChip(stringResource(R.string.training_legend_missing), summary.missing, trainingMarkColor(TrainingWordMark.Missing))
-        }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            ResultButton(stringResource(R.string.training_retake), onRetake, Modifier.weight(1f))
-            ResultButton(stringResource(R.string.training_review_errors), onReviewErrors, Modifier.weight(1f), enabled = summary.issues.isNotEmpty())
-            ResultButton(stringResource(R.string.training_continue), onContinue, Modifier.weight(1f))
+    MadinahPickerTheme {
+        val paper = LocalPaperColors.current
+        val night = LocalNightMode.current
+        val closeLabel = stringResource(R.string.training_close)
+        Column(
+            modifier = modifier
+                .navigationBarsPadding()
+                .padding(horizontal = 10.dp, vertical = 4.dp)
+                .fillMaxWidth()
+                .heightIn(max = 154.dp)
+                .clip(TrainingSurfaceShape)
+                .background(paper.surface)
+                .border(1.dp, paper.tone500, TrainingSurfaceShape)
+                .padding(horizontal = 8.dp, vertical = 6.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+                Text(
+                    text = stringResource(R.string.training_results),
+                    color = paper.textStrong,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 14.sp,
+                    modifier = Modifier.weight(1f),
+                )
+                Text(
+                    text = formatTrainingClock(summary.durationMs),
+                    color = paper.textStrong,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 14.sp,
+                    modifier = Modifier.padding(horizontal = 8.dp),
+                )
+                Text(
+                    text = "×",
+                    color = paper.accent,
+                    fontSize = 20.sp,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier
+                        .size(48.dp)
+                        .clickable(role = Role.Button, onClick = onClose)
+                        .semantics { contentDescription = closeLabel }
+                        .wrapContentHeight(Alignment.CenterVertically),
+                )
+            }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                StatChip(stringResource(R.string.training_correct), summary.correct, trainingFeedbackColor(TrainingWordMark.Correct, paper.textMuted, night), "✓", Modifier.weight(1f))
+                StatChip(stringResource(R.string.training_possible_error), summary.possibleErrors, trainingFeedbackColor(TrainingWordMark.PossibleError, paper.textMuted, night), "!", Modifier.weight(1f))
+                StatChip(stringResource(R.string.training_uncertain), summary.uncertain, trainingFeedbackColor(TrainingWordMark.Uncertain, paper.textMuted, night), "?", Modifier.weight(1f))
+                StatChip(stringResource(R.string.training_legend_missing), summary.missing, trainingFeedbackColor(TrainingWordMark.Missing, paper.textMuted, night), "–", Modifier.weight(1f))
+            }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                ResultButton(stringResource(R.string.training_retake), onRetake, Modifier.weight(1f))
+                ResultButton(stringResource(R.string.training_review_errors), onReviewErrors, Modifier.weight(1f), enabled = summary.issues.isNotEmpty())
+                ResultButton(stringResource(R.string.training_continue), onContinue, Modifier.weight(1f))
+            }
         }
     }
 }
@@ -303,6 +370,8 @@ internal fun TrainingSelectionDialog(
     onNavigateSurah: (Int) -> Unit,
     onSelectScope: (TrainingReciteScope) -> Unit,
     onApplyRange: (String, String) -> Boolean,
+    onOpenHistory: () -> Unit,
+    onOpenProgress: () -> Unit,
     onDismiss: () -> Unit,
 ) {
     var surahInput by remember(currentSurah) { mutableStateOf(currentSurah.toString()) }
@@ -311,9 +380,64 @@ internal fun TrainingSelectionDialog(
     var toInput by remember(currentSurah, currentAyah) { mutableStateOf("$currentSurah:$currentAyah") }
     var chosenScope by remember(scope) { mutableStateOf(scope) }
     var invalidRange by remember { mutableStateOf(false) }
-    ThemedListDialog(title = stringResource(R.string.training_select), onDismiss = onDismiss, dismissOnOutsideTap = true) {
-        Text(stringResource(R.string.training_select_surah), color = LocalPaperColors.current.textMuted, fontSize = 12.sp)
-        // Tappable row with the current surah; opens the same surah list as Â«Ø§Ù„ÙÙ‡Ø±Ø³Â».
+    MadinahPickerTheme {
+        ThemedListDialog(
+            title = stringResource(R.string.training_select),
+            onDismiss = onDismiss,
+            dismissOnOutsideTap = true,
+            header = {
+                Text(
+                    text = stringResource(R.string.training_screen_description),
+                    color = LocalPaperColors.current.textMuted,
+                    fontSize = 13.sp,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp),
+                )
+            },
+        ) {
+        Text(stringResource(R.string.training_choose_mode), color = LocalPaperColors.current.textMuted, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+        TrainingScopeCard(
+            R.drawable.ic_record_voice_over,
+            stringResource(R.string.training_scope_open),
+            stringResource(R.string.training_scope_open_desc),
+            chosenScope == TrainingReciteScope.Open,
+        ) { onSelectScope(TrainingReciteScope.Open) }
+        TrainingScopeCard(
+            R.drawable.ic_auto_surah,
+            stringResource(R.string.training_scope_page),
+            stringResource(R.string.training_scope_page_desc),
+            chosenScope == TrainingReciteScope.Page,
+        ) { onSelectScope(TrainingReciteScope.Page) }
+        TrainingScopeCard(
+            R.drawable.ic_format_list_bulleted,
+            stringResource(R.string.training_scope_range),
+            stringResource(R.string.training_scope_range_desc),
+            chosenScope == TrainingReciteScope.Range,
+        ) { chosenScope = TrainingReciteScope.Range }
+        if (chosenScope == TrainingReciteScope.Range) {
+            Text(stringResource(R.string.training_range_format_hint), color = LocalPaperColors.current.textMuted, fontSize = 12.sp)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                TrainingNumberField(fromInput, { fromInput = it }, Modifier.weight(1f), label = stringResource(R.string.training_range_from))
+                TrainingNumberField(toInput, { toInput = it }, Modifier.weight(1f), label = stringResource(R.string.training_range_to))
+            }
+            TrainingMoreRow(
+                stringResource(R.string.training_apply_range),
+                { invalidRange = !onApplyRange(fromInput, toInput) },
+            )
+            if (invalidRange) {
+                Text(
+                    stringResource(R.string.training_range_invalid),
+                    color = trainingFeedbackColor(TrainingWordMark.PossibleError, LocalPaperColors.current.textMuted, LocalNightMode.current),
+                    fontSize = 12.sp,
+                )
+            }
+        }
+        Text(stringResource(R.string.training_select_surah), color = LocalPaperColors.current.textMuted, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+        // Tappable row with the current surah; opens the same surah list as Â«Ø§Ù„Ù\u0081Ù‡Ø±Ø³Â».
         TrainingMoreRow(currentSurahName.ifBlank { currentSurah.toString() }, onPickSurah)
         Text(stringResource(R.string.training_select_page), color = LocalPaperColors.current.textMuted, fontSize = 12.sp)
         val pageValue = parseTrainingNumber(pageInput)
@@ -339,33 +463,60 @@ internal fun TrainingSelectionDialog(
                 enabled = pageValid,
             )
         }
-        TrainingMoreRow(
-            stringResource(R.string.training_scope_open),
-            { onSelectScope(TrainingReciteScope.Open) },
-            selected = chosenScope == TrainingReciteScope.Open,
-        )
-        TrainingMoreRow(
-            stringResource(R.string.training_scope_page),
-            { onSelectScope(TrainingReciteScope.Page) },
-            selected = chosenScope == TrainingReciteScope.Page,
-        )
-        TrainingMoreRow(
-            stringResource(R.string.training_scope_range),
-            { chosenScope = TrainingReciteScope.Range },
-            selected = chosenScope == TrainingReciteScope.Range,
-        )
-        if (chosenScope == TrainingReciteScope.Range) {
-            Text(stringResource(R.string.training_range_format_hint), color = LocalPaperColors.current.textMuted, fontSize = 12.sp)
-            TrainingNumberField(fromInput, { fromInput = it }, Modifier.fillMaxWidth(), label = stringResource(R.string.training_range_from))
-            TrainingNumberField(toInput, { toInput = it }, Modifier.fillMaxWidth(), label = stringResource(R.string.training_range_to))
-            TrainingMoreRow(
-                stringResource(R.string.training_apply_range),
-                { invalidRange = !onApplyRange(fromInput, toInput) },
-            )
-            if (invalidRange) {
-                Text(stringResource(R.string.training_range_invalid), color = trainingMarkColor(TrainingWordMark.PossibleError), fontSize = 12.sp)
-            }
+        TrainingMoreRow(stringResource(R.string.training_log), onOpenHistory)
+        TrainingMoreRow(stringResource(R.string.training_progress_summary), onOpenProgress)
         }
+    }
+}
+
+@Composable
+private fun TrainingScopeCard(
+    iconRes: Int,
+    title: String,
+    description: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+) {
+    val paper = LocalPaperColors.current
+    val direction = androidx.compose.ui.platform.LocalLayoutDirection.current
+    val transition = if (direction == androidx.compose.ui.unit.LayoutDirection.Rtl) "‹" else "›"
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 72.dp)
+            .clip(TrainingSurfaceShape)
+            .background(if (selected) paper.accentSoft else paper.surface)
+            .border(1.dp, if (selected) paper.accent else paper.tone500, TrainingSurfaceShape)
+            .clickable(role = Role.RadioButton, onClick = onClick)
+            .semantics {
+                this.selected = selected
+                contentDescription = "$title. $description"
+            }
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Box(
+            modifier = Modifier.size(36.dp).clip(CircleShape).background(paper.accent.copy(alpha = 0.12f)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Image(
+                painter = painterResource(iconRes),
+                contentDescription = null,
+                colorFilter = ColorFilter.tint(paper.accent),
+                modifier = Modifier.size(20.dp),
+            )
+        }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(title, color = paper.textStrong, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+            Text(description, color = paper.textMuted, fontSize = 12.sp, lineHeight = 16.sp)
+        }
+        Text(
+            text = if (selected) "✓" else transition,
+            color = paper.accent,
+            fontSize = 20.sp,
+            fontWeight = FontWeight.Bold,
+        )
     }
 }
 
@@ -404,14 +555,14 @@ private fun TrainingNumberField(
 @Composable
 private fun TrainingGoButton(label: String, onClick: () -> Unit, enabled: Boolean) {
     val paper = LocalPaperColors.current
-    val shape = GoldCornerFrameShape(14.dp)
+    val shape = RoundedCornerShape(16.dp)
     Box(
         modifier = Modifier
             .heightIn(min = 56.dp)
             .widthIn(min = 88.dp)
             .clip(shape)
             .background(if (enabled) paper.accent.copy(alpha = 0.16f) else paper.accent.copy(alpha = 0.06f))
-            .border(ChromeTokens.GoldStroke, ChromeTokens.Gold, shape)
+            .border(1.dp, if (enabled) paper.accent else paper.tone500, shape)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(horizontal = 16.dp),
         contentAlignment = Alignment.Center,
@@ -433,27 +584,100 @@ internal fun TrainingEngineDialog(
     onSelect: (RecitationEngineId) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val paper = LocalPaperColors.current
-    ThemedListDialog(title = stringResource(R.string.settings_recitation_engine), onDismiss = onDismiss, dismissOnOutsideTap = true) {
-        RecitationEngineId.entries.forEach { engine ->
-            val enabled = available(engine)
-            val (titleRes, descRes) = when (engine) {
-                RecitationEngineId.ZIPFORMER -> R.string.recitation_engine_zipformer to R.string.recitation_engine_zipformer_desc
-                RecitationEngineId.WHISPER -> R.string.recitation_engine_whisper to R.string.recitation_engine_whisper_desc
-                RecitationEngineId.ANDROID -> R.string.recitation_engine_android to R.string.recitation_engine_android_desc
+    MadinahPickerTheme {
+        ThemedListDialog(
+            title = stringResource(R.string.settings_recitation_engine),
+            onDismiss = onDismiss,
+            dismissOnOutsideTap = true,
+            header = {
+                Text(
+                    stringResource(R.string.training_engine_picker_hint),
+                    color = LocalPaperColors.current.textMuted,
+                    fontSize = 13.sp,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp),
+                )
+            },
+        ) {
+            RecitationEngineId.entries.forEach { engine ->
+                val enabled = available(engine)
+                val (titleRes, descRes, iconRes) = when (engine) {
+                    RecitationEngineId.ZIPFORMER -> Triple(R.string.recitation_engine_zipformer, R.string.recitation_engine_zipformer_desc, R.drawable.ic_record_voice_over)
+                    RecitationEngineId.WHISPER -> Triple(R.string.recitation_engine_whisper, R.string.recitation_engine_whisper_desc, R.drawable.ic_training_brain)
+                    RecitationEngineId.ANDROID -> Triple(R.string.recitation_engine_android, R.string.recitation_engine_android_desc, R.drawable.ic_headset)
+                }
+                val status = when {
+                    !enabled -> stringResource(R.string.recitation_engine_unavailable)
+                    engine == RecitationEngineId.WHISPER -> stringResource(R.string.recitation_whisper_ready)
+                    else -> stringResource(R.string.training_engine_available)
+                }
+                TrainingEngineCard(
+                    iconRes = iconRes,
+                    title = stringResource(titleRes),
+                    description = stringResource(descRes),
+                    status = status,
+                    available = enabled,
+                    selected = engine == selected,
+                    onClick = { onSelect(engine) },
+                )
             }
-            TrainingMoreRow(
-                stringResource(titleRes),
-                { onSelect(engine) },
-                enabled = enabled,
-                selected = engine == selected,
+        }
+    }
+}
+
+@Composable
+private fun TrainingEngineCard(
+    iconRes: Int,
+    title: String,
+    description: String,
+    status: String,
+    available: Boolean,
+    selected: Boolean,
+    onClick: () -> Unit,
+) {
+    val paper = LocalPaperColors.current
+    val shape = RoundedCornerShape(16.dp)
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 84.dp)
+            .clip(shape)
+            .background(if (selected) paper.accentSoft else paper.surface)
+            .border(1.dp, if (selected) paper.accent else paper.tone500, shape)
+            .clickable(enabled = available, role = Role.RadioButton, onClick = onClick)
+            .semantics {
+                this.selected = selected
+                contentDescription = "$title. $description. $status"
+            }
+            .padding(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Box(Modifier.size(38.dp).clip(CircleShape).background(paper.accent.copy(alpha = 0.12f)), contentAlignment = Alignment.Center) {
+            Image(
+                painter = painterResource(iconRes),
+                contentDescription = null,
+                colorFilter = ColorFilter.tint(paper.accent),
+                modifier = Modifier.size(21.dp),
             )
+        }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(title, color = paper.textStrong, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+            Text(description, color = paper.textMuted, fontSize = 12.sp, lineHeight = 16.sp)
             Text(
-                text = if (enabled) stringResource(descRes) else stringResource(R.string.recitation_engine_unavailable),
-                color = paper.textMuted,
-                fontSize = 12.sp,
-                modifier = Modifier.padding(horizontal = 6.dp),
+                status,
+                color = if (available) paper.accent else paper.textMuted,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.SemiBold,
             )
+        }
+        if (selected) {
+            Box(
+                modifier = Modifier.size(24.dp).clip(CircleShape).background(paper.accent),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text("✓", color = paper.pageBackground, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+            }
         }
     }
 }
@@ -472,23 +696,21 @@ internal fun formatTrainingClock(ms: Long): String {
 }
 
 @Composable
-private fun StatChip(label: String, count: Int, color: Color) {
+private fun StatChip(label: String, count: Int, color: Color, symbol: String, modifier: Modifier = Modifier) {
     val paper = LocalPaperColors.current
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(
-            text = EasternArabic.format(count),
-            color = color,
-            fontSize = 16.sp,
-            fontWeight = FontWeight.Bold,
-        )
-        Text(text = label, color = paper.textMuted, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    Column(modifier = modifier.semantics { contentDescription = "$label ${EasternArabic.format(count)}" }, horizontalAlignment = Alignment.CenterHorizontally) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(text = symbol, color = color, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+            Text(text = EasternArabic.format(count), color = color, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+        }
+        Text(text = label, color = paper.textMuted, fontSize = 10.sp, maxLines = 2, textAlign = TextAlign.Center, overflow = TextOverflow.Ellipsis)
     }
 }
 
 @Composable
 private fun ResultButton(label: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
     val paper = LocalPaperColors.current
-    val shape = GoldCornerFrameShape(12.dp)
+    val shape = RoundedCornerShape(16.dp)
     Text(
         text = label,
         color = if (enabled) paper.textStrong else paper.textMuted.copy(alpha = 0.45f),
@@ -498,9 +720,10 @@ private fun ResultButton(label: String, onClick: () -> Unit, modifier: Modifier 
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         modifier = modifier
+            .heightIn(min = 48.dp)
             .clip(shape)
             .background(paper.accent.copy(alpha = 0.08f))
-            .border(ChromeTokens.GoldStroke, ChromeTokens.Gold, shape)
+            .border(1.dp, paper.tone500, shape)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(horizontal = 6.dp, vertical = 8.dp),
     )
@@ -514,7 +737,7 @@ private fun TrainingMoreRow(
     selected: Boolean = false,
 ) {
     val paper = LocalPaperColors.current
-    val shape = GoldCornerFrameShape(14.dp)
+    val shape = RoundedCornerShape(16.dp)
     Text(
         text = label,
         color = if (enabled) paper.textStrong else paper.textMuted.copy(alpha = 0.45f),
@@ -522,9 +745,10 @@ private fun TrainingMoreRow(
         fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
         modifier = Modifier
             .fillMaxWidth()
+            .heightIn(min = 48.dp)
             .clip(shape)
-            .background(if (selected) paper.accentSoft else paper.accent.copy(alpha = 0.08f))
-            .border(ChromeTokens.GoldStroke, if (selected) paper.accent else ChromeTokens.Gold, shape)
+            .background(if (selected) paper.accentSoft else paper.surface)
+            .border(1.dp, if (selected) paper.accent else paper.tone500, shape)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .semantics { this.selected = selected }
             .padding(horizontal = 14.dp, vertical = 14.dp),
@@ -545,7 +769,7 @@ private fun TrainingAction(
     val color = if (enabled) paper.textStrong else paper.textMuted.copy(alpha = 0.4f)
     Column(
         modifier = modifier
-            .height(40.dp)
+            .heightIn(min = 48.dp)
             .clip(RoundedCornerShape(8.dp))
             .background(if (selected) paper.accentSoft else Color.Transparent)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
@@ -558,14 +782,14 @@ private fun TrainingAction(
             contentDescription = null,
             colorFilter = ColorFilter.tint(color),
             contentScale = ContentScale.Fit,
-            modifier = Modifier.size(14.dp),
+            modifier = Modifier.size(18.dp),
         )
         FitBarLabel(
             text = label,
             color = color,
-            fontSize = 10.5.sp,
+            fontSize = 10.sp,
             maxLines = 2,
-            minFontSize = 6.5.sp,
+            minFontSize = 8.sp,
         )
     }
 }

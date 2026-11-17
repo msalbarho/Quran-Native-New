@@ -26,6 +26,17 @@
     <string name="training_go_to_page">Go</string>
     <string name="training_scope_open">Open recitation</string>
     <string name="training_scope_page">Current page</string>
+    <string name="training_screen_title">Training &amp; recitation</string>
+    <string name="training_screen_description">Choose how much to recite, then follow the word feedback.</string>
+    <string name="training_choose_mode">Choose a practice mode</string>
+    <string name="training_scope_open_desc">Recite continuously from the selected ayah.</string>
+    <string name="training_scope_page_desc">Recite the ayahs on the current page.</string>
+    <string name="training_scope_range_desc">Set a start and end ayah.</string>
+    <string name="training_engine_picker_hint">Choose a recognition engine. Unavailable engines cannot be selected.</string>
+    <string name="training_engine_available">Available on this device</string>
+    <string name="training_session_starting">Starting recitation…</string>
+    <string name="training_session_active">Session active</string>
+    <string name="training_history_type">Training session</string>
     <string name="training_range_format_hint">Enter each endpoint as surah:ayah (for example 2:5).</string>
     <string name="training_apply_range">Apply passage</string>
     <string name="training_previous">Previous</string>

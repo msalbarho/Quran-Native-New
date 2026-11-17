@@ -438,6 +438,9 @@ class StudyViewModel @Inject constructor(
         }
     }
 
+    internal suspend fun previewShareImage(fromAyah: Int, toAyah: Int): android.graphics.Bitmap? =
+        shareContent(fromAyah, toAyah)?.let { shareExporter.shareImagePreview(it) }
+
     fun shareImage(fromAyah: Int? = null, toAyah: Int? = null) {
         viewModelScope.launch {
             val content = shareContent(fromAyah, toAyah) ?: return@launch

@@ -144,6 +144,7 @@ fun WordSheet(
     val inspection = LocalInspectionMode.current
     val selected = ui.word?.takeIf { it.surah == word.surah && it.ayah == word.ayah } ?: word
     var makerOpen by remember { mutableStateOf(false) }
+    var imageRange by remember(word.surah, word.ayah) { mutableStateOf<IntRange?>(null) }
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val requestClose = {
         viewModel.onDismiss()
@@ -183,7 +184,7 @@ fun WordSheet(
             onOpenTafsir = viewModel::openTafsir,
             onToggleBookmark = viewModel::toggleBookmark,
             onShareImage = { viewModel.shareImage() },
-            onShareRangeImage = viewModel::shareImage,
+            onShareRangeImage = { from, to -> imageRange = from..to },
             onShareText = { viewModel.shareText(translationTag) },
             onVideoFrom = viewModel::setVideoFrom,
             onVideoTo = viewModel::setVideoTo,
@@ -213,6 +214,18 @@ fun WordSheet(
                 content = { sheetContent() },
             )
         }
+    }
+
+    imageRange?.let { range ->
+        ShareImagePreviewDialog(
+            range = range,
+            load = viewModel::previewShareImage,
+            onDismiss = { imageRange = null },
+            onShare = {
+                imageRange = null
+                viewModel.shareImage(range.first, range.last)
+            },
+        )
     }
 
     if (makerOpen && !inspection) VideoMaker(viewModel, ui) { makerOpen = false }

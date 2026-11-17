@@ -26,6 +26,17 @@
     <string name="training_go_to_page">اذهب</string>
     <string name="training_scope_open">تسميع مفتوح</string>
     <string name="training_scope_page">الصفحة الحالية</string>
+    <string name="training_screen_title">التدريب والتسميع</string>
+    <string name="training_screen_description">اختر مقدار ما تود تسميعه، وتابع نتيجة الكلمات.</string>
+    <string name="training_choose_mode">اختر طريقة التدريب</string>
+    <string name="training_scope_open_desc">سمّع بالتتابع بدءًا من الآية المحددة.</string>
+    <string name="training_scope_page_desc">سمّع آيات الصفحة الحالية.</string>
+    <string name="training_scope_range_desc">حدّد آية البداية وآية النهاية.</string>
+    <string name="training_engine_picker_hint">اختر محرك التعرف؛ لا يمكن اختيار المحركات غير المتاحة.</string>
+    <string name="training_engine_available">متاح على هذا الجهاز</string>
+    <string name="training_session_starting">جارٍ بدء التسميع…</string>
+    <string name="training_session_active">الجلسة نشطة</string>
+    <string name="training_history_type">جلسة تدريب</string>
     <string name="training_range_format_hint">اكتب كل حد بصيغة السورة:الآية، مثل 2:5.</string>
     <string name="training_apply_range">اعتماد المقطع</string>
     <string name="training_previous">السابقة</string>
