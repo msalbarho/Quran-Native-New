@@ -1067,15 +1067,9 @@ private fun AudioScreenHeader(nightMode: Boolean, onThemeToggle: () -> Unit) {
             .fillMaxWidth()
             .padding(start = 16.dp, end = 14.dp, top = 12.dp, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(com.quransunah.app.ui.shell.TopBarGroupSpacing),
     ) {
-        Icon(painterResource(R.drawable.ic_headset), null, tint = Glass.Ink, modifier = Modifier.size(22.dp))
-        Text(
-            text = stringResource(R.string.madinah_listening_title),
-            color = Glass.Ink,
-            style = MaterialTheme.typography.titleLarge,
-            modifier = Modifier.weight(1f),
-        )
+        // Shared top-bar order (RTL): day/night … flexible (title) … settings.
         com.quransunah.app.ui.shell.ThemeToggleButton(
             night = nightMode,
             onToggle = onThemeToggle,
@@ -1083,6 +1077,19 @@ private fun AudioScreenHeader(nightMode: Boolean, onThemeToggle: () -> Unit) {
             background = Glass.Fill,
             border = Glass.Border,
         )
+        Row(
+            Modifier.weight(1f).padding(horizontal = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Icon(painterResource(R.drawable.ic_headset), null, tint = Glass.Ink, modifier = Modifier.size(com.quransunah.app.ui.shell.TopBarIconSize))
+            Text(
+                text = stringResource(R.string.madinah_listening_title),
+                color = Glass.Ink,
+                style = MaterialTheme.typography.titleLarge,
+                maxLines = 1,
+            )
+        }
         com.quransunah.app.ui.shell.LocalOpenSettings.current?.let { openSettings ->
             com.quransunah.app.ui.shell.SettingsGearButton(
                 openSettings,

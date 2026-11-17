@@ -106,8 +106,9 @@ internal fun ReaderToolbar(
                     .border(0.8.dp, com.quransunah.app.ui.theme.LuxGold.Line.copy(alpha = if (night) 0.30f else 0.45f), RoundedCornerShape(rowHeight / 2))
                     .padding(horizontal = 2.dp),
                 verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(com.quransunah.app.ui.shell.TopBarGroupSpacing),
             ) {
-                // Right to left: Home, day/night, tajweed … search, ⋮ (surah/juz index live in ⋮).
+                // Right to left: Home, day/night, tajweed … search, settings, ⋮ (surah/juz index live in ⋮).
                 ReaderAction(R.drawable.ic_home, R.string.tab_home, onGoHome, actionSize)
                 // Day/night is always one tap away (never hidden in the menu).
                 com.quransunah.app.ui.shell.ThemeToggleButton(
@@ -115,10 +116,10 @@ internal fun ReaderToolbar(
                 )
                 TajweedToggleButton(enabled = tajweedEnabled, onToggle = onToggleTajweed, buttonSize = actionSize)
                 Spacer(Modifier.weight(1f))
+                ReaderAction(R.drawable.ic_search, R.string.search_title, onSearch, actionSize)
                 com.quransunah.app.ui.shell.LocalOpenSettings.current?.let { openSettings ->
                     com.quransunah.app.ui.shell.SettingsGearButton(openSettings, tint = colors.primary, size = actionSize)
                 }
-                ReaderAction(R.drawable.ic_search, R.string.search_title, onSearch, actionSize)
                 Box {
                     ReaderAction(R.drawable.ic_more_horiz, R.string.madinah_reader_more, { menuOpen = true }, actionSize)
                     DropdownMenu(
@@ -184,7 +185,7 @@ private fun TitleRule(mirror: Boolean, modifier: Modifier = Modifier) {
 @Composable
 private fun ReaderAction(icon: Int, label: Int, onClick: () -> Unit, size: androidx.compose.ui.unit.Dp = 48.dp) {
     IconButton(onClick = onClick, modifier = Modifier.size(size)) {
-        Icon(painterResource(icon), stringResource(label), Modifier.size(22.dp), tint = MaterialTheme.colorScheme.primary)
+        Icon(painterResource(icon), stringResource(label), Modifier.size(com.quransunah.app.ui.shell.TopBarIconSize), tint = MaterialTheme.colorScheme.primary)
     }
 }
 

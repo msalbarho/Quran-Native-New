@@ -204,34 +204,44 @@ private fun HomeHeader(onSearch: () -> Unit, onSettings: () -> Unit, night: Bool
         val hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
         hour in 4..11
     }
-    Row(modifier.fillMaxWidth().padding(top = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    val buttonBorder = com.quransunah.app.ui.theme.LuxGold.Line.copy(alpha = if (night) 0.26f else 0.40f)
+    Column(modifier.fillMaxWidth().padding(top = 10.dp)) {
+        // Shared top-bar order (RTL): day/night … flexible (greeting) … search, settings.
+        Row(
+            Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(TopBarGroupSpacing),
+        ) {
+            ThemeToggleButton(
+                night = night,
+                onToggle = onThemeToggle,
+                tint = colors.primary,
+                background = colors.surface,
+                border = buttonBorder,
+            )
+            Row(
+                Modifier.weight(1f).padding(horizontal = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
                 Box(Modifier.size(6.dp).clip(CircleShape).background(com.quransunah.app.ui.theme.LuxGold.Line))
                 Text(
                     stringResource(if (morning) R.string.home_greeting_morning else R.string.home_greeting_evening),
                     color = colors.onSurfaceVariant,
                     style = MaterialTheme.typography.labelLarge,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
-            HomeCalligraphicTitle(night)
-            Text(
-                stringResource(R.string.madinah_home_subtitle),
-                color = colors.onSurfaceVariant,
-                style = MaterialTheme.typography.bodyMedium,
-            )
+            TopBarIconButton(R.drawable.ic_search, stringResource(R.string.search_title), onSearch, tint = colors.primary, background = colors.surface, border = buttonBorder)
+            SettingsGearButton(onSettings, tint = colors.primary, background = colors.surface, border = buttonBorder)
         }
-        ThemeToggleButton(
-            night = night,
-            onToggle = onThemeToggle,
-            tint = colors.primary,
-            background = colors.surface,
-            border = com.quransunah.app.ui.theme.LuxGold.Line.copy(alpha = if (night) 0.26f else 0.40f),
+        HomeCalligraphicTitle(night)
+        Text(
+            stringResource(R.string.madinah_home_subtitle),
+            color = colors.onSurfaceVariant,
+            style = MaterialTheme.typography.bodyMedium,
         )
-        Spacer(Modifier.size(6.dp))
-        LuxRoundIconButton(R.drawable.ic_search, stringResource(R.string.search_title), onSearch)
-        Spacer(Modifier.size(6.dp))
-        LuxRoundIconButton(R.drawable.ic_settings, stringResource(R.string.home_settings), onSettings)
     }
 }
 

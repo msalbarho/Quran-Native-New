@@ -160,8 +160,48 @@ fun ThemeToggleButton(
         androidx.compose.runtime.CompositionLocalProvider(
             com.quransunah.app.ui.theme.LocalPaperColors provides if (tint != null) paper.copy(textStrong = tint) else paper,
         ) {
-            ThemeToggle(night = night, onToggle = onToggle, modifier = Modifier.clearAndSetSemantics { }, width = 26.dp, height = 24.dp)
+            ThemeToggle(night = night, onToggle = onToggle, modifier = Modifier.clearAndSetSemantics { }, width = TopBarIconSize + 2.dp, height = TopBarIconSize)
         }
+    }
+}
+
+/**
+ * Shared top-bar conventions (Home, Mushaf, Listening). RTL reading order:
+ * start = Home/navigation, then the reading toggles (day/night, tajweed), flexible space,
+ * end = search, settings, ⋮ (always last). Missing icons are omitted; the order never changes.
+ */
+val TopBarIconSize = 22.dp
+val TopBarButtonSize = 48.dp
+val TopBarGroupSpacing = 4.dp
+
+/** Circular 48dp top-bar action with a spoken label; same icon size everywhere. */
+@Composable
+fun TopBarIconButton(
+    icon: Int,
+    label: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    tint: Color? = null,
+    background: Color = Color.Transparent,
+    border: Color = Color.Transparent,
+    size: androidx.compose.ui.unit.Dp = TopBarButtonSize,
+) {
+    Box(
+        modifier = modifier
+            .size(size)
+            .clip(androidx.compose.foundation.shape.CircleShape)
+            .background(background)
+            .then(if (border != Color.Transparent) Modifier.border(1.dp, border, androidx.compose.foundation.shape.CircleShape) else Modifier)
+            .clickable(role = Role.Button, onClickLabel = label, onClick = onClick)
+            .semantics { contentDescription = label },
+        contentAlignment = Alignment.Center,
+    ) {
+        androidx.compose.material3.Icon(
+            androidx.compose.ui.res.painterResource(icon),
+            contentDescription = null,
+            modifier = Modifier.size(TopBarIconSize),
+            tint = tint ?: androidx.compose.material3.MaterialTheme.colorScheme.primary,
+        )
     }
 }
 
@@ -178,22 +218,5 @@ fun SettingsGearButton(
     border: Color = Color.Transparent,
     size: androidx.compose.ui.unit.Dp = 48.dp,
 ) {
-    val label = stringResource(R.string.home_settings)
-    Box(
-        modifier = modifier
-            .size(size)
-            .clip(androidx.compose.foundation.shape.CircleShape)
-            .background(background)
-            .then(if (border != Color.Transparent) Modifier.border(1.dp, border, androidx.compose.foundation.shape.CircleShape) else Modifier)
-            .clickable(role = Role.Button, onClickLabel = label, onClick = onClick)
-            .semantics { contentDescription = label },
-        contentAlignment = Alignment.Center,
-    ) {
-        androidx.compose.material3.Icon(
-            androidx.compose.ui.res.painterResource(R.drawable.ic_settings),
-            contentDescription = null,
-            modifier = Modifier.size(21.dp),
-            tint = tint ?: androidx.compose.material3.MaterialTheme.colorScheme.primary,
-        )
-    }
+    TopBarIconButton(R.drawable.ic_settings, stringResource(R.string.home_settings), onClick, modifier, tint, background, border, size)
 }
