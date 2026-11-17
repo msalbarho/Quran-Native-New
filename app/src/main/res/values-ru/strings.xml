@@ -337,4 +337,7 @@
     <string name="video_swatch_red">Красный</string>
     <string name="video_watermark">Священный Коран — чтение и слушание</string>
     <string name="video_preview_restart">Сначала</string>
+    <string name="mushaf_page_of">Страница %1$s из %2$s</string>
+    <string name="settings_scene_background">Фон с мечетью и движение</string>
+    <string name="settings_scene_background_hint">Иллюстрированный фон и лёгкое движение при прокрутке</string>
 </resources>

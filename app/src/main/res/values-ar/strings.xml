@@ -380,4 +380,7 @@
     <string name="madinah_search_title">البحث في القرآن</string>
     <string name="madinah_image_title">مشاركة آيات بصورة</string>
     <string name="madinah_image_preview_error">تعذّرت معاينة الصورة.</string>
+    <string name="mushaf_page_of">صفحة %1$s من %2$s</string>
+    <string name="settings_scene_background">خلفية المسجد والحركة</string>
+    <string name="settings_scene_background_hint">الخلفية المصوّرة وحركة التمرير الخفيفة</string>
 </resources>

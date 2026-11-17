@@ -337,4 +337,7 @@
     <string name="video_swatch_red">Sor</string>
     <string name="video_watermark">Qurana pîroz — xwendin û guhdarî</string>
     <string name="video_preview_restart">Ji nû ve</string>
+    <string name="mushaf_page_of">Rûpel %1$s ji %2$s</string>
+    <string name="settings_scene_background">Paşxaneya mizgeftê û tevger</string>
+    <string name="settings_scene_background_hint">Paşxaneya wêneyî û tevgera nerm a gerandinê</string>
 </resources>

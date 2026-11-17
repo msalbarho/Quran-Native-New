@@ -382,4 +382,7 @@
     <string name="madinah_search_title">Search the Quran</string>
     <string name="madinah_image_title">Share ayahs as an image</string>
     <string name="madinah_image_preview_error">Image preview unavailable.</string>
+    <string name="mushaf_page_of">Page %1$s of %2$s</string>
+    <string name="settings_scene_background">Mosque background &amp; motion</string>
+    <string name="settings_scene_background_hint">Illustrated background and subtle scroll motion</string>
 </resources>

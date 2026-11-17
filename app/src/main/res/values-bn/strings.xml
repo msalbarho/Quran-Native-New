@@ -337,4 +337,7 @@
     <string name="video_swatch_red">লাল</string>
     <string name="video_watermark">কোরআন — তিলাওয়াত ও শ্রবণ</string>
     <string name="video_preview_restart">আবার চালান</string>
+    <string name="mushaf_page_of">পৃষ্ঠা %1$s/%2$s</string>
+    <string name="settings_scene_background">মসজিদের পটভূমি ও গতি</string>
+    <string name="settings_scene_background_hint">চিত্রিত পটভূমি ও হালকা স্ক্রল গতি</string>
 </resources>

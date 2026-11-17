@@ -337,4 +337,7 @@
     <string name="video_swatch_red">Rot</string>
     <string name="video_watermark">Heiliger Koran — Rezitation und Hören</string>
     <string name="video_preview_restart">Erneut abspielen</string>
+    <string name="mushaf_page_of">Seite %1$s von %2$s</string>
+    <string name="settings_scene_background">Moschee-Hintergrund &amp; Bewegung</string>
+    <string name="settings_scene_background_hint">Bildhintergrund und dezente Scrollbewegung</string>
 </resources>

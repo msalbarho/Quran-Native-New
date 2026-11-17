@@ -337,4 +337,7 @@
     <string name="video_swatch_red">Nyekundu</string>
     <string name="video_watermark">Quran Tukufu — tilawa na kusikiliza</string>
     <string name="video_preview_restart">Cheza tena</string>
+    <string name="mushaf_page_of">Ukurasa %1$s kati ya %2$s</string>
+    <string name="settings_scene_background">Mandhari ya msikiti na mwendo</string>
+    <string name="settings_scene_background_hint">Mandhari ya picha na mwendo mwepesi wa kusogeza</string>
 </resources>

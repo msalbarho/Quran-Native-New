@@ -337,4 +337,7 @@
     <string name="video_swatch_red">लाल</string>
     <string name="video_watermark">क़ुरआन — तिलावत और श्रवण</string>
     <string name="video_preview_restart">फिर चलाएँ</string>
+    <string name="mushaf_page_of">पृष्ठ %1$s / %2$s</string>
+    <string name="settings_scene_background">मस्जिद पृष्ठभूमि और गति</string>
+    <string name="settings_scene_background_hint">चित्रित पृष्ठभूमि और हल्की स्क्रॉल गति</string>
 </resources>

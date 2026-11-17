@@ -138,6 +138,9 @@ import kotlinx.coroutines.withTimeoutOrNull
 
 private const val SplashMinVisibleMs = 250L
 
+/** Height reserved above the nav for the Mushaf page pill (34dp + gaps). */
+private val PagePillReserve = 42.dp
+
 @Composable
 fun HolyQuranApp(viewModel: HolyQuranViewModel) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
@@ -1089,7 +1092,7 @@ val restoreBar = tab == AppTab.Reading || tab == AppTab.Training
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .navigationBarsPadding()
-                    .padding(start = 12.dp, end = 12.dp, bottom = if (tab == AppTab.Training) 118.dp else 66.dp),
+                    .padding(start = 12.dp, end = 12.dp, bottom = if (tab == AppTab.Training) 118.dp else if (chrome) 66.dp + PagePillReserve else 66.dp),
             )
         }
 
@@ -1142,13 +1145,20 @@ val restoreBar = tab == AppTab.Reading || tab == AppTab.Training
                 modifier = Modifier.align(Alignment.TopCenter),
             )
         } else if (tab == AppTab.Reading) {
+            // Single page number: pill above the nav while chrome shows, quiet folio otherwise.
+            val badgeBottom by androidx.compose.animation.core.animateDpAsState(
+                if (chrome) BottomNavBarHeight + 6.dp else 8.dp,
+                tween(200, easing = FastOutSlowInEasing),
+                label = "pageBadgeBottom",
+            )
             PageNumberBadge(
                 pageNumber = pageNumber,
                 onClick = { pagePickerOpen = true },
+                chromeVisible = chrome,
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .navigationBarsPadding()
-                    .padding(bottom = 8.dp),
+                    .padding(bottom = badgeBottom),
             )
         }
 
@@ -1456,7 +1466,7 @@ val restoreBar = tab == AppTab.Reading || tab == AppTab.Training
                 onDismiss = viewModel::markReadingHintDone,
                 modifier = Modifier.align(Alignment.BottomCenter)
                     .navigationBarsPadding()
-                    .padding(start = 8.dp, end = 8.dp, bottom = BottomNavBarHeight + 8.dp),
+                    .padding(start = 8.dp, end = 8.dp, bottom = BottomNavBarHeight + 8.dp + PagePillReserve),
             )
         }
         if (overlay == StudyOverlay.Meaning && selectedWord != null) {

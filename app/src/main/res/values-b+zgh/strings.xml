@@ -337,4 +337,7 @@
     <string name="video_swatch_red">ⴰⵣⴳⴳⵯⴰⵖ</string>
     <string name="video_watermark">ⵍⵇⵓⵔⴰⵏ — ⵜⵉⵖⵔⵉ ⴷ ⵓⵙⴼⵍⴷ</string>
     <string name="video_preview_restart">ⴰⵍⵙ ⵜⵉⵙⴽⴰⵏⵜ</string>
+    <string name="mushaf_page_of">ⵜⴰⵙⵏⴰ %1$s ⵙⴳ %2$s</string>
+    <string name="settings_scene_background">ⴰⴳⵉⵍⴰⵍ ⵏ ⵜⵎⵣⴳⵉⴷⴰ</string>
+    <string name="settings_scene_background_hint">ⴰⴳⵉⵍⴰⵍ ⴷ ⵜⵎⵓⵙⵙⵓ</string>
 </resources>

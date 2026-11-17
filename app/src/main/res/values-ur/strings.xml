@@ -337,4 +337,7 @@
     <string name="video_swatch_red">سرخ</string>
     <string name="video_watermark">قرآن کریم — تلاوت اور سماعت</string>
     <string name="video_preview_restart">دوبارہ چلائیں</string>
+    <string name="mushaf_page_of">صفحہ %1$s از %2$s</string>
+    <string name="settings_scene_background">مسجد کا پس منظر اور حرکت</string>
+    <string name="settings_scene_background_hint">تصویری پس منظر اور ہلکی اسکرول حرکت</string>
 </resources>

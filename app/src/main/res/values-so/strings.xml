@@ -337,4 +337,7 @@
     <string name="video_swatch_red">Cas</string>
     <string name="video_watermark">Quraanka kariimka — akhris iyo dhageysi</string>
     <string name="video_preview_restart">Dib u ciyaar</string>
+    <string name="mushaf_page_of">Bogga %1$s ka mid ah %2$s</string>
+    <string name="settings_scene_background">Asalka masjidka iyo dhaqdhaqaaqa</string>
+    <string name="settings_scene_background_hint">Asal sawirro leh iyo dhaqdhaqaaq fudud</string>
 </resources>

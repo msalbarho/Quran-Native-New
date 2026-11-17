@@ -1,5 +1,21 @@
 package com.quransunah.app.ui.mushaf
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.Stroke
+import com.quransunah.app.ui.theme.LuxGold
+import com.quransunah.app.ui.theme.ModernMadinahTheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -45,13 +61,11 @@ import com.quransunah.app.R
 import com.quransunah.app.core.AppConstants
 import com.quransunah.app.core.EasternArabic
 import com.quransunah.app.core.UiNumbers
-import com.quransunah.app.ui.shell.ChromeFrameDecor
 import com.quransunah.app.ui.theme.LocalPaperColors
 import com.quransunah.app.ui.theme.MadinahPickerTheme
 import com.quransunah.app.ui.theme.luxCard
 
 private val PageNumberHeight = 24.dp
-private val PageNumberWidth = PageNumberHeight * 364f / 151f + 10.dp
 private val ErrorRed = Color(0xFFB42318)
 
 @Composable
@@ -59,6 +73,7 @@ fun PageNumberBadge(
     pageNumber: Int,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    chromeVisible: Boolean = false,
 ) {
     val paper = LocalPaperColors.current
     val locale = UiNumbers.resolvedLocale()
@@ -66,27 +81,87 @@ fun PageNumberBadge(
         R.string.page_select_label,
         UiNumbers.format(pageNumber, locale),
     )
-    Box(
-        modifier = modifier
-            .width(PageNumberWidth)
-            .height(PageNumberHeight)
-            .clickable(
-                interactionSource = remember { MutableInteractionSource() },
-                indication = null,
-                onClick = onClick,
-            )
-            .semantics { contentDescription = label },
-        contentAlignment = Alignment.Center,
-    ) {
-        ChromeFrameDecor(modifier = Modifier.matchParentSize(), plaqueEnds = true)
-        Text(
-            text = UiNumbers.format(pageNumber, locale),
-            color = paper.darkAccent,
-            fontFamily = FontFamily.Serif,
-            fontWeight = FontWeight.Bold,
-            fontSize = 13.sp,
-            textAlign = TextAlign.Center,
+    ModernMadinahTheme {
+    AnimatedContent(
+        targetState = chromeVisible,
+        transitionSpec = { fadeIn(tween(180)) togetherWith fadeOut(tween(140)) },
+        modifier = modifier,
+        label = "pageBadge",
+    ) { visible ->
+        if (visible) {
+            // Chrome shown: one clear pill «صفحة N من ٦٠٤» that opens page jump.
+            Row(
+                modifier = Modifier
+                    .height(34.dp)
+                    .luxCard(RoundedCornerShape(50), elevation = 6.dp, opaque = true)
+                    .clickable(onClick = onClick)
+                    .semantics { contentDescription = label }
+                    .padding(start = 16.dp, end = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                Text(
+                    text = stringResource(
+                        R.string.mushaf_page_of,
+                        UiNumbers.format(pageNumber, locale),
+                        UiNumbers.format(AppConstants.TOTAL_PAGES, locale),
+                    ),
+                    color = paper.darkAccent,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 13.sp,
+                    maxLines = 1,
+                )
+                val chevron = paper.darkAccent
+                Canvas(Modifier.size(width = 7.dp, height = 11.dp)) {
+                    val path = Path().apply {
+                        moveTo(size.width * 0.85f, size.height * 0.1f)
+                        lineTo(size.width * 0.2f, size.height * 0.5f)
+                        lineTo(size.width * 0.85f, size.height * 0.9f)
+                    }
+                    drawPath(path, chevron, style = Stroke(width = 1.8.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
+                }
+            }
+        } else {
+            // Chrome hidden: a quiet folio number between thin gold rules.
+            Row(
+                modifier = Modifier
+                    .height(PageNumberHeight)
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                        onClick = onClick,
+                    )
+                    .semantics { contentDescription = label }
+                    .padding(horizontal = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                GoldRule(reverse = false)
+                Text(
+                    text = UiNumbers.format(pageNumber, locale),
+                    color = paper.darkAccent,
+                    fontFamily = FontFamily.Serif,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 13.sp,
+                    textAlign = TextAlign.Center,
+                )
+                GoldRule(reverse = true)
+            }
+        }
+    }
+    }
+}
+
+@Composable
+private fun GoldRule(reverse: Boolean) {
+    Canvas(Modifier.size(width = 22.dp, height = 6.dp)) {
+        val y = size.height / 2f
+        val brush = Brush.horizontalGradient(
+            if (reverse) listOf(LuxGold.Line, LuxGold.Line.copy(alpha = 0f)) else listOf(LuxGold.Line.copy(alpha = 0f), LuxGold.Line),
         )
+        drawLine(brush, Offset(0f, y), Offset(size.width, y), strokeWidth = 1.dp.toPx())
+        val cx = if (reverse) 1.5.dp.toPx() else size.width - 1.5.dp.toPx()
+        drawCircle(LuxGold.Line, radius = 1.5.dp.toPx(), center = Offset(cx, y))
     }
 }
 

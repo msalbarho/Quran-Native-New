@@ -337,4 +337,7 @@
     <string name="video_swatch_red">Merah</string>
     <string name="video_watermark">Al-Quran — bacaan dan pendengaran</string>
     <string name="video_preview_restart">Main semula</string>
+    <string name="mushaf_page_of">Halaman %1$s dari %2$s</string>
+    <string name="settings_scene_background">Latar masjid &amp; gerakan</string>
+    <string name="settings_scene_background_hint">Latar bergambar dan gerakan tatal lembut</string>
 </resources>

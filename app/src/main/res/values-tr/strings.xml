@@ -337,4 +337,7 @@
     <string name="video_swatch_red">Kırmızı</string>
     <string name="video_watermark">Kur’an-ı Kerim — tilavet ve dinleme</string>
     <string name="video_preview_restart">Yeniden oynat</string>
+    <string name="mushaf_page_of">Sayfa %1$s / %2$s</string>
+    <string name="settings_scene_background">Cami arka planı ve hareket</string>
+    <string name="settings_scene_background_hint">Resimli arka plan ve hafif kaydırma hareketi</string>
 </resources>

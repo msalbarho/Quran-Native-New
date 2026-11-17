@@ -62,6 +62,7 @@ internal fun ReaderToolbar(
     onThemeToggle: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    @Suppress("UNUSED_VARIABLE") val keepSignature = pageNumber to onOpenPage
     var menuOpen by remember { mutableStateOf(false) }
     val language = ArabicRtl.currentTag(LocalContext.current)
     val surah = HeaderGlyphFit.firstSurahOnPage(page)
@@ -103,21 +104,7 @@ internal fun ReaderToolbar(
                         )
                     }
                 }
-                Surface(
-                    onClick = onOpenPage,
-                    shape = RoundedCornerShape(50),
-                    color = colors.secondaryContainer,
-                    contentColor = colors.onSecondaryContainer,
-                    modifier = Modifier.heightIn(min = 40.dp),
-                ) {
-                    Box(Modifier.padding(horizontal = 14.dp, vertical = 9.dp), contentAlignment = Alignment.Center) {
-                        Text(
-                            stringResource(R.string.madinah_current_page, EasternArabic.format(pageNumber)),
-                            style = MaterialTheme.typography.labelLarge,
-                            maxLines = 1,
-                        )
-                    }
-                }
+                // The page number lives only at the bottom (PageNumberBadge); the bar keeps surah · juz · hizb.
                 Spacer(Modifier.size(2.dp))
                 ReaderAction(R.drawable.ic_search, R.string.search_title, onSearch)
                 ReaderAction(R.drawable.ic_bookmark, R.string.bookmarks_save_current, onSavePage)

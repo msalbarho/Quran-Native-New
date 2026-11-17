@@ -337,4 +337,7 @@
     <string name="video_swatch_red">سور</string>
     <string name="video_watermark">قرآن کریم — تلاوت او اورېدل</string>
     <string name="video_preview_restart">بیا غږئ</string>
+    <string name="mushaf_page_of">%2$s څخه پاڼه %1$s</string>
+    <string name="settings_scene_background">د جومات شالید او خوځښت</string>
+    <string name="settings_scene_background_hint">انځوریز شالید او نرم سکرول خوځښت</string>
 </resources>

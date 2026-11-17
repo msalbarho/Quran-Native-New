@@ -337,4 +337,7 @@
     <string name="video_swatch_red">Qizil</string>
     <string name="video_watermark">Qur’oni karim — tilovat va tinglash</string>
     <string name="video_preview_restart">Qaytadan</string>
+    <string name="mushaf_page_of">%2$s dan %1$s-sahifa</string>
+    <string name="settings_scene_background">Masjid foni va harakat</string>
+    <string name="settings_scene_background_hint">Rasmli fon va yengil aylantirish harakati</string>
 </resources>

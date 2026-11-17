@@ -337,4 +337,7 @@
     <string name="video_swatch_red">Rouge</string>
     <string name="video_watermark">Saint Coran — récitation et écoute</string>
     <string name="video_preview_restart">Rejouer</string>
+    <string name="mushaf_page_of">Page %1$s sur %2$s</string>
+    <string name="settings_scene_background">Fond mosquée et mouvement</string>
+    <string name="settings_scene_background_hint">Fond illustré et léger effet de défilement</string>
 </resources>
