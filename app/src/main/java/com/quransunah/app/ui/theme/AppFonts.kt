@@ -7,10 +7,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import com.quransunah.app.R
 import com.quransunah.app.core.AppConstants
 
 /**
- * Body UI face (Noto Naskh): lists, settings, tafsir, bookmarks, form labels.
+ * Body UI face (IBM Plex Sans Arabic): lists, settings, tafsir, bookmarks, form labels.
  * Not used for QCF mushaf, page-header ligatures, or index surah/juz names.
  */
 val LocalAppFontFamily = staticCompositionLocalOf<FontFamily> { FontFamily.Default }
@@ -21,12 +22,17 @@ val LocalAppFontFamily = staticCompositionLocalOf<FontFamily> { FontFamily.Defau
  */
 val LocalDisplayFontFamily = staticCompositionLocalOf<FontFamily> { FontFamily.Default }
 
+/** Modern UI face: IBM Plex Sans Arabic (bundled in res/font, OFL-1.1). */
 @Composable
-fun rememberAppFontFamily(): FontFamily =
-    rememberAssetFontFamily(
-        regularPath = AppConstants.UI_BODY_FONT_REGULAR,
-        boldPath = AppConstants.UI_BODY_FONT_BOLD,
+fun rememberAppFontFamily(): FontFamily = remember {
+    FontFamily(
+        Font(R.font.ibm_plex_sans_arabic_regular, FontWeight.Normal),
+        Font(R.font.ibm_plex_sans_arabic_semibold, FontWeight.Medium),
+        Font(R.font.ibm_plex_sans_arabic_semibold, FontWeight.SemiBold),
+        Font(R.font.ibm_plex_sans_arabic_bold, FontWeight.Bold),
+        Font(R.font.ibm_plex_sans_arabic_bold, FontWeight.ExtraBold),
     )
+}
 
 @Composable
 fun rememberDisplayFontFamily(): FontFamily =

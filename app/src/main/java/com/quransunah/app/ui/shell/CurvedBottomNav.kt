@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -28,6 +29,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
@@ -40,6 +42,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
@@ -50,8 +53,11 @@ import com.quransunah.app.ui.preview.PreviewTheme
 import com.quransunah.app.ui.theme.LocalNightMode
 import com.quransunah.app.ui.theme.LocalPaperColors
 import com.quransunah.app.ui.theme.ModernMadinahTheme
+import com.quransunah.app.ui.theme.luxCard
 
-val BottomNavBarHeight = 57.5.dp
+/** Total footprint of the floating nav above the system bar (bar + bottom gap). */
+val BottomNavBarHeight = 62.dp
+internal val BottomNavBottomGap = 8.dp
 
 private data class NavItemSpec(
     val icon: Int,
@@ -78,13 +84,26 @@ fun CurvedBottomNav(
     )
 
     ModernMadinahTheme {
-        Surface(modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.surface) {
-            Column(Modifier.navigationBarsPadding()) {
-                Box(Modifier.fillMaxWidth().height(1.dp).background(MaterialTheme.colorScheme.outlineVariant))
-                Row(Modifier.fillMaxWidth().height(BottomNavBarHeight).selectableGroup()) {
-                    items.forEach { item ->
-                        MadinahNavigationItem(item, Modifier.weight(1f).fillMaxHeight())
-                    }
+        // Floating pill nav: 54dp bar + 8dp gap above the system bar = [BottomNavBarHeight] footprint.
+        Box(
+            modifier
+                .fillMaxWidth()
+                .navigationBarsPadding()
+                .padding(start = 12.dp, end = 12.dp, bottom = BottomNavBottomGap),
+            contentAlignment = Alignment.BottomCenter,
+        ) {
+            Row(
+                Modifier
+                    .widthIn(max = 560.dp)
+                    .fillMaxWidth()
+                    .height(BottomNavBarHeight - BottomNavBottomGap)
+                    .luxCard(shape = RoundedCornerShape(22.dp), elevation = 10.dp)
+                    .padding(horizontal = 4.dp, vertical = 5.dp)
+                    .selectableGroup(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                items.forEach { item ->
+                    MadinahNavigationItem(item, Modifier.weight(1f).fillMaxHeight())
                 }
             }
         }
@@ -95,37 +114,38 @@ fun CurvedBottomNav(
 private fun MadinahNavigationItem(item: NavItemSpec, modifier: Modifier) {
     val colors = MaterialTheme.colorScheme
     val indicator by animateColorAsState(
-        if (item.selected) colors.secondaryContainer else colors.surface,
-        animationSpec = tween(180),
+        if (item.selected) colors.secondaryContainer else Color.Transparent,
+        animationSpec = tween(200),
         label = "navigation indicator",
     )
     val tint by animateColorAsState(
         if (item.selected) colors.primary else colors.onSurfaceVariant,
-        animationSpec = tween(180),
+        animationSpec = tween(200),
         label = "navigation tint",
     )
     Column(
-        modifier.selectable(selected = item.selected, onClick = item.action, role = Role.Tab),
-        verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
+        modifier
+            .padding(horizontal = 2.dp)
+            .clip(RoundedCornerShape(16.dp))
+            .background(indicator)
+            .selectable(selected = item.selected, onClick = item.action, role = Role.Tab),
+        verticalArrangement = Arrangement.spacedBy(1.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Box(
-            Modifier.size(width = 44.dp, height = 26.dp).background(indicator, RoundedCornerShape(50)),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(painterResource(item.icon), null, Modifier.size(20.dp), tint = tint)
-        }
+        Icon(painterResource(item.icon), null, Modifier.size(21.dp), tint = tint)
         Text(
             stringResource(item.label),
-            modifier = Modifier.padding(horizontal = 3.dp),
+            modifier = Modifier.padding(horizontal = 2.dp),
             color = tint,
             style = MaterialTheme.typography.labelSmall,
+            fontWeight = if (item.selected) FontWeight.Bold else FontWeight.Medium,
             textAlign = TextAlign.Center,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
     }
 }
+
 @Composable
 internal fun BoxScope.BottomNavMosqueEnd(alignStart: Boolean) {
     val paper = LocalPaperColors.current

@@ -1,5 +1,10 @@
 package com.quransunah.app.ui.shell
 
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.ui.graphics.Brush
+import com.quransunah.app.ui.theme.LuxIconTile
+import com.quransunah.app.ui.theme.luxCard
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -44,8 +49,8 @@ import com.quransunah.app.ui.theme.LocalAppFontFamily
 import com.quransunah.app.ui.theme.LocalDisplayFontFamily
 import com.quransunah.app.ui.theme.LocalPaperColors
 
-private val WirdShape = RoundedCornerShape(20.dp)
-private val WirdButtonShape = RoundedCornerShape(14.dp)
+private val WirdShape = RoundedCornerShape(24.dp)
+private val WirdButtonShape = RoundedCornerShape(16.dp)
 
 @Composable
 fun WirdCard(
@@ -59,27 +64,26 @@ fun WirdCard(
     val app = LocalAppFontFamily.current
     Column(
         modifier = modifier
-            .clip(WirdShape)
-            .background(colors.surface)
-            .border(1.dp, colors.outlineVariant, WirdShape)
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+            .luxCard(WirdShape)
+            .padding(horizontal = 18.dp, vertical = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
+            LuxIconTile(R.drawable.ic_nav_quran, size = 40.dp, iconSize = 20.dp)
+            Spacer(Modifier.size(10.dp))
             Text(
                 text = stringResource(R.string.wird_title),
                 color = colors.onSurface,
-                fontFamily = LocalDisplayFontFamily.current,
-                fontWeight = FontWeight.Bold,
-                fontSize = 20.sp,
+                style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier.weight(1f),
             )
             if (state != null) {
                 val desc = stringResource(R.string.wird_change_plan)
                 Box(
                     modifier = Modifier
-                        .size(48.dp)
+                        .size(44.dp)
                         .clip(WirdButtonShape)
+                        .background(colors.secondaryContainer.copy(alpha = 0.6f))
                         .semantics { contentDescription = desc }
                         .clickable(onClick = onOpenSetup),
                     contentAlignment = Alignment.Center,
@@ -142,16 +146,16 @@ fun WirdCard(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(8.dp)
-                    .clip(RoundedCornerShape(4.dp))
-                    .background(colors.surfaceVariant),
+                    .height(10.dp)
+                    .clip(RoundedCornerShape(5.dp))
+                    .background(colors.secondaryContainer.copy(alpha = 0.7f)),
             ) {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth(state.progress)
-                        .height(8.dp)
-                        .clip(RoundedCornerShape(4.dp))
-                        .background(colors.primary),
+                        .height(10.dp)
+                        .clip(RoundedCornerShape(5.dp))
+                        .background(Brush.horizontalGradient(listOf(colors.secondary, colors.primary))),
                 )
             }
             Row(modifier = Modifier.fillMaxWidth()) {
@@ -184,7 +188,7 @@ fun WirdCard(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(top = 4.dp)
-                .heightIn(min = 48.dp)
+                .heightIn(min = 52.dp)
                 .clip(WirdButtonShape)
                 .background(colors.primary)
                 .clickable(onClick = action),
