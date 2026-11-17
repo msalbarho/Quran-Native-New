@@ -101,10 +101,10 @@ fun HolyQuranTheme(
     if (!view.isInEditMode) {
         SideEffect {
             val window = (view.context as? Activity)?.window ?: return@SideEffect
-            window.statusBarColor = paper.pageBackground.toArgb()
+            window.statusBarColor = if (ImmersiveStatusBar.active) android.graphics.Color.TRANSPARENT else paper.pageBackground.toArgb()
             window.navigationBarColor = paper.pageBackground.toArgb()
             val controller = WindowCompat.getInsetsController(window, view)
-            controller.isAppearanceLightStatusBars = !nightMode
+            controller.isAppearanceLightStatusBars = !nightMode && !ImmersiveStatusBar.active
             controller.isAppearanceLightNavigationBars = !nightMode
         }
     }
@@ -123,4 +123,9 @@ fun HolyQuranTheme(
             content = content,
         )
     }
+}
+
+/** Set while a dark full-bleed scene (Listening) is on screen so theme recompositions keep light glyphs. */
+object ImmersiveStatusBar {
+    @Volatile var active: Boolean = false
 }

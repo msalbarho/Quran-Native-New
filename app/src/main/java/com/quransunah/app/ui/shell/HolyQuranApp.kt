@@ -151,6 +151,7 @@ fun HolyQuranApp(viewModel: HolyQuranViewModel) {
         splashMinElapsed = true
     }
     HolyQuranTheme(paletteId = settings.palette, nightMode = settings.nightMode) {
+        CompositionLocalProvider(com.quransunah.app.ui.theme.LocalSceneBackground provides settings.sceneBackground) {
         when (val state = hydration) {
             is HydrationState.Failed -> {
                 SideEffect { SplashFrameCache.release() }
@@ -163,6 +164,7 @@ fun HolyQuranApp(viewModel: HolyQuranViewModel) {
             } else {
                 BrandSplash(isPreparing = true)
             }
+        }
         }
     }
 }
@@ -998,7 +1000,28 @@ val restoreBar = tab == AppTab.Reading || tab == AppTab.Training
                 }
             }
             AppTab.Listening -> Box(Modifier.fillMaxSize()) {
-                com.quransunah.app.ui.theme.IslamicSceneBackground(Modifier.matchParentSize())
+                com.quransunah.app.ui.theme.MosqueSceneBackground(
+                    Modifier.matchParentSize(),
+                    scrim = com.quransunah.app.ui.theme.SceneScrim.Immersive,
+                    kind = com.quransunah.app.ui.theme.SceneKind.Dusk,
+                    anchorY = 0.27f,
+                )
+                // Immersive dusk scene: light status-bar glyphs in day and night; restored on leave.
+                val listeningView = androidx.compose.ui.platform.LocalView.current
+                DisposableEffect(settings.nightMode) {
+                    val window = (listeningView.context as? android.app.Activity)?.window
+                    val controller = window?.let { androidx.core.view.WindowCompat.getInsetsController(it, listeningView) }
+                    com.quransunah.app.ui.theme.ImmersiveStatusBar.active = true
+                    val previousBarColor = window?.statusBarColor
+                    // Let the dusk scene run under the status bar.
+                    window?.statusBarColor = android.graphics.Color.TRANSPARENT
+                    controller?.isAppearanceLightStatusBars = false
+                    onDispose {
+                        com.quransunah.app.ui.theme.ImmersiveStatusBar.active = false
+                        previousBarColor?.let { window.statusBarColor = it }
+                        controller?.isAppearanceLightStatusBars = !settings.nightMode
+                    }
+                }
                 ListeningScreen(
                     nightMode = settings.nightMode,
                     onThemeToggle = { viewModel.setNightMode(!settings.nightMode) },
@@ -1458,6 +1481,7 @@ val restoreBar = tab == AppTab.Reading || tab == AppTab.Training
                 onIndexPress = viewModel::openIndexPicker,
                 onTrainingPress = { viewModel.selectTab(AppTab.Training) },
                 onSettingsPress = viewModel::openSettingsPicker,
+                glass = if (tab == AppTab.Listening) NavGlass.Dark else NavGlass.Off,
             )
         }
 

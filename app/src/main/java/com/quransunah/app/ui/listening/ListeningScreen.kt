@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
@@ -33,6 +34,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.animation.togetherWith
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
@@ -197,7 +200,10 @@ fun ListeningScreenContent(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState()),
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
+            // Tablets / landscape: keep the player a comfortable column width.
+            Column(Modifier.widthIn(max = 640.dp).fillMaxWidth()) {
             if (ui.reciters.isEmpty()) {
                 AudioScreenHeader(nightMode = nightMode, onThemeToggle = onThemeToggle)
                 Text(
@@ -230,6 +236,7 @@ fun ListeningScreenContent(
                     surahNumber = ui.selectedSurah,
                     surahTitle = surahName,
                     reciterName = reciterName,
+                    reciterId = ui.selectedReciter?.id,
                     repeatMode = ui.repeatMode,
                     fontManager = fontManager,
                     nightMode = nightMode,
@@ -301,6 +308,7 @@ fun ListeningScreenContent(
                     onDownload = onDownload,
                 )
             }
+            }
         }
         }
 
@@ -354,14 +362,26 @@ private fun listeningSurahName(
     return SurahNames.displayName(languageTag, number, stripped)
 }
 
-private val SheetShape = RoundedCornerShape(24.dp)
+private val SheetShape = RoundedCornerShape(22.dp)
 
+/** Immersive player palette: white ink on the dusk mosque scene, smoked-glass surfaces. */
+private object Glass {
+    val Ink = Color.White
+    val Muted = Color.White.copy(alpha = 0.70f)
+    val Fill = Color.White.copy(alpha = 0.10f)
+    val Border = Color.White.copy(alpha = 0.16f)
+    val Divider = Color.White.copy(alpha = 0.12f)
+    val Track = Color.White.copy(alpha = 0.26f)
+}
+
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 private fun ListeningHeroPlayer(
     snapshot: PlaybackSnapshot,
     surahNumber: Int,
     surahTitle: String,
     reciterName: String?,
+    reciterId: Int?,
     repeatMode: SurahRepeatMode,
     fontManager: QcfFontManager?,
     nightMode: Boolean,
@@ -378,9 +398,7 @@ private fun ListeningHeroPlayer(
     onSeek: (Long) -> Unit,
     onSelectRepeat: (SurahRepeatMode) -> Unit,
 ) {
-    val paper = LocalPaperColors.current
     val colors = MaterialTheme.colorScheme
-    val heroMuted = colors.inverseOnSurface
     val duration = if (isCurrentTrackActive) snapshot.durationMs.coerceAtLeast(0L) else 0L
     val idle = snapshot.domain == PlaybackDomain.IDLE
     val buffering = snapshot.isBuffering
@@ -392,102 +410,162 @@ private fun ListeningHeroPlayer(
     } else {
         0f
     }
+    val screenH = LocalConfiguration.current.screenHeightDp
     AudioScreenHeader(nightMode, onThemeToggle)
-    Box(
-        Modifier.fillMaxWidth().padding(horizontal = 16.dp)
-            .luxHero(RoundedCornerShape(28.dp)),
+    // Let the mosque breathe above the title (≈ top quarter of the screen).
+    Spacer(Modifier.height((screenH * 0.16f).dp.coerceIn(24.dp, 220.dp)))
+    Column(
+        Modifier.fillMaxWidth().padding(horizontal = 20.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Column(Modifier.fillMaxWidth()) {
-            Column(
-                Modifier.fillMaxWidth().padding(16.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Box(
-                    Modifier.size(52.dp).background(colors.inverseOnSurface.copy(alpha = 0.14f), CircleShape)
-                        .border(1.dp, com.quransunah.app.ui.theme.LuxGold.Line.copy(alpha = 0.6f), CircleShape),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(painterResource(R.drawable.ic_headset), null, tint = com.quransunah.app.ui.theme.LuxGold.Soft)
-                }
-                SurahLigatureText(
-                    surahNumber = surahNumber,
-                    fontManager = fontManager,
-                    color = heroMuted,
-                    fallback = surahTitle,
-                    fontSize = 30.sp,
-                )
-                reciterName?.let { Text(it, color = heroMuted, style = MaterialTheme.typography.bodyMedium) }
-                if (isCurrentTrackActive) snapshot.ayah?.let {
-                    Text(
-                        stringResource(R.string.word_meta_ayah) + " " + EasternArabic.format(it),
-                        color = heroMuted,
-                        style = MaterialTheme.typography.bodySmall,
-                    )
-                }
-                snapshot.errorMessage?.let { Text(it, color = colors.tertiary) }
-            }
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(start = 18.dp, end = 18.dp, top = 2.dp, bottom = 28.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                Text(
-                    text = formatPlaybackClock(if (dragging >= 0f) (dragging * duration).toLong() else if (isCurrentTrackActive) snapshot.positionMs else 0L),
-                    color = heroMuted,
-                    fontFamily = LocalAppFontFamily.current,
-                    fontSize = 12.sp,
-                )
-                Text(
-                    text = formatPlaybackClock(duration),
-                    color = heroMuted,
-                    fontFamily = LocalAppFontFamily.current,
-                    fontSize = 12.sp,
-                )
-            }
-            Slider(
-                value = progress,
-                onValueChange = { dragging = it },
-                onValueChangeFinished = {
-                    if (duration > 0L && dragging >= 0f) {
-                        onSeek((dragging * duration).toLong())
-                    }
-                    dragging = -1f
-                },
-                enabled = !idle && !buffering && duration > 0L,
-                colors = SliderDefaults.colors(
-                    thumbColor = com.quransunah.app.ui.theme.LuxGold.Soft,
-                    activeTrackColor = com.quransunah.app.ui.theme.LuxGold.Line,
-                    inactiveTrackColor = colors.inverseOnSurface.copy(alpha = 0.22f),
-                    disabledThumbColor = colors.tertiary.copy(alpha = 0.4f),
-                    disabledActiveTrackColor = colors.tertiary.copy(alpha = 0.28f),
-                    disabledInactiveTrackColor = colors.tertiary.copy(alpha = 0.1f),
-                ),
-                modifier = Modifier.fillMaxWidth(),
-            )
-            ListeningTransport(
-                playing = playing,
-                buffering = buffering && isCurrentTrackActive,
-                previousEnabled = hasPrevious && !buffering,
-                nextEnabled = hasNext && !buffering,
-                primaryEnabled = !primaryDisabled && !buffering,
-                stopEnabled = !idle,
-                onPrevious = onPrevious,
-                onPrimary = onPrimary,
-                onNext = onNext,
-                onStop = onStop,
-            )
-            Spacer(Modifier.height(12.dp))
-            ListeningRepeatModes(
-                selected = repeatMode,
-                onSelect = onSelectRepeat,
+        // Calligraphic surah name crossfades (with a soft rise) when the surah changes.
+        androidx.compose.animation.AnimatedContent(
+            targetState = surahNumber to surahTitle,
+            transitionSpec = {
+                (androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(420)) +
+                    androidx.compose.animation.slideInVertically(androidx.compose.animation.core.tween(420)) { it / 6 })
+                    .togetherWith(androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(240)))
+            },
+            contentKey = { it.first },
+            label = "surahName",
+        ) { (number, title) ->
+            SurahLigatureText(
+                surahNumber = number,
+                fontManager = fontManager,
+                color = Glass.Ink,
+                fallback = title,
+                fontSize = 46.sp,
             )
         }
+        reciterName?.let { name ->
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                ReciterAvatar(reciterId, name)
+                Text(name, color = Glass.Ink, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+        }
+        if (isCurrentTrackActive) snapshot.ayah?.let {
+            Text(
+                stringResource(R.string.word_meta_ayah) + " " + EasternArabic.format(it),
+                color = Glass.Muted,
+                style = MaterialTheme.typography.bodySmall,
+            )
+        }
+        snapshot.errorMessage?.let { Text(it, color = colors.error.copy(alpha = 0.9f)) }
+    }
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = 18.dp, end = 18.dp, top = 14.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Slider(
+            value = progress,
+            onValueChange = { dragging = it },
+            onValueChangeFinished = {
+                if (duration > 0L && dragging >= 0f) {
+                    onSeek((dragging * duration).toLong())
+                }
+                dragging = -1f
+            },
+            enabled = !idle && !buffering && duration > 0L,
+            thumb = { GlowThumb() },
+            colors = SliderDefaults.colors(
+                thumbColor = Glass.Ink,
+                activeTrackColor = Glass.Ink,
+                inactiveTrackColor = Glass.Track,
+                disabledThumbColor = Glass.Ink.copy(alpha = 0.55f),
+                disabledActiveTrackColor = Glass.Ink.copy(alpha = 0.4f),
+                disabledInactiveTrackColor = Glass.Track,
+            ),
+            modifier = Modifier.fillMaxWidth(),
+        )
+        Row(
+            modifier = Modifier.fillMaxWidth().offset(y = (-6).dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Text(
+                text = formatPlaybackClock(if (dragging >= 0f) (dragging * duration).toLong() else if (isCurrentTrackActive) snapshot.positionMs else 0L),
+                color = Glass.Muted,
+                fontFamily = LocalAppFontFamily.current,
+                fontSize = 12.sp,
+            )
+            Text(
+                text = formatPlaybackClock(duration),
+                color = Glass.Muted,
+                fontFamily = LocalAppFontFamily.current,
+                fontSize = 12.sp,
+            )
+        }
+        Spacer(Modifier.height(4.dp))
+        ListeningTransport(
+            playing = playing,
+            buffering = buffering && isCurrentTrackActive,
+            previousEnabled = hasPrevious && !buffering,
+            nextEnabled = hasNext && !buffering,
+            primaryEnabled = !primaryDisabled && !buffering,
+            stopEnabled = !idle,
+            onPrevious = onPrevious,
+            onPrimary = onPrimary,
+            onNext = onNext,
+            onStop = onStop,
+        )
+        Spacer(Modifier.height(18.dp))
+        ListeningRepeatModes(
+            selected = repeatMode,
+            onSelect = onSelectRepeat,
+        )
+    }
+}
+
+@Composable
+private fun GlowThumb() {
+    Box(Modifier.size(28.dp), contentAlignment = Alignment.Center) {
+        Box(
+            Modifier
+                .size(28.dp)
+                .background(
+                    Brush.radialGradient(listOf(Color.White.copy(alpha = 0.55f), Color.White.copy(alpha = 0f))),
+                    CircleShape,
+                ),
+        )
+        Box(Modifier.size(14.dp).background(Color.White, CircleShape))
+    }
+}
+
+@Composable
+private fun ReciterAvatar(reciterId: Int?, name: String) {
+    val photo = reciterId?.let { com.quransunah.app.media.AudioArtwork.reciterDrawable(it) } ?: 0
+    Box(
+        Modifier
+            .size(40.dp)
+            .border(
+                2.dp,
+                Brush.sweepGradient(
+                    listOf(
+                        com.quransunah.app.ui.theme.LuxGold.Soft,
+                        com.quransunah.app.ui.theme.LuxGold.Line,
+                        Color(0xFFF6E7C1),
+                        com.quransunah.app.ui.theme.LuxGold.Line,
+                        com.quransunah.app.ui.theme.LuxGold.Soft,
+                    ),
+                ),
+                CircleShape,
+            )
+            .padding(3.dp)
+            .clip(CircleShape)
+            .background(Glass.Fill),
+        contentAlignment = Alignment.Center,
+    ) {
+        if (photo != 0) {
+            Image(
+                painterResource(photo),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.matchParentSize().clip(CircleShape),
+            )
+        } else {
+            Text(name.trim().take(1), color = Glass.Ink, fontWeight = FontWeight.Bold, fontSize = 15.sp)
         }
     }
 }
@@ -505,84 +583,82 @@ private fun ListeningTransport(
     onNext: () -> Unit,
     onStop: () -> Unit,
 ) {
-    val colors = MaterialTheme.colorScheme
-    val ink = colors.inverseOnSurface
-    val onAccent = colors.inverseSurface
-    val sideFill = colors.inverseOnSurface.copy(alpha = 0.14f)
-    val sideBorder = colors.inverseOnSurface.copy(alpha = 0.22f)
-    val stop = colors.inverseOnSurface
+    val accentDark = com.quransunah.app.ui.theme.PaperPalettes.swatchGradient(
+        com.quransunah.app.ui.theme.LocalPaperPaletteId.current,
+    ).first
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val previousIcon = if (rtl) R.drawable.ic_skip_next else R.drawable.ic_skip_previous
     val nextIcon = if (rtl) R.drawable.ic_skip_previous else R.drawable.ic_skip_next
     Row(
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-            HeroCircleButton(
-                onClick = onPrevious,
-                enabled = previousEnabled,
-                size = 48.dp,
-                background = sideFill,
-                border = sideBorder,
-            ) {
-                Icon(
-                    painter = painterResource(previousIcon),
-                    contentDescription = stringResource(R.string.audio_prev_surah),
-                    tint = ink,
-                    modifier = Modifier.size(22.dp),
-                )
-            }
-            HeroCircleButton(
-                onClick = onPrimary,
-                enabled = primaryEnabled,
-                size = 68.dp,
-                background = com.quransunah.app.ui.theme.LuxGold.Line,
-                border = Color.Transparent,
-            ) {
-                if (buffering) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(24.dp),
-                        color = onAccent,
-                        strokeWidth = 2.4.dp,
-                    )
-                } else {
-                    Icon(
-                        painter = painterResource(if (playing) R.drawable.ic_pause else R.drawable.ic_play_arrow),
-                        contentDescription = stringResource(if (playing) R.string.audio_pause else R.string.audio_play),
-                        tint = onAccent,
-                        modifier = Modifier.size(30.dp),
+        HeroCircleButton(onClick = onPrevious, enabled = previousEnabled, size = 52.dp, background = Glass.Fill.copy(alpha = 0.14f), border = Glass.Border) {
+            Icon(painterResource(previousIcon), stringResource(R.string.audio_prev_surah), tint = Glass.Ink, modifier = Modifier.size(24.dp))
+        }
+        Box(contentAlignment = Alignment.Center) {
+        // Soft breathing halo while a recitation plays (motion preference respected).
+        if (playing && com.quransunah.app.ui.theme.rememberMotionEnabled()) {
+            val halo = androidx.compose.animation.core.rememberInfiniteTransition(label = "halo")
+            val pulse by halo.animateFloat(
+                initialValue = 0f,
+                targetValue = 1f,
+                animationSpec = androidx.compose.animation.core.infiniteRepeatable(
+                    androidx.compose.animation.core.tween(2200, easing = androidx.compose.animation.core.FastOutSlowInEasing),
+                ),
+                label = "haloPulse",
+            )
+            Box(
+                Modifier
+                    .size(78.dp)
+                    .graphicsLayer {
+                        val sc = 1f + 0.32f * pulse
+                        scaleX = sc
+                        scaleY = sc
+                        alpha = 0.45f * (1f - pulse)
+                    }
+                    .background(Color.White, CircleShape),
+            )
+        }
+        HeroCircleButton(
+            onClick = onPrimary,
+            enabled = primaryEnabled,
+            size = 78.dp,
+            background = Color.White,
+            border = Color.Transparent,
+            modifier = Modifier.shadow(14.dp, CircleShape, clip = false, ambientColor = Color.Black.copy(alpha = 0.5f), spotColor = Color.Black.copy(alpha = 0.5f)),
+        ) {
+            androidx.compose.animation.AnimatedContent(
+                targetState = if (buffering) 2 else if (playing) 1 else 0,
+                transitionSpec = {
+                    (androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(220)) +
+                        androidx.compose.animation.scaleIn(androidx.compose.animation.core.tween(260), initialScale = 0.6f))
+                        .togetherWith(
+                            androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(160)) +
+                                androidx.compose.animation.scaleOut(androidx.compose.animation.core.tween(160), targetScale = 0.6f),
+                        )
+                },
+                label = "playMorph",
+            ) { state ->
+                when (state) {
+                    2 -> CircularProgressIndicator(modifier = Modifier.size(28.dp), color = accentDark, strokeWidth = 2.6.dp)
+                    else -> Icon(
+                        painter = painterResource(if (state == 1) R.drawable.ic_pause else R.drawable.ic_play_arrow),
+                        contentDescription = stringResource(if (state == 1) R.string.audio_pause else R.string.audio_play),
+                        tint = accentDark,
+                        modifier = Modifier.size(36.dp),
                     )
                 }
             }
-            HeroCircleButton(
-                onClick = onNext,
-                enabled = nextEnabled,
-                size = 48.dp,
-                background = sideFill,
-                border = sideBorder,
-            ) {
-                Icon(
-                    painter = painterResource(nextIcon),
-                    contentDescription = stringResource(R.string.audio_next_surah),
-                    tint = ink,
-                    modifier = Modifier.size(22.dp),
-                )
-            }
-            HeroCircleButton(
-                onClick = onStop,
-                enabled = stopEnabled,
-                size = 48.dp,
-                background = stop.copy(alpha = 0.12f),
-                border = stop.copy(alpha = 0.7f),
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_stop),
-                    contentDescription = stringResource(R.string.audio_stop),
-                    tint = stop,
-                    modifier = Modifier.size(18.dp),
-                )
-            }
         }
+        }
+        HeroCircleButton(onClick = onNext, enabled = nextEnabled, size = 52.dp, background = Glass.Fill.copy(alpha = 0.14f), border = Glass.Border) {
+            Icon(painterResource(nextIcon), stringResource(R.string.audio_next_surah), tint = Glass.Ink, modifier = Modifier.size(24.dp))
+        }
+        HeroCircleButton(onClick = onStop, enabled = stopEnabled, size = 52.dp, background = Glass.Fill.copy(alpha = 0.14f), border = Glass.Border) {
+            Icon(painterResource(R.drawable.ic_stop), stringResource(R.string.audio_stop), tint = Glass.Ink, modifier = Modifier.size(20.dp))
+        }
+    }
 }
 
 @Composable
@@ -615,14 +691,20 @@ private fun HeroCircleButton(
     }
 }
 
+/** Segmented control: three repeat modes in one smoked track; the selected one is a white chip. */
 @Composable
 private fun ListeningRepeatModes(
     selected: SurahRepeatMode,
     onSelect: (SurahRepeatMode) -> Unit,
 ) {
     Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .background(Color.Black.copy(alpha = 0.24f))
+            .border(1.dp, Glass.Border, RoundedCornerShape(16.dp))
+            .padding(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         RepeatModeButton(
             icon = R.drawable.ic_repeat,
@@ -656,46 +738,42 @@ private fun RepeatModeButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val paper = LocalPaperColors.current
-    val night = LocalNightMode.current
-    val onHero = MaterialTheme.colorScheme.inverseOnSurface
-    val mark = if (selected) MaterialTheme.colorScheme.inverseSurface else onHero.copy(alpha = 0.85f)
-    val shape = RoundedCornerShape(16.dp)
-    Column(
+    val accentDark = com.quransunah.app.ui.theme.PaperPalettes.swatchGradient(
+        com.quransunah.app.ui.theme.LocalPaperPaletteId.current,
+    ).first
+    val mark = if (selected) accentDark else Glass.Ink.copy(alpha = 0.78f)
+    val shape = RoundedCornerShape(12.dp)
+    Row(
         modifier = modifier
-            .heightIn(min = 48.dp)
+            .heightIn(min = 40.dp)
             .clip(shape)
-            .background(if (selected) com.quransunah.app.ui.theme.LuxGold.Soft else onHero.copy(alpha = 0.08f))
-            .border(
-                width = 1.dp,
-                color = if (selected) Color.Transparent else onHero.copy(alpha = 0.22f),
-                shape = shape,
-            )
+            .background(if (selected) Color.White.copy(alpha = 0.92f) else Color.Transparent)
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
-            .padding(horizontal = 6.dp, vertical = 8.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+            .padding(horizontal = 4.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(5.dp, Alignment.CenterHorizontally),
     ) {
         Icon(
             painter = painterResource(icon),
             contentDescription = null,
             tint = mark,
-            modifier = Modifier.size(18.dp),
+            modifier = Modifier.size(16.dp),
         )
         Text(
             text = label,
             color = mark,
             fontFamily = LocalAppFontFamily.current,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-            fontSize = 11.sp,
-            lineHeight = 13.sp,
+            fontSize = 12.sp,
+            lineHeight = 14.sp,
             textAlign = TextAlign.Center,
-            maxLines = 3,
+            maxLines = 2,
             overflow = TextOverflow.Ellipsis,
         )
     }
 }
 
+/** One glass card: السورة / القارئ rows and the download-range row (expands in place). */
 @Composable
 private fun ListeningControlSheet(
     surahName: String,
@@ -721,40 +799,33 @@ private fun ListeningControlSheet(
     onTo: () -> Unit,
     onDownload: () -> Unit,
 ) {
-    val paper = LocalPaperColors.current
-    val night = LocalNightMode.current
-    val sheetColor = paper.surface
-    val cardColor = paper.pageBody
+    var rangeOpen by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    val expanded = rangeOpen || downloading || downloadError ||
+        picker == ListeningPicker.DownloadFrom || picker == ListeningPicker.DownloadTo
     val errorRed = MaterialTheme.colorScheme.error
     val downloadBg = when {
-        downloadError -> errorRed.copy(alpha = 0.08f)
-        allCached -> paper.accent.copy(alpha = 0.08f)
-        else -> cardColor
+        downloadError -> errorRed.copy(alpha = 0.22f)
+        allCached -> Color.White.copy(alpha = 0.10f)
+        else -> Color.White.copy(alpha = 0.92f)
     }
+    val accentDark = com.quransunah.app.ui.theme.PaperPalettes.swatchGradient(
+        com.quransunah.app.ui.theme.LocalPaperPaletteId.current,
+    ).first
     val downloadColor = when {
-        downloadError -> errorRed
-        allCached -> paper.accent
-        downloading -> paper.textMuted
-        else -> paper.textStrong
+        downloadError -> Color.White
+        allCached -> Glass.Ink
+        else -> accentDark
     }
-    val downloadBorder = when {
-        downloadError -> errorRed
-        allCached -> paper.accent
-        else -> paper.tone500
-    }
-    Box(
+    Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(16.dp)
-            .luxCard(SheetShape),
+            .padding(start = 16.dp, end = 16.dp, top = 18.dp, bottom = 12.dp)
+            .clip(SheetShape)
+            .background(Glass.Fill)
+            .border(1.dp, Glass.Border, SheetShape),
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 18.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
         PickerRow(
+            icon = R.drawable.ic_nav_quran,
             label = stringResource(R.string.audio_surah),
             value = surahName,
             open = picker == ListeningPicker.Surah,
@@ -762,7 +833,9 @@ private fun ListeningControlSheet(
             enabled = surahEnabled,
             onClick = onSurah,
         )
+        androidx.compose.material3.HorizontalDivider(color = Glass.Divider)
         PickerRow(
+            icon = R.drawable.ic_record_voice_over,
             label = stringResource(R.string.audio_reciter),
             value = reciterName ?: "—",
             open = picker == ListeningPicker.Reciter,
@@ -770,107 +843,100 @@ private fun ListeningControlSheet(
             enabled = reciterEnabled,
             onClick = onReciter,
         )
-        Text(
-            text = stringResource(R.string.audio_choose_download_surahs),
-            color = paper.textMuted,
-            fontFamily = LocalAppFontFamily.current,
-            fontSize = 13.sp,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth(),
+        androidx.compose.material3.HorizontalDivider(color = Glass.Divider)
+        PickerRow(
+            icon = R.drawable.ic_download,
+            label = null,
+            value = stringResource(R.string.audio_choose_download_surahs),
+            open = expanded,
+            playing = false,
+            enabled = true,
+            onClick = { rangeOpen = !rangeOpen },
+            chevronDown = expanded,
         )
-        BoxWithConstraints(Modifier.fillMaxWidth()) {
-            if (maxWidth < 300.dp) {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    RangePickerButton(
-                        label = stringResource(R.string.audio_range_from),
-                        value = fromName,
-                        open = picker == ListeningPicker.DownloadFrom,
-                        enabled = rangeEnabled,
-                        onClick = onFrom,
-                    )
-                    RangePickerButton(
-                        label = stringResource(R.string.audio_range_to),
-                        value = toName,
-                        open = picker == ListeningPicker.DownloadTo,
-                        enabled = rangeEnabled,
-                        onClick = onTo,
+        androidx.compose.animation.AnimatedVisibility(visible = expanded) {
+            Column(
+                Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, bottom = 14.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                BoxWithConstraints(Modifier.fillMaxWidth()) {
+                    if (maxWidth < 300.dp) {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            RangePickerButton(stringResource(R.string.audio_range_from), fromName, picker == ListeningPicker.DownloadFrom, rangeEnabled, onFrom)
+                            RangePickerButton(stringResource(R.string.audio_range_to), toName, picker == ListeningPicker.DownloadTo, rangeEnabled, onTo)
+                        }
+                    } else {
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            RangePickerButton(stringResource(R.string.audio_range_from), fromName, picker == ListeningPicker.DownloadFrom, rangeEnabled, onFrom, Modifier.weight(1f))
+                            RangePickerButton(stringResource(R.string.audio_range_to), toName, picker == ListeningPicker.DownloadTo, rangeEnabled, onTo, Modifier.weight(1f))
+                        }
+                    }
+                }
+                Text(
+                    text = downloadLabel,
+                    color = downloadColor,
+                    fontFamily = LocalAppFontFamily.current,
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .alpha(if (downloading || (!allCached && pending <= 0)) 0.65f else 1f)
+                        .clip(PlayShape)
+                        .background(downloadBg)
+                        .border(1.dp, if (downloadError) errorRed else Glass.Border, PlayShape)
+                        .clickable(enabled = downloadEnabled, onClick = onDownload)
+                        .padding(vertical = 12.dp, horizontal = 16.dp),
+                )
+                downloadFraction?.let {
+                    LinearProgressIndicator(
+                        progress = { it.coerceIn(0f, 1f) },
+                        color = Glass.Ink,
+                        trackColor = Glass.Track,
+                        modifier = Modifier.fillMaxWidth(),
                     )
                 }
-            } else {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    RangePickerButton(
-                        label = stringResource(R.string.audio_range_from),
-                        value = fromName,
-                        open = picker == ListeningPicker.DownloadFrom,
-                        enabled = rangeEnabled,
-                        onClick = onFrom,
-                        modifier = Modifier.weight(1f),
-                    )
-                    RangePickerButton(
-                        label = stringResource(R.string.audio_range_to),
-                        value = toName,
-                        open = picker == ListeningPicker.DownloadTo,
-                        enabled = rangeEnabled,
-                        onClick = onTo,
-                        modifier = Modifier.weight(1f),
-                    )
-                }
+                Text(
+                    text = hint,
+                    color = Glass.Muted,
+                    fontFamily = LocalAppFontFamily.current,
+                    fontSize = 12.sp,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth(),
+                )
             }
-        }
-        Text(
-            text = downloadLabel,
-            color = downloadColor,
-            fontFamily = LocalAppFontFamily.current,
-            fontSize = 15.sp,
-            fontWeight = FontWeight.SemiBold,
-            textAlign = TextAlign.Center,
-            modifier = Modifier
-                .fillMaxWidth()
-                .alpha(if (downloading || (!allCached && pending <= 0)) 0.65f else 1f)
-                .clip(PlayShape)
-                .background(downloadBg)
-                .border(1.dp, downloadBorder, PlayShape)
-                .clickable(enabled = downloadEnabled, onClick = onDownload)
-                .padding(vertical = 13.dp, horizontal = 16.dp),
-        )
-        downloadFraction?.let {
-            LinearProgressIndicator(
-                progress = { it.coerceIn(0f, 1f) },
-                modifier = Modifier.fillMaxWidth(),
-            )
-        }
-        Text(
-            text = hint,
-            color = paper.textMuted,
-            fontFamily = LocalAppFontFamily.current,
-            fontSize = 12.sp,
-            textAlign = TextAlign.Center,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(bottom = 8.dp),
-        )
         }
     }
 }
 
 @Composable
 private fun AudioScreenHeader(nightMode: Boolean, onThemeToggle: () -> Unit) {
-    val paper = LocalPaperColors.current
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = 16.dp, end = 12.dp, top = 14.dp, bottom = 14.dp),
+            .padding(start = 16.dp, end = 14.dp, top = 12.dp, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        com.quransunah.app.ui.theme.LuxIconTile(R.drawable.ic_headset, size = 44.dp)
-        Spacer(Modifier.size(12.dp))
+        Icon(painterResource(R.drawable.ic_headset), null, tint = Glass.Ink, modifier = Modifier.size(22.dp))
         Text(
             text = stringResource(R.string.madinah_listening_title),
-            color = paper.textStrong,
-            style = MaterialTheme.typography.headlineSmall,
+            color = Glass.Ink,
+            style = MaterialTheme.typography.titleLarge,
             modifier = Modifier.weight(1f),
         )
-        ThemeToggle(night = nightMode, onToggle = onThemeToggle)
+        Box(
+            Modifier
+                .size(42.dp)
+                .clip(RoundedCornerShape(14.dp))
+                .background(Glass.Fill)
+                .border(1.dp, Glass.Border, RoundedCornerShape(14.dp)),
+            contentAlignment = Alignment.Center,
+        ) {
+            CompositionLocalProvider(LocalPaperColors provides LocalPaperColors.current.copy(textStrong = Glass.Ink)) {
+                ThemeToggle(night = nightMode, onToggle = onThemeToggle)
+            }
+        }
     }
 }
 
@@ -878,54 +944,38 @@ private val SelectorCardHeight = 52.dp
 
 @Composable
 private fun PickerRow(
-    label: String,
+    icon: Int,
+    label: String?,
     value: String,
     open: Boolean,
     playing: Boolean,
     enabled: Boolean,
     onClick: () -> Unit,
+    chevronDown: Boolean = false,
 ) {
-    val paper = LocalPaperColors.current
-    val night = LocalNightMode.current
-    val cardColor = if (night) paper.surface else paper.pageBody
-    val highlight = open || playing
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .shadow(
-                elevation = if (night) {
-                    if (highlight) 3.dp else 1.dp
-                } else {
-                    if (highlight) 1.dp else 0.dp
-                },
-                shape = PickerShape,
-                clip = false,
-                ambientColor = paper.accent.copy(alpha = if (night) 0.18f else 0.05f),
-                spotColor = paper.accent.copy(alpha = if (night) 0.1f else 0.03f),
-            )
-            .clip(PickerShape)
-            .background(cardColor)
-            .border(
-                1.dp,
-                ChromeTokens.Gold,
-                PickerShape,
-            )
+            .alpha(if (enabled) 1f else 0.5f)
             .clickable(enabled = enabled, onClick = onClick)
-            .height(SelectorCardHeight)
-            .padding(horizontal = 15.dp),
+            .heightIn(min = SelectorCardHeight)
+            .padding(horizontal = 16.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text(
-            text = label,
-            color = paper.textMuted,
-            fontFamily = LocalAppFontFamily.current,
-            fontSize = 14.sp,
-        )
+        Icon(painterResource(icon), null, tint = Glass.Muted, modifier = Modifier.size(20.dp))
+        if (label != null) {
+            Text(
+                text = label,
+                color = Glass.Muted,
+                fontFamily = LocalAppFontFamily.current,
+                fontSize = 13.sp,
+            )
+        }
         Text(
             text = value,
-            color = paper.textStrong,
+            color = Glass.Ink,
             fontFamily = LocalAppFontFamily.current,
             fontSize = 15.sp,
             fontWeight = FontWeight.SemiBold,
@@ -933,11 +983,17 @@ private fun PickerRow(
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )
+        if (playing) {
+            Box(Modifier.size(7.dp).clip(CircleShape).background(com.quransunah.app.ui.theme.LuxGold.Soft))
+        }
         Text(
             text = "›",
-            color = paper.textMuted,
-            fontSize = 20.sp,
-            modifier = Modifier.graphicsLayer { scaleX = if (rtl) -1f else 1f },
+            color = Glass.Muted,
+            fontSize = 22.sp,
+            modifier = Modifier.graphicsLayer {
+                rotationZ = if (chevronDown) 90f else 0f
+                scaleX = if (rtl && !chevronDown) -1f else 1f
+            },
         )
     }
 }
@@ -951,14 +1007,13 @@ private fun RangePickerButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val paper = LocalPaperColors.current
     Column(
         modifier = modifier,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
             text = label,
-            color = paper.textMuted,
+            color = Glass.Muted,
             fontSize = 12.sp,
             textAlign = TextAlign.Center,
             maxLines = 1,
@@ -970,22 +1025,18 @@ private fun RangePickerButton(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .shadow(1.dp, RoundedCornerShape(16.dp), clip = false)
-                .clip(RoundedCornerShape(16.dp))
-                .background(if (LocalNightMode.current) paper.pageBody else paper.pageBody)
-                .border(
-                    1.dp,
-                    ChromeTokens.Gold,
-                    RoundedCornerShape(16.dp),
-                )
+                .alpha(if (enabled) 1f else 0.5f)
+                .clip(RoundedCornerShape(14.dp))
+                .background(if (open) Color.White.copy(alpha = 0.20f) else Color.Black.copy(alpha = 0.20f))
+                .border(1.dp, Glass.Border, RoundedCornerShape(14.dp))
                 .clickable(enabled = enabled, onClick = onClick)
-                .height(SelectorCardHeight)
+                .height(46.dp)
                 .padding(horizontal = 12.dp),
             contentAlignment = Alignment.Center,
         ) {
             Text(
                 text = value,
-                color = paper.textStrong,
+                color = Glass.Ink,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold,
                 textAlign = TextAlign.Center,
