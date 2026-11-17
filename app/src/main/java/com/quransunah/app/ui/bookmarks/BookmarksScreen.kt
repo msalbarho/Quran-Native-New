@@ -1,5 +1,7 @@
 package com.quransunah.app.ui.bookmarks
 
+import com.quransunah.app.ui.theme.luxCard
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -98,7 +100,6 @@ fun BookmarksScreenContent(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(paper.pageBody)
             .padding(horizontal = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -140,7 +141,7 @@ fun BookmarksScreenContent(
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(top = 14.dp, bottom = 20.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 items(ui.items, key = { it.bookmark.id }, contentType = { "bookmark" }) { item ->
                     SwipeBookmarkRow(
@@ -182,20 +183,26 @@ private fun QuickBookmarkButton(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(PillShape)
-            .background(if (saved) paper.darkAccent.copy(alpha = 0.16f) else paper.tone400.copy(alpha = 0.55f))
-            .border(1.dp, paper.darkAccent.copy(alpha = if (saved) 0.72f else 0.38f), PillShape)
+            .luxCard(RoundedCornerShape(20.dp), elevation = 3.dp)
+            .clip(RoundedCornerShape(20.dp))
+            .then(if (saved) Modifier.background(MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.55f)) else Modifier)
             .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 10.dp),
+            .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Icon(
-            painter = painterResource(if (saved) R.drawable.ic_bookmark else R.drawable.ic_bookmark_border),
-            contentDescription = null,
-            tint = paper.darkAccent,
-            modifier = Modifier.size(18.dp),
-        )
+        Box(
+            Modifier.size(40.dp).clip(RoundedCornerShape(13.dp))
+                .background(if (saved) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondaryContainer),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                painter = painterResource(if (saved) R.drawable.ic_bookmark else R.drawable.ic_bookmark_border),
+                contentDescription = null,
+                tint = if (saved) MaterialTheme.colorScheme.onPrimary else paper.darkAccent,
+                modifier = Modifier.size(20.dp),
+            )
+        }
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = label,
@@ -245,6 +252,7 @@ private fun SwipeBookmarkRow(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
+                    .clip(RoundedCornerShape(22.dp))
                     .background(color)
                     .padding(horizontal = 18.dp),
                 contentAlignment = Alignment.CenterEnd,
@@ -282,11 +290,10 @@ private fun BookmarkCard(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(BookmarkCardShape)
-            .background(paper.pageBody)
-            .border(1.dp, paper.tone500, BookmarkCardShape)
+            .luxCard(RoundedCornerShape(22.dp), elevation = 3.dp, opaque = true)
+            .clip(RoundedCornerShape(22.dp))
             .clickable(onClick = onJump)
-            .padding(top = 8.dp, bottom = 14.dp),
+            .padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         QcfGlyphText(
@@ -336,15 +343,15 @@ private fun BookmarkCard(
         ) {
             Text(
                 text = stringResource(R.string.bookmarks_continue),
-                color = paper.textStrong,
+                color = MaterialTheme.colorScheme.onPrimary,
                 fontFamily = LocalAppFontFamily.current,
+                fontWeight = FontWeight.SemiBold,
                 fontSize = 14.sp,
                 textAlign = TextAlign.Center,
                 modifier = Modifier
                     .weight(1f)
-                    .clip(PillShape)
-                    .background(paper.tone400.copy(alpha = 0.55f))
-                    .border(1.dp, paper.darkAccent.copy(alpha = 0.38f), PillShape)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(MaterialTheme.colorScheme.primary)
                     .clickable(onClick = onJump)
                     .padding(vertical = 10.dp),
             )
@@ -355,19 +362,12 @@ private fun BookmarkCard(
                 fontSize = 13.sp,
                 textAlign = TextAlign.Center,
                 modifier = Modifier
-                    .clip(PillShape)
-                    .border(1.dp, paper.tone500, PillShape)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.7f))
                     .clickable(onClick = onDelete)
                     .padding(horizontal = 16.dp, vertical = 10.dp),
             )
         }
-        Box(
-            modifier = Modifier
-                .padding(top = 14.dp)
-                .fillMaxWidth()
-                .background(paper.tone500.copy(alpha = 0.45f))
-                .padding(top = 0.6.dp),
-        )
     }
 }
 
@@ -383,9 +383,10 @@ private fun BookmarksEmptyState(onStartReading: () -> Unit) {
     ) {
         Box(
             modifier = Modifier
-                .size(72.dp)
-                .clip(CircleShape)
-                .background(paper.tone400.copy(alpha = 0.7f)),
+                .size(76.dp)
+                .clip(RoundedCornerShape(26.dp))
+                .background(MaterialTheme.colorScheme.secondaryContainer)
+                .border(1.dp, com.quransunah.app.ui.theme.LuxGold.Line.copy(alpha = 0.5f), RoundedCornerShape(26.dp)),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
@@ -413,16 +414,16 @@ private fun BookmarksEmptyState(onStartReading: () -> Unit) {
         )
         Text(
             text = stringResource(R.string.bookmarks_start_reading),
-            color = paper.textStrong,
+            color = MaterialTheme.colorScheme.onPrimary,
             fontFamily = LocalAppFontFamily.current,
+            fontWeight = FontWeight.SemiBold,
             fontSize = 15.sp,
             textAlign = TextAlign.Center,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = 16.dp)
-                .clip(PillShape)
-                .background(paper.tone400.copy(alpha = 0.55f))
-                .border(1.dp, paper.darkAccent.copy(alpha = 0.38f), PillShape)
+                .padding(top = 18.dp)
+                .clip(RoundedCornerShape(16.dp))
+                .background(MaterialTheme.colorScheme.primary)
                 .clickable(onClick = onStartReading)
                 .padding(vertical = 12.dp),
         )

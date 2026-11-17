@@ -65,28 +65,46 @@ fun TajweedGuideDialog(onClose: () -> Unit) {
         Color(0xFF2FADFF) to R.string.tajweed_rule_7,
         Color(0xFFA5A5A5) to R.string.tajweed_rule_8,
     )
+    com.quransunah.app.ui.theme.MadinahPickerTheme {
+    val c = androidx.compose.material3.MaterialTheme.colorScheme
     AlertDialog(
         onDismissRequest = onClose,
-        modifier = Modifier.border(ChromeTokens.GoldStroke, ChromeTokens.Gold, GoldCornerFrameShape(20.dp)),
-        shape = GoldCornerFrameShape(20.dp),
-        containerColor = paper.chromeFill,
+        modifier = Modifier.border(1.dp, com.quransunah.app.ui.theme.LuxGold.Line.copy(alpha = 0.45f), RoundedCornerShape(28.dp)),
+        shape = RoundedCornerShape(28.dp),
+        containerColor = c.surfaceContainerLowest,
         titleContentColor = paper.textStrong,
         textContentColor = paper.textStrong,
-        title = { Text(stringResource(R.string.tajweed_guide)) },
+        icon = {
+            com.quransunah.app.ui.theme.LuxIconTile(R.drawable.ic_info_outline, size = 44.dp, iconSize = 22.dp)
+        },
+        title = { Text(stringResource(R.string.tajweed_guide), style = androidx.compose.material3.MaterialTheme.typography.titleLarge) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(18.dp)) {
+                verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 entries.forEach { (color, label) ->
-                    Row(verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Box(Modifier.size(20.dp).background(color, CircleShape))
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .background(c.secondaryContainer.copy(alpha = 0.45f), RoundedCornerShape(16.dp))
+                            .padding(horizontal = 12.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        Box(
+                            Modifier.size(26.dp).background(color.copy(alpha = 0.18f), CircleShape),
+                            contentAlignment = Alignment.Center,
+                        ) { Box(Modifier.size(14.dp).background(color, CircleShape)) }
                         Text(stringResource(label), Modifier.weight(1f))
                     }
                 }
             }
         },
         confirmButton = {
-            TextButton(onClick = onClose) { Text(stringResource(R.string.close), color = paper.textStrong) }
+            androidx.compose.material3.Button(
+                onClick = onClose,
+                shape = RoundedCornerShape(16.dp),
+            ) { Text(stringResource(R.string.close)) }
         },
     )
+    }
 }

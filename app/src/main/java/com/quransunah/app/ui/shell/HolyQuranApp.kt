@@ -1471,17 +1471,18 @@ val restoreBar = tab == AppTab.Reading || tab == AppTab.Training
             ModalBottomSheet(
                 onDismissRequest = viewModel::closeSearch,
                 sheetState = searchSheet,
+                shape = androidx.compose.foundation.shape.RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
                 containerColor = MaterialTheme.colorScheme.background,
                 contentColor = MaterialTheme.colorScheme.onBackground,
             ) {
-                SearchPane(
-                    onSelectHit = viewModel::jumpToSearchHit,
-                    showTitle = true,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(bottom = 16.dp)
-                        .height(560.dp),
-                )
+                Box(Modifier.fillMaxWidth().padding(bottom = 16.dp).height(560.dp)) {
+                    com.quransunah.app.ui.theme.IslamicSceneBackground(Modifier.matchParentSize(), mosque = false)
+                    SearchPane(
+                        onSelectHit = viewModel::jumpToSearchHit,
+                        showTitle = true,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                }
             }
             }
         }

@@ -52,6 +52,7 @@ import com.quransunah.app.ui.preview.PreviewFixtures
 import com.quransunah.app.ui.preview.PreviewTheme
 import androidx.compose.foundation.border
 import com.quransunah.app.ui.theme.LocalPaperColors
+import com.quransunah.app.ui.theme.luxCard
 
 @Composable
 fun SearchPane(
@@ -87,19 +88,22 @@ fun SearchPaneContent(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(paper.pageBackground)
             .padding(horizontal = 16.dp),
     ) {
         if (showTitle) {
-            Text(
-                text = stringResource(R.string.madinah_search_title),
-                color = paper.textStrong,
-                fontSize = 22.sp,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 8.dp, bottom = 12.dp),
-                textAlign = TextAlign.Center,
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                com.quransunah.app.ui.theme.LuxIconTile(R.drawable.ic_search, size = 40.dp, iconSize = 20.dp)
+                androidx.compose.foundation.layout.Spacer(Modifier.size(10.dp))
+                Text(
+                    text = stringResource(R.string.madinah_search_title),
+                    color = paper.textStrong,
+                    style = androidx.compose.material3.MaterialTheme.typography.headlineSmall,
+                    modifier = Modifier.weight(1f),
+                )
+            }
         }
         OutlinedTextField(
             value = ui.query,
@@ -124,7 +128,7 @@ fun SearchPaneContent(
                         modifier = Modifier.fillMaxWidth().testTag("mushaf-search-placeholder"))
                 }
             },
-            shape = RoundedCornerShape(16.dp),
+            shape = RoundedCornerShape(50),
             singleLine = true,
             leadingIcon = {
                 Icon(
@@ -148,7 +152,9 @@ fun SearchPaneContent(
                 focusedTextColor = paper.textStrong,
                 unfocusedTextColor = paper.textPrimary,
                 focusedBorderColor = paper.accent,
-                unfocusedBorderColor = paper.tone500,
+                unfocusedBorderColor = com.quransunah.app.ui.theme.LuxGold.Line.copy(alpha = 0.45f),
+                focusedContainerColor = androidx.compose.material3.MaterialTheme.colorScheme.surfaceContainerLowest,
+                unfocusedContainerColor = androidx.compose.material3.MaterialTheme.colorScheme.surfaceContainerLowest,
                 cursorColor = paper.accent,
             ),
         )
@@ -156,7 +162,8 @@ fun SearchPaneContent(
             text = stringResource(R.string.search_hint),
             color = paper.textMuted,
             fontSize = 13.sp,
-            modifier = Modifier.padding(top = 8.dp, bottom = 12.dp),
+            lineHeight = 20.sp,
+            modifier = Modifier.padding(start = 6.dp, end = 6.dp, top = 10.dp, bottom = 14.dp),
         )
         when {
             ui.loading && ui.results.isEmpty() -> {
@@ -222,37 +229,45 @@ private fun SearchHitRow(hit: AyahSearchHit, onClick: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .background(paper.surface)
-            .border(1.dp, paper.tone500, RoundedCornerShape(16.dp))
+            .luxCard(RoundedCornerShape(20.dp), elevation = 3.dp)
+            .clip(RoundedCornerShape(20.dp))
             .clickable(onClick = onClick)
             .padding(14.dp),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(
-                text = hit.surahName.ifBlank { stringResource(R.string.surah_fallback, EasternArabic.format(hit.surah)) },
-                color = paper.textStrong,
-                fontWeight = FontWeight.Bold,
-            )
+            com.quransunah.app.ui.theme.StarBadge(EasternArabic.format(hit.ayah), size = 38.dp)
+            androidx.compose.foundation.layout.Spacer(Modifier.size(10.dp))
+            Column(Modifier.weight(1f)) {
+                Text(
+                    text = hit.surahName.ifBlank { stringResource(R.string.surah_fallback, EasternArabic.format(hit.surah)) },
+                    color = paper.textStrong,
+                    fontWeight = FontWeight.Bold,
+                )
+                Text(
+                    text = stringResource(
+                        R.string.search_result_meta,
+                        EasternArabic.format(hit.ayah),
+                        EasternArabic.format(hit.juzNumber.coerceAtLeast(1)),
+                    ),
+                    color = paper.textLabel,
+                    fontSize = 13.sp,
+                )
+            }
             Text(
                 text = stringResource(R.string.search_page_abbr, EasternArabic.format(hit.pageNumber)),
-                color = paper.textMuted,
-                fontSize = 13.sp,
+                color = androidx.compose.material3.MaterialTheme.colorScheme.primary,
+                fontSize = 12.sp,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier
+                    .clip(RoundedCornerShape(50))
+                    .background(androidx.compose.material3.MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.8f))
+                    .padding(horizontal = 10.dp, vertical = 4.dp),
             )
         }
-        Text(
-            text = stringResource(
-                R.string.search_result_meta,
-                EasternArabic.format(hit.ayah),
-                EasternArabic.format(hit.juzNumber.coerceAtLeast(1)),
-            ),
-            color = paper.textLabel,
-            fontSize = 13.sp,
-            modifier = Modifier.padding(top = 2.dp, bottom = 8.dp),
-        )
+        androidx.compose.foundation.layout.Spacer(Modifier.height(10.dp))
         Text(
             text = snippet,
             color = paper.textPrimary,

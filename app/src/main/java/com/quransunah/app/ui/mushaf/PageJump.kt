@@ -48,6 +48,7 @@ import com.quransunah.app.core.UiNumbers
 import com.quransunah.app.ui.shell.ChromeFrameDecor
 import com.quransunah.app.ui.theme.LocalPaperColors
 import com.quransunah.app.ui.theme.MadinahPickerTheme
+import com.quransunah.app.ui.theme.luxCard
 
 private val PageNumberHeight = 24.dp
 private val PageNumberWidth = PageNumberHeight * 364f / 151f + 10.dp
@@ -130,16 +131,20 @@ private fun PagePickerContent(pageNumber: Int, onDismiss: () -> Unit, onJump: (I
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(paper.pageBody, RoundedCornerShape(16.dp))
-                .border(1.dp, paper.tone500, RoundedCornerShape(16.dp))
-                .padding(horizontal = 16.dp, vertical = 14.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+                .luxCard(RoundedCornerShape(28.dp), elevation = 12.dp, opaque = true)
+                .padding(horizontal = 20.dp, vertical = 20.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
+            com.quransunah.app.ui.theme.StarBadge(
+                UiNumbers.format(pageNumber, UiNumbers.resolvedLocale()),
+                size = 54.dp,
+                selected = true,
+            )
             Text(
                 text = stringResource(R.string.page_picker_title),
                 color = paper.textStrong,
-                fontWeight = FontWeight.Bold,
-                fontSize = 16.sp,
+                style = androidx.compose.material3.MaterialTheme.typography.titleLarge,
                 modifier = Modifier.fillMaxWidth(),
                 textAlign = TextAlign.Center,
             )
@@ -164,6 +169,7 @@ private fun PagePickerContent(pageNumber: Int, onDismiss: () -> Unit, onJump: (I
                 modifier = Modifier
                     .fillMaxWidth()
                     .focusRequester(focus),
+                shape = RoundedCornerShape(18.dp),
                 singleLine = true,
                 textStyle = TextStyle(
                     textAlign = TextAlign.Center,
@@ -189,6 +195,9 @@ private fun PagePickerContent(pageNumber: Int, onDismiss: () -> Unit, onJump: (I
                 keyboardActions = KeyboardActions(onGo = { tryJump() }),
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = paper.accent,
+                    unfocusedBorderColor = com.quransunah.app.ui.theme.LuxGold.Line.copy(alpha = 0.45f),
+                    focusedContainerColor = androidx.compose.material3.MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.35f),
+                    unfocusedContainerColor = androidx.compose.material3.MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.35f),
                     cursorColor = paper.accent,
                 ),
             )
@@ -201,13 +210,13 @@ private fun PagePickerContent(pageNumber: Int, onDismiss: () -> Unit, onJump: (I
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
-            TextButton(
+            androidx.compose.material3.Button(
                 onClick = { tryJump() },
-                modifier = Modifier.align(Alignment.CenterHorizontally),
+                modifier = Modifier.fillMaxWidth().height(52.dp),
+                shape = RoundedCornerShape(16.dp),
             ) {
                 Text(
                     text = stringResource(R.string.page_picker_go),
-                    color = paper.accent,
                     fontWeight = FontWeight.Bold,
                     fontSize = 16.sp,
                 )
