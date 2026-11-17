@@ -1,5 +1,8 @@
 package com.quransunah.app.ui.study
 
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import com.quransunah.app.ui.theme.luxCard
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -98,20 +101,18 @@ fun TafsirSheetContent(
 ) {
     ModernMadinahTheme {
         val colors = MaterialTheme.colorScheme
-        val shape = RoundedCornerShape(24.dp)
+        val shape = RoundedCornerShape(28.dp)
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp)
-                .clip(shape)
-                .background(colors.surface)
-                .border(1.dp, colors.outlineVariant, shape),
+                .padding(horizontal = 12.dp)
+                .luxCard(shape, elevation = 12.dp, opaque = true)
+                .clip(shape),
         ) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(colors.surfaceVariant)
-                    .padding(horizontal = 16.dp, vertical = 12.dp),
+                    .padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
@@ -122,14 +123,10 @@ fun TafsirSheetContent(
                         EasternArabic.format(ayah),
                     ),
                     color = colors.onSurface,
-                    fontFamily = LocalDisplayFontFamily.current,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 16.sp,
-                    modifier = Modifier.weight(1f),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.weight(1f).padding(start = 10.dp),
                 )
-                IconButton(onClick = onDismiss) {
-                    Icon(painterResource(R.drawable.ic_close), stringResource(R.string.close), tint = colors.primary)
-                }
+                com.quransunah.app.ui.theme.LuxRoundIconButton(R.drawable.ic_close, stringResource(R.string.close), onDismiss, size = 40.dp)
             }
             Column(
                 modifier = Modifier
@@ -146,9 +143,13 @@ fun TafsirSheetContent(
                         color = colors.primary,
                         fontSize = 23.sp,
                         lineHeight = 40.sp,
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(colors.secondaryContainer.copy(alpha = 0.45f), RoundedCornerShape(20.dp))
+                            .border(1.dp, com.quransunah.app.ui.theme.LuxGold.Line.copy(alpha = 0.35f), RoundedCornerShape(20.dp))
+                            .padding(horizontal = 12.dp, vertical = 10.dp),
                     )
-                    HorizontalDivider(Modifier.padding(vertical = 12.dp), color = colors.outlineVariant)
+                    Spacer(Modifier.height(14.dp))
                 }
                 when {
                     loading -> {

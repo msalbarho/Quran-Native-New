@@ -73,6 +73,7 @@ import com.quransunah.app.ui.theme.MadinahPickerTheme
 private val PickerBackdrop = Color(0x6B0F172A)
 private val SidePanelShape = GoldCornerFrameShape(ChromeTokens.SidePanelCorner)
 private val SettingsModalShape = RoundedCornerShape(24.dp)
+private val SettingsSheetShape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
 private val IndexModalShape = GoldCornerFrameShape(20.dp)
 
 @Composable
@@ -190,7 +191,7 @@ internal fun IndexModal(
 ) {
     val paper = LocalPaperColors.current
     val modern = LocalMadinahPicker.current
-    val shape = if (modern) RoundedCornerShape(24.dp) else IndexModalShape
+    val shape = if (modern) RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp, bottomStart = 0.dp, bottomEnd = 0.dp) else IndexModalShape
     Box(Modifier.fillMaxSize()) {
         Box(
             modifier = Modifier
@@ -211,10 +212,9 @@ internal fun IndexModal(
         ) {
             Box(
                 modifier = Modifier
-                    .align(Alignment.Center)
-                    .fillMaxWidth(0.92f)
-                    .fillMaxHeight(0.85f)
-                    .shadow(8.dp, shape)
+                    .align(if (modern) Alignment.BottomCenter else Alignment.Center)
+                    .then(if (modern) Modifier.widthIn(max = 760.dp).fillMaxWidth().fillMaxHeight(0.94f) else Modifier.fillMaxWidth(0.92f).fillMaxHeight(0.85f))
+                    .shadow(if (modern) 16.dp else 8.dp, shape)
                     .clip(shape)
                     .background(
                         Brush.verticalGradient(
@@ -225,13 +225,14 @@ internal fun IndexModal(
                             ),
                         ),
                     )
-                    .border(1.dp, if (modern) paper.tone500 else ChromeTokens.Gold, shape)
+                    .border(if (modern) com.quransunah.app.ui.theme.luxHairline() else androidx.compose.foundation.BorderStroke(1.dp, ChromeTokens.Gold), shape)
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,
                         onClick = {},
                     ),
             ) {
+                if (modern) com.quransunah.app.ui.theme.IslamicSceneBackground(Modifier.matchParentSize(), mosque = false)
                 if (!modern) TiledOrnamentBackground(Modifier.matchParentSize())
                 Column(
                     modifier = Modifier.fillMaxSize(),
@@ -262,7 +263,7 @@ private fun CenteredPickerCard(
 ) {
     val paper = LocalPaperColors.current
     val modern = LocalMadinahPicker.current
-    val shape = if (modern) RoundedCornerShape(24.dp) else SidePanelShape
+    val shape = if (modern) RoundedCornerShape(28.dp) else SidePanelShape
     Box(Modifier.fillMaxSize()) {
         Box(
             modifier = Modifier
@@ -288,10 +289,10 @@ private fun CenteredPickerCard(
                         else -> Modifier
                     },
                 )
-                .shadow(if (modern) 4.dp else 18.dp, shape)
+                .shadow(if (modern) 14.dp else 18.dp, shape)
                 .clip(shape)
-                .background(paper.pageBody)
-                .border(1.dp, if (modern) paper.tone500 else ChromeTokens.Gold, shape)
+                .background(if (modern) paper.tone100 else paper.pageBody)
+                .border(if (modern) com.quransunah.app.ui.theme.luxHairline() else androidx.compose.foundation.BorderStroke(1.dp, ChromeTokens.Gold), shape)
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,
@@ -329,30 +330,32 @@ private fun SettingsSideSheet(
             modifier = Modifier
                 .fillMaxSize()
                 .statusBarsPadding()
-                .navigationBarsPadding()
-                .padding(vertical = 12.dp),
+                .padding(top = 8.dp),
         ) {
             AnimatedVisibility(
                 visible = open,
-                enter = fadeIn(),
+                enter = fadeIn() + androidx.compose.animation.slideInVertically { it / 6 },
                 exit = fadeOut(),
                 modifier = Modifier
-                    .align(Alignment.Center)
-                    .fillMaxWidth(0.9f)
+                    .align(Alignment.BottomCenter)
+                    .widthIn(max = 760.dp)
+                    .fillMaxWidth()
                     .fillMaxHeight(),
             ) {
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .clip(SettingsModalShape)
+                        .shadow(16.dp, SettingsSheetShape)
+                        .clip(SettingsSheetShape)
                         .background(paper.pageBackground)
-                        .border(1.dp, paper.tone500, SettingsModalShape)
+                        .border(com.quransunah.app.ui.theme.luxHairline(), SettingsSheetShape)
                         .clickable(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = null,
                             onClick = {},
                         ),
                 ) {
+                    com.quransunah.app.ui.theme.IslamicSceneBackground(Modifier.matchParentSize())
                     Column(Modifier.fillMaxSize()) {
                         SettingsPickerHeader(onClose = onClose)
                         SettingsScreen(
@@ -393,8 +396,7 @@ private fun SettingsPickerHeader(onClose: () -> Unit) {
                 Text(
                     text = stringResource(R.string.tab_settings),
                     color = paper.textStrong,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 18.sp,
+                    style = androidx.compose.material3.MaterialTheme.typography.headlineSmall,
                     textAlign = TextAlign.Center,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -409,7 +411,7 @@ private fun SettingsPickerHeader(onClose: () -> Unit) {
                     modifier = Modifier.align(Alignment.CenterEnd),
                 )
             }
-            HorizontalDivider(color = paper.tone500.copy(alpha = 0.28f))
+            HorizontalDivider(Modifier.padding(horizontal = 20.dp), color = paper.tone500.copy(alpha = 0.5f))
         }
     }
 }
@@ -427,10 +429,12 @@ private fun SettingsCloseLabel(
         fontSize = 14.sp,
         textAlign = TextAlign.Center,
         modifier = modifier
-            .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
-            .clip(RoundedCornerShape(12.dp))
+            .padding(4.dp)
+            .defaultMinSize(minWidth = 48.dp, minHeight = 40.dp)
+            .clip(RoundedCornerShape(50))
+            .background(LocalPaperColors.current.tone400.copy(alpha = 0.7f))
             .clickable(role = Role.Button, onClick = onClose)
-            .padding(horizontal = 8.dp, vertical = 12.dp),
+            .padding(horizontal = 14.dp, vertical = 9.dp),
     )
 }
 
@@ -441,8 +445,7 @@ private fun PickerHeader(title: String, onClose: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(paper.chromeFill)
-            .padding(horizontal = 16.dp, vertical = 10.dp),
+            .padding(horizontal = 18.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
@@ -458,9 +461,10 @@ private fun PickerHeader(title: String, onClose: () -> Unit) {
             fontWeight = FontWeight.SemiBold,
             fontSize = 14.sp,
             modifier = Modifier
-                .clip(RoundedCornerShape(6.dp))
+                .clip(RoundedCornerShape(50))
+                .background(paper.tone400.copy(alpha = 0.7f))
                 .clickable(onClick = onClose)
-                .padding(horizontal = 6.dp, vertical = 4.dp),
+                .padding(horizontal = 14.dp, vertical = 8.dp),
         )
     }
 }

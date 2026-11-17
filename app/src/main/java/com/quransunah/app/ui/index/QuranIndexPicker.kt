@@ -84,6 +84,11 @@ import com.quransunah.app.ui.theme.LocalAppFontFamily
 import com.quransunah.app.ui.theme.LocalNightMode
 import com.quransunah.app.ui.theme.LocalPaperColors
 import com.quransunah.app.ui.theme.LocalMadinahPicker
+import com.quransunah.app.ui.theme.StarBadge
+import androidx.compose.material3.Icon
+import androidx.compose.ui.res.painterResource
+import com.quransunah.app.ui.theme.luxCardColor
+import com.quransunah.app.ui.theme.luxHairline
 import androidx.compose.material3.MaterialTheme
 import com.quransunah.app.ui.theme.PaperColors
 import kotlinx.coroutines.flow.first
@@ -185,9 +190,8 @@ fun QuranIndexPickerContent(
                 Text(
                     text = title,
                     color = paper.textStrong,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 18.sp,
-                    textAlign = TextAlign.Center,
+                    style = MaterialTheme.typography.headlineSmall,
+                    textAlign = TextAlign.Start,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
@@ -199,10 +203,11 @@ fun QuranIndexPickerContent(
                     fontSize = 14.sp,
                     textAlign = TextAlign.Center,
                     modifier = Modifier
-                        .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
-                        .clip(RoundedCornerShape(12.dp))
+                        .defaultMinSize(minWidth = 48.dp, minHeight = 40.dp)
+                        .clip(RoundedCornerShape(50))
+                        .background(paper.tone400.copy(alpha = 0.7f))
                         .clickable(role = Role.Button, onClick = onClose)
-                        .padding(horizontal = 8.dp, vertical = 12.dp),
+                        .padding(horizontal = 14.dp, vertical = 9.dp),
                 )
             }
             }
@@ -244,10 +249,13 @@ fun QuranIndexPickerContent(
                     focusedBorderColor = paper.accent.copy(alpha = 0.7f),
                     unfocusedBorderColor = paper.accent.copy(alpha = if (night) 0.34f else 0.2f),
                     cursorColor = paper.accent,
-                    focusedContainerColor = fieldFill,
-                    unfocusedContainerColor = fieldFill,
+                    focusedContainerColor = if (LocalMadinahPicker.current) luxCardColor() else fieldFill,
+                    unfocusedContainerColor = if (LocalMadinahPicker.current) luxCardColor() else fieldFill,
                 ),
-                shape = RoundedCornerShape(16.dp),
+                leadingIcon = if (LocalMadinahPicker.current) ({
+                    Icon(painterResource(R.drawable.ic_search), null, Modifier.size(20.dp), tint = paper.accent)
+                }) else null,
+                shape = if (LocalMadinahPicker.current) RoundedCornerShape(50) else RoundedCornerShape(16.dp),
             )
             CompositionLocalProvider(LocalLayoutDirection provides uiLayoutDirection()) {
                 IndexTabRow(
@@ -426,8 +434,8 @@ private fun IndexTabRow(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .background(track),
+            .clip(if (modern) RoundedCornerShape(50) else RoundedCornerShape(16.dp))
+            .background(if (modern) colors.primary.copy(alpha = if (night) 0.14f else 0.07f) else track),
     ) {
         if (!modern) TiledOrnamentBackground(Modifier.matchParentSize())
         Row(
@@ -450,14 +458,14 @@ private fun IndexTabRow(
                     text = label,
                     color = if (active && modern) colors.onPrimary else if (active) paper.pageBackground else paper.textStrong,
                     fontWeight = if (active) FontWeight.Bold else FontWeight.SemiBold,
-                    fontSize = 12.sp,
+                    fontSize = 13.sp,
                     textAlign = TextAlign.Center,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier
                         .weight(1f)
-                        .clip(if (modern) RoundedCornerShape(12.dp) else ChipShape)
-                        .background(if (active) paper.accent else Color.Transparent)
+                        .clip(if (modern) RoundedCornerShape(50) else ChipShape)
+                        .background(if (active && modern) colors.primary else if (active) paper.accent else Color.Transparent)
                         .clickable(role = Role.Button) { onTab(tab) }
                         .heightIn(min = if (modern) 48.dp else 40.dp)
                         .padding(horizontal = 4.dp, vertical = 8.dp),
@@ -664,8 +672,8 @@ private fun SurahIndexCard(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = 62.dp)
-            .clip(CardShape)
+            .heightIn(min = 66.dp)
+            .clip(if (LocalMadinahPicker.current) RoundedCornerShape(18.dp) else CardShape)
             .goldCard(paper, active)
             .clickable(onClick = onClick),
     ) {
@@ -681,17 +689,22 @@ private fun SurahIndexCard(
                 .padding(start = 12.dp, end = 40.dp, top = 10.dp, bottom = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(
-                text = EasternArabic.format(surah.number),
-                color = paper.accent,
-                fontWeight = FontWeight.Bold,
-                fontSize = 16.sp,
-            )
-            Text(
-                text = " – ",
-                color = paper.accent.copy(alpha = 0.55f),
-                fontSize = 15.sp,
-            )
+            if (LocalMadinahPicker.current) {
+                StarBadge(EasternArabic.format(surah.number), size = 40.dp, selected = active)
+                Spacer(Modifier.width(10.dp))
+            } else {
+                Text(
+                    text = EasternArabic.format(surah.number),
+                    color = paper.accent,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 16.sp,
+                )
+                Text(
+                    text = " – ",
+                    color = paper.accent.copy(alpha = 0.55f),
+                    fontSize = 15.sp,
+                )
+            }
             if (localizedName == null) {
                 QcfGlyphText(
                     ligature = fontManager?.surahNameLigature(surah.number).orEmpty(),
@@ -976,8 +989,8 @@ private fun SajdaIndexCard(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = 62.dp)
-            .clip(CardShape)
+            .heightIn(min = 66.dp)
+            .clip(if (LocalMadinahPicker.current) RoundedCornerShape(18.dp) else CardShape)
             .goldCard(paper, active)
             .clickable(onClick = onClick),
     ) {
@@ -1171,6 +1184,10 @@ private fun DivisionRow(
 
 @Composable
 private fun NumberBadge(number: Int, active: Boolean, compact: Boolean = false) {
+    if (LocalMadinahPicker.current) {
+        StarBadge(EasternArabic.format(number), size = if (compact) 26.dp else 38.dp, selected = active)
+        return
+    }
     val paper = LocalPaperColors.current
     val size = if (compact) 22.dp else 32.dp
     Box(
@@ -1197,6 +1214,19 @@ private fun PageChip(pageNumber: Int, labeled: Boolean = false) {
         stringResource(R.string.index_page_label, EasternArabic.format(pageNumber))
     } else {
         EasternArabic.format(pageNumber)
+    }
+    if (LocalMadinahPicker.current) {
+        Text(
+            text = text,
+            color = MaterialTheme.colorScheme.onSecondaryContainer,
+            style = MaterialTheme.typography.labelMedium,
+            textAlign = TextAlign.Center,
+            modifier = Modifier
+                .clip(RoundedCornerShape(50))
+                .background(MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.8f))
+                .padding(horizontal = 10.dp, vertical = 4.dp),
+        )
+        return
     }
     Text(
         text = text,
@@ -1228,9 +1258,9 @@ private fun IndexEmpty() {
 private fun Modifier.goldCard(paper: PaperColors, active: Boolean): Modifier {
     if (LocalMadinahPicker.current) {
         val colors = MaterialTheme.colorScheme
-        val shape = RoundedCornerShape(14.dp)
-        return background(if (active) colors.secondaryContainer else colors.surface, shape)
-            .border(1.dp, if (active) colors.primary else colors.outlineVariant, shape)
+        val shape = RoundedCornerShape(18.dp)
+        return background(if (active) colors.secondaryContainer else luxCardColor(), shape)
+            .border(if (active) androidx.compose.foundation.BorderStroke(1.4.dp, colors.primary) else luxHairline(), shape)
     }
     return this
         .background(paper.pageBody.copy(alpha = if (active) 0.92f else 0.58f), CardShape)

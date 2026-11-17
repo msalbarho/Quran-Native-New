@@ -29,6 +29,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import com.quransunah.app.ui.theme.ModernMadinahTheme
+import com.quransunah.app.ui.theme.luxHero
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
@@ -387,8 +388,8 @@ fun CompactPlaybackBar(
                 barH.intValue = it.size.height
             }
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .background(colors.inverseSurface)
+            .luxHero(RoundedCornerShape(22.dp))
+            .clip(RoundedCornerShape(22.dp))
             .pointerInput(sessionKey) {
                 detectDragGestures { change, drag ->
                     change.consume()
@@ -425,9 +426,9 @@ fun CompactPlaybackBar(
         IconButton(
             onClick = onPlayPause,
             modifier = Modifier
-                .size(40.dp)
+                .size(42.dp)
                 .clip(CircleShape)
-                .background(colors.secondary),
+                .background(com.quransunah.app.ui.theme.LuxGold.Line),
         ) {
             if (snapshot.isBuffering) {
                 CircularProgressIndicator(modifier = Modifier.size(18.dp), color = colors.tertiary, strokeWidth = 2.dp)
@@ -437,7 +438,7 @@ fun CompactPlaybackBar(
                         if (snapshot.isPlaying) R.drawable.ic_pause else R.drawable.ic_play_arrow,
                     ),
                     contentDescription = stringResource(if (snapshot.isPlaying) R.string.audio_pause else R.string.audio_play),
-                    tint = colors.inverseOnSurface,
+                    tint = colors.inverseSurface,
                 )
             }
         }
@@ -476,7 +477,7 @@ fun CompactPlaybackBar(
                     Icon(
                         painter = painterResource(R.drawable.ic_record_voice_over),
                         contentDescription = stringResource(R.string.audio_reciter),
-                        tint = colors.tertiary,
+                        tint = com.quransunah.app.ui.theme.LuxGold.Soft,
                         modifier = Modifier.size(18.dp),
                     )
                 }
@@ -515,8 +516,8 @@ fun CompactPlaybackBar(
                 LinearProgressIndicator(
                     progress = { (snapshot.positionMs.toFloat() / snapshot.durationMs).coerceIn(0f, 1f) },
                     modifier = Modifier.fillMaxWidth(),
-                    color = colors.tertiary,
-                    trackColor = colors.secondary,
+                    color = com.quransunah.app.ui.theme.LuxGold.Soft,
+                    trackColor = colors.inverseOnSurface.copy(alpha = 0.18f),
                 )
             }
         }

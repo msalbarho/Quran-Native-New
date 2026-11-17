@@ -1,5 +1,11 @@
 package com.quransunah.app.ui.mushaf
 
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.RoundedCornerShape
+import com.quransunah.app.ui.theme.LuxMoonIcon
+import com.quransunah.app.ui.theme.luxCard
+import com.quransunah.app.ui.theme.luxHairline
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -68,62 +74,88 @@ internal fun ReaderToolbar(
 
     ModernMadinahTheme {
         val colors = MaterialTheme.colorScheme
-        Surface(modifier.fillMaxWidth(), color = colors.surface, contentColor = colors.onSurface) {
-            Column {
-                Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f).padding(start = 8.dp)) {
+        // Floating glass toolbar: rounded card with gold hairline, page pill and tonal actions.
+        Box(modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 4.dp), contentAlignment = Alignment.TopCenter) {
+            Row(
+                Modifier
+                    .widthIn(max = 720.dp)
+                    .fillMaxWidth()
+                    .heightIn(min = 54.dp)
+                    .luxCard(RoundedCornerShape(20.dp), elevation = 8.dp, opaque = true)
+                    .padding(horizontal = 6.dp, vertical = 3.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(Modifier.weight(1f).padding(start = 10.dp)) {
+                    Text(
+                        name.ifBlank { stringResource(R.string.tab_reading) },
+                        style = MaterialTheme.typography.titleMedium,
+                        color = colors.onSurface,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    if (juz.isNotEmpty()) {
                         Text(
-                            name.ifBlank { stringResource(R.string.tab_reading) },
-                            style = MaterialTheme.typography.titleMedium,
+                            listOf(juz, hizbLabel).filter { it.isNotBlank() }.joinToString(" · "),
+                            color = colors.onSurfaceVariant,
+                            style = MaterialTheme.typography.labelSmall,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
-                        if (juz.isNotEmpty()) {
-                            Text(
-                                listOf(juz, hizbLabel).filter { it.isNotBlank() }.joinToString(" · "),
-                                color = colors.onSurfaceVariant,
-                                style = MaterialTheme.typography.labelSmall,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
                     }
-                    TextButton(onClick = onOpenPage, modifier = Modifier.heightIn(min = 48.dp)) {
-                        Text(stringResource(R.string.madinah_current_page, EasternArabic.format(pageNumber)))
+                }
+                Surface(
+                    onClick = onOpenPage,
+                    shape = RoundedCornerShape(50),
+                    color = colors.secondaryContainer,
+                    contentColor = colors.onSecondaryContainer,
+                    modifier = Modifier.heightIn(min = 40.dp),
+                ) {
+                    Box(Modifier.padding(horizontal = 14.dp, vertical = 9.dp), contentAlignment = Alignment.Center) {
+                        Text(
+                            stringResource(R.string.madinah_current_page, EasternArabic.format(pageNumber)),
+                            style = MaterialTheme.typography.labelLarge,
+                            maxLines = 1,
+                        )
                     }
-                    ReaderAction(R.drawable.ic_search, R.string.search_title, onSearch)
-                    ReaderAction(R.drawable.ic_bookmark, R.string.bookmarks_save_current, onSavePage)
-                    Box {
-                        ReaderAction(R.drawable.ic_more_horiz, R.string.madinah_reader_more) { menuOpen = true }
-                        DropdownMenu(
-                            expanded = menuOpen,
-                            onDismissRequest = { menuOpen = false },
-                            containerColor = colors.surface,
-                        ) {
-                            val items = listOf(
-                                R.string.index_tab_surah to onOpenSurahs,
-                                R.string.index_tab_juz to onOpenJuz,
-                                R.string.home_saved_places to onOpenBookmarks,
-                                (if (meaningsSelected) R.string.reading_mode_mushaf else R.string.reading_mode_meanings) to {
-                                    onSelectMeanings(!meaningsSelected)
+                }
+                Spacer(Modifier.size(2.dp))
+                ReaderAction(R.drawable.ic_search, R.string.search_title, onSearch)
+                ReaderAction(R.drawable.ic_bookmark, R.string.bookmarks_save_current, onSavePage)
+                Box {
+                    ReaderAction(R.drawable.ic_more_horiz, R.string.madinah_reader_more) { menuOpen = true }
+                    DropdownMenu(
+                        expanded = menuOpen,
+                        onDismissRequest = { menuOpen = false },
+                        containerColor = colors.surface,
+                        shape = RoundedCornerShape(20.dp),
+                        border = luxHairline(),
+                        shadowElevation = 10.dp,
+                    ) {
+                        val items = listOf(
+                            Triple(R.string.index_tab_surah, R.drawable.ic_tab_surahs, onOpenSurahs),
+                            Triple(R.string.index_tab_juz, R.drawable.ic_format_list_bulleted, onOpenJuz),
+                            Triple(R.string.home_saved_places, R.drawable.ic_bookmark_border, onOpenBookmarks),
+                            Triple(if (meaningsSelected) R.string.reading_mode_mushaf else R.string.reading_mode_meanings, R.drawable.ic_nav_quran) {
+                                onSelectMeanings(!meaningsSelected)
+                            },
+                            Triple(if (tajweedEnabled) R.string.madinah_tajweed_off else R.string.madinah_tajweed_on, if (tajweedEnabled) R.drawable.ic_visibility_off_eye else R.drawable.ic_visibility, onToggleTajweed),
+                            Triple(R.string.tajweed_guide, R.drawable.ic_info_outline, onTajweedGuide),
+                            Triple(if (night) R.string.theme_to_light else R.string.theme_to_dark, 0, onThemeToggle),
+                        )
+                        items.forEach { (label, icon, action) ->
+                            DropdownMenuItem(
+                                text = { Text(stringResource(label), style = MaterialTheme.typography.bodyLarge) },
+                                leadingIcon = {
+                                    if (icon == 0) LuxMoonIcon(colors.primary) else Icon(painterResource(icon), null, Modifier.size(20.dp), tint = colors.primary)
                                 },
-                                (if (tajweedEnabled) R.string.madinah_tajweed_off else R.string.madinah_tajweed_on) to onToggleTajweed,
-                                R.string.tajweed_guide to onTajweedGuide,
-                                (if (night) R.string.theme_to_light else R.string.theme_to_dark) to onThemeToggle,
+                                onClick = {
+                                    menuOpen = false
+                                    action()
+                                },
                             )
-                            items.forEach { (label, action) ->
-                                DropdownMenuItem(
-                                    text = { Text(stringResource(label)) },
-                                    onClick = {
-                                        menuOpen = false
-                                        action()
-                                    },
-                                )
-                            }
                         }
                     }
                 }
-                HorizontalDivider(color = colors.outlineVariant)
             }
         }
     }
@@ -131,7 +163,7 @@ internal fun ReaderToolbar(
 
 @Composable
 private fun ReaderAction(icon: Int, label: Int, onClick: () -> Unit) {
-    IconButton(onClick = onClick, modifier = Modifier.size(48.dp)) {
-        Icon(painterResource(icon), stringResource(label), Modifier.size(23.dp), tint = MaterialTheme.colorScheme.primary)
+    IconButton(onClick = onClick, modifier = Modifier.size(44.dp)) {
+        Icon(painterResource(icon), stringResource(label), Modifier.size(22.dp), tint = MaterialTheme.colorScheme.primary)
     }
 }

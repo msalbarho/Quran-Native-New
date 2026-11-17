@@ -27,6 +27,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.Matrix
+import androidx.compose.ui.graphics.addOutline
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.Shape
@@ -70,12 +71,12 @@ internal fun luxCardColor(): Color {
 
 /** Soft, accent-tinted elevation + gold hairline + rounded corners. */
 @Composable
-internal fun Modifier.luxCard(shape: Shape = LuxShape.Card, elevation: Dp = 6.dp): Modifier {
+internal fun Modifier.luxCard(shape: Shape = LuxShape.Card, elevation: Dp = 6.dp, opaque: Boolean = false): Modifier {
     val night = LocalNightMode.current
     val c = MaterialTheme.colorScheme
     val shadowColor = if (night) Color.Black.copy(alpha = 0.5f) else c.primary.copy(alpha = 0.16f)
     val hair = luxHairline()
-    val fill = luxCardColor()
+    val fill = luxCardColor().let { if (opaque) it.copy(alpha = 1f) else it }
     return this
         .shadow(elevation, shape, clip = false, ambientColor = shadowColor, spotColor = shadowColor)
         .background(fill, shape)
@@ -358,4 +359,52 @@ internal fun LuxSectionLabel(text: String, modifier: Modifier = Modifier) {
         androidx.compose.foundation.layout.Spacer(Modifier.size(6.dp))
         Text(text, style = MaterialTheme.typography.labelLarge, color = c.onSurfaceVariant)
     }
+}
+
+/** Crescent glyph for day/night actions. */
+@Composable
+internal fun LuxMoonIcon(color: Color, modifier: Modifier = Modifier, size: Dp = 20.dp) {
+    Canvas(modifier.size(size).graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }) {
+        val r = this.size.minDimension * 0.42f
+        drawCircle(color, r, center)
+        drawCircle(Color.Black, r * 0.86f, center + Offset(r * 0.55f, -r * 0.35f), blendMode = BlendMode.Clear)
+    }
+}
+
+/**
+ * Rich hero surface (listening player, highlights): deep accent gradient with a faint
+ * gold girih pattern and a gold hairline.
+ */
+@Composable
+internal fun Modifier.luxHero(shape: Shape = LuxShape.Card): Modifier {
+    val c = MaterialTheme.colorScheme
+    val night = LocalNightMode.current
+    val top = c.inverseSurface
+    val bottom = lerp(c.inverseSurface, Color.Black, if (night) 0.25f else 0.30f)
+    val gold = if (night) LuxGold.Night else LuxGold.Soft
+    return this
+        .shadow(12.dp, shape, clip = false, ambientColor = top.copy(alpha = 0.4f), spotColor = top.copy(alpha = 0.4f))
+        .background(Brush.linearGradient(listOf(top, bottom)), shape)
+        .drawWithCache {
+            val tile = 56.dp.toPx()
+            val stars = Path()
+            val cols = (size.width / tile).toInt() + 1
+            val rows = (size.height / tile).toInt() + 1
+            for (r in 0..rows) for (col in 0..cols) {
+                val ctr = Offset(col * tile + tile / 2, r * tile + tile / 2)
+                stars.addPath(starPath(ctr, tile * 0.26f, tile * 0.14f))
+            }
+            val stroke = Stroke(1.dp.toPx())
+            val outline = shape.createOutline(size, layoutDirection, this)
+            onDrawWithContent {
+                val clip = Path().apply { addOutline(outline) }
+                drawContext.canvas.save()
+                drawContext.canvas.clipPath(clip)
+                drawPath(stars, gold.copy(alpha = 0.10f), style = stroke)
+                drawRect(Brush.radialGradient(listOf(gold.copy(alpha = 0.18f), Color.Transparent), center = Offset(size.width * 0.5f, 0f), radius = size.maxDimension * 0.6f))
+                drawContext.canvas.restore()
+                drawContent()
+            }
+        }
+        .border(1.dp, gold.copy(alpha = 0.45f), shape)
 }

@@ -97,7 +97,7 @@ fun CurvedBottomNav(
                     .widthIn(max = 560.dp)
                     .fillMaxWidth()
                     .height(BottomNavBarHeight - BottomNavBottomGap)
-                    .luxCard(shape = RoundedCornerShape(22.dp), elevation = 10.dp)
+                    .luxCard(shape = RoundedCornerShape(22.dp), elevation = 10.dp, opaque = true)
                     .padding(horizontal = 4.dp, vertical = 5.dp)
                     .selectableGroup(),
                 verticalAlignment = Alignment.CenterVertically,

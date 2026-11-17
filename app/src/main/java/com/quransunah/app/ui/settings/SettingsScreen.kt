@@ -1,5 +1,13 @@
 package com.quransunah.app.ui.settings
 
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.MaterialTheme
+import com.quransunah.app.ui.theme.LuxGold
+import com.quransunah.app.ui.theme.LuxIconTile
+import com.quransunah.app.ui.theme.LuxMoonIcon
+import com.quransunah.app.ui.theme.luxCard
+import com.quransunah.app.ui.theme.starPath
 import com.quransunah.app.ui.shell.GoldCornerFrame
 import com.quransunah.app.ui.shell.GoldCornerFrameShape
 import android.app.Activity
@@ -168,7 +176,7 @@ fun SettingsScreenContent(
             .padding(start = 14.dp, end = 14.dp, top = 4.dp, bottom = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        SettingsSection(title = stringResource(R.string.settings_appearance)) {
+        SettingsSection(title = stringResource(R.string.settings_appearance), icon = SectionIconMoon) {
             SegmentedTwoOptions(
                 firstLabel = stringResource(R.string.settings_theme_light),
                 secondLabel = stringResource(R.string.settings_theme_dark),
@@ -178,10 +186,10 @@ fun SettingsScreenContent(
                 compact = true,
             )
         }
-        SettingsSection(title = stringResource(R.string.settings_language)) {
+        SettingsSection(title = stringResource(R.string.settings_language), icon = R.drawable.ic_record_voice_over) {
             LanguageSettingRow(selected = settings.appLanguage, onSelect = onLanguage)
         }
-        SettingsSection(title = stringResource(R.string.settings_app_color)) {
+        SettingsSection(title = stringResource(R.string.settings_app_color), icon = SectionIconStar) {
             PaletteChoiceGrid(
                 selected = settings.palette,
                 onPalette = onPalette,
@@ -193,7 +201,7 @@ fun SettingsScreenContent(
                 modifier = Modifier.padding(top = 3.dp),
             )
         }
-        SettingsSection(title = stringResource(R.string.settings_page_display)) {
+        SettingsSection(title = stringResource(R.string.settings_page_display), icon = R.drawable.ic_nav_quran) {
             SegmentedTwoOptions(
                 firstLabel = stringResource(R.string.settings_pages_madina),
                 secondLabel = stringResource(R.string.settings_pages_text),
@@ -204,7 +212,7 @@ fun SettingsScreenContent(
                 compact = true,
             )
         }
-        SettingsSection(title = stringResource(R.string.settings_font_size)) {
+        SettingsSection(title = stringResource(R.string.settings_font_size), icon = R.drawable.ic_format_list_bulleted) {
             if (settings.medinaMode) {
                 Text(
                     text = stringResource(R.string.settings_font_size_hint),
@@ -223,7 +231,7 @@ fun SettingsScreenContent(
                 )
             }
         }
-        SettingsSection(title = stringResource(R.string.settings_recitation_engine)) {
+        SettingsSection(title = stringResource(R.string.settings_recitation_engine), icon = R.drawable.ic_training_brain) {
             RecitationEngineSettings(
                 selected = settings.recitationEngine,
                 state = recitation,
@@ -403,8 +411,8 @@ private fun PaletteChoiceGrid(
     onPalette: (PaperPaletteId) -> Unit,
 ) {
     BoxWithConstraints(Modifier.fillMaxWidth()) {
-        val columns = if (maxWidth >= 270.dp) 3 else 2
-        Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+        val columns = if (maxWidth >= 520.dp) 8 else if (maxWidth >= 250.dp) 4 else 3
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             PaperPaletteId.entries.chunked(columns).forEach { row ->
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -441,78 +449,91 @@ internal fun PaletteOption(
 ) {
     val paper = LocalPaperColors.current
     val night = LocalNightMode.current
-    val shape = RoundedCornerShape(16.dp)
-    val resting = if (night) {
-        paper.tone400.copy(alpha = 0.72f)
-    } else {
-        lerp(paper.surface, paper.chromeFill, 0.4f)
-    }
+    val ring = if (active) MaterialTheme.colorScheme.primary else LuxGold.Line.copy(alpha = if (night) 0.3f else 0.45f)
     Column(
         modifier = modifier
-            .clip(shape)
-            .background(if (active) paper.accent.copy(alpha = 0.12f) else resting)
-            .border(
-                width = if (active) 1.7.dp else 1.dp,
-                color = paper.tone500,
-                shape = shape,
-            )
+            .clip(RoundedCornerShape(16.dp))
             .clickable(onClick = onClick)
-            .padding(5.dp),
+            .padding(vertical = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(
             modifier = Modifier
-                .fillMaxWidth()
-                .height(32.dp)
-                .clip(RoundedCornerShape(8.dp))
-                .shadow(if (active) 4.dp else 1.dp, RoundedCornerShape(8.dp), clip = false)
+                .size(50.dp)
+                .border(if (active) 2.dp else 1.dp, ring, CircleShape)
+                .padding(4.dp)
+                .shadow(if (active) 4.dp else 1.dp, CircleShape, clip = false)
+                .clip(CircleShape)
                 .background(Brush.linearGradient(listOf(start, end))),
-            contentAlignment = Alignment.TopEnd,
+            contentAlignment = Alignment.Center,
         ) {
             if (active) {
                 Text(
                     text = "✓",
                     color = Color.White,
                     fontWeight = FontWeight.Bold,
-                    fontSize = 14.sp,
-                    modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp),
+                    fontSize = 16.sp,
                 )
             }
         }
         Text(
             text = label,
-            color = paper.textStrong,
-            fontSize = 14.sp,
-            fontWeight = if (active) FontWeight.Bold else FontWeight.Normal,
+            color = if (active) MaterialTheme.colorScheme.primary else paper.textStrong,
+            style = MaterialTheme.typography.labelMedium,
+            fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = 4.dp),
+            maxLines = 1,
+            modifier = Modifier.padding(top = 6.dp),
         )
     }
 }
 
+private const val SectionIconMoon = -1
+private const val SectionIconStar = -2
+
 @Composable
 private fun SettingsSection(
     title: String,
+    icon: Int? = null,
     content: @Composable () -> Unit,
 ) {
     val paper = LocalPaperColors.current
     Column(
         modifier = Modifier.fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .background(paper.surface)
-            .border(1.dp, paper.tone500, RoundedCornerShape(16.dp))
-            .padding(12.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+            .luxCard(RoundedCornerShape(22.dp), elevation = 4.dp)
+            .padding(horizontal = 14.dp, vertical = 14.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
         horizontalAlignment = Alignment.Start,
     ) {
-        Text(
-            text = title,
-            color = paper.textStrong,
-            fontSize = 15.sp,
-            fontWeight = FontWeight.Bold,
-        )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            when (icon) {
+                null -> Unit
+                SectionIconMoon -> SectionGlyph { LuxMoonIcon(MaterialTheme.colorScheme.primary) }
+                SectionIconStar -> SectionGlyph {
+                    val c = MaterialTheme.colorScheme.primary
+                    androidx.compose.foundation.Canvas(Modifier.size(18.dp)) {
+                        drawPath(starPath(center, size.minDimension / 2, size.minDimension / 2 * 0.6f), c)
+                    }
+                }
+                else -> LuxIconTile(icon, size = 34.dp, iconSize = 18.dp)
+            }
+            if (icon != null) Spacer(Modifier.size(10.dp))
+            Text(
+                text = title,
+                color = paper.textStrong,
+                style = MaterialTheme.typography.titleMedium,
+            )
+        }
         content()
     }
+}
+
+@Composable
+private fun SectionGlyph(content: @Composable () -> Unit) {
+    Box(
+        Modifier.size(34.dp).background(MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.85f), RoundedCornerShape(11.dp)),
+        contentAlignment = Alignment.Center,
+    ) { content() }
 }
 
 @Composable
@@ -526,14 +547,13 @@ private fun SegmentedTwoOptions(
 ) {
     val paper = LocalPaperColors.current
     val night = LocalNightMode.current
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(50)
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(if (night) paper.tone400 else lerp(paper.surface, paper.chromeFill, 0.35f))
-            .border(1.dp, paper.tone500, shape)
-            .padding(if (compact) 2.dp else 4.dp),
+            .background(MaterialTheme.colorScheme.primary.copy(alpha = if (night) 0.14f else 0.07f))
+            .padding(4.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         SegmentedOption(
@@ -564,10 +584,10 @@ private fun SegmentedOption(
     compact: Boolean = false,
 ) {
     val paper = LocalPaperColors.current
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(50)
     Text(
         text = label,
-        color = if (selected) paper.pageBackground else paper.textStrong,
+        color = if (selected) MaterialTheme.colorScheme.onPrimary else paper.textStrong,
         fontSize = MushafOptionFont,
         fontWeight = FontWeight.Bold,
         textAlign = TextAlign.Center,
@@ -584,8 +604,8 @@ private fun SegmentedOption(
         ),
         modifier = modifier
             .clip(shape)
-            .background(if (selected) paper.accent else Color.Transparent)
-            .heightIn(min = 48.dp)
+            .background(if (selected) MaterialTheme.colorScheme.primary else Color.Transparent)
+            .heightIn(min = 44.dp)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = if (compact) 8.dp else 10.dp, vertical = if (compact) 6.dp else 8.dp)
             .wrapContentHeight(align = Alignment.CenterVertically),
@@ -875,7 +895,7 @@ private fun CompactSettingsLink(
     val shape = RoundedCornerShape(10.dp)
     Text(
         text = label,
-        color = paper.textStrong,
+        color = MaterialTheme.colorScheme.primary,
         fontSize = 14.sp,
         fontWeight = FontWeight.SemiBold,
         textAlign = TextAlign.Center,
@@ -889,10 +909,9 @@ private fun CompactSettingsLink(
         ),
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = 48.dp)
-            .clip(shape)
-            .background(paper.tone300)
-            .border(1.dp, paper.tone500.copy(alpha = 0.6f), shape)
+            .heightIn(min = 52.dp)
+            .luxCard(RoundedCornerShape(18.dp), elevation = 3.dp)
+            .clip(RoundedCornerShape(18.dp))
             .clickable(onClick = onClick)
             .padding(vertical = 8.dp, horizontal = 10.dp)
             .wrapContentHeight(align = Alignment.CenterVertically),

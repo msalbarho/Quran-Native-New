@@ -987,15 +987,18 @@ val restoreBar = tab == AppTab.Reading || tab == AppTab.Training
                 }
                 }
             }
-            AppTab.Listening -> ListeningScreen(
-                nightMode = settings.nightMode,
-                onThemeToggle = { viewModel.setNightMode(!settings.nightMode) },
-                modifier = Modifier
-                    .fillMaxSize()
-                    .statusBarsPadding()
-                    .navigationBarsPadding()
-                    .padding(bottom = 62.dp),
-            )
+            AppTab.Listening -> Box(Modifier.fillMaxSize()) {
+                com.quransunah.app.ui.theme.IslamicSceneBackground(Modifier.matchParentSize())
+                ListeningScreen(
+                    nightMode = settings.nightMode,
+                    onThemeToggle = { viewModel.setNightMode(!settings.nightMode) },
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .statusBarsPadding()
+                        .navigationBarsPadding()
+                        .padding(bottom = BottomNavBarHeight + 8.dp),
+                )
+            }
         }
 
         AnimatedVisibility(

@@ -85,6 +85,8 @@ import com.quransunah.app.ui.theme.LocalAppFontFamily
 import com.quransunah.app.ui.theme.LocalDisplayFontFamily
 import com.quransunah.app.ui.theme.LocalNightMode
 import com.quransunah.app.ui.theme.MadinahPickerTheme
+import com.quransunah.app.ui.theme.luxCard
+import com.quransunah.app.ui.theme.luxHero
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.LinearProgressIndicator
 import com.quransunah.app.ui.theme.LocalPaperColors
@@ -189,7 +191,7 @@ fun ListeningScreenContent(
         pending > 1 -> stringResource(R.string.audio_download_count, EasternArabic.format(pending))
         else -> stringResource(R.string.audio_download)
     }
-    Box(modifier.fillMaxSize().background(paper.pageBackground)) {
+    Box(modifier.fillMaxSize()) {
         CompositionLocalProvider(LocalLayoutDirection provides uiLayoutDirection()) {
         Column(
             modifier = Modifier
@@ -352,7 +354,7 @@ private fun listeningSurahName(
     return SurahNames.displayName(languageTag, number, stripped)
 }
 
-private val SheetShape = RoundedCornerShape(20.dp)
+private val SheetShape = RoundedCornerShape(24.dp)
 
 @Composable
 private fun ListeningHeroPlayer(
@@ -393,7 +395,7 @@ private fun ListeningHeroPlayer(
     AudioScreenHeader(nightMode, onThemeToggle)
     Box(
         Modifier.fillMaxWidth().padding(horizontal = 16.dp)
-            .clip(RoundedCornerShape(20.dp)).background(colors.inverseSurface),
+            .luxHero(RoundedCornerShape(28.dp)),
     ) {
         Column(Modifier.fillMaxWidth()) {
             Column(
@@ -402,10 +404,11 @@ private fun ListeningHeroPlayer(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Box(
-                    Modifier.size(48.dp).background(colors.secondary, CircleShape),
+                    Modifier.size(52.dp).background(colors.inverseOnSurface.copy(alpha = 0.14f), CircleShape)
+                        .border(1.dp, com.quransunah.app.ui.theme.LuxGold.Line.copy(alpha = 0.6f), CircleShape),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(painterResource(R.drawable.ic_headset), null, tint = heroMuted)
+                    Icon(painterResource(R.drawable.ic_headset), null, tint = com.quransunah.app.ui.theme.LuxGold.Soft)
                 }
                 SurahLigatureText(
                     surahNumber = surahNumber,
@@ -458,9 +461,9 @@ private fun ListeningHeroPlayer(
                 },
                 enabled = !idle && !buffering && duration > 0L,
                 colors = SliderDefaults.colors(
-                    thumbColor = colors.tertiary,
-                    activeTrackColor = colors.tertiary,
-                    inactiveTrackColor = colors.tertiary.copy(alpha = if (nightMode) 0.22f else 0.16f),
+                    thumbColor = com.quransunah.app.ui.theme.LuxGold.Soft,
+                    activeTrackColor = com.quransunah.app.ui.theme.LuxGold.Line,
+                    inactiveTrackColor = colors.inverseOnSurface.copy(alpha = 0.22f),
                     disabledThumbColor = colors.tertiary.copy(alpha = 0.4f),
                     disabledActiveTrackColor = colors.tertiary.copy(alpha = 0.28f),
                     disabledInactiveTrackColor = colors.tertiary.copy(alpha = 0.1f),
@@ -505,8 +508,8 @@ private fun ListeningTransport(
     val colors = MaterialTheme.colorScheme
     val ink = colors.inverseOnSurface
     val onAccent = colors.inverseSurface
-    val sideFill = colors.secondary
-    val sideBorder = Color.Transparent
+    val sideFill = colors.inverseOnSurface.copy(alpha = 0.14f)
+    val sideBorder = colors.inverseOnSurface.copy(alpha = 0.22f)
     val stop = colors.inverseOnSurface
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val previousIcon = if (rtl) R.drawable.ic_skip_next else R.drawable.ic_skip_previous
@@ -533,7 +536,7 @@ private fun ListeningTransport(
                 onClick = onPrimary,
                 enabled = primaryEnabled,
                 size = 68.dp,
-                background = colors.tertiary,
+                background = com.quransunah.app.ui.theme.LuxGold.Line,
                 border = Color.Transparent,
             ) {
                 if (buffering) {
@@ -655,16 +658,17 @@ private fun RepeatModeButton(
 ) {
     val paper = LocalPaperColors.current
     val night = LocalNightMode.current
-    val mark = if (selected) MaterialTheme.colorScheme.onPrimary else paper.textMuted
+    val onHero = MaterialTheme.colorScheme.inverseOnSurface
+    val mark = if (selected) MaterialTheme.colorScheme.inverseSurface else onHero.copy(alpha = 0.85f)
     val shape = RoundedCornerShape(16.dp)
     Column(
         modifier = modifier
             .heightIn(min = 48.dp)
             .clip(shape)
-            .background(if (selected) paper.accent else paper.surface)
+            .background(if (selected) com.quransunah.app.ui.theme.LuxGold.Soft else onHero.copy(alpha = 0.08f))
             .border(
                 width = 1.dp,
-                color = paper.tone500,
+                color = if (selected) Color.Transparent else onHero.copy(alpha = 0.22f),
                 shape = shape,
             )
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
@@ -742,9 +746,7 @@ private fun ListeningControlSheet(
         modifier = Modifier
             .fillMaxWidth()
             .padding(16.dp)
-            .clip(SheetShape)
-            .background(sheetColor)
-            .border(1.dp, paper.tone500, SheetShape),
+            .luxCard(SheetShape),
     ) {
         Column(
             modifier = Modifier
@@ -857,18 +859,15 @@ private fun AudioScreenHeader(nightMode: Boolean, onThemeToggle: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(top = 14.dp, bottom = 16.dp),
+            .padding(start = 16.dp, end = 12.dp, top = 14.dp, bottom = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
-            Icon(painterResource(R.drawable.ic_headset), null, tint = paper.accent)
-        }
+        com.quransunah.app.ui.theme.LuxIconTile(R.drawable.ic_headset, size = 44.dp)
+        Spacer(Modifier.size(12.dp))
         Text(
             text = stringResource(R.string.madinah_listening_title),
             color = paper.textStrong,
-            fontSize = 18.sp,
-            fontWeight = FontWeight.Bold,
-            textAlign = TextAlign.Center,
+            style = MaterialTheme.typography.headlineSmall,
             modifier = Modifier.weight(1f),
         )
         ThemeToggle(night = nightMode, onToggle = onThemeToggle)

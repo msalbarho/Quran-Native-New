@@ -1,5 +1,10 @@
 package com.quransunah.app.ui.study
 
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.graphics.Brush
+import com.quransunah.app.ui.theme.luxCard
 import com.quransunah.app.share.ShareMushafLayout
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.material3.MaterialTheme
@@ -197,9 +202,12 @@ fun WordSheet(
     ModernMadinahTheme {
         val colors = MaterialTheme.colorScheme
         val sheetContent: @Composable () -> Unit = {
-            Column(Modifier.fillMaxWidth().fillMaxHeight(0.84f)) {
-                WordSheetHeader(ayahTools = word.isAyahMarker, onClose = requestClose)
-                body(Modifier.weight(1f))
+            Box(Modifier.fillMaxWidth().fillMaxHeight(0.84f)) {
+                com.quransunah.app.ui.theme.IslamicSceneBackground(Modifier.matchParentSize(), mosque = false)
+                Column(Modifier.fillMaxSize()) {
+                    WordSheetHeader(ayahTools = word.isAyahMarker, onClose = requestClose)
+                    body(Modifier.weight(1f))
+                }
             }
         }
         if (inspection) {
@@ -208,8 +216,8 @@ fun WordSheet(
             ModalBottomSheet(
                 onDismissRequest = requestClose,
                 sheetState = sheetState,
-                shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
-                containerColor = colors.surface,
+                shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+                containerColor = colors.background,
                 contentColor = colors.onSurface,
                 content = { sheetContent() },
             )
@@ -510,29 +518,30 @@ fun WordSheetContent(
                     fontSize = 11.sp,
                 )
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    AccentFillButton(
+                    SheetChipButton(
                         label = stringResource(
                             if (ui.sharing) R.string.word_preparing else R.string.word_share_image,
                         ),
-                        onClick = { onShareRangeImage(imageRange.first, imageRange.last) },
-                        enabled = !ui.sharing,
-                        modifier = Modifier.weight(1f),
+                        onClick = { if (!ui.sharing) onShareRangeImage(imageRange.first, imageRange.last) },
+                        emphasized = false,
+                        modifier = Modifier.weight(1f).fillMaxHeight(),
+                    )
+                    SheetChipButton(
+                        label = stringResource(R.string.word_share_text),
+                        onClick = { if (!ui.sharing) onShareText() },
+                        emphasized = false,
+                        modifier = Modifier.weight(1f).fillMaxHeight(),
                     )
                     AccentFillButton(
-                        label = stringResource(R.string.word_share_text),
-                        onClick = onShareText,
+                        label = stringResource(R.string.word_share_video),
+                        onClick = onShareVideo,
                         enabled = !ui.sharing,
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.weight(1f).fillMaxHeight(),
                     )
                 }
-                AccentFillButton(
-                    label = stringResource(R.string.word_share_video),
-                    onClick = onShareVideo,
-                    enabled = !ui.sharing,
-                )
             }
 
             if (ui.sharing) {
@@ -564,17 +573,17 @@ fun WordSheetContent(
 @Composable
 private fun WordSheetHeader(ayahTools: Boolean, onClose: () -> Unit) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp),
+        modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 12.dp, bottom = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        com.quransunah.app.ui.theme.LuxIconTile(if (ayahTools) R.drawable.ic_nav_quran else R.drawable.ic_record_voice_over, size = 40.dp, iconSize = 20.dp)
+        Spacer(Modifier.size(10.dp))
         Text(
             stringResource(if (ayahTools) R.string.madinah_ayah_tools else R.string.madinah_word_tools),
             modifier = Modifier.weight(1f),
             style = MaterialTheme.typography.titleLarge,
         )
-        androidx.compose.material3.IconButton(onClick = onClose) {
-            Icon(painterResource(R.drawable.ic_close), stringResource(R.string.close))
-        }
+        com.quransunah.app.ui.theme.LuxRoundIconButton(R.drawable.ic_close, stringResource(R.string.close), onClose, size = 40.dp)
     }
 }
 
@@ -584,16 +593,15 @@ private fun SheetSection(
     content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
-    val shape = RoundedCornerShape(16.dp)
+    val shape = RoundedCornerShape(22.dp)
     Column(
-        modifier = Modifier.fillMaxWidth().clip(shape)
-            .background(colors.surface)
-            .border(1.dp, colors.outlineVariant, shape)
-            .padding(12.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier.fillMaxWidth()
+            .luxCard(shape, elevation = 3.dp)
+            .padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         title?.let {
-            Text(stringResource(it), color = colors.primary, style = MaterialTheme.typography.titleSmall)
+            com.quransunah.app.ui.theme.LuxSectionLabel(stringResource(it))
         }
         content()
     }
@@ -607,6 +615,10 @@ private fun MetaChip(
 ) {
     val colors = MaterialTheme.colorScheme
     Row(
+        modifier = Modifier
+            .clip(RoundedCornerShape(50))
+            .background(if (highlight) colors.primary.copy(alpha = 0.12f) else colors.secondaryContainer.copy(alpha = 0.65f))
+            .padding(horizontal = 12.dp, vertical = 5.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
@@ -703,9 +715,9 @@ private fun SheetChipButton(
     modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
-    val shape = RoundedCornerShape(12.dp)
-    val border = if (emphasized) colors.primary else colors.primary.copy(alpha = 0.28f)
-    val fill = if (emphasized) colors.primary.copy(alpha = 0.16f) else Color.Transparent
+    val shape = RoundedCornerShape(16.dp)
+    val border = if (emphasized) colors.primary else Color.Transparent
+    val fill = if (emphasized) colors.primary.copy(alpha = 0.16f) else colors.secondaryContainer.copy(alpha = 0.75f)
     Box(
         modifier = modifier
             .minimumInteractiveComponentSize()
@@ -720,7 +732,7 @@ private fun SheetChipButton(
     ) {
         Text(
             text = label,
-            color = colors.onSurface,
+            color = colors.onSecondaryContainer,
             fontWeight = FontWeight.Bold,
             fontSize = 14.sp,
             textAlign = TextAlign.Center,
@@ -807,15 +819,18 @@ private fun AccentFillButton(
     modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(16.dp)
     Box(
         modifier = modifier
             .fillMaxWidth()
             .minimumInteractiveComponentSize()
-            .heightIn(min = 48.dp)
-            .defaultMinSize(minHeight = 48.dp)
+            .heightIn(min = 50.dp)
+            .defaultMinSize(minHeight = 50.dp)
             .clip(shape)
-            .background(if (enabled) colors.primary else colors.primary.copy(alpha = 0.45f))
+            .background(
+                if (enabled) Brush.horizontalGradient(listOf(colors.primary, androidx.compose.ui.graphics.lerp(colors.primary, colors.secondary, 0.35f)))
+                else androidx.compose.ui.graphics.SolidColor(colors.primary.copy(alpha = 0.45f)),
+            )
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 8.dp),
         contentAlignment = Alignment.Center,
