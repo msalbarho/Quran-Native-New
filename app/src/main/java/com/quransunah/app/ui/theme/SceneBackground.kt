@@ -20,6 +20,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.FilterQuality
@@ -95,7 +96,8 @@ internal fun MosqueSceneBackground(
         sweep.animateTo(1f, tween(2600, easing = LinearOutSlowInEasing))
     }
     val pageBg = LocalPaperColors.current.pageBackground
-    val (paper, _) = luxPaper(id)
+    val (paper, tintColor) = luxPaper(id)
+    val accentDark = PaperPalettes.swatchGradient(id).first
     val stops = sceneStops(scene, id)
     val darkScene = scene == SceneKind.Dusk
     val base = when {
@@ -121,7 +123,7 @@ internal fun MosqueSceneBackground(
                         )
                     } else {
                         Brush.verticalGradient(
-                            0f to paper.copy(alpha = 0.35f),
+                            0f to paper.copy(alpha = 0.15f),
                             0.14f to paper.copy(alpha = 0f),
                             0.30f to paper.copy(alpha = 0f),
                             0.42f to paper.copy(alpha = 0.75f),
@@ -132,8 +134,8 @@ internal fun MosqueSceneBackground(
                     SceneScrim.Sheet -> {
                         val c = if (night) pageBg else paper
                         Brush.verticalGradient(
-                            0f to c.copy(alpha = if (night) 0.35f else 0.12f),
-                            0.22f to c.copy(alpha = if (night) 0.62f else 0.48f),
+                            0f to c.copy(alpha = if (night) 0.35f else 0.05f),
+                            0.22f to c.copy(alpha = if (night) 0.62f else 0.40f),
                             0.38f to c.copy(alpha = 0.93f),
                             1f to c,
                         )
@@ -170,6 +172,17 @@ internal fun MosqueSceneBackground(
                             filterQuality = FilterQuality.Medium,
                             alpha = (0.35f + 0.65f * r).coerceIn(0f, 1f),
                         )
+                        if (!darkScene) {
+                            // Soft gradient sky: multiply a tint wash over the upper part of the picture.
+                            val washTop = mix(Color.White, mix(tintColor, accentDark, 0.18f), 0.35f)
+                            val washH = dh * 0.45f
+                            drawRect(
+                                Brush.verticalGradient(listOf(washTop, Color.White), startY = top, endY = top + washH),
+                                topLeft = Offset(0f, top),
+                                size = androidx.compose.ui.geometry.Size(w, washH),
+                                blendMode = BlendMode.Multiply,
+                            )
+                        }
                         val sw = sweep.value
                         if (sw > 0f && sw < 1f) {
                             val band = w * 0.55f
@@ -267,12 +280,18 @@ private fun sceneStops(scene: SceneKind, id: PaperPaletteId): List<Pair<Float, C
     val (ad, al) = PaperPalettes.swatchGradient(id)
     val (paper, tint) = luxPaper(id)
     return when (scene) {
-        SceneKind.Day -> listOf(
-            0f to mix(ad, Color.Black, 0.15f),
-            0.45f to mix(ad, tint, 0.55f),
-            0.78f to mix(ad, tint, 0.85f),
-            1f to paper,
-        )
+        // Light themes: deeper accent-dark silhouette (≈25–40% strength in the mid-tones) and a
+        // tint-coloured sky instead of near-paper, so the scene reads clearly but stays calm.
+        SceneKind.Day -> {
+            val sky = mix(tint, ad, 0.12f)
+            listOf(
+                0f to mix(ad, Color.Black, 0.05f),
+                0.30f to mix(ad, tint, 0.30f),
+                0.62f to mix(ad, tint, 0.62f),
+                0.88f to mix(sky, paper, 0.20f),
+                1f to mix(tint, paper, 0.45f),
+            )
+        }
         SceneKind.Dusk -> {
             val base = mix(ad, Color(0xFF808080), 0.3f)
             listOf(
@@ -305,8 +324,10 @@ private object SceneCache {
         val bmp = runCatching { BitmapFactory.decodeResource(context.resources, res, options) }.getOrNull() ?: return null
         val lut = IntArray(256)
         val stops = sceneStops(scene, id)
+        // The day photo is very bright; a gamma curve pulls the mid-tones into the tinted range.
+        val gamma = if (scene == SceneKind.Day) 1.9 else 1.0
         for (i in 0..255) {
-            val l = i / 255f
+            val l = Math.pow(i / 255.0, gamma).toFloat()
             var k = 0
             while (k < stops.size - 2 && l > stops[k + 1].first) k++
             val (x0, c0) = stops[k]
