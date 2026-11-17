@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -213,11 +214,7 @@ private fun HomeHeader(onSearch: () -> Unit, onSettings: () -> Unit, night: Bool
                     style = MaterialTheme.typography.labelLarge,
                 )
             }
-            Text(
-                stringResource(R.string.home_title),
-                color = colors.primary,
-                style = MaterialTheme.typography.displaySmall,
-            )
+            HomeCalligraphicTitle(night)
             Text(
                 stringResource(R.string.madinah_home_subtitle),
                 color = colors.onSurfaceVariant,
@@ -297,4 +294,45 @@ private fun QuickAction(f: HomeFeature, modifier: Modifier = Modifier) {
             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
         )
     }
+}
+
+@Composable
+private fun HomeCalligraphicTitle(night: Boolean) {
+    val accentDark = com.quransunah.app.ui.theme.PaperPalettes.swatchGradient(
+        com.quransunah.app.ui.theme.LocalPaperPaletteId.current,
+    ).first
+    // Deep brown/gold by day (palette accent), warm gold at night.
+    val ink = if (night) com.quransunah.app.ui.theme.LuxGold.Line else accentDark
+    CalligraphyTitle(
+        tint = ink,
+        modifier = Modifier
+            .padding(vertical = 6.dp)
+            .fillMaxWidth(0.92f)
+            .widthIn(max = 300.dp),
+    )
+}
+
+/** Fallback aspect of res/drawable/title_quran_kareem.xml (viewport 1965 × 654); the painter's own size wins. */
+internal const val CalligraphyTitleAspect = 1965f / 654f
+
+/**
+ * «القرآن الكريم» in Thuluth (vector traced from the supplied artwork), tinted with [tint].
+ * Width comes from [modifier]; height follows the artwork's aspect. Shared by Home and the splash.
+ */
+@Composable
+internal fun CalligraphyTitle(
+    tint: androidx.compose.ui.graphics.Color,
+    modifier: Modifier = Modifier,
+) {
+    val label = stringResource(R.string.home_title)
+    val painter = androidx.compose.ui.res.painterResource(R.drawable.title_quran_kareem)
+    val intrinsic = painter.intrinsicSize
+    val aspect = if (intrinsic.width > 0f && intrinsic.height > 0f) intrinsic.width / intrinsic.height else CalligraphyTitleAspect
+    androidx.compose.foundation.Image(
+        painter = painter,
+        contentDescription = label,
+        colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(tint),
+        contentScale = androidx.compose.ui.layout.ContentScale.Fit,
+        modifier = modifier.then(Modifier.aspectRatio(aspect)),
+    )
 }

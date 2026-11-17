@@ -205,7 +205,7 @@ private fun BrandSplash(isPreparing: Boolean) {
                     window.isNavigationBarContrastEnforced = restoreNavContrast
                     window.isStatusBarContrastEnforced = restoreStatusContrast
                 }
-                // The splash forces light glyphs over its artwork; hand the bars back to the theme.
+                // The splash forces dark glyphs over its artwork; hand the bars back to the theme.
                 if (window != null) {
                     val controller = WindowCompat.getInsetsController(window, view)
                     controller.isAppearanceLightStatusBars = !splashNight
@@ -222,9 +222,9 @@ private fun BrandSplash(isPreparing: Boolean) {
                 window.isStatusBarContrastEnforced = false
             }
             val controller = WindowCompat.getInsetsController(window, view)
-            // Foliage and carpet sit behind the bars; white glyphs stay readable there.
-            controller.isAppearanceLightStatusBars = false
-            controller.isAppearanceLightNavigationBars = false
+            // Bright golden sky and sand behind the bars: dark glyphs.
+            controller.isAppearanceLightStatusBars = true
+            controller.isAppearanceLightNavigationBars = true
         }
     }
     Box(
@@ -299,228 +299,59 @@ internal object SplashFrameCache {
         } else {
             decoded.copy(Bitmap.Config.ARGB_8888, false).also { decoded.recycle() }
         }
-        return SplashFrame(
-            artwork = source.asImageBitmap(),
-            top = splashEdgeWash(source, SplashEdge.Top),
-            bottom = splashEdgeWash(source, SplashEdge.Bottom),
-            left = splashEdgeWash(source, SplashEdge.Left),
-            right = splashEdgeWash(source, SplashEdge.Right),
-        )
+        return SplashFrame(artwork = source.asImageBitmap())
     }
 }
 
 internal data class SplashFrame(
     val artwork: ImageBitmap,
-    val top: ImageBitmap,
-    val bottom: ImageBitmap,
-    val left: ImageBitmap,
-    val right: ImageBitmap,
 )
+
+/** Golden-hour splash art: arch apex ≈ 0.23, open sky above it, mosque + Mushaf stand below. */
+private const val SplashFocusX = 0.47f
+private const val SplashFocusY = 0.56f
+private const val SplashTitleY = 0.125f
 
 @Composable
 private fun SplashArtwork(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val frame = remember { SplashFrameCache.obtain(context) } ?: return
     val artwork = frame.artwork
-    val topWash = frame.top
-    val bottomWash = frame.bottom
-    val leftWash = frame.left
-    val rightWash = frame.right
-    Canvas(modifier) {
-        val scale = minOf(size.width / artwork.width, size.height / artwork.height)
-        val drawW = (artwork.width * scale).roundToInt().coerceAtLeast(1)
-        val drawH = (artwork.height * scale).roundToInt().coerceAtLeast(1)
-        val left = ((size.width - drawW) / 2f).roundToInt()
-        val top = ((size.height - drawH) / 2f).roundToInt()
-        val overlap = 2
-        if (left > 0) {
+    androidx.compose.foundation.layout.BoxWithConstraints(modifier) {
+        val w = constraints.maxWidth.toFloat()
+        val h = constraints.maxHeight.toFloat()
+        // Crop to fill any aspect; keep the arch, mosque and stand in view.
+        val scale = maxOf(w / artwork.width, h / artwork.height)
+        val dw = artwork.width * scale
+        val dh = artwork.height * scale
+        val left = (w / 2f - SplashFocusX * dw).coerceIn(w - dw, 0f)
+        val top = (h / 2f - SplashFocusY * dh).coerceIn(h - dh, 0f)
+        Canvas(Modifier.fillMaxSize()) {
             drawImage(
-                leftWash,
-                dstOffset = IntOffset(0, 0),
-                dstSize = IntSize(left + overlap, size.height.roundToInt().coerceAtLeast(1)),
-                filterQuality = FilterQuality.Low,
-            )
-            drawImage(
-                rightWash,
-                dstOffset = IntOffset((left + drawW - overlap).coerceAtLeast(0), 0),
-                dstSize = IntSize(
-                    (size.width.roundToInt() - (left + drawW) + overlap).coerceAtLeast(1),
-                    size.height.roundToInt().coerceAtLeast(1),
-                ),
-                filterQuality = FilterQuality.Low,
+                artwork,
+                dstOffset = IntOffset(left.roundToInt(), top.roundToInt()),
+                dstSize = IntSize(dw.roundToInt().coerceAtLeast(1), dh.roundToInt().coerceAtLeast(1)),
+                filterQuality = FilterQuality.High,
             )
         }
-        if (top > 0) {
-            drawImage(
-                topWash,
-                dstOffset = IntOffset(0, 0),
-                dstSize = IntSize(size.width.roundToInt().coerceAtLeast(1), top + overlap),
-                filterQuality = FilterQuality.Low,
-            )
-            drawImage(
-                bottomWash,
-                dstOffset = IntOffset(0, (top + drawH - overlap).coerceAtLeast(0)),
-                dstSize = IntSize(
-                    size.width.roundToInt().coerceAtLeast(1),
-                    (size.height.roundToInt() - (top + drawH) + overlap).coerceAtLeast(1),
-                ),
-                filterQuality = FilterQuality.Low,
-            )
-        }
-        drawImage(
-            artwork,
-            dstOffset = IntOffset(left, top),
-            dstSize = IntSize(drawW, drawH),
-            filterQuality = FilterQuality.High,
+        // «القرآن الكريم» in the open sky above the arch, sized to the screen width.
+        val density = androidx.compose.ui.platform.LocalDensity.current
+        val titleCenter = with(density) { (top + SplashTitleY * dh).toDp() }
+        val widthDp = with(density) { w.toDp().value }
+        val titleWidth = (widthDp * 0.74f).coerceAtMost(420f)
+        val titleHeight = titleWidth / CalligraphyTitleAspect
+        val titleTop = (titleCenter - (titleHeight / 2f).dp).coerceAtLeast(
+            androidx.compose.foundation.layout.WindowInsets.statusBars
+                .asPaddingValues().calculateTopPadding() + 8.dp,
+        )
+        CalligraphyTitle(
+            tint = Color(0xFF5A3810),
+            modifier = Modifier
+                .align(Alignment.TopCenter)
+                .padding(top = titleTop)
+                .width(titleWidth.dp),
         )
     }
-}
-
-private enum class SplashEdge { Top, Bottom, Left, Right }
-
-/** Soft continuation of one edge so the square artwork can fill taller or wider screens. */
-private fun splashEdgeWash(source: Bitmap, edge: SplashEdge): ImageBitmap {
-    val sw = source.width
-    val sh = source.height
-    val vertical = edge == SplashEdge.Top || edge == SplashEdge.Bottom
-    val strip = if (vertical) {
-        val stripH = (sh * 0.2f).toInt().coerceIn(1, sh)
-        val y = if (edge == SplashEdge.Top) 0 else sh - stripH
-        Bitmap.createBitmap(source, 0, y, sw, stripH)
-    } else {
-        val stripW = (sw * 0.2f).toInt().coerceIn(1, sw)
-        val x = if (edge == SplashEdge.Left) 0 else sw - stripW
-        Bitmap.createBitmap(source, x, 0, stripW, sh)
-    }
-    val outW = if (vertical) 96 else 36
-    val outH = if (vertical) 36 else 96
-    val wash = Bitmap.createScaledBitmap(strip, outW, outH, true)
-    boxBlur(wash, radius = 6)
-    val join = if (vertical) {
-        val y = if (edge == SplashEdge.Top) 0 else sh - 1
-        Bitmap.createScaledBitmap(Bitmap.createBitmap(source, 0, y, sw, 1), outW, 1, true)
-    } else {
-        val x = if (edge == SplashEdge.Left) 0 else sw - 1
-        Bitmap.createScaledBitmap(Bitmap.createBitmap(source, x, 0, 1, sh), 1, outH, true)
-    }
-    blendWashJoin(wash, join, edge)
-    return wash.asImageBitmap()
-}
-
-private fun blendWashJoin(wash: Bitmap, join: Bitmap, edge: SplashEdge) {
-    val width = wash.width
-    val height = wash.height
-    val pixels = IntArray(width * height)
-    wash.getPixels(pixels, 0, width, 0, 0, width, height)
-    val blend = 12
-    if (edge == SplashEdge.Top || edge == SplashEdge.Bottom) {
-        val row = IntArray(width)
-        join.getPixels(row, 0, width, 0, 0, width, 1)
-        val steps = blend.coerceAtMost(height)
-        for (step in 0 until steps) {
-            val amount = 1f - step / steps.toFloat()
-            val y = if (edge == SplashEdge.Top) height - 1 - step else step
-            for (x in 0 until width) {
-                val index = y * width + x
-                pixels[index] = lerpArgb(pixels[index], row[x], amount)
-            }
-        }
-    } else {
-        val column = IntArray(height)
-        join.getPixels(column, 0, 1, 0, 0, 1, height)
-        val steps = blend.coerceAtMost(width)
-        for (step in 0 until steps) {
-            val amount = 1f - step / steps.toFloat()
-            val x = if (edge == SplashEdge.Left) width - 1 - step else step
-            for (y in 0 until height) {
-                val index = y * width + x
-                pixels[index] = lerpArgb(pixels[index], column[y], amount)
-            }
-        }
-    }
-    wash.setPixels(pixels, 0, width, 0, 0, width, height)
-}
-
-private fun boxBlur(bitmap: Bitmap, radius: Int) {
-    if (radius < 1) return
-    val width = bitmap.width
-    val height = bitmap.height
-    val src = IntArray(width * height)
-    bitmap.getPixels(src, 0, width, 0, 0, width, height)
-    val tmp = IntArray(src.size)
-    blurHorizontal(src, tmp, width, height, radius)
-    blurVertical(tmp, src, width, height, radius)
-    bitmap.setPixels(src, 0, width, 0, 0, width, height)
-}
-
-private fun blurHorizontal(src: IntArray, dst: IntArray, width: Int, height: Int, radius: Int) {
-    val divisor = radius * 2 + 1
-    for (y in 0 until height) {
-        var sumA = 0
-        var sumR = 0
-        var sumG = 0
-        var sumB = 0
-        val row = y * width
-        for (offset in -radius..radius) {
-            val color = src[row + offset.coerceIn(0, width - 1)]
-            sumA += color ushr 24 and 0xFF
-            sumR += color ushr 16 and 0xFF
-            sumG += color ushr 8 and 0xFF
-            sumB += color and 0xFF
-        }
-        for (x in 0 until width) {
-            dst[row + x] = argb(sumA / divisor, sumR / divisor, sumG / divisor, sumB / divisor)
-            val remove = src[row + (x - radius).coerceIn(0, width - 1)]
-            val add = src[row + (x + radius + 1).coerceIn(0, width - 1)]
-            sumA += (add ushr 24 and 0xFF) - (remove ushr 24 and 0xFF)
-            sumR += (add ushr 16 and 0xFF) - (remove ushr 16 and 0xFF)
-            sumG += (add ushr 8 and 0xFF) - (remove ushr 8 and 0xFF)
-            sumB += (add and 0xFF) - (remove and 0xFF)
-        }
-    }
-}
-
-private fun blurVertical(src: IntArray, dst: IntArray, width: Int, height: Int, radius: Int) {
-    val divisor = radius * 2 + 1
-    for (x in 0 until width) {
-        var sumA = 0
-        var sumR = 0
-        var sumG = 0
-        var sumB = 0
-        for (offset in -radius..radius) {
-            val color = src[offset.coerceIn(0, height - 1) * width + x]
-            sumA += color ushr 24 and 0xFF
-            sumR += color ushr 16 and 0xFF
-            sumG += color ushr 8 and 0xFF
-            sumB += color and 0xFF
-        }
-        for (y in 0 until height) {
-            dst[y * width + x] = argb(sumA / divisor, sumR / divisor, sumG / divisor, sumB / divisor)
-            val remove = src[(y - radius).coerceIn(0, height - 1) * width + x]
-            val add = src[(y + radius + 1).coerceIn(0, height - 1) * width + x]
-            sumA += (add ushr 24 and 0xFF) - (remove ushr 24 and 0xFF)
-            sumR += (add ushr 16 and 0xFF) - (remove ushr 16 and 0xFF)
-            sumG += (add ushr 8 and 0xFF) - (remove ushr 8 and 0xFF)
-            sumB += (add and 0xFF) - (remove and 0xFF)
-        }
-    }
-}
-
-private fun argb(alpha: Int, red: Int, green: Int, blue: Int): Int {
-    return (alpha.coerceIn(0, 255) shl 24) or
-        (red.coerceIn(0, 255) shl 16) or
-        (green.coerceIn(0, 255) shl 8) or
-        blue.coerceIn(0, 255)
-}
-
-private fun lerpArgb(from: Int, to: Int, amount: Float): Int {
-    val t = amount.coerceIn(0f, 1f)
-    fun channel(shift: Int): Int {
-        val start = from ushr shift and 0xFF
-        val end = to ushr shift and 0xFF
-        return (start + (end - start) * t).toInt()
-    }
-    return argb(channel(24), channel(16), channel(8), channel(0))
 }
 
 @Composable

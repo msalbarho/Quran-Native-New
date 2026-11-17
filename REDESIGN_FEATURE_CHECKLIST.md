@@ -141,3 +141,5 @@ Legend: `[ ]` not yet verified · `[x]` verified on Galaxy A72 after redesign ·
 - [x] Fix: Escape closes the Settings sheet (and acts as Back elsewhere)
 - [~] Spontaneous theme reset: not reproduced; night toggle is now a single atomic DataStore write
 - Android Auto / PlaybackService untouched; Settings was never a tab or an intent target, so no deep link changed
+- [x] Home title and splash title: «القرآن الكريم» Thuluth calligraphy (vector traced from Mahmoud's artwork, `title_quran_kareem.xml`), tinted deep brown/accent by day and warm gold at night, width-responsive, spoken «القرآن الكريم»
+- [x] Golden-hour splash (`splash.webp`, 1080 wide, WebP q82, ~98 KB), cropped to fill any aspect with the arch and mosque in view, title in the open sky, dark bar glyphs; preparing chip and timing unchanged
