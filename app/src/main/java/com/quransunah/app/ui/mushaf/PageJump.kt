@@ -66,6 +66,8 @@ import com.quransunah.app.ui.theme.MadinahPickerTheme
 import com.quransunah.app.ui.theme.luxCard
 
 private val PageNumberHeight = 24.dp
+/** 40dp tall tap area (plus side padding) around the 24dp folio. */
+private val PageNumberTouchHeight = 40.dp
 private val ErrorRed = Color(0xFFB42318)
 
 @Composable
@@ -82,57 +84,21 @@ fun PageNumberBadge(
         UiNumbers.format(pageNumber, locale),
     )
     ModernMadinahTheme {
-    AnimatedContent(
-        targetState = chromeVisible,
-        transitionSpec = { fadeIn(tween(180)) togetherWith fadeOut(tween(140)) },
-        modifier = modifier,
-        label = "pageBadge",
-    ) { visible ->
-        if (visible) {
-            // Chrome shown: one clear pill «صفحة N من ٦٠٤» that opens page jump.
+    @Suppress("UNUSED_VARIABLE") val keepSignature = chromeVisible
+    // One page number only: the quiet folio between thin gold rules (the «صفحة N من ٦٠٤» pill is gone).
+    // It opens page jump; the touch area is 48dp tall while the folio stays small.
+    Box(modifier, contentAlignment = Alignment.Center) {
+        run {
             Row(
                 modifier = Modifier
-                    .height(34.dp)
-                    .luxCard(RoundedCornerShape(50), elevation = 6.dp, opaque = true)
-                    .clickable(onClick = onClick)
-                    .semantics { contentDescription = label }
-                    .padding(start = 16.dp, end = 12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                Text(
-                    text = stringResource(
-                        R.string.mushaf_page_of,
-                        UiNumbers.format(pageNumber, locale),
-                        UiNumbers.format(AppConstants.TOTAL_PAGES, locale),
-                    ),
-                    color = paper.darkAccent,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 13.sp,
-                    maxLines = 1,
-                )
-                val chevron = paper.darkAccent
-                Canvas(Modifier.size(width = 7.dp, height = 11.dp)) {
-                    val path = Path().apply {
-                        moveTo(size.width * 0.85f, size.height * 0.1f)
-                        lineTo(size.width * 0.2f, size.height * 0.5f)
-                        lineTo(size.width * 0.85f, size.height * 0.9f)
-                    }
-                    drawPath(path, chevron, style = Stroke(width = 1.8.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
-                }
-            }
-        } else {
-            // Chrome hidden: a quiet folio number between thin gold rules.
-            Row(
-                modifier = Modifier
-                    .height(PageNumberHeight)
+                    .height(PageNumberTouchHeight)
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,
                         onClick = onClick,
                     )
                     .semantics { contentDescription = label }
-                    .padding(horizontal = 6.dp),
+                    .padding(horizontal = 14.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {

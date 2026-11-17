@@ -342,4 +342,6 @@
     <string name="settings_scene_background_hint">انځوریز شالید او نرم سکرول خوځښت</string>
     <string name="home_greeting_morning">سهار مو پخير</string>
     <string name="home_greeting_evening">ماښام مو پخير</string>
+    <string name="tab_home">کور</string>
+    <string name="tab_reading_short">مصحف</string>
 </resources>

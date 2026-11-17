@@ -125,3 +125,19 @@ Legend: `[ ]` not yet verified · `[x]` verified on Galaxy A72 after redesign ·
 - [x] Listening shows light status-bar glyphs over the dusk scene and restores them on leave
 - [x] Responsive: content columns capped at 640dp and centred (checked with a temporary wm size/density override, reset afterwards)
 - Note: the only non-`ui/` code change is the new UI preference in `data/prefs/UserPreferences.kt`; ViewModels, audio, services, Android Auto and share logic untouched.
+
+## 12. Phase 1 — Mahmoud's notes + bugs (2026-11-18, Galaxy A72, debug)
+- [x] Home is a bottom-nav tab (first item); Home icon on the Mushaf bar; Back from any main tab returns to Home
+- [x] Bottom nav is now Home · Index · Reading · Listening · Training; Settings moved to a gear in the top area of Home, Mushaf, Listening, Index and Training (all open the same Settings sheet; Escape/Back closes it)
+- [x] Page pill «صفحة N من ٦٠٤» removed; the small folio number is always shown and opens page jump (40dp touch height)
+- [x] Mushaf top bar: slim, opaque strip with actions only — Home, day/night, tajweed colours (on/off state, «إظهار/إخفاء ألوان التجويد»), Settings, search, ⋮ (save page, saved places, surahs, juz, meanings, tajweed guide). The surah name/juz line was removed (the printed page header shows them); the surah list stays in ⋮
+- [x] The bar's height is capped to the measured space between the status bar and line 1 of the page, so it never covers the first line (checked pages 1, 2, 50, 100, day and night); the page never reflows on toggle
+- [x] Day/night toggle always visible: Mushaf bar, Home header, Listening header, first onboarding screen
+- [x] Listening follows day/night: day scene + light scrim + light glass + light nav glass + dark status glyphs; crossfades live on toggle; status bar colour restored correctly on leave even if the theme changed while there
+- [x] Listening: surah name placed between the minarets above the dome (image-relative slot, shrink-to-fit); darker progress track, saturated progress and a clear thumb in both modes
+- [x] intri11 ornament tiled at exactly 7 columns (cached tile + ImageShader, screen-aligned) inside Home cards, wird card, video-maker cards and the scene background; day ~10%, night ~12%, lists ~6%
+- [x] Training header: title and description on one line (description soft, light, smaller), action row beneath; page inset follows the bar height
+- [x] Fix: a short tap between lines on Al-Fatiha toggles the bars instead of opening the word popup (narrower tap band; long-press unchanged)
+- [x] Fix: Escape closes the Settings sheet (and acts as Back elsewhere)
+- [~] Spontaneous theme reset: not reproduced; night toggle is now a single atomic DataStore write
+- Android Auto / PlaybackService untouched; Settings was never a tab or an intent target, so no deep link changed

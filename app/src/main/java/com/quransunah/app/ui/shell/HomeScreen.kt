@@ -1,5 +1,7 @@
 package com.quransunah.app.ui.shell
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -92,6 +94,8 @@ fun HomeScreen(
     onSaveWird: (Int) -> Unit,
     onRemoveWird: () -> Unit,
     modifier: Modifier = Modifier,
+    night: Boolean = false,
+    onThemeToggle: () -> Unit = {},
 ) {
     var wirdSetupOpen by rememberSaveable { mutableStateOf(false) }
     val openWird = {
@@ -143,7 +147,7 @@ fun HomeScreen(
                         .padding(horizontal = 16.dp),
                     verticalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
-                    HomeHeader(onOpenSearch, onOpenSettings, Modifier.luxEntrance(0))
+                    HomeHeader(onOpenSearch, onOpenSettings, night, onThemeToggle, Modifier.luxEntrance(0))
                     // The scene owns the top third; content starts below the mosque.
                     Spacer(Modifier.height(sceneGap))
                     Box(Modifier.luxEntrance(1)) { ContinueReadingCard(position, currentPage, onOpenReading) }
@@ -156,7 +160,7 @@ fun HomeScreen(
                         modifier = Modifier.fillMaxWidth(),
                     )
                     }
-                    LuxCard(Modifier.fillMaxWidth().luxEntrance(3), elevation = 4.dp) {
+                    LuxCard(Modifier.fillMaxWidth().luxEntrance(3), elevation = 4.dp, ornament = true) {
                         Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 6.dp)) {
                             quick.forEach { QuickAction(it, Modifier.weight(1f)) }
                         }
@@ -165,7 +169,7 @@ fun HomeScreen(
             }
             CurvedBottomNav(
                 activeTab = AppTab.Home,
-                onTabChange = { if (it == AppTab.Reading) onOpenReading() else onOpenListening() },
+                onTabChange = { when (it) { AppTab.Reading -> onOpenReading(); AppTab.Listening -> onOpenListening(); else -> Unit } },
                 onIndexPress = onOpenIndex,
                 onTrainingPress = onOpenTraining,
                 onSettingsPress = onOpenSettings,
@@ -192,7 +196,7 @@ fun HomeScreen(
 }
 
 @Composable
-private fun HomeHeader(onSearch: () -> Unit, onSettings: () -> Unit, modifier: Modifier = Modifier) {
+private fun HomeHeader(onSearch: () -> Unit, onSettings: () -> Unit, night: Boolean, onThemeToggle: () -> Unit, modifier: Modifier = Modifier) {
     val colors = MaterialTheme.colorScheme
     // Time-of-day greeting from the device clock only (no new data).
     val morning = remember {
@@ -220,8 +224,16 @@ private fun HomeHeader(onSearch: () -> Unit, onSettings: () -> Unit, modifier: M
                 style = MaterialTheme.typography.bodyMedium,
             )
         }
+        ThemeToggleButton(
+            night = night,
+            onToggle = onThemeToggle,
+            tint = colors.primary,
+            background = colors.surface,
+            border = com.quransunah.app.ui.theme.LuxGold.Line.copy(alpha = if (night) 0.26f else 0.40f),
+        )
+        Spacer(Modifier.size(6.dp))
         LuxRoundIconButton(R.drawable.ic_search, stringResource(R.string.search_title), onSearch)
-        Spacer(Modifier.size(10.dp))
+        Spacer(Modifier.size(6.dp))
         LuxRoundIconButton(R.drawable.ic_settings, stringResource(R.string.home_settings), onSettings)
     }
 }
@@ -229,7 +241,7 @@ private fun HomeHeader(onSearch: () -> Unit, onSettings: () -> Unit, modifier: M
 @Composable
 private fun ContinueReadingCard(position: String?, page: Int, onOpenReading: () -> Unit) {
     val colors = MaterialTheme.colorScheme
-    LuxCard(Modifier.fillMaxWidth(), onClick = onOpenReading, elevation = 8.dp) {
+    LuxCard(Modifier.fillMaxWidth(), onClick = onOpenReading, elevation = 8.dp, ornament = true) {
         Row(
             Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -286,4 +298,3 @@ private fun QuickAction(f: HomeFeature, modifier: Modifier = Modifier) {
         )
     }
 }
-

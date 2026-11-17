@@ -342,4 +342,6 @@
     <string name="settings_scene_background_hint">Illustrert bakgrunn og diskret rullebevegelse</string>
     <string name="home_greeting_morning">God morgen</string>
     <string name="home_greeting_evening">God kveld</string>
+    <string name="tab_home">Hjem</string>
+    <string name="tab_reading_short">Koranen</string>
 </resources>

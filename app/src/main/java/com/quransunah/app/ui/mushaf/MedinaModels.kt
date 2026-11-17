@@ -46,6 +46,15 @@ data class WordLayoutInfo(
     val lineNum: Int,
 ) {
     fun contains(x: Float, y: Float): Boolean = bounds.contains(x, y)
+
+    /**
+     * Short-tap target: the ink band only (the middle of the line box). Taps in the gap between
+     * lines toggle the reading chrome instead of opening a word, on every page (incl. Al-Fatiha).
+     */
+    fun tapContains(x: Float, y: Float): Boolean {
+        val inset = bounds.height() * TapBandInset
+        return x >= bounds.left && x < bounds.right && y >= bounds.top + inset && y < bounds.bottom - inset
+    }
 }
 
 fun WordEntity.toWordRecord(meaning: String? = null): WordRecord = WordRecord(
@@ -98,3 +107,6 @@ fun MushafPage.toLineRecords(): List<LineRecord> {
     }
     return padded
 }
+
+/** Fraction of the line box trimmed from top and bottom for short taps. */
+internal const val TapBandInset = 0.20f

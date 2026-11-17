@@ -1,5 +1,7 @@
 package com.quransunah.app.ui.memorization
 
+import com.quransunah.app.ui.shell.ornamentTiles
+
 import com.quransunah.app.ui.theme.luxCard
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -85,7 +87,7 @@ private fun MemorizationStatusList(
     onJump: (MemorizationItem) -> Unit,
 ) {
     val paper = LocalPaperColors.current
-    Column(Modifier.fillMaxWidth().padding(top = 10.dp).luxCard(MemorizationCard, elevation = 3.dp).clip(MemorizationCard)
+    Column(Modifier.fillMaxWidth().padding(top = 10.dp).luxCard(MemorizationCard, elevation = 3.dp).ornamentTiles(MemorizationCard).clip(MemorizationCard)
         .padding(12.dp)) {
         Text(title, color = paper.textStrong, fontFamily = LocalAppFontFamily.current, fontWeight = FontWeight.Bold, fontSize = 15.sp)
         items.forEach { entry -> MemorizationStatusRow(entry, fontManager, onJump) }
@@ -131,7 +133,7 @@ private fun MemorizationProgressCard(
         modifier = Modifier
             .fillMaxWidth()
             .padding(top = 10.dp)
-            .luxCard(MemorizationCard, elevation = 3.dp)
+            .luxCard(MemorizationCard, elevation = 3.dp).ornamentTiles(MemorizationCard)
             .clip(MemorizationCard)
             .padding(14.dp),
     ) {

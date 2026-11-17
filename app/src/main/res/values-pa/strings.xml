@@ -342,4 +342,6 @@
     <string name="settings_scene_background_hint">ਚਿੱਤਰਿਤ ਪਿਛੋਕੜ ਅਤੇ ਹਲਕੀ ਸਕ੍ਰੋਲ ਹਿਲਜੁਲ</string>
     <string name="home_greeting_morning">ਸ਼ੁਭ ਸਵੇਰ</string>
     <string name="home_greeting_evening">ਸ਼ੁਭ ਸ਼ਾਮ</string>
+    <string name="tab_home">ਹੋਮ</string>
+    <string name="tab_reading_short">ਕੁਰਆਨ</string>
 </resources>

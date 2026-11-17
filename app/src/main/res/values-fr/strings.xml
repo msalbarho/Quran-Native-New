@@ -342,4 +342,6 @@
     <string name="settings_scene_background_hint">Fond illustré et léger effet de défilement</string>
     <string name="home_greeting_morning">Bonjour</string>
     <string name="home_greeting_evening">Bonsoir</string>
+    <string name="tab_home">Accueil</string>
+    <string name="tab_reading_short">Coran</string>
 </resources>

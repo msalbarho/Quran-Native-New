@@ -1,5 +1,7 @@
 package com.quransunah.app.ui.bookmarks
 
+import com.quransunah.app.ui.shell.ornamentTiles
+
 import com.quransunah.app.ui.theme.luxCard
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.animation.animateColorAsState
@@ -183,7 +185,7 @@ private fun QuickBookmarkButton(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .luxCard(RoundedCornerShape(20.dp), elevation = 3.dp)
+            .luxCard(RoundedCornerShape(20.dp), elevation = 3.dp).ornamentTiles(RoundedCornerShape(20.dp))
             .clip(RoundedCornerShape(20.dp))
             .then(if (saved) Modifier.background(MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.55f)) else Modifier)
             .clickable(onClick = onClick)
@@ -290,7 +292,7 @@ private fun BookmarkCard(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .luxCard(RoundedCornerShape(22.dp), elevation = 3.dp, opaque = true)
+            .luxCard(RoundedCornerShape(22.dp), elevation = 3.dp, opaque = true).ornamentTiles(RoundedCornerShape(22.dp), alpha = com.quransunah.app.ui.shell.OrnamentAlphaList)
             .clip(RoundedCornerShape(22.dp))
             .clickable(onClick = onJump)
             .padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 12.dp),

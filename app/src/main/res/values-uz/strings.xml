@@ -342,4 +342,6 @@
     <string name="settings_scene_background_hint">Rasmli fon va yengil aylantirish harakati</string>
     <string name="home_greeting_morning">Xayrli tong</string>
     <string name="home_greeting_evening">Xayrli kech</string>
+    <string name="tab_home">Bosh sahifa</string>
+    <string name="tab_reading_short">Mushaf</string>
 </resources>

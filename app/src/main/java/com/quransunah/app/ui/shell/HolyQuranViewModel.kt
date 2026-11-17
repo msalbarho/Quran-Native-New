@@ -739,6 +739,10 @@ class HolyQuranViewModel @Inject constructor(
         viewModelScope.launch { preferences.setPalette(id) }
     }
 
+    fun toggleNightMode() {
+        viewModelScope.launch { preferences.toggleNightMode() }
+    }
+
     fun setNightMode(night: Boolean) {
         viewModelScope.launch { preferences.setNightMode(night) }
     }

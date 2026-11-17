@@ -342,4 +342,6 @@
     <string name="settings_scene_background_hint">চিত্রিত পটভূমি ও হালকা স্ক্রল গতি</string>
     <string name="home_greeting_morning">সুপ্রভাত</string>
     <string name="home_greeting_evening">শুভ সন্ধ্যা</string>
+    <string name="tab_home">হোম</string>
+    <string name="tab_reading_short">কুরআন</string>
 </resources>

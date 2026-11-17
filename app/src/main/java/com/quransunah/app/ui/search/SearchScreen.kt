@@ -1,5 +1,7 @@
 package com.quransunah.app.ui.search
 
+import com.quransunah.app.ui.shell.ornamentTiles
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -229,7 +231,7 @@ private fun SearchHitRow(hit: AyahSearchHit, onClick: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .luxCard(RoundedCornerShape(20.dp), elevation = 3.dp)
+            .luxCard(RoundedCornerShape(20.dp), elevation = 3.dp).ornamentTiles(RoundedCornerShape(20.dp), alpha = com.quransunah.app.ui.shell.OrnamentAlphaList)
             .clip(RoundedCornerShape(20.dp))
             .clickable(onClick = onClick)
             .padding(14.dp),

@@ -64,7 +64,7 @@ fun WirdCard(
     val app = LocalAppFontFamily.current
     Column(
         modifier = modifier
-            .luxCard(WirdShape)
+            .luxCard(WirdShape).ornamentTiles(WirdShape)
             .padding(horizontal = 18.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {

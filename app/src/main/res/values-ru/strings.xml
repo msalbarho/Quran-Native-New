@@ -342,4 +342,6 @@
     <string name="settings_scene_background_hint">Иллюстрированный фон и лёгкое движение при прокрутке</string>
     <string name="home_greeting_morning">Доброе утро</string>
     <string name="home_greeting_evening">Добрый вечер</string>
+    <string name="tab_home">Главная</string>
+    <string name="tab_reading_short">Коран</string>
 </resources>

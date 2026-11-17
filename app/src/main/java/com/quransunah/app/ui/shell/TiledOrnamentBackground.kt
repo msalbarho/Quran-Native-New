@@ -1,22 +1,40 @@
 package com.quransunah.app.ui.shell
 
+import android.content.Context
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawWithCache
-import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
-import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.ImageShader
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.ShaderBrush
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.TileMode
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.quransunah.app.R
 import com.quransunah.app.ui.theme.LocalNightMode
 import com.quransunah.app.ui.theme.LocalPaperColors
 import kotlin.math.ceil
+import kotlin.math.roundToInt
 
-internal const val OrnamentTileColumns = 6
+/** intri11 ornament: always exactly seven tiles across the screen width, height from its 510:536 ratio. */
+internal const val OrnamentTileColumns = 7
 internal const val OrnamentViewportWidth = 510f
 internal const val OrnamentViewportHeight = 536f
 
@@ -27,7 +45,7 @@ internal data class OrnamentTileGrid(
     val tileHeightPx: Float,
 )
 
-/** Compute a six-column grid while preserving the vector's original 510:536 aspect ratio. */
+/** Seven columns across [widthPx] (the screen width), rows follow the vector's aspect ratio. */
 internal fun ornamentTileGrid(widthPx: Float, heightPx: Float): OrnamentTileGrid {
     if (widthPx <= 0f || heightPx <= 0f) {
         return OrnamentTileGrid(OrnamentTileColumns, 0, 0f, 0f)
@@ -38,62 +56,85 @@ internal fun ornamentTileGrid(widthPx: Float, heightPx: Float): OrnamentTileGrid
     return OrnamentTileGrid(OrnamentTileColumns, rows, tileWidth, tileHeight)
 }
 
+/** One rasterised tile per (size, colour); the pattern itself is a repeating shader (one draw call). */
+private object OrnamentTileCache {
+    private val entries = LinkedHashMap<String, ImageBitmap>(4, 0.75f, true)
+
+    @Synchronized
+    fun get(context: Context, width: Int, height: Int, color: Int): ImageBitmap? {
+        val key = "$width:$height:$color"
+        entries[key]?.let { return it }
+        val drawable = ContextCompat.getDrawable(context, R.drawable.intri11)?.mutate() ?: return null
+        val bitmap = runCatching {
+            android.graphics.Bitmap.createBitmap(width, height, android.graphics.Bitmap.Config.ARGB_8888)
+        }.getOrNull() ?: return null
+        drawable.setTint(color)
+        drawable.setBounds(0, 0, width, height)
+        drawable.draw(android.graphics.Canvas(bitmap))
+        val image = bitmap.asImageBitmap()
+        entries[key] = image
+        while (entries.size > 4) entries.remove(entries.keys.first())
+        return image
+    }
+}
+
+/** Screen width in px: the tile grid is always relative to the whole screen, never to the card. */
+@Composable
+private fun ornamentScreenWidthPx(): Float {
+    val configuration = LocalConfiguration.current
+    val density = LocalDensity.current
+    return with(density) { configuration.screenWidthDp.dp.toPx() }
+}
+
 /**
- * A low-contrast, theme-tinted background using one Canvas and the supplied vector resource.
- * Every row has six equal-width tiles; the height is derived from the vector aspect ratio.
+ * Faint, accent-tinted intri11 pattern clipped to [shape]. The grid is anchored to the screen
+ * (not to this element), so neighbouring cards and sheets share one continuous pattern.
  */
 @Composable
-internal fun TiledOrnamentBackground(modifier: Modifier = Modifier) {
-    val context = LocalContext.current
-    val paper = LocalPaperColors.current
-    val nightMode = LocalNightMode.current
-    val tint = paper.accent.copy(alpha = if (nightMode) 0.08f else 0.06f)
-    val drawable = remember(context, tint) {
-        ContextCompat.getDrawable(context, R.drawable.intri11)?.mutate()?.apply {
-            setTint(tint.toArgb())
+internal fun Modifier.ornamentTiles(
+    shape: Shape = RectangleShape,
+    alpha: Float? = null,
+): Modifier {
+    val context = LocalContext.current.applicationContext
+    val night = LocalNightMode.current
+    val accent = LocalPaperColors.current.accent
+    val screenW = ornamentScreenWidthPx()
+    val exactTileW = screenW / OrnamentTileColumns
+    val tileW = exactTileW.roundToInt().coerceAtLeast(8)
+    val tileH = (tileW * OrnamentViewportHeight / OrnamentViewportWidth).roundToInt().coerceAtLeast(8)
+    val color = accent.copy(alpha = 1f).toArgb()
+    val tile = remember(tileW, tileH, color) { OrnamentTileCache.get(context, tileW, tileH, color) } ?: return this
+    val shader = remember(tile) { ImageShader(tile, TileMode.Repeated, TileMode.Repeated) }
+    val brush = remember(shader) { ShaderBrush(shader) }
+    val matrix = remember { android.graphics.Matrix() }
+    val strength = alpha ?: if (night) OrnamentAlphaNight else OrnamentAlphaDay
+    val scale = exactTileW / tileW
+    var origin by remember { mutableStateOf(Offset.Zero) }
+    return this
+        .onGloballyPositioned { coordinates ->
+            val p = coordinates.positionInRoot()
+            if (p != origin) origin = p
         }
-    }
-
-    if (drawable == null) {
-        Box(modifier)
-        return
-    }
-
-    Box(
-        modifier = modifier
-            .clearAndSetSemantics { }
-            .drawWithCache {
-                val grid = ornamentTileGrid(size.width, size.height)
-                val tileWidth = grid.tileWidthPx
-                val tileHeight = grid.tileHeightPx
-                val rows = grid.rows
-                onDrawBehind {
-                    if (rows == 0 || tileWidth <= 0f || tileHeight <= 0f) return@onDrawBehind
-                    drawIntoCanvas { composeCanvas ->
-                        val canvas = composeCanvas.nativeCanvas
-                        val clipSave = canvas.save()
-                        canvas.clipRect(0f, 0f, size.width, size.height)
-                        drawable.setBounds(
-                            0,
-                            0,
-                            OrnamentViewportWidth.toInt(),
-                            OrnamentViewportHeight.toInt(),
-                        )
-                        for (row in 0 until rows) {
-                            for (column in 0 until OrnamentTileColumns) {
-                                val tileSave = canvas.save()
-                                canvas.translate(column * tileWidth, row * tileHeight)
-                                canvas.scale(
-                                    tileWidth / OrnamentViewportWidth,
-                                    tileHeight / OrnamentViewportHeight,
-                                )
-                                drawable.draw(canvas)
-                                canvas.restoreToCount(tileSave)
-                            }
-                        }
-                        canvas.restoreToCount(clipSave)
-                    }
-                }
-            },
-    )
+        .drawBehind {
+            matrix.reset()
+            matrix.setScale(scale, scale)
+            matrix.postTranslate(-origin.x, -origin.y)
+            shader.setLocalMatrix(matrix)
+            if (shape == RectangleShape) {
+                drawRect(brush, alpha = strength)
+            } else {
+                drawOutline(shape.createOutline(size, layoutDirection, this), brush, alpha = strength)
+            }
+        }
 }
+
+/** Full-area tiled ornament (sheets, panels, dialogs). Decorative only: hidden from TalkBack. */
+@Composable
+internal fun TiledOrnamentBackground(modifier: Modifier = Modifier, alpha: Float? = null) {
+    Box(modifier.clearAndSetSemantics { }.ornamentTiles(alpha = alpha))
+}
+
+/** Card/background strength (accent-tinted). Busy lists use [OrnamentAlphaList]. */
+internal const val OrnamentAlphaDay = 0.10f
+internal const val OrnamentAlphaNight = 0.12f
+internal const val OrnamentAlphaList = 0.055f

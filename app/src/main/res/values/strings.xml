@@ -387,4 +387,6 @@
     <string name="settings_scene_background_hint">Illustrated background and subtle scroll motion</string>
     <string name="home_greeting_morning">Good morning</string>
     <string name="home_greeting_evening">Good evening</string>
+    <string name="tab_home">Home</string>
+    <string name="tab_reading_short">Quran</string>
 </resources>

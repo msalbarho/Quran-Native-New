@@ -1,5 +1,7 @@
 package com.quransunah.app.ui.settings
 
+import com.quransunah.app.ui.shell.ornamentTiles
+
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
@@ -570,7 +572,7 @@ private fun SettingsSection(
     val paper = LocalPaperColors.current
     Column(
         modifier = Modifier.fillMaxWidth()
-            .luxCard(RoundedCornerShape(22.dp), elevation = 4.dp)
+            .luxCard(RoundedCornerShape(22.dp), elevation = 4.dp).ornamentTiles(RoundedCornerShape(22.dp))
             .padding(horizontal = 14.dp, vertical = 14.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
         horizontalAlignment = Alignment.Start,
@@ -977,7 +979,7 @@ private fun CompactSettingsLink(
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = 52.dp)
-            .luxCard(RoundedCornerShape(18.dp), elevation = 3.dp)
+            .luxCard(RoundedCornerShape(18.dp), elevation = 3.dp).ornamentTiles(RoundedCornerShape(18.dp))
             .clip(RoundedCornerShape(18.dp))
             .clickable(onClick = onClick)
             .padding(vertical = 8.dp, horizontal = 10.dp)

@@ -342,4 +342,6 @@
     <string name="settings_scene_background_hint">Hoton bango da ɗan motsi yayin gungurawa</string>
     <string name="home_greeting_morning">Barka da safiya</string>
     <string name="home_greeting_evening">Barka da yamma</string>
+    <string name="tab_home">Gida</string>
+    <string name="tab_reading_short">Alƙur\'ani</string>
 </resources>

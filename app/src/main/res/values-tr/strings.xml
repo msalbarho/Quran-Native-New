@@ -342,4 +342,6 @@
     <string name="settings_scene_background_hint">Resimli arka plan ve hafif kaydırma hareketi</string>
     <string name="home_greeting_morning">Günaydın</string>
     <string name="home_greeting_evening">İyi akşamlar</string>
+    <string name="tab_home">Ana sayfa</string>
+    <string name="tab_reading_short">Mushaf</string>
 </resources>

@@ -1,5 +1,8 @@
 package com.quransunah.app.ui.listening
 
+import kotlin.math.roundToInt
+import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
 import com.quransunah.app.ui.shell.GoldCornerFrame
 import com.quransunah.app.ui.shell.GoldCornerFrameShape
 import androidx.compose.foundation.Image
@@ -194,12 +197,20 @@ fun ListeningScreenContent(
         pending > 1 -> stringResource(R.string.audio_download_count, EasternArabic.format(pending))
         else -> stringResource(R.string.audio_download)
     }
+    val nightFraction by androidx.compose.animation.core.animateFloatAsState(
+        if (nightMode) 1f else 0f,
+        androidx.compose.animation.core.tween(if (com.quransunah.app.ui.theme.rememberMotionEnabled()) 450 else 0),
+        label = "glassNight",
+    )
+    val glass = rememberGlass(nightFraction)
     Box(modifier.fillMaxSize()) {
-        CompositionLocalProvider(LocalLayoutDirection provides uiLayoutDirection()) {
+        CompositionLocalProvider(LocalLayoutDirection provides uiLayoutDirection(), LocalGlass provides glass) {
+        val listeningScroll = rememberScrollState()
+        CompositionLocalProvider(LocalListeningScroll provides listeningScroll) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .verticalScroll(rememberScrollState()),
+                .verticalScroll(listeningScroll),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             // Tablets / landscape: keep the player a comfortable column width.
@@ -311,6 +322,7 @@ fun ListeningScreenContent(
             }
         }
         }
+        }
 
         when (picker) {
             ListeningPicker.Surah, ListeningPicker.DownloadFrom, ListeningPicker.DownloadTo -> {
@@ -364,14 +376,144 @@ private fun listeningSurahName(
 
 private val SheetShape = RoundedCornerShape(22.dp)
 
-/** Immersive player palette: white ink on the dusk mosque scene, smoked-glass surfaces. */
+private val LocalListeningScroll = androidx.compose.runtime.staticCompositionLocalOf<androidx.compose.foundation.ScrollState?> { null }
+
+/**
+ * Places the calligraphic surah name in the sky between the two minarets, above the dome, using
+ * fractions of the drawn scene image (works for any screen size or aspect). The name shrinks to fit
+ * that slot. The block keeps at least the classic height so the controls below never move up.
+ */
+@Composable
+private fun SceneAnchoredTitle(fallbackTopGap: androidx.compose.ui.unit.Dp, content: @Composable () -> Unit) {
+    val spec = com.quransunah.app.ui.theme.LocalSceneLayout.current
+    val sceneOn = com.quransunah.app.ui.theme.LocalSceneBackground.current
+    val scroll = LocalListeningScroll.current
+    var origin by remember { mutableStateOf<androidx.compose.ui.geometry.Offset?>(null) }
+    val gapPx = with(androidx.compose.ui.platform.LocalDensity.current) { fallbackTopGap.roundToPx() }
+    androidx.compose.ui.layout.Layout(
+        content = content,
+        modifier = Modifier
+            .fillMaxWidth()
+            .onGloballyPositioned { coordinates ->
+                val p = coordinates.positionInRoot()
+                // Content coordinates (scroll-independent) so scrolling never re-places the title.
+                val o = androidx.compose.ui.geometry.Offset(p.x, p.y + (scroll?.value ?: 0))
+                if (o != origin) origin = o
+            },
+    ) { measurables, constraints ->
+        val placeable = measurables.first().measure(
+            androidx.compose.ui.unit.Constraints(maxWidth = androidx.compose.ui.unit.Constraints.Infinity),
+        )
+        val width = constraints.maxWidth
+        val o = origin
+        val pw = placeable.width.coerceAtLeast(1).toFloat()
+        val ph = placeable.height.coerceAtLeast(1).toFloat()
+        val classicHeight = gapPx + placeable.height
+        if (spec == null || !sceneOn || o == null || spec.widthPx <= 0f) {
+            val scale = minOf(1f, width / pw)
+            layout(width, classicHeight) {
+                placeable.placeWithLayer(((width - pw) / 2f).roundToInt(), gapPx) { scaleX = scale; scaleY = scale }
+            }
+        } else {
+            val rect = com.quransunah.app.ui.theme.sceneImageRect(spec.widthPx, spec.heightPx, spec.anchorY)
+            val slot = com.quransunah.app.ui.theme.sceneTitleSlot(spec.kind)
+            val scale = minOf(1f, slot.maxWidth * rect.width / pw, slot.maxHeight * rect.height / ph, width / pw)
+            val cx = rect.left + slot.centerX * rect.width - o.x
+            val half = ph * scale / 2f
+            val cy = (rect.top + slot.centerY * rect.height - o.y).coerceAtLeast(half)
+            val height = maxOf((cy + half).roundToInt(), classicHeight)
+            layout(width, height) {
+                placeable.placeWithLayer((cx - pw / 2f).roundToInt(), (cy - ph / 2f).roundToInt()) {
+                    scaleX = scale
+                    scaleY = scale
+                }
+            }
+        }
+    }
+}
+
+/**
+ * Player palette over the mosque scene. Night: white ink and smoked glass on the dusk scene.
+ * Day: the theme's dark ink and frosted paper glass on the day scene. Animated between both.
+ */
+@androidx.compose.runtime.Immutable
+private data class GlassColors(
+    val ink: Color,
+    val muted: Color,
+    val fill: Color,
+    val border: Color,
+    val divider: Color,
+    val track: Color,
+    val smoke: Color,
+    val chip: Color,
+    val halo: Color,
+    val field: Color,
+    val fieldOpen: Color,
+    val progress: Color = Color.White,
+)
+
+private val LocalGlass = androidx.compose.runtime.compositionLocalOf {
+    GlassColors(
+        Color.White, Color.White.copy(alpha = 0.70f), Color.White.copy(alpha = 0.10f), Color.White.copy(alpha = 0.16f),
+        Color.White.copy(alpha = 0.12f), Color.White.copy(alpha = 0.40f), Color.Black.copy(alpha = 0.24f),
+        Color.White.copy(alpha = 0.92f), Color.White, Color.Black.copy(alpha = 0.20f), Color.White.copy(alpha = 0.20f),
+            progress = Color(0xFFF3D58E),
+    )
+}
+
+/** Glass colours for [night] (1 = night, 0 = day; fractions crossfade). */
+@Composable
+private fun rememberGlass(nightFraction: Float): GlassColors {
+    val paper = LocalPaperColors.current
+    val accentDark = com.quransunah.app.ui.theme.PaperPalettes.swatchGradient(
+        com.quransunah.app.ui.theme.LocalPaperPaletteId.current,
+    ).first
+    val night = LocalGlass.current.let {
+        GlassColors(
+            Color.White, Color.White.copy(alpha = 0.70f), Color.White.copy(alpha = 0.10f), Color.White.copy(alpha = 0.16f),
+            Color.White.copy(alpha = 0.12f), Color.White.copy(alpha = 0.40f), Color.Black.copy(alpha = 0.24f),
+            Color.White.copy(alpha = 0.92f), Color.White, Color.Black.copy(alpha = 0.20f), Color.White.copy(alpha = 0.20f),
+            progress = Color(0xFFF3D58E),
+        )
+    }
+    val ink = androidx.compose.ui.graphics.lerp(accentDark, Color.Black, 0.35f)
+    val day = GlassColors(
+        ink = ink,
+        muted = ink.copy(alpha = 0.72f),
+        fill = Color.White.copy(alpha = 0.62f),
+        border = accentDark.copy(alpha = 0.22f),
+        divider = accentDark.copy(alpha = 0.14f),
+        track = accentDark.copy(alpha = 0.34f),
+        smoke = Color.White.copy(alpha = 0.55f),
+        chip = accentDark.copy(alpha = 0.16f),
+        halo = accentDark,
+        field = Color.White.copy(alpha = 0.55f),
+        fieldOpen = accentDark.copy(alpha = 0.12f),
+        progress = androidx.compose.ui.graphics.lerp(accentDark, Color.Black, 0.15f),
+    )
+    val t = nightFraction.coerceIn(0f, 1f)
+    fun m(a: Color, b: Color) = androidx.compose.ui.graphics.lerp(a, b, t)
+    return GlassColors(
+        m(day.ink, night.ink), m(day.muted, night.muted), m(day.fill, night.fill), m(day.border, night.border),
+        m(day.divider, night.divider), m(day.track, night.track), m(day.smoke, night.smoke), m(day.chip, night.chip),
+        m(day.halo, night.halo), m(day.field, night.field), m(day.fieldOpen, night.fieldOpen),
+        m(day.progress, night.progress),
+    )
+}
+
 private object Glass {
-    val Ink = Color.White
-    val Muted = Color.White.copy(alpha = 0.70f)
-    val Fill = Color.White.copy(alpha = 0.10f)
-    val Border = Color.White.copy(alpha = 0.16f)
-    val Divider = Color.White.copy(alpha = 0.12f)
-    val Track = Color.White.copy(alpha = 0.26f)
+    val Ink: Color @Composable @androidx.compose.runtime.ReadOnlyComposable get() = LocalGlass.current.ink
+    val Muted: Color @Composable @androidx.compose.runtime.ReadOnlyComposable get() = LocalGlass.current.muted
+    val Fill: Color @Composable @androidx.compose.runtime.ReadOnlyComposable get() = LocalGlass.current.fill
+    val Border: Color @Composable @androidx.compose.runtime.ReadOnlyComposable get() = LocalGlass.current.border
+    val Divider: Color @Composable @androidx.compose.runtime.ReadOnlyComposable get() = LocalGlass.current.divider
+    val Track: Color @Composable @androidx.compose.runtime.ReadOnlyComposable get() = LocalGlass.current.track
+    val Smoke: Color @Composable @androidx.compose.runtime.ReadOnlyComposable get() = LocalGlass.current.smoke
+    val Chip: Color @Composable @androidx.compose.runtime.ReadOnlyComposable get() = LocalGlass.current.chip
+    val Halo: Color @Composable @androidx.compose.runtime.ReadOnlyComposable get() = LocalGlass.current.halo
+    val Field: Color @Composable @androidx.compose.runtime.ReadOnlyComposable get() = LocalGlass.current.field
+    val Progress: Color @Composable @androidx.compose.runtime.ReadOnlyComposable get() = LocalGlass.current.progress
+    val FieldOpen: Color @Composable @androidx.compose.runtime.ReadOnlyComposable get() = LocalGlass.current.fieldOpen
 }
 
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
@@ -412,14 +554,15 @@ private fun ListeningHeroPlayer(
     }
     val screenH = LocalConfiguration.current.screenHeightDp
     AudioScreenHeader(nightMode, onThemeToggle)
-    // Let the mosque breathe above the title (≈ top quarter of the screen).
-    Spacer(Modifier.height((screenH * 0.16f).dp.coerceIn(24.dp, 220.dp)))
+    // Without the scene the title keeps the old gap (≈ top quarter of the screen).
+    val titleGap = (screenH * 0.16f).dp.coerceIn(24.dp, 220.dp)
     Column(
         Modifier.fillMaxWidth().padding(horizontal = 20.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         // Calligraphic surah name crossfades (with a soft rise) when the surah changes.
+        SceneAnchoredTitle(fallbackTopGap = titleGap) {
         androidx.compose.animation.AnimatedContent(
             targetState = surahNumber to surahTitle,
             transitionSpec = {
@@ -437,6 +580,7 @@ private fun ListeningHeroPlayer(
                 fallback = title,
                 fontSize = 46.sp,
             )
+        }
         }
         reciterName?.let { name ->
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -471,11 +615,11 @@ private fun ListeningHeroPlayer(
             enabled = !idle && !buffering && duration > 0L,
             thumb = { GlowThumb() },
             colors = SliderDefaults.colors(
-                thumbColor = Glass.Ink,
-                activeTrackColor = Glass.Ink,
+                thumbColor = Glass.Progress,
+                activeTrackColor = Glass.Progress,
                 inactiveTrackColor = Glass.Track,
-                disabledThumbColor = Glass.Ink.copy(alpha = 0.55f),
-                disabledActiveTrackColor = Glass.Ink.copy(alpha = 0.4f),
+                disabledThumbColor = Glass.Progress.copy(alpha = 0.7f),
+                disabledActiveTrackColor = Glass.Progress.copy(alpha = 0.6f),
                 disabledInactiveTrackColor = Glass.Track,
             ),
             modifier = Modifier.fillMaxWidth(),
@@ -520,16 +664,23 @@ private fun ListeningHeroPlayer(
 
 @Composable
 private fun GlowThumb() {
-    Box(Modifier.size(28.dp), contentAlignment = Alignment.Center) {
+    // Clear thumb: soft glow, solid progress-coloured disc and a contrasting ring.
+    Box(Modifier.size(30.dp), contentAlignment = Alignment.Center) {
         Box(
             Modifier
-                .size(28.dp)
+                .size(30.dp)
                 .background(
-                    Brush.radialGradient(listOf(Color.White.copy(alpha = 0.55f), Color.White.copy(alpha = 0f))),
+                    Brush.radialGradient(listOf(Glass.Halo.copy(alpha = 0.50f), Glass.Halo.copy(alpha = 0f))),
                     CircleShape,
                 ),
         )
-        Box(Modifier.size(14.dp).background(Color.White, CircleShape))
+        Box(
+            Modifier
+                .size(18.dp)
+                .shadow(3.dp, CircleShape)
+                .background(Glass.Progress, CircleShape)
+                .border(2.dp, if (LocalNightMode.current) Color.White else Color.White.copy(alpha = 0.95f), CircleShape),
+        )
     }
 }
 
@@ -617,7 +768,7 @@ private fun ListeningTransport(
                         scaleY = sc
                         alpha = 0.45f * (1f - pulse)
                     }
-                    .background(Color.White, CircleShape),
+                    .background(Glass.Halo, CircleShape),
             )
         }
         HeroCircleButton(
@@ -701,7 +852,7 @@ private fun ListeningRepeatModes(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(Color.Black.copy(alpha = 0.24f))
+            .background(Glass.Smoke)
             .border(1.dp, Glass.Border, RoundedCornerShape(16.dp))
             .padding(4.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -805,7 +956,7 @@ private fun ListeningControlSheet(
     val errorRed = MaterialTheme.colorScheme.error
     val downloadBg = when {
         downloadError -> errorRed.copy(alpha = 0.22f)
-        allCached -> Color.White.copy(alpha = 0.10f)
+        allCached -> Glass.Fill
         else -> Color.White.copy(alpha = 0.92f)
     }
     val accentDark = com.quransunah.app.ui.theme.PaperPalettes.swatchGradient(
@@ -925,17 +1076,20 @@ private fun AudioScreenHeader(nightMode: Boolean, onThemeToggle: () -> Unit) {
             style = MaterialTheme.typography.titleLarge,
             modifier = Modifier.weight(1f),
         )
-        Box(
-            Modifier
-                .size(42.dp)
-                .clip(RoundedCornerShape(14.dp))
-                .background(Glass.Fill)
-                .border(1.dp, Glass.Border, RoundedCornerShape(14.dp)),
-            contentAlignment = Alignment.Center,
-        ) {
-            CompositionLocalProvider(LocalPaperColors provides LocalPaperColors.current.copy(textStrong = Glass.Ink)) {
-                ThemeToggle(night = nightMode, onToggle = onThemeToggle)
-            }
+        com.quransunah.app.ui.shell.ThemeToggleButton(
+            night = nightMode,
+            onToggle = onThemeToggle,
+            tint = Glass.Ink,
+            background = Glass.Fill,
+            border = Glass.Border,
+        )
+        com.quransunah.app.ui.shell.LocalOpenSettings.current?.let { openSettings ->
+            com.quransunah.app.ui.shell.SettingsGearButton(
+                openSettings,
+                tint = Glass.Ink,
+                background = Glass.Fill,
+                border = Glass.Border,
+            )
         }
     }
 }
@@ -1027,7 +1181,7 @@ private fun RangePickerButton(
                 .fillMaxWidth()
                 .alpha(if (enabled) 1f else 0.5f)
                 .clip(RoundedCornerShape(14.dp))
-                .background(if (open) Color.White.copy(alpha = 0.20f) else Color.Black.copy(alpha = 0.20f))
+                .background(if (open) Glass.FieldOpen else Glass.Field)
                 .border(1.dp, Glass.Border, RoundedCornerShape(14.dp))
                 .clickable(enabled = enabled, onClick = onClick)
                 .height(46.dp)

@@ -196,6 +196,13 @@ fun QuranIndexPickerContent(
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
                 )
+                com.quransunah.app.ui.shell.LocalOpenSettings.current?.let { openSettings ->
+                    com.quransunah.app.ui.shell.SettingsGearButton(
+                        onClick = { onClose(); openSettings() },
+                        tint = paper.textStrong,
+                        modifier = Modifier.padding(end = 6.dp),
+                    )
+                }
                 Text(
                     text = stringResource(R.string.close),
                     color = paper.textStrong,

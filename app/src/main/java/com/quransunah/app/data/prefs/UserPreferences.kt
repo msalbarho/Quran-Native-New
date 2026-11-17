@@ -184,6 +184,11 @@ class UserPreferences @Inject constructor(
         dataStore.edit { it[Keys.NIGHT] = night }
     }
 
+    /** Flip day/night from the stored value (never from a UI snapshot that may still be the default). */
+    suspend fun toggleNightMode() {
+        dataStore.edit { it[Keys.NIGHT] = !(it[Keys.NIGHT] ?: false) }
+    }
+
     suspend fun setMedinaMode(medina: Boolean) {
         dataStore.edit { it[Keys.MEDINA] = medina }
     }

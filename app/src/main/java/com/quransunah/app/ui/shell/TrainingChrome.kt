@@ -54,6 +54,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.sp
 import com.quransunah.app.R
 import com.quransunah.app.core.EasternArabic
@@ -67,7 +68,10 @@ import com.quransunah.app.ui.training.TrainingReciteScope
 import com.quransunah.app.ui.training.TrainingReciteSummary
 import com.quransunah.app.ui.training.parseTrainingNumber
 
-internal fun trainingPageTopInset(): Dp = 120.dp
+internal fun trainingPageTopInset(): Dp = TrainingTopBarHeight + 6.dp
+
+/** One title line (title · soft description) over one row of actions. */
+private val TrainingTopBarHeight = 100.dp
 
 internal fun trainingPageBottomInset(
     phase: TrainingPhase,
@@ -100,7 +104,7 @@ private fun TrainingTopSurface(modifier: Modifier, content: @Composable () -> Un
                 .padding(horizontal = ChromeTokens.HorizontalInset)
                 .padding(top = 4.dp, bottom = 2.dp)
                 .fillMaxWidth()
-                .height(112.dp)
+                .height(TrainingTopBarHeight)
                 .luxCard(TrainingSurfaceShape, elevation = 8.dp, opaque = true)
                 .clip(TrainingSurfaceShape),
         ) {
@@ -140,41 +144,50 @@ internal fun TrainingTopBar(
     TrainingTopSurface(modifier) {
         val paper = LocalPaperColors.current
         Column(
-            modifier = Modifier.fillMaxSize().padding(horizontal = 12.dp, vertical = 6.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
+            modifier = Modifier.fillMaxSize().padding(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 4.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
+            // One line: bold title, then the description in a soft, thin, smaller face (never a second stacked line).
             Row(
                 modifier = Modifier.fillMaxWidth().weight(1f),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Box(
-                    modifier = Modifier.size(36.dp).clip(CircleShape).background(paper.accent),
+                    modifier = Modifier.size(28.dp).clip(CircleShape).background(paper.accent),
                     contentAlignment = Alignment.Center,
                 ) {
                     Image(
                         painter = painterResource(R.drawable.ic_record_voice_over),
                         contentDescription = null,
                         colorFilter = ColorFilter.tint(paper.pageBackground),
-                        modifier = Modifier.size(20.dp),
+                        modifier = Modifier.size(16.dp),
                     )
                 }
-                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
-                    Text(
-                        text = stringResource(R.string.training_screen_title),
-                        color = paper.textStrong,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 15.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    Text(
-                        text = stringResource(R.string.training_screen_description),
-                        color = paper.textMuted,
-                        fontSize = 11.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
+                val title = stringResource(R.string.training_screen_title)
+                val description = stringResource(R.string.training_screen_description)
+                Text(
+                    text = androidx.compose.ui.text.buildAnnotatedString {
+                        withStyle(androidx.compose.ui.text.SpanStyle(color = paper.textStrong, fontWeight = FontWeight.Bold, fontSize = 15.sp)) {
+                            append(title)
+                        }
+                        withStyle(
+                            androidx.compose.ui.text.SpanStyle(
+                                color = paper.textMuted.copy(alpha = 0.78f),
+                                fontWeight = FontWeight.Light,
+                                fontSize = 10.5.sp,
+                            ),
+                        ) {
+                            append("  ·  ")
+                            append(description)
+                        }
+                    },
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
+                )
+                LocalOpenSettings.current?.let { openSettings ->
+                    SettingsGearButton(openSettings, tint = paper.textStrong, size = 34.dp)
                 }
             }
             Row(

@@ -77,16 +77,17 @@ fun CurvedBottomNav(
     onTabChange: (AppTab) -> Unit,
     onIndexPress: () -> Unit,
     onTrainingPress: () -> Unit,
-    onSettingsPress: () -> Unit,
+    @Suppress("UNUSED_PARAMETER") onSettingsPress: () -> Unit = {},
     modifier: Modifier = Modifier,
     glass: NavGlass = NavGlass.Off,
 ) {
     val items = listOf(
+        NavItemSpec(R.drawable.ic_home, R.string.tab_home, { onTabChange(AppTab.Home) }, activeTab == AppTab.Home),
         NavItemSpec(R.drawable.ic_format_list_bulleted, R.string.tab_index, onIndexPress),
-        NavItemSpec(R.drawable.ic_nav_quran, R.string.tab_reading, { onTabChange(AppTab.Reading) }, activeTab == AppTab.Reading),
+        NavItemSpec(R.drawable.ic_nav_quran, R.string.tab_reading_short, { onTabChange(AppTab.Reading) }, activeTab == AppTab.Reading),
         NavItemSpec(R.drawable.ic_headset, R.string.tab_listening, { onTabChange(AppTab.Listening) }, activeTab == AppTab.Listening),
         NavItemSpec(R.drawable.ic_training_brain, R.string.training_tab, onTrainingPress, activeTab == AppTab.Training),
-        NavItemSpec(R.drawable.ic_settings, R.string.tab_settings, onSettingsPress),
+        // Settings moved to the top bars (gear on Home, Mushaf, Listening, Index and Training).
     )
 
     ModernMadinahTheme {
@@ -165,6 +166,7 @@ private fun MadinahNavigationItem(item: NavItemSpec, modifier: Modifier, dark: B
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Icon(painterResource(item.icon), null, Modifier.size(21.dp), tint = tint)
+        // Label shrinks a little on narrow screens so six tabs always fit on one line.
         Text(
             stringResource(item.label),
             modifier = Modifier.padding(horizontal = 2.dp),

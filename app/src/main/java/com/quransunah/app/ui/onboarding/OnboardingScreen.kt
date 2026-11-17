@@ -110,7 +110,6 @@ import com.quransunah.app.ui.mushaf.ayahBackgroundGlyph
 import com.quransunah.app.ui.mushaf.ayahMarkerGlyphSize
 import com.quransunah.app.ui.mushaf.ayahMarkerTextStyle
 import com.quransunah.app.ui.mushaf.toWordRecord
-import com.quransunah.app.ui.shell.ChromeFrameDecor
 import com.quransunah.app.ui.shell.ChromeTokens
 import com.quransunah.app.ui.theme.LocalAppFontFamily
 import com.quransunah.app.ui.theme.LocalDisplayFontFamily
@@ -133,6 +132,8 @@ private val InnerShape = RoundedCornerShape(23.dp)
 @Composable
 fun OnboardingScreen(
     onComplete: () -> Unit,
+    night: Boolean = false,
+    onThemeToggle: (() -> Unit)? = null,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -213,6 +214,19 @@ fun OnboardingScreen(
                         }
                     }
                 },
+            )
+        }
+        // First screen: a clear day/night switch so a new user never gets stuck in one mode.
+        if (onThemeToggle != null && pagerState.currentPage == 0) {
+            com.quransunah.app.ui.shell.ThemeToggleButton(
+                night = night,
+                onToggle = onThemeToggle,
+                background = paper.surface.copy(alpha = 0.85f),
+                border = com.quransunah.app.ui.theme.LuxGold.Line.copy(alpha = 0.45f),
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .statusBarsPadding()
+                    .padding(top = 8.dp, end = 12.dp),
             )
         }
         }
@@ -1540,7 +1554,7 @@ private fun GuideFrame(
             .clip(CardShape),
     ) {
         if (decorated) {
-            ChromeFrameDecor(Modifier.fillMaxSize())
+            com.quransunah.app.ui.shell.TiledOrnamentBackground(Modifier.matchParentSize())
         }
         Box(
             modifier = Modifier

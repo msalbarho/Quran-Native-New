@@ -49,6 +49,33 @@ enum class SceneScrim { Home, Immersive, Sheet }
 /** Fraction of the image height where the main dome sits (both scenes). */
 private const val SceneFocusY = 0.62f
 
+/** Both scene WebPs are 1080×1920. */
+private const val SceneAspect = 1080f / 1920f
+
+/** Size of the box a full-screen scene is drawn in, so content can align to the picture. */
+data class SceneLayoutSpec(val widthPx: Float, val heightPx: Float, val anchorY: Float, val kind: SceneKind)
+
+val LocalSceneLayout = androidx.compose.runtime.compositionLocalOf<SceneLayoutSpec?> { null }
+
+/** Where [MosqueSceneBackground] draws the picture inside a [w]×[h] box (same maths, no animation). */
+internal fun sceneImageRect(w: Float, h: Float, anchorY: Float): androidx.compose.ui.geometry.Rect {
+    val dw = max(w, h * 0.5f * SceneAspect)
+    val dh = dw / SceneAspect
+    var top = anchorY * h - SceneFocusY * dh
+    if (top > 0f) top = 0f
+    val left = (w - dw) / 2f
+    return androidx.compose.ui.geometry.Rect(left, top, left + dw, top + dh)
+}
+
+/** Free sky between the two main minarets and above the dome, as fractions of the picture. */
+internal data class SceneTitleSlot(val centerX: Float, val centerY: Float, val maxWidth: Float, val maxHeight: Float)
+
+/** Measured on the source art: dusk minarets x 0.237 / 0.658, tips y ≈ 0.50, dome top ≈ 0.57; day 0.193 / 0.593, tips ≈ 0.47–0.52, dome ≈ 0.59. */
+internal fun sceneTitleSlot(kind: SceneKind): SceneTitleSlot = when (kind) {
+    SceneKind.Dusk -> SceneTitleSlot(centerX = 0.448f, centerY = 0.535f, maxWidth = 0.34f, maxHeight = 0.062f)
+    SceneKind.Day -> SceneTitleSlot(centerX = 0.393f, centerY = 0.548f, maxWidth = 0.32f, maxHeight = 0.060f)
+}
+
 /**
  * Full-bleed mosque scene. One grey WebP per scene is gradient-mapped at runtime with the active
  * palette (accent dark → paper / accent light), so all 8 themes share two small assets.
@@ -65,16 +92,17 @@ internal fun MosqueSceneBackground(
     anchorY: Float = 0.25f,
     parallax: () -> Float = { 0f },
     fallbackMosque: Boolean = true,
+    night: Boolean? = null,
 ) {
     if (!LocalSceneBackground.current || LocalInspectionMode.current) {
-        if (scrim == SceneScrim.Immersive) {
+        if (scrim == SceneScrim.Immersive && (night ?: LocalNightMode.current)) {
             ImmersiveFallback(modifier)
         } else {
             IslamicSceneBackground(modifier, mosque = fallbackMosque)
         }
         return
     }
-    val night = LocalNightMode.current
+    val night = night ?: LocalNightMode.current
     val id = LocalPaperPaletteId.current
     val scene = kind ?: if (night) SceneKind.Dusk else SceneKind.Day
     val context = LocalContext.current.applicationContext
@@ -101,7 +129,8 @@ internal fun MosqueSceneBackground(
     val stops = sceneStops(scene, id)
     val darkScene = scene == SceneKind.Dusk
     val base = when {
-        scrim == SceneScrim.Immersive -> mix(stops.first().second, Color.Black, 0.35f)
+        scrim == SceneScrim.Immersive && darkScene -> mix(stops.first().second, Color.Black, 0.35f)
+        scrim == SceneScrim.Immersive -> paper
         night -> pageBg
         else -> paper
     }
@@ -141,15 +170,26 @@ internal fun MosqueSceneBackground(
                         )
                     }
                 }
-                val immersiveTop = Brush.verticalGradient(
+                // Night: dark top/bottom for white glyphs. Day: soft paper veil so dark ink stays legible.
+                val immersiveTop = if (darkScene) Brush.verticalGradient(
                     0f to Color.Black.copy(alpha = 0.45f),
                     0.28f to Color.Transparent,
                     endY = h,
+                ) else Brush.verticalGradient(
+                    0f to paper.copy(alpha = 0.55f),
+                    0.22f to Color.Transparent,
+                    endY = h,
                 )
-                val immersiveBottom = Brush.verticalGradient(
+                val immersiveBottom = if (darkScene) Brush.verticalGradient(
                     0.43f to Color.Transparent,
                     0.66f to Color.Black.copy(alpha = 0.55f),
                     1f to Color.Black.copy(alpha = 0.72f),
+                    endY = h,
+                ) else Brush.verticalGradient(
+                    0.31f to Color.Transparent,
+                    0.42f to paper.copy(alpha = 0.78f),
+                    0.55f to paper.copy(alpha = 0.92f),
+                    1f to paper.copy(alpha = 0.95f),
                     endY = h,
                 )
                 onDrawBehind {

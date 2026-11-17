@@ -342,4 +342,6 @@
     <string name="settings_scene_background_hint">ⴰⴳⵉⵍⴰⵍ ⴷ ⵜⵎⵓⵙⵙⵓ</string>
     <string name="home_greeting_morning">ⵜⵉⴼⴰⵡⵉⵏ</string>
     <string name="home_greeting_evening">ⵜⴰⵎⴷⴷⵉⴷⵜ ⵜⴰⵎⴰⵙⵜ</string>
+    <string name="tab_home">ⴰⵙⵏⵓⴱⴳ</string>
+    <string name="tab_reading_short">ⵍⵇⵓⵔⴰⵏ</string>
 </resources>

@@ -1,9 +1,14 @@
 package com.quransunah.app.ui.mushaf
 
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.shape.RoundedCornerShape
-import com.quransunah.app.ui.theme.LuxMoonIcon
 import com.quransunah.app.ui.theme.luxCard
 import com.quransunah.app.ui.theme.luxHairline
 import androidx.compose.foundation.layout.Box
@@ -34,6 +39,13 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.border
+import androidx.compose.foundation.background
+import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.layout.Arrangement
 import com.quransunah.app.R
 import com.quransunah.app.core.ArabicRtl
 import com.quransunah.app.core.EasternArabic
@@ -61,6 +73,9 @@ internal fun ReaderToolbar(
     onTajweedGuide: () -> Unit,
     onThemeToggle: () -> Unit,
     modifier: Modifier = Modifier,
+    onGoHome: () -> Unit = {},
+    /** Height of the page's header slot (status bar excluded); the bar never grows past it onto line 1. */
+    barHeight: androidx.compose.ui.unit.Dp = 56.dp,
 ) {
     @Suppress("UNUSED_VARIABLE") val keepSignature = pageNumber to onOpenPage
     var menuOpen by remember { mutableStateOf(false) }
@@ -76,40 +91,36 @@ internal fun ReaderToolbar(
     ModernMadinahTheme {
         val colors = MaterialTheme.colorScheme
         // Floating glass toolbar: rounded card with gold hairline, page pill and tonal actions.
-        Box(modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 4.dp), contentAlignment = Alignment.TopCenter) {
+        // Slim glass strip inside the page's header slot (never taller than the space above line 1).
+        // Actions only: the printed page header already names the surah, juz and hizb.
+        val rowHeight = (barHeight - 4.dp).coerceIn(32.dp, 44.dp)
+        val actionSize = rowHeight
+        Box(modifier.fillMaxWidth().height(rowHeight + 4.dp).padding(horizontal = 10.dp, vertical = 2.dp), contentAlignment = Alignment.TopCenter) {
             Row(
                 Modifier
                     .widthIn(max = 720.dp)
                     .fillMaxWidth()
-                    .heightIn(min = 54.dp)
-                    .luxCard(RoundedCornerShape(20.dp), elevation = 8.dp, opaque = true)
-                    .padding(horizontal = 6.dp, vertical = 3.dp),
+                    .height(rowHeight)
+                    .clip(RoundedCornerShape(rowHeight / 2))
+                    .background(colors.surface)
+                    .border(0.8.dp, com.quransunah.app.ui.theme.LuxGold.Line.copy(alpha = if (night) 0.30f else 0.45f), RoundedCornerShape(rowHeight / 2))
+                    .padding(horizontal = 2.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Column(Modifier.weight(1f).padding(start = 10.dp)) {
-                    Text(
-                        name.ifBlank { stringResource(R.string.tab_reading) },
-                        style = MaterialTheme.typography.titleMedium,
-                        color = colors.onSurface,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    if (juz.isNotEmpty()) {
-                        Text(
-                            listOf(juz, hizbLabel).filter { it.isNotBlank() }.joinToString(" · "),
-                            color = colors.onSurfaceVariant,
-                            style = MaterialTheme.typography.labelSmall,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
+                // Right to left: Home, day/night, tajweed … search, ⋮ (surah/juz index live in ⋮).
+                ReaderAction(R.drawable.ic_home, R.string.tab_home, onGoHome, actionSize)
+                // Day/night is always one tap away (never hidden in the menu).
+                com.quransunah.app.ui.shell.ThemeToggleButton(
+                    night = night, onToggle = onThemeToggle, tint = colors.primary, modifier = Modifier.size(actionSize),
+                )
+                TajweedToggleButton(enabled = tajweedEnabled, onToggle = onToggleTajweed, buttonSize = actionSize)
+                Spacer(Modifier.weight(1f))
+                com.quransunah.app.ui.shell.LocalOpenSettings.current?.let { openSettings ->
+                    com.quransunah.app.ui.shell.SettingsGearButton(openSettings, tint = colors.primary, size = actionSize)
                 }
-                // The page number lives only at the bottom (PageNumberBadge); the bar keeps surah · juz · hizb.
-                Spacer(Modifier.size(2.dp))
-                ReaderAction(R.drawable.ic_search, R.string.search_title, onSearch)
-                ReaderAction(R.drawable.ic_bookmark, R.string.bookmarks_save_current, onSavePage)
+                ReaderAction(R.drawable.ic_search, R.string.search_title, onSearch, actionSize)
                 Box {
-                    ReaderAction(R.drawable.ic_more_horiz, R.string.madinah_reader_more) { menuOpen = true }
+                    ReaderAction(R.drawable.ic_more_horiz, R.string.madinah_reader_more, { menuOpen = true }, actionSize)
                     DropdownMenu(
                         expanded = menuOpen,
                         onDismissRequest = { menuOpen = false },
@@ -119,21 +130,20 @@ internal fun ReaderToolbar(
                         shadowElevation = 10.dp,
                     ) {
                         val items = listOf(
+                            Triple(R.string.bookmarks_save_current, R.drawable.ic_bookmark, onSavePage),
+                            Triple(R.string.home_saved_places, R.drawable.ic_bookmark_border, onOpenBookmarks),
                             Triple(R.string.index_tab_surah, R.drawable.ic_tab_surahs, onOpenSurahs),
                             Triple(R.string.index_tab_juz, R.drawable.ic_format_list_bulleted, onOpenJuz),
-                            Triple(R.string.home_saved_places, R.drawable.ic_bookmark_border, onOpenBookmarks),
                             Triple(if (meaningsSelected) R.string.reading_mode_mushaf else R.string.reading_mode_meanings, R.drawable.ic_nav_quran) {
                                 onSelectMeanings(!meaningsSelected)
                             },
-                            Triple(if (tajweedEnabled) R.string.madinah_tajweed_off else R.string.madinah_tajweed_on, if (tajweedEnabled) R.drawable.ic_visibility_off_eye else R.drawable.ic_visibility, onToggleTajweed),
                             Triple(R.string.tajweed_guide, R.drawable.ic_info_outline, onTajweedGuide),
-                            Triple(if (night) R.string.theme_to_light else R.string.theme_to_dark, 0, onThemeToggle),
                         )
                         items.forEach { (label, icon, action) ->
                             DropdownMenuItem(
                                 text = { Text(stringResource(label), style = MaterialTheme.typography.bodyLarge) },
                                 leadingIcon = {
-                                    if (icon == 0) LuxMoonIcon(colors.primary) else Icon(painterResource(icon), null, Modifier.size(20.dp), tint = colors.primary)
+                                    Icon(painterResource(icon), null, Modifier.size(20.dp), tint = colors.primary)
                                 },
                                 onClick = {
                                     menuOpen = false
@@ -148,9 +158,63 @@ internal fun ReaderToolbar(
     }
 }
 
+/** Thin gold rule ending in a small diamond, either side of the surah title. */
 @Composable
-private fun ReaderAction(icon: Int, label: Int, onClick: () -> Unit) {
-    IconButton(onClick = onClick, modifier = Modifier.size(44.dp)) {
+private fun TitleRule(mirror: Boolean, modifier: Modifier = Modifier) {
+    val gold = com.quransunah.app.ui.theme.LuxGold.Line
+    androidx.compose.foundation.Canvas(modifier.width(28.dp).height(8.dp)) {
+        val y = size.height / 2f
+        val d = size.height * 0.42f
+        val tipX = if (mirror) d else size.width - d
+        drawLine(
+            androidx.compose.ui.graphics.Brush.horizontalGradient(
+                if (mirror) listOf(gold, gold.copy(alpha = 0f)) else listOf(gold.copy(alpha = 0f), gold),
+            ),
+            start = androidx.compose.ui.geometry.Offset(0f, y),
+            end = androidx.compose.ui.geometry.Offset(size.width, y),
+            strokeWidth = 1.dp.toPx(),
+        )
+        val diamond = androidx.compose.ui.graphics.Path().apply {
+            moveTo(tipX, y - d); lineTo(tipX + d, y); lineTo(tipX, y + d); lineTo(tipX - d, y); close()
+        }
+        drawPath(diamond, gold)
+    }
+}
+
+@Composable
+private fun ReaderAction(icon: Int, label: Int, onClick: () -> Unit, size: androidx.compose.ui.unit.Dp = 48.dp) {
+    IconButton(onClick = onClick, modifier = Modifier.size(size)) {
         Icon(painterResource(icon), stringResource(label), Modifier.size(22.dp), tint = MaterialTheme.colorScheme.primary)
+    }
+}
+
+/**
+ * Always-visible tajweed colours switch. On: accent palette on a soft accent disc. Off: muted palette
+ * with a slash. Spoken as «إخفاء/إظهار ألوان التجويد»; the touch area is expanded to 48dp by Compose.
+ */
+@Composable
+private fun TajweedToggleButton(enabled: Boolean, onToggle: () -> Unit, buttonSize: androidx.compose.ui.unit.Dp) {
+    val colors = MaterialTheme.colorScheme
+    val label = stringResource(if (enabled) R.string.madinah_tajweed_off else R.string.madinah_tajweed_on)
+    val ink = if (enabled) colors.primary else colors.onSurfaceVariant.copy(alpha = 0.75f)
+    Box(
+        Modifier
+            .size(buttonSize)
+            .clip(androidx.compose.foundation.shape.CircleShape)
+            .background(if (enabled) colors.primary.copy(alpha = 0.14f) else androidx.compose.ui.graphics.Color.Transparent)
+            .toggleable(value = enabled, role = androidx.compose.ui.semantics.Role.Switch, onValueChange = { onToggle() })
+            .semantics { contentDescription = label },
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(painterResource(R.drawable.ic_tajweed), null, Modifier.size(21.dp), tint = ink)
+        if (!enabled) {
+            val slashBg = colors.surface
+            androidx.compose.foundation.Canvas(Modifier.size(22.dp)) {
+                val a = androidx.compose.ui.geometry.Offset(size.width * 0.12f, size.height * 0.12f)
+                val b = androidx.compose.ui.geometry.Offset(size.width * 0.88f, size.height * 0.88f)
+                drawLine(slashBg, a, b, strokeWidth = 4.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round)
+                drawLine(ink, a, b, strokeWidth = 1.8.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round)
+            }
+        }
     }
 }

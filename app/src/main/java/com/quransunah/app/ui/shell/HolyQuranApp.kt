@@ -1,5 +1,10 @@
 package com.quransunah.app.ui.shell
 
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
 import android.app.Activity
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -21,6 +26,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -139,7 +145,9 @@ import kotlinx.coroutines.withTimeoutOrNull
 private const val SplashMinVisibleMs = 250L
 
 /** Height reserved above the nav for the Mushaf page pill (34dp + gaps). */
-private val PagePillReserve = 42.dp
+/** Room for the small folio page number that sits just above the nav while chrome shows. */
+private val PagePillReserve = 28.dp
+private const val ListeningSceneAnchorY = 0.27f
 
 @Composable
 fun HolyQuranApp(viewModel: HolyQuranViewModel) {
@@ -160,7 +168,9 @@ fun HolyQuranApp(viewModel: HolyQuranViewModel) {
             HydrationState.Pending -> BrandSplash(isPreparing = true)
             HydrationState.Ready -> if (splashMinElapsed) {
                 SideEffect { SplashFrameCache.release() }
-                ReadyShell(viewModel)
+                androidx.compose.runtime.CompositionLocalProvider(LocalOpenSettings provides viewModel::openSettingsPicker) {
+                    ReadyShell(viewModel)
+                }
             } else {
                 BrandSplash(isPreparing = true)
             }
@@ -538,6 +548,7 @@ private fun ReadyShell(viewModel: HolyQuranViewModel) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val tab by viewModel.tab.collectAsStateWithLifecycle()
     val chrome by viewModel.chromeVisible.collectAsStateWithLifecycle()
+    var mushafFirstLineTopPx by remember { mutableStateOf(0) }
     val headerQuarters by viewModel.headerQuarters.collectAsStateWithLifecycle()
     var tajweedEnabled by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(true) }
     var tajweedGuideOpen by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
@@ -826,6 +837,8 @@ val restoreBar = tab == AppTab.Reading || tab == AppTab.Training
                     onStartWird = viewModel::openTodayWird,
                     onSaveWird = viewModel::startWirdPlan,
                     onRemoveWird = viewModel::clearWirdPlan,
+                    night = settings.nightMode,
+                    onThemeToggle = viewModel::toggleNightMode,
                     modifier = Modifier.fillMaxSize(),
                 )
             }
@@ -894,7 +907,15 @@ val restoreBar = tab == AppTab.Reading || tab == AppTab.Training
                                 modifier = Modifier.align(Alignment.TopCenter),
                             )
                         }
-                        Box(Modifier.fillMaxSize().padding(top = if (tab == AppTab.Training) trainingPageTopInset() else ChromeTokens.MushafHeaderReserve)) {
+                        Box(
+                            Modifier
+                                .fillMaxSize()
+                                .padding(top = if (tab == AppTab.Training) trainingPageTopInset() else ChromeTokens.MushafHeaderReserve)
+                                // Line 1 starts at this box's top on every page: the reader bar is capped to stay above it.
+                                .onGloballyPositioned { coords ->
+                                    if (tab == AppTab.Reading) mushafFirstLineTopPx = coords.positionInRoot().y.roundToInt()
+                                },
+                        ) {
                         if (showMeanings) {
                             val translationTag = settings.translationLanguage.orEmpty()
                             LaunchedEffect(pageData, translationTag) {
@@ -999,38 +1020,62 @@ val restoreBar = tab == AppTab.Reading || tab == AppTab.Training
                 }
                 }
             }
-            AppTab.Listening -> Box(Modifier.fillMaxSize()) {
-                com.quransunah.app.ui.theme.MosqueSceneBackground(
-                    Modifier.matchParentSize(),
-                    scrim = com.quransunah.app.ui.theme.SceneScrim.Immersive,
-                    kind = com.quransunah.app.ui.theme.SceneKind.Dusk,
-                    anchorY = 0.27f,
-                )
-                // Immersive dusk scene: light status-bar glyphs in day and night; restored on leave.
+            AppTab.Listening -> {
+                var sceneSize by remember { mutableStateOf(androidx.compose.ui.unit.IntSize.Zero) }
+                val listeningNight = settings.nightMode
+                val sceneKind = if (listeningNight) com.quransunah.app.ui.theme.SceneKind.Dusk else com.quransunah.app.ui.theme.SceneKind.Day
+                val sceneMotion = com.quransunah.app.ui.theme.rememberMotionEnabled()
+                Box(Modifier.fillMaxSize().onSizeChanged { sceneSize = it }) {
+                // Listening follows day/night: day arch scene + paper veil, dusk scene + smoke at night.
+                androidx.compose.animation.Crossfade(
+                    targetState = listeningNight,
+                    animationSpec = tween(if (sceneMotion) 450 else 0),
+                    label = "listeningScene",
+                ) { night ->
+                    com.quransunah.app.ui.theme.MosqueSceneBackground(
+                        Modifier.fillMaxSize(),
+                        scrim = com.quransunah.app.ui.theme.SceneScrim.Immersive,
+                        kind = if (night) com.quransunah.app.ui.theme.SceneKind.Dusk else com.quransunah.app.ui.theme.SceneKind.Day,
+                        anchorY = ListeningSceneAnchorY,
+                        night = night,
+                    )
+                }
+                // Transparent status bar over the scene; glyphs light at night, dark by day.
                 val listeningView = androidx.compose.ui.platform.LocalView.current
-                DisposableEffect(settings.nightMode) {
+                // Restore the *current* theme's bar colour on exit (the theme may have flipped while here).
+                val restoreBarColor by androidx.compose.runtime.rememberUpdatedState(
+                    com.quransunah.app.ui.theme.LocalPaperColors.current.pageBackground.toArgb(),
+                )
+                val restoreNight by androidx.compose.runtime.rememberUpdatedState(settings.nightMode)
+                DisposableEffect(listeningNight) {
                     val window = (listeningView.context as? android.app.Activity)?.window
                     val controller = window?.let { androidx.core.view.WindowCompat.getInsetsController(it, listeningView) }
                     com.quransunah.app.ui.theme.ImmersiveStatusBar.active = true
-                    val previousBarColor = window?.statusBarColor
-                    // Let the dusk scene run under the status bar.
+                    com.quransunah.app.ui.theme.ImmersiveStatusBar.darkScene = listeningNight
                     window?.statusBarColor = android.graphics.Color.TRANSPARENT
-                    controller?.isAppearanceLightStatusBars = false
+                    controller?.isAppearanceLightStatusBars = !listeningNight
                     onDispose {
                         com.quransunah.app.ui.theme.ImmersiveStatusBar.active = false
-                        previousBarColor?.let { window.statusBarColor = it }
-                        controller?.isAppearanceLightStatusBars = !settings.nightMode
+                        window?.statusBarColor = restoreBarColor
+                        controller?.isAppearanceLightStatusBars = !restoreNight
                     }
                 }
+                CompositionLocalProvider(
+                    com.quransunah.app.ui.theme.LocalSceneLayout provides com.quransunah.app.ui.theme.SceneLayoutSpec(
+                        sceneSize.width.toFloat(), sceneSize.height.toFloat(), ListeningSceneAnchorY, sceneKind,
+                    ),
+                ) {
                 ListeningScreen(
                     nightMode = settings.nightMode,
-                    onThemeToggle = { viewModel.setNightMode(!settings.nightMode) },
+                    onThemeToggle = viewModel::toggleNightMode,
                     modifier = Modifier
                         .fillMaxSize()
                         .statusBarsPadding()
                         .navigationBarsPadding()
                         .padding(bottom = BottomNavBarHeight + 8.dp),
                 )
+                }
+                }
             }
         }
 
@@ -1040,7 +1085,16 @@ val restoreBar = tab == AppTab.Reading || tab == AppTab.Training
             exit = fadeOut(tween(160)),
             modifier = Modifier.align(Alignment.TopCenter).statusBarsPadding(),
         ) {
+            val barDensity = androidx.compose.ui.platform.LocalDensity.current
+            val statusTopPx = androidx.compose.foundation.layout.WindowInsets.statusBars.getTop(barDensity)
+            // Space between the status bar and the first Quran line, measured from the page layout.
+            val readerBarHeight = if (mushafFirstLineTopPx > statusTopPx) {
+                with(barDensity) { (mushafFirstLineTopPx - statusTopPx).toDp() }
+            } else {
+                ChromeTokens.MushafHeaderReserve
+            }
             ReaderToolbar(
+                barHeight = readerBarHeight,
                 page = page,
                 pageNumber = pageNumber,
                 hizbLabel = com.quransunah.app.ui.mushaf.localizedHeaderHizb(page, headerQuarters),
@@ -1049,7 +1103,8 @@ val restoreBar = tab == AppTab.Reading || tab == AppTab.Training
                 onToggleTajweed = { tajweedEnabled = !tajweedEnabled },
                 onTajweedGuide = { tajweedGuideOpen = true },
                 onSearch = viewModel::openSearch,
-                onThemeToggle = { viewModel.setNightMode(!settings.nightMode) },
+                onThemeToggle = viewModel::toggleNightMode,
+                onGoHome = { viewModel.selectTab(AppTab.Home) },
                 onOpenSurahs = { viewModel.openIndexPicker(QuranIndexTab.Surah) },
                 onOpenJuz = { viewModel.openIndexPicker(QuranIndexTab.Juz) },
                 onSavePage = { studyViewModel.saveReadingPage(page, viewModel::openLastPositionPicker) },
@@ -1168,9 +1223,9 @@ val restoreBar = tab == AppTab.Reading || tab == AppTab.Training
                 modifier = Modifier.align(Alignment.TopCenter),
             )
         } else if (tab == AppTab.Reading) {
-            // Single page number: pill above the nav while chrome shows, quiet folio otherwise.
+            // Single page number: always the quiet folio; it rises above the nav while chrome shows.
             val badgeBottom by androidx.compose.animation.core.animateDpAsState(
-                if (chrome) BottomNavBarHeight + 6.dp else 8.dp,
+                if (chrome) BottomNavBarHeight - 6.dp else 0.dp,
                 tween(200, easing = FastOutSlowInEasing),
                 label = "pageBadgeBottom",
             )
@@ -1481,7 +1536,7 @@ val restoreBar = tab == AppTab.Reading || tab == AppTab.Training
                 onIndexPress = viewModel::openIndexPicker,
                 onTrainingPress = { viewModel.selectTab(AppTab.Training) },
                 onSettingsPress = viewModel::openSettingsPicker,
-                glass = if (tab == AppTab.Listening) NavGlass.Dark else NavGlass.Off,
+                glass = if (tab != AppTab.Listening) NavGlass.Off else if (settings.nightMode) NavGlass.Dark else NavGlass.Light,
             )
         }
 
@@ -1589,6 +1644,8 @@ val restoreBar = tab == AppTab.Reading || tab == AppTab.Training
 
         if (showGuide) {
             OnboardingScreen(
+                night = settings.nightMode,
+                onThemeToggle = viewModel::toggleNightMode,
                 onComplete = {
                     viewModel.completeOnboarding()
                     manualGuide = false

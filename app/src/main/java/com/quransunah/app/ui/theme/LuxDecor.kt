@@ -1,5 +1,7 @@
 package com.quransunah.app.ui.theme
 
+import com.quransunah.app.ui.shell.ornamentTiles
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -90,16 +92,23 @@ internal fun LuxCard(
     onClick: (() -> Unit)? = null,
     shape: Shape = LuxShape.Card,
     elevation: Dp = 6.dp,
+    ornament: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     val night = LocalNightMode.current
     val c = MaterialTheme.colorScheme
     val shadowColor = if (night) Color.Black.copy(alpha = 0.5f) else c.primary.copy(alpha = 0.16f)
     val m = modifier.shadow(elevation, shape, clip = false, ambientColor = shadowColor, spotColor = shadowColor)
-    if (onClick != null) {
-        Surface(onClick = onClick, modifier = m, shape = shape, color = luxCardColor(), contentColor = c.onSurface, border = luxHairline()) { content() }
+    // Optional faint intri11 tiles behind the content (Surface clips them to the card shape).
+    val body: @Composable () -> Unit = if (ornament) {
+        { Box(Modifier.ornamentTiles(), propagateMinConstraints = true) { content() } }
     } else {
-        Surface(modifier = m, shape = shape, color = luxCardColor(), contentColor = c.onSurface, border = luxHairline()) { content() }
+        content
+    }
+    if (onClick != null) {
+        Surface(onClick = onClick, modifier = m, shape = shape, color = luxCardColor(), contentColor = c.onSurface, border = luxHairline()) { body() }
+    } else {
+        Surface(modifier = m, shape = shape, color = luxCardColor(), contentColor = c.onSurface, border = luxHairline()) { body() }
     }
 }
 
@@ -240,37 +249,15 @@ internal fun IslamicSceneBackground(
         modifier
             .background(Brush.verticalGradient(listOf(bg0, bg1, bg2)))
             .drawWithCache {
-                val tile = 64.dp.toPx()
-                val stars = Path()
-                val lines = Path()
-                val cols = (size.width / tile).toInt() + 2
-                val rows = (size.height / tile).toInt() + 2
-                val offsetX = (size.width - cols * tile) / 2f
-                for (r in 0 until rows) for (col in 0 until cols) {
-                    val o = Offset(offsetX + col * tile, r * tile)
-                    val c = o + Offset(tile / 2, tile / 2)
-                    stars.addPath(starPath(c, tile * 0.234f, tile * 0.128f))
-                    stars.addOval(androidx.compose.ui.geometry.Rect(c, tile * 0.066f))
-                    stars.addPath(starPath(o, tile * 0.11f, tile * 0.06f))
-                    for (k in 0 until 8) {
-                        val a = -PI / 2 + k * PI / 4
-                        lines.moveTo(c.x + (tile * 0.234f * cos(a)).toFloat(), c.y + (tile * 0.234f * sin(a)).toFloat())
-                        lines.lineTo(c.x + (tile * 0.484f * cos(a)).toFloat(), c.y + (tile * 0.484f * sin(a)).toFloat())
-                    }
-                }
-                val stroke = Stroke(width = 1.dp.toPx())
                 val glow = Brush.radialGradient(
                     listOf((if (night) ornament.copy(alpha = 0.07f) else tint.copy(alpha = 0.85f)), Color.Transparent),
                     center = Offset(size.width * 0.85f, size.height * 0.04f),
                     radius = size.maxDimension * 0.55f,
                 )
-                onDrawBehind {
-                    drawRect(glow)
-                    // fade the pattern out towards the bottom where the mosque lives
-                    drawPath(stars, ornament.copy(alpha = starAlpha), style = stroke)
-                    drawPath(lines, ornament.copy(alpha = starAlpha * 0.8f), style = stroke)
-                }
-            },
+                onDrawBehind { drawRect(glow) }
+            }
+            // The shared intri11 pattern (7 tiles across the screen) replaces the old star lattice.
+            .ornamentTiles(alpha = if (night) 0.11f else 0.095f),
     ) {
         if (mosque) MosqueSkyline(ornament, mosqueAlpha, mosqueHeightFraction, Modifier.align(Alignment.BottomCenter))
     }

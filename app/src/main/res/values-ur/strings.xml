@@ -342,4 +342,6 @@
     <string name="settings_scene_background_hint">تصویری پس منظر اور ہلکی اسکرول حرکت</string>
     <string name="home_greeting_morning">صبح بخیر</string>
     <string name="home_greeting_evening">شام بخیر</string>
+    <string name="tab_home">ہوم</string>
+    <string name="tab_reading_short">مصحف</string>
 </resources>

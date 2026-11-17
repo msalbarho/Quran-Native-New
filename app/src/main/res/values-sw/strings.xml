@@ -342,4 +342,6 @@
     <string name="settings_scene_background_hint">Mandhari ya picha na mwendo mwepesi wa kusogeza</string>
     <string name="home_greeting_morning">Habari za asubuhi</string>
     <string name="home_greeting_evening">Habari za jioni</string>
+    <string name="tab_home">Nyumbani</string>
+    <string name="tab_reading_short">Msahafu</string>
 </resources>

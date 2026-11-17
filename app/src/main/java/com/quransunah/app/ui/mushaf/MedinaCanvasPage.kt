@@ -404,7 +404,7 @@ private fun MedinaCanvasPageBody(
                         longPressTimeoutMs = longPressMs,
                         moveSlopPx = moveSlopPx,
                         onTap = { offset ->
-                            val hit = hitTest(layoutsState.value, offset)
+                            val hit = hitTest(layoutsState.value, offset, tapOnly = true)
                             if (hit != null) {
                                 onWordTapState.value(hit.word)
                             } else {
@@ -638,12 +638,12 @@ internal fun Paint.applyGlyphColor(
     }
 }
 
-private fun hitTest(layouts: List<WordLayoutInfo>, offset: Offset): WordLayoutInfo? {
+private fun hitTest(layouts: List<WordLayoutInfo>, offset: Offset, tapOnly: Boolean = false): WordLayoutInfo? {
     val x = offset.x
     val y = offset.y
     for (index in layouts.indices.reversed()) {
         val layout = layouts[index]
-        if (layout.contains(x, y)) return layout
+        if (if (tapOnly) layout.tapContains(x, y) else layout.contains(x, y)) return layout
     }
     return null
 }

@@ -1,5 +1,7 @@
 package com.quransunah.app.ui.study
 
+import com.quransunah.app.ui.shell.ornamentTiles
+
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -596,7 +598,7 @@ private fun SheetSection(
     val shape = RoundedCornerShape(22.dp)
     Column(
         modifier = Modifier.fillMaxWidth()
-            .luxCard(shape, elevation = 3.dp)
+            .luxCard(shape, elevation = 3.dp).ornamentTiles(shape)
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {

@@ -342,4 +342,6 @@
     <string name="settings_scene_background_hint">चित्रित पृष्ठभूमि और हल्की स्क्रॉल गति</string>
     <string name="home_greeting_morning">सुप्रभात</string>
     <string name="home_greeting_evening">शुभ संध्या</string>
+    <string name="tab_home">होम</string>
+    <string name="tab_reading_short">क़ुरआन</string>
 </resources>

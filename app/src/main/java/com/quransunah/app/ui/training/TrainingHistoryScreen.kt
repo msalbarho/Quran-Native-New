@@ -1,5 +1,7 @@
 package com.quransunah.app.ui.training
 
+import com.quransunah.app.ui.shell.ornamentTiles
+
 import com.quransunah.app.ui.theme.luxCard
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.PaddingValues
@@ -102,7 +104,7 @@ private fun TrainingHistoryList(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(bottom = 10.dp)
-                    .luxCard(CardShape, elevation = 3.dp)
+                    .luxCard(CardShape, elevation = 3.dp).ornamentTiles(CardShape, alpha = com.quransunah.app.ui.shell.OrnamentAlphaList)
                     .clip(CardShape)
                     .clickable(role = Role.Button) { onOpen(session) }
                     .padding(horizontal = 12.dp, vertical = 10.dp),

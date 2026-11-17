@@ -342,4 +342,6 @@
     <string name="settings_scene_background_hint">Asal sawirro leh iyo dhaqdhaqaaq fudud</string>
     <string name="home_greeting_morning">Subax wanaagsan</string>
     <string name="home_greeting_evening">Fiid wanaagsan</string>
+    <string name="tab_home">Bogga hore</string>
+    <string name="tab_reading_short">Quraan</string>
 </resources>

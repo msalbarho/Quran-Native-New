@@ -1,5 +1,7 @@
 package com.quransunah.app.ui.study
 
+import com.quransunah.app.ui.shell.ornamentTiles
+
 import com.quransunah.app.ui.theme.luxCard
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -839,7 +841,7 @@ private data class PreviewClip(
     Column(
         Modifier
             .fillMaxWidth()
-            .luxCard(RoundedCornerShape(20.dp), elevation = 3.dp)
+            .luxCard(RoundedCornerShape(20.dp), elevation = 3.dp).ornamentTiles(RoundedCornerShape(20.dp))
             .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
         content = content,

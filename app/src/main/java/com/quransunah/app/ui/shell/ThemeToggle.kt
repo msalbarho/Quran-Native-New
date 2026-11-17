@@ -3,7 +3,11 @@ package com.quransunah.app.ui.shell
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
@@ -125,5 +129,71 @@ private fun DrawScope.drawMoon(moon: Path, pad: Float, alpha: Float, ink: Color)
         sparkle(17.65f, 16.55f, 3.0f)
         sparkle(13.45f, 7.05f, 2.35f)
         sparkle(15.05f, 11.15f, 2.0f)
+    }
+}
+
+/**
+ * Always-visible day/night switch with a 48dp touch target and a spoken label
+ * («التبديل إلى الوضع النهاري/الليلي»). Used in the Mushaf bar, Home, Listening and the guide.
+ */
+@Composable
+fun ThemeToggleButton(
+    night: Boolean,
+    onToggle: () -> Unit,
+    modifier: Modifier = Modifier,
+    tint: Color? = null,
+    background: Color = Color.Transparent,
+    border: Color = Color.Transparent,
+) {
+    val label = stringResource(if (night) R.string.theme_to_light else R.string.theme_to_dark)
+    Box(
+        modifier = modifier
+            .size(48.dp)
+            .clip(androidx.compose.foundation.shape.CircleShape)
+            .background(background)
+            .then(if (border != Color.Transparent) Modifier.border(1.dp, border, androidx.compose.foundation.shape.CircleShape) else Modifier)
+            .clickable(role = Role.Switch, onClickLabel = label, onClick = onToggle)
+            .semantics { contentDescription = label },
+        contentAlignment = Alignment.Center,
+    ) {
+        val paper = com.quransunah.app.ui.theme.LocalPaperColors.current
+        androidx.compose.runtime.CompositionLocalProvider(
+            com.quransunah.app.ui.theme.LocalPaperColors provides if (tint != null) paper.copy(textStrong = tint) else paper,
+        ) {
+            ThemeToggle(night = night, onToggle = onToggle, modifier = Modifier.clearAndSetSemantics { }, width = 26.dp, height = 24.dp)
+        }
+    }
+}
+
+/** Opens the Settings sheet from any screen header (Settings left the bottom nav). Null = not available. */
+val LocalOpenSettings = androidx.compose.runtime.staticCompositionLocalOf<(() -> Unit)?> { null }
+
+/** Gear with a spoken «الإعدادات» label; 48dp unless a smaller slot is given (Compose still expands touch to 48dp). */
+@Composable
+fun SettingsGearButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    tint: Color? = null,
+    background: Color = Color.Transparent,
+    border: Color = Color.Transparent,
+    size: androidx.compose.ui.unit.Dp = 48.dp,
+) {
+    val label = stringResource(R.string.home_settings)
+    Box(
+        modifier = modifier
+            .size(size)
+            .clip(androidx.compose.foundation.shape.CircleShape)
+            .background(background)
+            .then(if (border != Color.Transparent) Modifier.border(1.dp, border, androidx.compose.foundation.shape.CircleShape) else Modifier)
+            .clickable(role = Role.Button, onClickLabel = label, onClick = onClick)
+            .semantics { contentDescription = label },
+        contentAlignment = Alignment.Center,
+    ) {
+        androidx.compose.material3.Icon(
+            androidx.compose.ui.res.painterResource(R.drawable.ic_settings),
+            contentDescription = null,
+            modifier = Modifier.size(21.dp),
+            tint = tint ?: androidx.compose.material3.MaterialTheme.colorScheme.primary,
+        )
     }
 }

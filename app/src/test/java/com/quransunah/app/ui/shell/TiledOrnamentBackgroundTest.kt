@@ -7,11 +7,11 @@ import kotlin.math.ceil
 
 class TiledOrnamentBackgroundTest {
     @Test
-    fun gridKeepsSixEqualColumnsAndOriginalAspectRatioAtDifferentWidths() {
+    fun gridKeepsSevenEqualColumnsAndOriginalAspectRatioAtDifferentWidths() {
         for (width in listOf(320f, 393f, 1080f, 1440f)) {
             val grid = ornamentTileGrid(width, 2400f)
 
-            assertEquals(6, grid.columns)
+            assertEquals(7, grid.columns)
             assertEquals(width, grid.columns * grid.tileWidthPx, 0.001f)
             assertEquals(
                 grid.tileWidthPx * (536f / 510f),
@@ -37,7 +37,7 @@ class TiledOrnamentBackgroundTest {
     fun emptyBoundsDoNotProduceRowsOrInvalidTileDimensions() {
         val grid = ornamentTileGrid(0f, 800f)
 
-        assertEquals(6, grid.columns)
+        assertEquals(7, grid.columns)
         assertEquals(0, grid.rows)
         assertEquals(0f, grid.tileWidthPx, 0f)
         assertEquals(0f, grid.tileHeightPx, 0f)
