@@ -1,5 +1,6 @@
 package com.quransunah.app.ui.training
 
+import com.quransunah.app.ui.theme.luxCard
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyColumn
@@ -40,7 +41,7 @@ import com.quransunah.app.ui.theme.LocalPaperColors
 import java.text.DateFormat
 import java.util.Date
 
-private val CardShape = RoundedCornerShape(16.dp)
+private val CardShape = RoundedCornerShape(20.dp)
 
 @Composable
 fun TrainingHistoryScreen(
@@ -100,10 +101,9 @@ private fun TrainingHistoryList(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(bottom = 8.dp)
+                    .padding(bottom = 10.dp)
+                    .luxCard(CardShape, elevation = 3.dp)
                     .clip(CardShape)
-                    .background(paper.chromeFill)
-                    .border(1.dp, paper.tone500, CardShape)
                     .clickable(role = Role.Button) { onOpen(session) }
                     .padding(horizontal = 12.dp, vertical = 10.dp),
             ) {
@@ -200,7 +200,7 @@ private fun TrainingHistoryDetail(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(top = 16.dp)
-                .clip(RoundedCornerShape(14.dp))
+                .clip(RoundedCornerShape(16.dp))
                 .background(paper.accent)
                 .clickable(role = Role.Button, onClick = onResume)
                 .padding(vertical = 12.dp),

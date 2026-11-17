@@ -26,6 +26,10 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.quransunah.app.R
 import com.quransunah.app.ui.theme.ModernMadinahTheme
+import com.quransunah.app.ui.theme.luxCard
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
 import kotlinx.coroutines.CancellationException
 
 @Composable
@@ -52,9 +56,18 @@ internal fun ShareImagePreviewDialog(
                 onDismissRequest = onDismiss,
                 properties = DialogProperties(usePlatformDefaultWidth = false),
             ) {
-                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-                    Column(Modifier.fillMaxSize().padding(horizontal = 8.dp)) {
-                        Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+                Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+                    com.quransunah.app.ui.theme.IslamicSceneBackground(Modifier.matchParentSize(), mosque = false)
+                    Column(Modifier.fillMaxSize().padding(horizontal = 12.dp, vertical = 8.dp)) {
+                        Box(
+                            Modifier
+                                .weight(1f)
+                                .fillMaxWidth()
+                                .luxCard(RoundedCornerShape(24.dp), elevation = 6.dp, opaque = true)
+                                .clip(RoundedCornerShape(24.dp))
+                                .padding(8.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
                             when {
                                 bitmap != null -> Image(
                                     bitmap.asImageBitmap(),
@@ -70,14 +83,23 @@ internal fun ShareImagePreviewDialog(
                             }
                         }
                         Row(
-                            Modifier.fillMaxWidth().padding(vertical = 4.dp),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                            Modifier.fillMaxWidth().padding(top = 10.dp, bottom = 4.dp),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
+                            androidx.compose.material3.FilledTonalButton(
+                                onClick = onDismiss,
+                                shape = RoundedCornerShape(16.dp),
+                                modifier = Modifier.weight(1f).heightIn(min = 52.dp),
+                            ) {
                                 Text(stringResource(R.string.close))
                             }
-                            Button(onClick = onShare, enabled = bitmap != null, modifier = Modifier.heightIn(min = 48.dp)) {
+                            Button(
+                                onClick = onShare,
+                                enabled = bitmap != null,
+                                shape = RoundedCornerShape(16.dp),
+                                modifier = Modifier.weight(1f).heightIn(min = 52.dp),
+                            ) {
                                 Text(stringResource(R.string.word_share_image))
                             }
                         }

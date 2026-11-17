@@ -1,5 +1,8 @@
 package com.quransunah.app.ui.study
 
+import com.quransunah.app.ui.theme.luxCard
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.shape.RoundedCornerShape
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
@@ -380,6 +383,7 @@ private fun VideoMakerContent(viewModel: StudyViewModel, ui: StudyUiState, onClo
                     .fillMaxSize()
                     .background(MakerPaper),
             ) {
+                com.quransunah.app.ui.theme.IslamicSceneBackground(Modifier.matchParentSize(), mosque = false)
                 Column(
                     Modifier
                         .fillMaxSize()
@@ -395,7 +399,14 @@ private fun VideoMakerContent(viewModel: StudyViewModel, ui: StudyUiState, onClo
                         Text(stringResource(R.string.video_new), Modifier.weight(1f), style = MaterialTheme.typography.titleLarge, color = paper.textStrong)
                         TextButton(onClick = { if (!busy) onClose() }, enabled = !busy, contentPadding = PaddingValues(0.dp)) { Text(stringResource(R.string.video_cancel), color = MakerGold) }
                     }
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(50))
+                            .background(MakerGold.copy(alpha = 0.07f))
+                            .padding(3.dp),
+                        horizontalArrangement = Arrangement.SpaceEvenly,
+                    ) {
                         listOf(
                             R.string.video_step_verses,
                             R.string.video_step_background,
@@ -406,6 +417,10 @@ private fun VideoMakerContent(viewModel: StudyViewModel, ui: StudyUiState, onClo
                                 onClick = { step = index },
                                 enabled = !busy,
                                 modifier = Modifier.weight(1f),
+                                shape = RoundedCornerShape(50),
+                                colors = ButtonDefaults.textButtonColors(
+                                    containerColor = if (step == index) MaterialTheme.colorScheme.surfaceContainerLowest else Color.Transparent,
+                                ),
                                 contentPadding = PaddingValues(horizontal = 2.dp, vertical = 0.dp),
                             ) {
                                 Text(
@@ -452,7 +467,7 @@ private fun VideoMakerContent(viewModel: StudyViewModel, ui: StudyUiState, onClo
                                         onClick = { reciters = true },
                                         modifier = Modifier.weight(1f).heightIn(min = 48.dp),
                                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
-                                        shape = GoldCornerFrameShape(10.dp),
+                                        shape = RoundedCornerShape(14.dp),
                                     ) {
                                         Text(
                                             (ui.videoReciters.ifEmpty { ui.reciters }).firstOrNull { it.id == ui.videoReciterId }?.let { ReciterNames.display(uiLanguage, it.id, it.name) }
@@ -616,12 +631,12 @@ private fun VideoMakerContent(viewModel: StudyViewModel, ui: StudyUiState, onClo
                         } else {
                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 Button(onClick = { export() }, enabled = !busy && content!=null, modifier = Modifier.weight(1f).minimumInteractiveComponentSize().heightIn(min = 42.dp).defaultMinSize(minHeight = 40.dp),
-                                    shape = GoldCornerFrameShape(10.dp), colors = ButtonDefaults.buttonColors(containerColor = MakerGold, contentColor = MaterialTheme.colorScheme.onPrimary),
+                                    shape = RoundedCornerShape(16.dp), colors = ButtonDefaults.buttonColors(containerColor = MakerGold, contentColor = MaterialTheme.colorScheme.onPrimary),
                                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)) {
                                     Text(if(busy && !sharing) stringResource(R.string.video_preparing) else stringResource(R.string.video_save), fontWeight = FontWeight.Bold, fontSize = 14.sp)
                                 }
                                 Button(onClick = { export(share=true) }, enabled = !busy && content!=null, modifier = Modifier.weight(1f).minimumInteractiveComponentSize().heightIn(min = 42.dp).defaultMinSize(minHeight = 40.dp),
-                                    shape = GoldCornerFrameShape(10.dp), colors = ButtonDefaults.buttonColors(containerColor = MakerGold, contentColor = MaterialTheme.colorScheme.onPrimary),
+                                    shape = RoundedCornerShape(16.dp), colors = ButtonDefaults.buttonColors(containerColor = MakerGold, contentColor = MaterialTheme.colorScheme.onPrimary),
                                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)) {
                                     Text(if(busy && sharing) stringResource(R.string.video_preparing) else stringResource(R.string.video_share), fontWeight = FontWeight.Bold, fontSize = 14.sp)
                                 }
@@ -824,8 +839,7 @@ private data class PreviewClip(
     Column(
         Modifier
             .fillMaxWidth()
-            .background(paper.pageBody, GoldCornerFrameShape(10.dp))
-            .border(ChromeTokens.GoldStroke, ChromeTokens.Gold, GoldCornerFrameShape(10.dp))
+            .luxCard(RoundedCornerShape(20.dp), elevation = 3.dp)
             .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
         content = content,
@@ -836,8 +850,8 @@ private data class PreviewClip(
     Button(
         onClick = click,
         enabled = enabled,
-        modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().heightIn(min = 40.dp).defaultMinSize(minHeight = 40.dp),
-        shape = GoldCornerFrameShape(10.dp),
+        modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().heightIn(min = 48.dp).defaultMinSize(minHeight = 40.dp),
+        shape = RoundedCornerShape(16.dp),
         colors = ButtonDefaults.buttonColors(containerColor = paper.accent, contentColor = paper.pageBackground),
         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
     ) {
@@ -857,13 +871,14 @@ private data class PreviewClip(
 }
 @Composable private fun MakerChoice(label: String, selected: Boolean, modifier: Modifier, click: () -> Unit) {
     val paper = LocalPaperColors.current
-    val shape = GoldCornerFrameShape(8.dp)
+    val shape = RoundedCornerShape(14.dp)
     Box(
         modifier
             .heightIn(min = 48.dp)
             .defaultMinSize(minHeight = 40.dp)
-            .background(if (selected) paper.accent else paper.pageBody, shape)
-            .border(ChromeTokens.GoldStroke, ChromeTokens.Gold.copy(alpha = if (selected) 1f else 0.55f), shape)
+            .clip(shape)
+            .background(if (selected) paper.accent else MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.6f), shape)
+            .border(1.dp, if (selected) paper.accent else com.quransunah.app.ui.theme.LuxGold.Line.copy(alpha = 0.3f), shape)
             .clickable(onClick = click)
             .padding(horizontal = 6.dp, vertical = 8.dp),
         contentAlignment = Alignment.Center,
@@ -915,7 +930,9 @@ private data class PreviewClip(
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = 40.dp)
-                    .border(1.dp, MakerGold.copy(alpha = 0.85f), GoldCornerFrameShape(10.dp))
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.45f))
+                    .border(1.dp, MakerGold.copy(alpha = 0.5f), RoundedCornerShape(14.dp))
                     .clickable { open = true }
                     .padding(horizontal = 10.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,

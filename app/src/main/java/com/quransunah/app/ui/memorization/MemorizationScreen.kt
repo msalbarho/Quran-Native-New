@@ -1,5 +1,6 @@
 package com.quransunah.app.ui.memorization
 
+import com.quransunah.app.ui.theme.luxCard
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -40,8 +41,8 @@ import com.quransunah.app.ui.mushaf.QcfGlyphText
 import com.quransunah.app.ui.theme.LocalAppFontFamily
 import com.quransunah.app.ui.theme.LocalPaperColors
 
-private val MemorizationPill = RoundedCornerShape(12.dp)
-private val MemorizationCard = RoundedCornerShape(16.dp)
+private val MemorizationPill = RoundedCornerShape(16.dp)
+private val MemorizationCard = RoundedCornerShape(20.dp)
 
 @Composable
 fun MemorizationScreen(
@@ -66,7 +67,7 @@ fun MemorizationScreenContent(
     val mastered = ui.items.filter { it.item.state == MemorizationState.MASTERED }
     val learning = ui.items.filter { it.item.state == MemorizationState.LEARNING }
     Column(
-        modifier = modifier.fillMaxSize().background(LocalPaperColors.current.pageBody)
+        modifier = modifier.fillMaxSize()
             .padding(horizontal = 16.dp).verticalScroll(rememberScrollState()),
     ) {
         MemorizationProgressCard(ui.total, ui.learning, ui.mastered, ui.completionPercent)
@@ -84,8 +85,8 @@ private fun MemorizationStatusList(
     onJump: (MemorizationItem) -> Unit,
 ) {
     val paper = LocalPaperColors.current
-    Column(Modifier.fillMaxWidth().padding(top = 10.dp).clip(MemorizationCard)
-        .background(paper.pageBody).border(1.dp, paper.tone500, MemorizationCard).padding(12.dp)) {
+    Column(Modifier.fillMaxWidth().padding(top = 10.dp).luxCard(MemorizationCard, elevation = 3.dp).clip(MemorizationCard)
+        .padding(12.dp)) {
         Text(title, color = paper.textStrong, fontFamily = LocalAppFontFamily.current, fontWeight = FontWeight.Bold, fontSize = 15.sp)
         items.forEach { entry -> MemorizationStatusRow(entry, fontManager, onJump) }
     }
@@ -101,7 +102,7 @@ private fun MemorizationStatusRow(
     val item = entry.item
     val name = entry.surahName.ifBlank { stringResource(R.string.surah_fallback, EasternArabic.format(item.surah)) }
     Row(Modifier.fillMaxWidth().padding(top = 7.dp).clip(RoundedCornerShape(10.dp))
-        .background(paper.tone300.copy(alpha = 0.55f)).border(1.dp, paper.tone500, RoundedCornerShape(10.dp)).clickable { onJump(item) }
+        .background(androidx.compose.material3.MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.5f)).clickable { onJump(item) }
         .padding(horizontal = 10.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
             QcfGlyphText(
@@ -130,9 +131,8 @@ private fun MemorizationProgressCard(
         modifier = Modifier
             .fillMaxWidth()
             .padding(top = 10.dp)
+            .luxCard(MemorizationCard, elevation = 3.dp)
             .clip(MemorizationCard)
-            .background(paper.tone300.copy(alpha = 0.72f))
-            .border(1.dp, paper.tone500, MemorizationCard)
             .padding(14.dp),
     ) {
         Text(

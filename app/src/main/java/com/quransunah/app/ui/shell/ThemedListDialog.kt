@@ -42,9 +42,11 @@ import com.quransunah.app.R
 import com.quransunah.app.ui.shell.ChromeTokens
 import com.quransunah.app.ui.theme.LocalNightMode
 import com.quransunah.app.ui.theme.LocalPaperColors
+import com.quransunah.app.ui.theme.luxCard
+import androidx.compose.foundation.layout.widthIn
 
-private val DialogShape = GoldCornerFrameShape(20.dp)
-private val ChoiceShape = GoldCornerFrameShape(14.dp)
+private val DialogShape = RoundedCornerShape(28.dp)
+private val ChoiceShape = RoundedCornerShape(18.dp)
 
 @Composable
 fun ThemedListDialog(
@@ -54,6 +56,7 @@ fun ThemedListDialog(
     dismissOnOutsideTap: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    com.quransunah.app.ui.theme.MadinahPickerTheme {
     val paper = LocalPaperColors.current
     val outsideTap = if (dismissOnOutsideTap) {
         Modifier.clickable(
@@ -84,18 +87,13 @@ fun ThemedListDialog(
             val listMax = (maxHeight * 0.85f - 148.dp).coerceAtLeast(120.dp)
             Box(
                 modifier = Modifier
+                    .widthIn(max = 560.dp)
                     .fillMaxWidth()
                     .then(swallowTap)
-                    .shadow(4.dp, DialogShape)
-                    .clip(DialogShape)
-                    .border(ChromeTokens.GoldStroke, ChromeTokens.Gold, DialogShape)
-                    .background(
-                        Brush.verticalGradient(
-                            colors = listOf(paper.chromeFill, paper.pageBody, paper.pageBackground),
-                        ),
-                    ),
+                    .luxCard(DialogShape, elevation = 14.dp, opaque = true)
+                    .clip(DialogShape),
             ) {
-            TiledOrnamentBackground(Modifier.matchParentSize())
+            com.quransunah.app.ui.theme.IslamicSceneBackground(Modifier.matchParentSize(), mosque = false)
             Column(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -111,8 +109,7 @@ fun ThemedListDialog(
                 Text(
                     text = title,
                     color = paper.textStrong,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 18.sp,
+                    style = androidx.compose.material3.MaterialTheme.typography.titleLarge,
                     textAlign = TextAlign.Center,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
@@ -130,17 +127,16 @@ fun ThemedListDialog(
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                     content = content,
                 )
-                HorizontalDivider(color = paper.accent.copy(alpha = 0.16f))
                 Text(
                     text = stringResource(R.string.close),
-                    color = paper.pageBackground,
+                    color = androidx.compose.material3.MaterialTheme.colorScheme.onPrimary,
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 15.sp,
                     textAlign = TextAlign.Center,
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 14.dp, vertical = 12.dp)
-                        .clip(GoldCornerFrameShape(14.dp))
+                        .clip(RoundedCornerShape(16.dp))
                         .background(paper.accent)
                         .clickable(role = Role.Button, onClick = onDismiss)
                         .padding(vertical = 12.dp),
@@ -148,6 +144,7 @@ fun ThemedListDialog(
             }
             }
         }
+    }
     }
 }
 
@@ -163,11 +160,9 @@ fun ThemedLanguageCard(
     val paper = LocalPaperColors.current
     val night = LocalNightMode.current
     val fill = if (active) {
-        paper.accent.copy(alpha = if (night) 0.22f else 0.12f)
-    } else if (night) {
-        paper.tone400.copy(alpha = 0.72f)
+        androidx.compose.material3.MaterialTheme.colorScheme.secondaryContainer
     } else {
-        lerp(paper.surface, paper.chromeFill, 0.24f)
+        com.quransunah.app.ui.theme.luxCardColor()
     }
     Row(
         modifier = Modifier
@@ -175,7 +170,11 @@ fun ThemedLanguageCard(
             .heightIn(min = 52.dp)
             .clip(ChoiceShape)
             .background(fill)
-            .border(ChromeTokens.GoldStroke, ChromeTokens.Gold, ChoiceShape)
+            .border(
+                if (active) 1.5.dp else 1.dp,
+                if (active) paper.accent else com.quransunah.app.ui.theme.LuxGold.Line.copy(alpha = if (night) 0.26f else 0.38f),
+                ChoiceShape,
+            )
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,

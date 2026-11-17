@@ -1,5 +1,9 @@
 package com.quransunah.app.ui.shell
 
+import com.quransunah.app.ui.theme.LuxGold
+import com.quransunah.app.ui.theme.luxCardColor
+import com.quransunah.app.ui.theme.luxCard
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -76,8 +80,8 @@ internal fun trainingPageBottomInset(
     else -> 60.dp
 }
 
-private val BarShape = RoundedCornerShape(16.dp)
-private val TrainingSurfaceShape = RoundedCornerShape(20.dp)
+private val BarShape = RoundedCornerShape(20.dp)
+private val TrainingSurfaceShape = RoundedCornerShape(22.dp)
 
 internal fun trainingFeedbackColor(mark: TrainingWordMark, neutral: Color, night: Boolean): Color = when (mark) {
     TrainingWordMark.Correct -> if (night) Color(0xFF80C8AD) else Color(0xFF176D58)
@@ -97,9 +101,8 @@ private fun TrainingTopSurface(modifier: Modifier, content: @Composable () -> Un
                 .padding(top = 4.dp, bottom = 2.dp)
                 .fillMaxWidth()
                 .height(112.dp)
-                .clip(TrainingSurfaceShape)
-                .background(paper.surface)
-                .border(1.dp, paper.tone500, TrainingSurfaceShape),
+                .luxCard(TrainingSurfaceShape, elevation = 8.dp, opaque = true)
+                .clip(TrainingSurfaceShape),
         ) {
             content()
         }
@@ -114,12 +117,11 @@ internal fun TrainingBottomSurface(modifier: Modifier = Modifier, content: @Comp
         Box(
             modifier = modifier
                 .navigationBarsPadding()
-                .padding(horizontal = ChromeTokens.HorizontalInset)
+                .padding(start = 12.dp, end = 12.dp, bottom = BottomNavBottomGap)
                 .fillMaxWidth()
-                .height(BottomNavBarHeight)
-                .clip(TrainingSurfaceShape)
-                .background(paper.surface)
-                .border(1.dp, paper.tone500, TrainingSurfaceShape),
+                .height(BottomNavBarHeight - BottomNavBottomGap)
+                .luxCard(TrainingSurfaceShape, elevation = 10.dp, opaque = true)
+                .clip(TrainingSurfaceShape),
         ) {
             content()
         }
@@ -250,9 +252,8 @@ internal fun TrainingRecordingStrip(
                 .navigationBarsPadding()
                 .padding(horizontal = 10.dp, vertical = 4.dp)
                 .fillMaxWidth()
+                .luxCard(BarShape, elevation = 8.dp, opaque = true)
                 .clip(BarShape)
-                .background(paper.surface)
-                .border(1.dp, paper.tone500, BarShape)
                 .padding(horizontal = 10.dp, vertical = 5.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -308,9 +309,8 @@ internal fun TrainingResultsPanel(
                 .padding(horizontal = 10.dp, vertical = 4.dp)
                 .fillMaxWidth()
                 .heightIn(max = 154.dp)
+                .luxCard(TrainingSurfaceShape, elevation = 8.dp, opaque = true)
                 .clip(TrainingSurfaceShape)
-                .background(paper.surface)
-                .border(1.dp, paper.tone500, TrainingSurfaceShape)
                 .padding(horizontal = 8.dp, vertical = 6.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
@@ -485,8 +485,8 @@ private fun TrainingScopeCard(
             .fillMaxWidth()
             .heightIn(min = 72.dp)
             .clip(TrainingSurfaceShape)
-            .background(if (selected) paper.accentSoft else paper.surface)
-            .border(1.dp, if (selected) paper.accent else paper.tone500, TrainingSurfaceShape)
+            .background(if (selected) MaterialTheme.colorScheme.secondaryContainer else luxCardColor())
+            .border(if (selected) 1.5.dp else 1.dp, if (selected) paper.accent else LuxGold.Line.copy(alpha = 0.35f), TrainingSurfaceShape)
             .clickable(role = Role.RadioButton, onClick = onClick)
             .semantics {
                 this.selected = selected
@@ -561,15 +561,14 @@ private fun TrainingGoButton(label: String, onClick: () -> Unit, enabled: Boolea
             .heightIn(min = 56.dp)
             .widthIn(min = 88.dp)
             .clip(shape)
-            .background(if (enabled) paper.accent.copy(alpha = 0.16f) else paper.accent.copy(alpha = 0.06f))
-            .border(1.dp, if (enabled) paper.accent else paper.tone500, shape)
+            .background(if (enabled) MaterialTheme.colorScheme.primary else paper.accent.copy(alpha = 0.08f))
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(horizontal = 16.dp),
         contentAlignment = Alignment.Center,
     ) {
         Text(
             text = label,
-            color = if (enabled) paper.textStrong else paper.textMuted.copy(alpha = 0.45f),
+            color = if (enabled) MaterialTheme.colorScheme.onPrimary else paper.textMuted.copy(alpha = 0.45f),
             fontSize = 16.sp,
             fontWeight = FontWeight.Bold,
             maxLines = 1,
@@ -642,8 +641,8 @@ private fun TrainingEngineCard(
             .fillMaxWidth()
             .heightIn(min = 84.dp)
             .clip(shape)
-            .background(if (selected) paper.accentSoft else paper.surface)
-            .border(1.dp, if (selected) paper.accent else paper.tone500, shape)
+            .background(if (selected) MaterialTheme.colorScheme.secondaryContainer else luxCardColor())
+            .border(if (selected) 1.5.dp else 1.dp, if (selected) paper.accent else LuxGold.Line.copy(alpha = 0.35f), shape)
             .clickable(enabled = available, role = Role.RadioButton, onClick = onClick)
             .semantics {
                 this.selected = selected
@@ -722,8 +721,7 @@ private fun ResultButton(label: String, onClick: () -> Unit, modifier: Modifier 
         modifier = modifier
             .heightIn(min = 48.dp)
             .clip(shape)
-            .background(paper.accent.copy(alpha = 0.08f))
-            .border(1.dp, paper.tone500, shape)
+            .background(MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.8f))
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(horizontal = 6.dp, vertical = 8.dp),
     )
@@ -747,8 +745,8 @@ private fun TrainingMoreRow(
             .fillMaxWidth()
             .heightIn(min = 48.dp)
             .clip(shape)
-            .background(if (selected) paper.accentSoft else paper.surface)
-            .border(1.dp, if (selected) paper.accent else paper.tone500, shape)
+            .background(if (selected) MaterialTheme.colorScheme.secondaryContainer else luxCardColor())
+            .border(if (selected) 1.5.dp else 1.dp, if (selected) paper.accent else LuxGold.Line.copy(alpha = 0.35f), shape)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .semantics { this.selected = selected }
             .padding(horizontal = 14.dp, vertical = 14.dp),
@@ -770,8 +768,8 @@ private fun TrainingAction(
     Column(
         modifier = modifier
             .heightIn(min = 48.dp)
-            .clip(RoundedCornerShape(8.dp))
-            .background(if (selected) paper.accentSoft else Color.Transparent)
+            .clip(RoundedCornerShape(14.dp))
+            .background(if (selected) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .semantics { this.contentDescription = contentDescription; this.selected = selected },
         horizontalAlignment = Alignment.CenterHorizontally,

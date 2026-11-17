@@ -1,5 +1,7 @@
 package com.quransunah.app.ui.listening
 
+import androidx.compose.foundation.layout.size
+import com.quransunah.app.ui.theme.luxCard
 import com.quransunah.app.ui.shell.GoldCornerFrame
 import com.quransunah.app.ui.shell.GoldCornerFrameShape
 import android.graphics.Typeface
@@ -69,8 +71,8 @@ import com.quransunah.app.ui.mushaf.QcfGlyphText
 import com.quransunah.app.ui.theme.LocalNightMode
 import com.quransunah.app.ui.theme.LocalPaperColors
 
-private val DialogShape = RoundedCornerShape(24.dp)
-private val CardShape = RoundedCornerShape(14.dp)
+private val DialogShape = RoundedCornerShape(28.dp)
+private val CardShape = RoundedCornerShape(18.dp)
 private val Backdrop = Color(0x6B0F172A)
 
 @Composable
@@ -126,11 +128,10 @@ fun AudioSurahPicker(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(16.dp)
+                .widthIn(max = 600.dp)
                 .heightIn(max = 576.dp)
-                .shadow(4.dp, DialogShape)
+                .luxCard(DialogShape, elevation = 14.dp, opaque = true)
                 .clip(DialogShape)
-                .background(paper.pageBody)
-                .border(1.dp, paper.tone500, DialogShape)
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,
@@ -141,26 +142,25 @@ fun AudioSurahPicker(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(paper.chromeFill)
-                    .padding(horizontal = 14.dp, vertical = 12.dp),
+                    .padding(start = 18.dp, end = 12.dp, top = 14.dp, bottom = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
                     text = stringResource(R.string.audio_choose_surah),
                     color = paper.textStrong,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 16.sp,
+                    style = androidx.compose.material3.MaterialTheme.typography.titleLarge,
                     modifier = Modifier.weight(1f),
                 )
                 Text(
                     text = stringResource(R.string.close),
-                    color = if (LocalNightMode.current) Color.White else Color.Black,
+                    color = paper.textStrong,
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 14.sp,
                     modifier = Modifier
-                        .clip(RoundedCornerShape(6.dp))
+                        .clip(RoundedCornerShape(50))
+                        .background(androidx.compose.material3.MaterialTheme.colorScheme.secondaryContainer)
                         .clickable(onClick = onClose)
-                        .padding(horizontal = 6.dp, vertical = 4.dp),
+                        .padding(horizontal = 14.dp, vertical = 7.dp),
                 )
             }
             }
@@ -180,12 +180,20 @@ fun AudioSurahPicker(
                     focusedTextColor = paper.textStrong,
                     unfocusedTextColor = paper.textPrimary,
                     focusedBorderColor = paper.darkAccent,
-                    unfocusedBorderColor = paper.tone500,
+                    unfocusedBorderColor = com.quransunah.app.ui.theme.LuxGold.Line.copy(alpha = 0.45f),
                     cursorColor = paper.accent,
-                    focusedContainerColor = paper.pageBody,
-                    unfocusedContainerColor = paper.pageBody,
+                    focusedContainerColor = androidx.compose.material3.MaterialTheme.colorScheme.surfaceContainerLowest,
+                    unfocusedContainerColor = androidx.compose.material3.MaterialTheme.colorScheme.surfaceContainerLowest,
                 ),
-                shape = RoundedCornerShape(10.dp),
+                leadingIcon = {
+                    androidx.compose.material3.Icon(
+                        androidx.compose.ui.res.painterResource(R.drawable.ic_search),
+                        contentDescription = null,
+                        tint = paper.accent,
+                        modifier = Modifier.size(20.dp),
+                    )
+                },
+                shape = RoundedCornerShape(50),
             )
             if (filtered.isEmpty()) {
                 Box(
@@ -241,8 +249,8 @@ private fun AudioSurahCard(
             .fillMaxWidth()
             .heightIn(min = 56.dp)
             .clip(CardShape)
-            .background(paper.pageBody.copy(alpha = 0.72f))
-            .border(1.dp, if (active) paper.accent else paper.tone500, CardShape)
+            .background(if (active) androidx.compose.material3.MaterialTheme.colorScheme.secondaryContainer else com.quransunah.app.ui.theme.luxCardColor())
+            .border(if (active) 1.5.dp else 1.dp, if (active) paper.accent else com.quransunah.app.ui.theme.LuxGold.Line.copy(alpha = if (night) 0.26f else 0.38f), CardShape)
             .clickable(onClick = onClick),
     ) {
         if (place != null) {
@@ -258,17 +266,8 @@ private fun AudioSurahCard(
                 .padding(start = 12.dp, end = 40.dp, top = 10.dp, bottom = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(
-                text = EasternArabic.format(surah.number),
-                color = paper.accent,
-                fontWeight = FontWeight.Bold,
-                fontSize = 16.sp,
-            )
-            Text(
-                text = " – ",
-                color = paper.accent.copy(alpha = 0.55f),
-                fontSize = 15.sp,
-            )
+            com.quransunah.app.ui.theme.StarBadge(EasternArabic.format(surah.number), size = 36.dp, selected = active)
+            Spacer(Modifier.width(10.dp))
             if (localizedName == null) {
                 QcfGlyphText(
                     ligature = fontManager?.surahNameLigature(surah.number).orEmpty(),
@@ -329,10 +328,10 @@ fun AudioReciterPicker(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(12.dp)
+                .widthIn(max = 600.dp)
                 .heightIn(max = 448.dp)
-                .shadow(4.dp, DialogShape)
+                .luxCard(DialogShape, elevation = 14.dp, opaque = true)
                 .clip(DialogShape)
-                .background(paper.pageBody)
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,
@@ -348,21 +347,11 @@ fun AudioReciterPicker(
                 Text(
                     text = stringResource(R.string.audio_choose_reciter),
                     color = paper.textStrong,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 16.sp,
+                    style = androidx.compose.material3.MaterialTheme.typography.titleLarge,
                     modifier = Modifier.weight(1f),
                 )
-                Text(
-                    text = "×",
-                    color = paper.textMuted,
-                    fontSize = 22.sp,
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(999.dp))
-                        .clickable(onClick = onClose)
-                        .padding(horizontal = 8.dp, vertical = 2.dp),
-                )
+                com.quransunah.app.ui.theme.LuxRoundIconButton(R.drawable.ic_close, stringResource(R.string.close), onClose, size = 40.dp)
             }
-            HorizontalDivider(color = paper.tone500.copy(alpha = 0.7f))
             LazyColumn(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -374,8 +363,8 @@ fun AudioReciterPicker(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(if (selected) paper.accent.copy(alpha = 0.12f) else Color.Transparent)
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(if (selected) androidx.compose.material3.MaterialTheme.colorScheme.secondaryContainer else Color.Transparent)
                             .heightIn(min = 48.dp)
                             .selectable(selected, role = Role.RadioButton) { onSelect(reciter) }
                             .padding(horizontal = 14.dp, vertical = 12.dp),

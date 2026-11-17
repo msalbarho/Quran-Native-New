@@ -219,7 +219,10 @@ fun WirdSetupDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = paper.pageBody,
+        shape = RoundedCornerShape(28.dp),
+        modifier = Modifier.border(1.dp, com.quransunah.app.ui.theme.LuxGold.Line.copy(alpha = 0.45f), RoundedCornerShape(28.dp)),
+        icon = { com.quransunah.app.ui.theme.LuxIconTile(R.drawable.ic_nav_quran, size = 44.dp, iconSize = 22.dp) },
+        containerColor = androidx.compose.material3.MaterialTheme.colorScheme.surfaceContainerLowest,
         title = {
             Text(
                 stringResource(R.string.wird_setup_title),
@@ -239,8 +242,8 @@ fun WirdSetupDialog(
                                 .weight(1f)
                                 .height(44.dp)
                                 .clip(WirdButtonShape)
-                                .background(if (on) paper.accent else paper.pageBackground)
-                                .border(ChromeTokens.GoldStroke, ChromeTokens.Gold, WirdButtonShape)
+                                .background(if (on) paper.accent else androidx.compose.material3.MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.7f))
+                                .border(1.dp, if (on) paper.accent else com.quransunah.app.ui.theme.LuxGold.Line.copy(alpha = 0.3f), WirdButtonShape)
                                 .clickable { selected = d; custom = "" },
                             contentAlignment = Alignment.Center,
                         ) {
@@ -261,6 +264,7 @@ fun WirdSetupDialog(
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     modifier = Modifier.fillMaxWidth(),
+                    shape = WirdButtonShape,
                 )
                 if (valid) {
                     val perDay = kotlin.math.round(604f / days!!).toInt().coerceAtLeast(1)
@@ -277,8 +281,13 @@ fun WirdSetupDialog(
             }
         },
         confirmButton = {
-            TextButton(enabled = valid, onClick = { days?.let(onConfirm) }) {
-                Text(stringResource(R.string.wird_setup_confirm), fontFamily = app, fontWeight = FontWeight.Bold, color = paper.accent)
+            androidx.compose.material3.Button(
+                enabled = valid,
+                onClick = { days?.let(onConfirm) },
+                shape = WirdButtonShape,
+                colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = paper.accent),
+            ) {
+                Text(stringResource(R.string.wird_setup_confirm), fontFamily = app, fontWeight = FontWeight.Bold)
             }
         },
         dismissButton = {
