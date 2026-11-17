@@ -488,7 +488,7 @@ private fun VideoMakerContent(viewModel: StudyViewModel, ui: StudyUiState, onClo
                             PreviewTransport(previewPlaying, { previewPlaying = !previewPlaying }, { previewRestart += 1 })
                             Text(stringResource(R.string.video_backgrounds_count, options.backgrounds.size), color = MakerGold, fontWeight = FontWeight.Bold)
                             Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                ShareBackgrounds.FILES.take(20).chunked(3).forEach { row ->
+                                ShareBackgrounds.FILES.chunked(3).forEach { row ->
                                     Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
                                         row.forEach { name ->
                                             val image=remember(name) { context.assets.open(ShareBackgrounds.assetPath(name)).use { BitmapFactory.decodeStream(it,null,BitmapFactory.Options().apply { inSampleSize=8 }) } }
