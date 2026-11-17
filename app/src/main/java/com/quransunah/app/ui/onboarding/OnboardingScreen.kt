@@ -1,5 +1,6 @@
 package com.quransunah.app.ui.onboarding
 
+import com.quransunah.app.ui.theme.luxCard
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
@@ -126,8 +127,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 private const val PAGE_COUNT = 5
-private val CardShape = RoundedCornerShape(18.dp)
-private val InnerShape = RoundedCornerShape(15.dp)
+private val CardShape = RoundedCornerShape(26.dp)
+private val InnerShape = RoundedCornerShape(23.dp)
 
 @Composable
 fun OnboardingScreen(
@@ -154,10 +155,11 @@ fun OnboardingScreen(
     }
 
     CompositionLocalProvider(LocalLayoutDirection provides direction) {
+        Box(modifier.fillMaxSize().background(paper.pageBackground)) {
+        com.quransunah.app.ui.theme.IslamicSceneBackground(Modifier.matchParentSize())
         Column(
-            modifier = modifier
+            modifier = Modifier
                 .fillMaxSize()
-                .background(paper.pageBackground)
                 .statusBarsPadding()
                 .navigationBarsPadding()
                 .padding(horizontal = 20.dp, vertical = 12.dp),
@@ -193,6 +195,7 @@ fun OnboardingScreen(
                     }
                 },
             )
+        }
         }
     }
 }
@@ -1514,12 +1517,8 @@ private fun GuideFrame(
     val paper = LocalPaperColors.current
     Box(
         modifier = modifier
-            .clip(CardShape)
-            .background(paper.pageBody)
-            .border(1.4.dp, ChromeTokens.Gold, CardShape)
-            .padding(3.dp)
-            .clip(InnerShape)
-            .border(0.8.dp, ChromeTokens.GoldInner, InnerShape),
+            .luxCard(CardShape, elevation = 6.dp, opaque = true)
+            .clip(CardShape),
     ) {
         if (decorated) {
             ChromeFrameDecor(Modifier.fillMaxSize())
@@ -1556,7 +1555,7 @@ private fun GuideProgress(page: Int, modifier: Modifier = Modifier) {
                     .height(6.dp)
                     .width(width)
                     .clip(CircleShape)
-                    .background(if (active) ChromeTokens.Gold else paper.tone500.copy(alpha = 0.7f))
+                    .background(if (active) paper.accent else com.quransunah.app.ui.theme.LuxGold.Line.copy(alpha = 0.45f))
                     .semantics {
                         if (active) contentDescription = description
                     },
@@ -1572,7 +1571,7 @@ private fun GuideControls(
     onNext: () -> Unit,
 ) {
     val paper = LocalPaperColors.current
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(16.dp)
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -1587,23 +1586,22 @@ private fun GuideControls(
             fontWeight = FontWeight.Bold,
             fontSize = 15.sp,
             modifier = Modifier
-                .clip(RoundedCornerShape(8.dp))
+                .clip(RoundedCornerShape(50))
                 .clickable(role = Role.Button, onClick = onSkip)
                 .padding(horizontal = 8.dp, vertical = 10.dp),
         )
         Text(
             text = stringResource(if (isLast) R.string.onboarding_start else R.string.onboarding_next),
-            color = paper.textStrong,
+            color = paper.pageBackground,
             fontFamily = LocalAppFontFamily.current,
             fontWeight = FontWeight.Bold,
             fontSize = 15.sp,
             textAlign = TextAlign.Center,
             modifier = Modifier
                 .clip(shape)
-                .background(paper.chromeFill)
-                .border(1.2.dp, ChromeTokens.Gold, shape)
+                .background(paper.accent)
                 .clickable(role = Role.Button, onClick = onNext)
-                .padding(horizontal = 22.dp, vertical = 10.dp),
+                .padding(horizontal = 30.dp, vertical = 13.dp),
         )
     }
 }

@@ -713,35 +713,32 @@ private fun AboutAppDialog(onClose: () -> Unit) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-
-                .clip(RoundedCornerShape(16.dp))
-                .background(paper.pageBody)
-                .border(1.dp, paper.tone500, RoundedCornerShape(16.dp)),
+                .luxCard(RoundedCornerShape(28.dp), elevation = 14.dp, opaque = true)
+                .clip(RoundedCornerShape(28.dp)),
         ) {
             CompositionLocalProvider(LocalLayoutDirection provides uiLayoutDirection()) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(paper.chromeFill)
-                    .padding(horizontal = 16.dp, vertical = 12.dp),
+                    .padding(start = 18.dp, end = 12.dp, top = 14.dp, bottom = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
                     text = stringResource(R.string.settings_about_title),
                     color = paper.textStrong,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 16.sp,
+                    style = MaterialTheme.typography.titleLarge,
                     modifier = Modifier.weight(1f),
                 )
                 Text(
                     text = stringResource(R.string.close),
-                    color = if (LocalNightMode.current) Color.White else Color.Black,
+                    color = paper.textStrong,
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 14.sp,
                     modifier = Modifier
-                        .clip(RoundedCornerShape(6.dp))
+                        .clip(RoundedCornerShape(50))
+                        .background(MaterialTheme.colorScheme.secondaryContainer)
                         .clickable(onClick = onClose)
-                        .padding(horizontal = 6.dp, vertical = 4.dp),
+                        .padding(horizontal = 14.dp, vertical = 7.dp),
                 )
             }
             }
