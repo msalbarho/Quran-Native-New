@@ -143,3 +143,12 @@ Legend: `[ ]` not yet verified · `[x]` verified on Galaxy A72 after redesign ·
 - Android Auto / PlaybackService untouched; Settings was never a tab or an intent target, so no deep link changed
 - [x] Home title and splash title: «القرآن الكريم» Thuluth calligraphy (vector traced from Mahmoud's artwork, `title_quran_kareem.xml`), tinted deep brown/accent by day and warm gold at night, width-responsive, spoken «القرآن الكريم»
 - [x] Golden-hour splash (`splash.webp`, 1080 wide, WebP q82, ~98 KB), cropped to fill any aspect with the arch and mosque in view, title in the open sky, dark bar glyphs; preparing chip and timing unchanged
+
+## 13. Phase 2 — share fonts on the 604 Madinah pages (2026-11-18, Galaxy A72, debug)
+- [x] Share image (1–3 ayat): Madinah page glyphs, each word in its own page font (ranges crossing pages stay exact), reflowed and shrunk to fit; Hafs text only when page data is missing
+- [x] Ayah markers in the page font (native Mushaf rosette colours) for the Madinah font; «عثماني»/«نسخ» keep the drawn Hafs marker and its colour option
+- [x] Surah title: Madinah surah-name glyph in every UI language (localized text only if the glyph is missing)
+- [x] Old share video ayah slide (`renderSlide`): Madinah page glyphs + page markers, Hafs fallback (no UI entry point today; the video maker is used)
+- [x] Video maker: already page glyphs; now markers from the page font too
+- [x] Share-image background: random from all 50 each time the preview opens, never the previous pick twice; the shared JPEG uses exactly the previewed background
+- «عثماني» option = KFGQPC Hafs Unicode text with the drawn gold marker (kept, not removed)

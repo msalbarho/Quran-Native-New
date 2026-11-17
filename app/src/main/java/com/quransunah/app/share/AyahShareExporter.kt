@@ -563,7 +563,8 @@ class AyahShareExporter @Inject constructor(
     }
 
     internal suspend fun makeShareImage(content: AyahShareContent): File = withContext(Dispatchers.IO) {
-        val bitmap = shareImagePreview(content)
+        // Share exactly the background the user just previewed (falls back to a fresh random pick).
+        val bitmap = shareImagePreview(content, background = previewImageBackground)
         try {
             writeJpeg(bitmap, "ayah-${content.surah}-${content.fromAyah}.jpg")
         } finally {
@@ -571,7 +572,16 @@ class AyahShareExporter @Inject constructor(
         }
     }
 
-    suspend fun shareImagePreview(content: AyahShareContent): Bitmap = withContext(Dispatchers.IO) {
+    /** Background of the last share-image preview; the next preview never repeats it. */
+    @Volatile private var previewImageBackground: String? = null
+
+    /**
+     * Each preview picks a random background from all [ShareBackgrounds.FILES], never the same
+     * as the previous preview; [background] reuses a given one (the final share).
+     */
+    suspend fun shareImagePreview(content: AyahShareContent, background: String? = null): Bitmap = withContext(Dispatchers.IO) {
+        val chosen = background ?: ShareBackgrounds.pick(previewImageBackground)
+        previewImageBackground = chosen
         fontManager.ensureMaps()
         require(content.verses.size in 1..ShareMushafLayout.IMAGE_SHARE_MAX_AYAT &&
             content.verses.map { it.ayah } == (content.fromAyah..content.toAyah).toList() &&
@@ -580,7 +590,7 @@ class AyahShareExporter @Inject constructor(
         }
         renderMaker(
             content, content.verses.first(),
-            VideoMakerOptions(ayahY = 0.50f, titleY = 0.13f),
+            VideoMakerOptions(background = chosen, backgrounds = listOf(chosen), ayahY = 0.50f, titleY = 0.13f),
             null, 1080, 1920,
             displayVerses = content.verses,
             lineSpacing = ShareMushafLayout.IMAGE_LINE_MULTIPLIER,
@@ -656,7 +666,7 @@ class AyahShareExporter @Inject constructor(
             ""
         }
         val ligature = if (options.showTitle) fontManager.surahNameLigature(content.surah).orEmpty() else ""
-        val arabicTitle = uiLanguage.equals("ar", ignoreCase = true) && ligature.isNotEmpty()
+        val arabicTitle = ligature.isNotEmpty()
         val titleFace = if (arabicTitle) fontManager.loadSurahTitleTypeface() else null
         val title = if (!options.showTitle) "" else if (arabicTitle) visualPua(ligature) else localizedSurah
         val titlePaint = ligaturePaint(
@@ -690,7 +700,17 @@ class AyahShareExporter @Inject constructor(
         val headingHeight = if (headingPaint != null) headingBounds.height() + width * .018f else 0f
         // Video renders one active ayah. An image uses the full shaped Hafs range
         // below so its text stays complete even across source page boundaries.
-        val mushaf = if (!imageRange && content.mushafLines.isNotEmpty()) {
+        var imageFitSize: Float? = null
+        val mushaf = if (imageRange && options.font == 0 && content.mushafLines.isNotEmpty()) {
+            // Each word keeps its own Madinah page font, so a range crossing pages stays exact.
+            fitMushafRange(
+                content, displayVerses.map { it.ayah }.toSet(), options, hafs, width, height,
+                maxWidth = width * fitWidthFraction,
+                maxHeight = height * .59f - headingHeight,
+                startSize = sharedAyahTextSize(content.mushafLines, options, width),
+                lineSpacing = lineSpacing,
+            )?.let { (lines, size) -> imageFitSize = size; lines }
+        } else if (!imageRange && content.mushafLines.isNotEmpty()) {
             val ayah = activeAyah ?: content.verses.firstOrNull()?.ayah
             if (ayah == null) {
                 null
@@ -717,7 +737,7 @@ class AyahShareExporter @Inject constructor(
         val bodyTop: Float
         val ayahTextSize: Float
         if (mushaf != null) {
-            val measured = measureMushafBlock(mushaf, options, hafs, width, height, lockedTextSize, lineSpacing, fitWidthFraction)
+            val measured = measureMushafBlock(mushaf, options, hafs, width, height, imageFitSize ?: lockedTextSize, lineSpacing, fitWidthFraction)
             val titleHFrac = titleFrameH / height
             // Reserve room under the Arabic block for a full translation layout.
             val translationReserve = if (options.translation) {
@@ -1057,7 +1077,14 @@ class AyahShareExporter @Inject constructor(
                 val face = if (usePageGlyph && pageFace != null && pageFace != Typeface.DEFAULT) pageFace else fallback
                 paint.typeface = face
                 if (word.isMarker) {
-                    Piece(word, "", textSize * .90f * 1.05f, true) to face
+                    val markerFace = pageMarkerFace(word, page, options)
+                    if (markerFace != null) {
+                        paint.typeface = markerFace
+                        val shown = visualPua(word.qcf)
+                        Piece(word, shown, paint.measureText(shown), true) to markerFace
+                    } else {
+                        Piece(word, "", textSize * .90f * 1.05f, true) to face
+                    }
                 } else {
                     val glyph = if (usePageGlyph) word.qcf else word.uthmanic
                     val shown = if (usePageGlyph) visualPua(glyph) else glyph
@@ -1070,7 +1097,7 @@ class AyahShareExporter @Inject constructor(
             pieces.forEachIndexed { index, (piece, face) ->
                 cursor -= piece.width
                 if (piece.marker) {
-                    planned += PlannedGlyph(piece.word, "", hafs, cursor, piece.width, true, -1, lineIndex, baseline)
+                    planned += PlannedGlyph(piece.word, piece.shown, if (piece.shown.isNotEmpty()) face else hafs, cursor, piece.width, true, -1, lineIndex, baseline)
                 } else {
                     planned += PlannedGlyph(piece.word, piece.shown, face, cursor, piece.width, false, bodyIndex, lineIndex, baseline)
                     boxes += ShareWordBox(
@@ -1129,7 +1156,15 @@ class AyahShareExporter @Inject constructor(
             }
         }
         planned.forEach { item ->
-            if (item.isMarker) {
+            if (item.isMarker && item.shown.isNotEmpty()) {
+                // Madinah page-font ayah marker, drawn in its own (Mushaf) colours.
+                val markerPaint = TextPaint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG).apply {
+                    this.textSize = textSize
+                    typeface = item.face
+                    textAlign = Paint.Align.LEFT
+                }
+                canvas.drawText(item.shown, item.x, item.baseline, markerPaint)
+            } else if (item.isMarker) {
                 HafsAyahMarker.draw(
                     canvas, item.face, item.word.ayah,
                     item.x + item.width / 2f, item.baseline - textSize * .25f, textSize * .90f, options.markerColor,
@@ -1415,7 +1450,7 @@ class AyahShareExporter @Inject constructor(
         when (mode) {
             SharePaintMode.INTRO -> drawIntroCopy(canvas, surahTitle, "", titleFace)
             SharePaintMode.BASMALAH -> drawIntroCopy(canvas, "", basmalah, titleFace)
-            SharePaintMode.AYAH -> drawAyahCopy(
+            SharePaintMode.AYAH -> if (!drawMushafSlide(canvas, content, verse.ayah)) drawAyahCopy(
                 canvas,
                 ayahSource,
                 markerLigature,
@@ -1441,6 +1476,68 @@ class AyahShareExporter @Inject constructor(
         }
         drawBranding(canvas)
         return bitmap
+    }
+
+    /** Page-font face for an ayah-number marker (Madinah font only); null = draw the Hafs marker. */
+    private suspend fun pageMarkerFace(word: ShareMushafWord, page: Int, options: VideoMakerOptions): Typeface? {
+        if (options.font != 0 || word.qcf.isBlank()) return null
+        return fontManager.loadPageTypeface(page, night = false)?.takeIf { it != Typeface.DEFAULT }
+    }
+
+    /**
+     * Madinah page glyphs for [ayahs], reflowed into [maxWidth] and shrunk until the block fits [maxHeight].
+     * Null when any ayah has no page data (then callers keep the Hafs fallback).
+     */
+    private suspend fun fitMushafRange(
+        content: AyahShareContent,
+        ayahs: Set<Int>,
+        options: VideoMakerOptions,
+        hafs: Typeface,
+        width: Int,
+        height: Int,
+        maxWidth: Float,
+        maxHeight: Float,
+        startSize: Float,
+        lineSpacing: Float,
+    ): Pair<List<ShareMushafLine>, Float>? {
+        val source = content.mushafLines.mapNotNull { line ->
+            val kept = line.words.filter { it.ayah in ayahs }
+            if (kept.isEmpty()) null else line.copy(words = kept)
+        }
+        val complete = ayahs.all { ayah -> source.any { line -> line.words.any { it.ayah == ayah && !it.isMarker && it.qcf.isNotBlank() } } }
+        if (source.isEmpty() || !complete || maxHeight <= 1f) return null
+        var size = startSize
+        repeat(30) {
+            val wrapped = reflowMushafLines(source, options, size, maxWidth)
+            val measured = measureMushafBlock(wrapped, options, hafs, width, height, size, lineSpacing)
+            if (measured.height <= maxHeight || size <= width * .02f) return wrapped to size
+            size *= .93f
+        }
+        return null
+    }
+
+    /** Old share-video ayah slide in Madinah page glyphs; false when page data is missing. */
+    private suspend fun drawMushafSlide(canvas: Canvas, content: AyahShareContent, ayah: Int): Boolean {
+        if (content.mushafLines.isEmpty()) return false
+        val width = canvas.width
+        val height = canvas.height
+        val options = VideoMakerOptions()
+        val hafs = fontManager.loadUthmanicTypeface() ?: Typeface.DEFAULT
+        val spacing = ShareMushafLayout.IMAGE_LINE_MULTIPLIER
+        val (lines, size) = fitMushafRange(
+            content, setOf(ayah), options, hafs, width, height,
+            maxWidth = width * .80f, maxHeight = height * .52f,
+            startSize = sharedAyahTextSize(content.mushafLines, options, width) * 1.15f,
+            lineSpacing = spacing,
+        ) ?: return false
+        val measured = measureMushafBlock(lines, options, hafs, width, height, size, spacing)
+        val top = height * .46f - measured.height / 2f
+        drawMushafBlock(
+            canvas, lines, options, hafs, width, top, measured.textSize, ShareMushafLayout.TRACKING_BAND,
+            activeWord = null, activeAyah = null, activeProgress = 0f, lineSpacing = spacing, blockPad = measured.pad,
+            drawHighlight = false,
+        )
+        return true
     }
 
     private fun drawCoverBackground(canvas: Canvas, fileName: String, alpha: Int = 255, scale: Float = 1f) {
@@ -1783,7 +1880,11 @@ class AyahShareExporter @Inject constructor(
                 val page = word.sourcePage.takeIf { it > 0 } ?: line.pageNumber
                 val pageFace = if (usePageGlyph) fontManager.loadPageTypeface(page, night = true) else null
                 paint.typeface = if (usePageGlyph && pageFace != null && pageFace != Typeface.DEFAULT) pageFace else fallback
-                val width = if (word.isMarker) {
+                val markerFace = if (word.isMarker) pageMarkerFace(word, page, options) else null
+                val width = if (word.isMarker && markerFace != null) {
+                    paint.typeface = markerFace
+                    paint.measureText(visualPua(word.qcf))
+                } else if (word.isMarker) {
                     textSize * .90f * 1.05f
                 } else {
                     val glyph = if (usePageGlyph) word.qcf else word.uthmanic
