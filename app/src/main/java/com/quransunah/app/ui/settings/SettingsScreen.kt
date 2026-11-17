@@ -17,6 +17,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -136,6 +139,7 @@ fun SettingsScreen(
         onWhisperDownload = viewModel::downloadWhisper,
         onWhisperDelete = viewModel::deleteWhisper,
         onNightMode = viewModel::setNightMode,
+        onSceneBackground = viewModel::setSceneBackground,
         onPalette = viewModel::setPalette,
         onMedinaMode = viewModel::setMedinaMode,
         onMushafFontSize = viewModel::setMushafFontSize,
@@ -155,6 +159,7 @@ fun SettingsScreenContent(
     settings: UserSettings,
     modifier: Modifier = Modifier,
     onNightMode: (Boolean) -> Unit = {},
+    onSceneBackground: (Boolean) -> Unit = {},
     onPalette: (PaperPaletteId) -> Unit = {},
     onMedinaMode: (Boolean) -> Unit = {},
     onMushafFontSize: (Float) -> Unit = {},
@@ -185,6 +190,7 @@ fun SettingsScreenContent(
                 onSecond = { onNightMode(true) },
                 compact = true,
             )
+            SceneBackgroundRow(enabled = settings.sceneBackground, onChange = onSceneBackground)
         }
         SettingsSection(title = stringResource(R.string.settings_language), icon = R.drawable.ic_record_voice_over) {
             LanguageSettingRow(selected = settings.appLanguage, onSelect = onLanguage)
@@ -263,6 +269,48 @@ fun SettingsScreenContent(
     }
     if (aboutOpen) {
         AboutAppDialog(onClose = { aboutOpen = false })
+    }
+}
+
+@Composable
+private fun SceneBackgroundRow(enabled: Boolean, onChange: (Boolean) -> Unit) {
+    val paper = LocalPaperColors.current
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 8.dp)
+            .clip(RoundedCornerShape(16.dp))
+            .toggleable(value = enabled, role = Role.Switch, onValueChange = onChange)
+            .padding(horizontal = 4.dp, vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(
+                text = stringResource(R.string.settings_scene_background),
+                color = paper.textStrong,
+                fontSize = 14.sp,
+                fontWeight = FontWeight.Bold,
+            )
+            Text(
+                text = stringResource(R.string.settings_scene_background_hint),
+                color = paper.textMuted,
+                fontSize = 12.sp,
+                lineHeight = 16.sp,
+            )
+        }
+        Switch(
+            checked = enabled,
+            onCheckedChange = null,
+            colors = SwitchDefaults.colors(
+                checkedThumbColor = Color.White,
+                checkedTrackColor = paper.darkAccent,
+                checkedBorderColor = paper.darkAccent,
+                uncheckedThumbColor = paper.textMuted,
+                uncheckedTrackColor = paper.surface,
+                uncheckedBorderColor = paper.tone500,
+            ),
+        )
     }
 }
 
@@ -977,6 +1025,10 @@ class SettingsViewModel @Inject constructor(
 
     fun setNightMode(night: Boolean) {
         viewModelScope.launch { preferences.setNightMode(night) }
+    }
+
+    fun setSceneBackground(enabled: Boolean) {
+        viewModelScope.launch { preferences.setSceneBackground(enabled) }
     }
 
     fun setPalette(id: PaperPaletteId) {

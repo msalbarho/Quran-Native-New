@@ -232,7 +232,7 @@ internal fun IndexModal(
                         onClick = {},
                     ),
             ) {
-                if (modern) com.quransunah.app.ui.theme.IslamicSceneBackground(Modifier.matchParentSize(), mosque = false)
+                if (modern) com.quransunah.app.ui.theme.MosqueSceneBackground(Modifier.matchParentSize(), scrim = com.quransunah.app.ui.theme.SceneScrim.Sheet, anchorY = 0.10f, fallbackMosque = false)
                 if (!modern) TiledOrnamentBackground(Modifier.matchParentSize())
                 Column(
                     modifier = Modifier.fillMaxSize(),
@@ -355,7 +355,7 @@ private fun SettingsSideSheet(
                             onClick = {},
                         ),
                 ) {
-                    com.quransunah.app.ui.theme.IslamicSceneBackground(Modifier.matchParentSize())
+                    com.quransunah.app.ui.theme.MosqueSceneBackground(Modifier.matchParentSize(), scrim = com.quransunah.app.ui.theme.SceneScrim.Sheet, anchorY = 0.10f)
                     Column(Modifier.fillMaxSize()) {
                         SettingsPickerHeader(onClose = onClose)
                         SettingsScreen(

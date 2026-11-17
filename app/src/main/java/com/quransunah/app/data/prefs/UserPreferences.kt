@@ -44,6 +44,8 @@ data class UserSettings(
     val lastAyahReciterId: String = AppConstants.DEFAULT_AYAH_RECITER_ID,
     val lastVideoReciterId: String = AppConstants.DEFAULT_AYAH_RECITER_ID,
     val keepScreenOn: Boolean = false,
+    /** Illustrated mosque background and subtle parallax on Home, Listening, Index and Settings. */
+    val sceneBackground: Boolean = true,
     val tafsirSizeSp: Float = AppConstants.TAFSIR_DEFAULT_SP,
     val audioQuality: AudioQuality = AudioQuality.HIGH,
     val playbackRate: Float = AppConstants.DEFAULT_PLAYBACK_RATE,
@@ -83,6 +85,7 @@ class UserPreferences @Inject constructor(
             lastAyahReciterId = prefs[Keys.AYAH_RECITER] ?: AppConstants.DEFAULT_AYAH_RECITER_ID,
             lastVideoReciterId = prefs[Keys.VIDEO_RECITER] ?: AppConstants.DEFAULT_AYAH_RECITER_ID,
             keepScreenOn = prefs[Keys.KEEP_SCREEN] ?: false,
+            sceneBackground = prefs[Keys.SCENE_BACKGROUND] ?: true,
             tafsirSizeSp = (prefs[Keys.TAFSIR_SIZE] ?: AppConstants.TAFSIR_DEFAULT_SP)
                 .coerceIn(AppConstants.TAFSIR_MIN_SP, AppConstants.TAFSIR_MAX_SP),
             audioQuality = AudioQuality.fromId(prefs[Keys.AUDIO_QUALITY] ?: AudioQuality.HIGH.id),
@@ -236,6 +239,10 @@ class UserPreferences @Inject constructor(
         dataStore.edit { it[Keys.KEEP_SCREEN] = enabled }
     }
 
+    suspend fun setSceneBackground(enabled: Boolean) {
+        dataStore.edit { it[Keys.SCENE_BACKGROUND] = enabled }
+    }
+
     suspend fun setTafsirSize(size: Float) {
         dataStore.edit {
             it[Keys.TAFSIR_SIZE] = size.coerceIn(AppConstants.TAFSIR_MIN_SP, AppConstants.TAFSIR_MAX_SP)
@@ -333,6 +340,7 @@ class UserPreferences @Inject constructor(
         val AYAH_RECITER = stringPreferencesKey("last_ayah_reciter_id")
         val VIDEO_RECITER = stringPreferencesKey("last_video_reciter_id")
         val KEEP_SCREEN = booleanPreferencesKey("keep_screen_on")
+        val SCENE_BACKGROUND = booleanPreferencesKey("scene_background")
         val TAFSIR_SIZE = floatPreferencesKey("tafsir_size_sp")
         val AUDIO_QUALITY = stringPreferencesKey("audio_quality")
         val PLAYBACK_RATE = floatPreferencesKey("playback_rate")
