@@ -112,3 +112,16 @@ Legend: `[ ]` not yet verified · `[x]` verified on Galaxy A72 after redesign ·
 ## Result (2026-11-17, Galaxy A72 R58R52QMR7Z, debug build)
 - All items still present in code; no ViewModel/data/audio/service/share-logic files changed (diff limited to `ui/` and `res/font`).
 - `[x]` = exercised on device after the redesign; `[~]` = unchanged logic, not exercised for the stated reason.
+
+## 11. Redesign v2 — the 7 approved proposals (2026-11-17, Galaxy A72, debug)
+- [x] 1. One page number in the Mushaf: removed «الصفحة N» from the top bar (surah · juz · hizb stay); bottom only: pill «صفحة N من ٦٠٤» above the nav when chrome shows (opens page jump), gold-ruled folio when hidden; mini player and reading hint move up while the pill shows; page layout and 62dp reserve unchanged
+- [x] 2. Full-screen mosque scenes on Home, Listening, Index and Settings: `scene_day.webp` (arch, mosque, Mushaf on a stand) and `scene_dusk.webp` (mosque, crescent, reflection), 1080×1920, 66 KB + 47 KB
+- [x] 3. Runtime tint: one grey asset per scene, gradient-mapped with the palette (accent dark → paper / accent light) for all 8 themes; cached per scene+theme off the main thread; top/bottom scrims (paper by day, dark at night / immersive)
+- [x] 4. Immersive Listening: dusk scene behind, calligraphic surah name (crossfades on change), reciter photo with gold ring (initial fallback), glowing progress thumb, large white play that morphs to pause with a soft halo while playing, prev/next/stop, segmented repeat modes, one glass card for السورة / القارئ / download range (expands in place: from/to, download, progress, hint); pickers, download and all transport actions unchanged
+- [x] 5. Mushaf reader stays plain paper (no image)
+- [x] 6. Shorter Home: scene in the top third, time-of-day greeting, compact تابع من حيث توقفت, وردي اليوم once, quick row (الاستماع، التدريب والحفظ، المواضع المحفوظة، بحث); الفهرس and الإعدادات remain in the nav/header — nothing became unreachable
+- [x] 7. Extras: translucent glass bottom nav (light glass on Home, smoked glass on Listening; alpha glass, no live blur — same look on every API level); night uses the dusk scene; parallax on Home scroll; one-shot settle + light sweep on the scene; staggered card entrance
+- [x] Settings › المظهر › «خلفية المسجد والحركة» toggle, persisted in DataStore (`scene_background`, default on); off = previous vector background and no motion; motion also off when the system animator scale is 0
+- [x] Listening shows light status-bar glyphs over the dusk scene and restores them on leave
+- [x] Responsive: content columns capped at 640dp and centred (checked with a temporary wm size/density override, reset afterwards)
+- Note: the only non-`ui/` code change is the new UI preference in `data/prefs/UserPreferences.kt`; ViewModels, audio, services, Android Auto and share logic untouched.
