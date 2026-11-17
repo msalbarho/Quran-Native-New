@@ -4,6 +4,8 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.ui.draw.shadow
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -59,6 +61,9 @@ import com.quransunah.app.ui.theme.luxCard
 val BottomNavBarHeight = 62.dp
 internal val BottomNavBottomGap = 8.dp
 
+/** Nav surface over illustrated backgrounds: Off = opaque card, Light = translucent paper, Dark = smoked glass. */
+enum class NavGlass { Off, Light, Dark }
+
 private data class NavItemSpec(
     val icon: Int,
     val label: Int,
@@ -74,6 +79,7 @@ fun CurvedBottomNav(
     onTrainingPress: () -> Unit,
     onSettingsPress: () -> Unit,
     modifier: Modifier = Modifier,
+    glass: NavGlass = NavGlass.Off,
 ) {
     val items = listOf(
         NavItemSpec(R.drawable.ic_format_list_bulleted, R.string.tab_index, onIndexPress),
@@ -97,29 +103,55 @@ fun CurvedBottomNav(
                     .widthIn(max = 560.dp)
                     .fillMaxWidth()
                     .height(BottomNavBarHeight - BottomNavBottomGap)
-                    .luxCard(shape = RoundedCornerShape(22.dp), elevation = 10.dp, opaque = true)
+                    .then(navSurface(glass))
                     .padding(horizontal = 4.dp, vertical = 5.dp)
                     .selectableGroup(),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 items.forEach { item ->
-                    MadinahNavigationItem(item, Modifier.weight(1f).fillMaxHeight())
+                    MadinahNavigationItem(item, Modifier.weight(1f).fillMaxHeight(), dark = glass == NavGlass.Dark)
                 }
             }
         }
     }
 }
 
+/**
+ * Glass is a translucent fill + hairline (no live backdrop blur: Compose cannot blur what is behind a
+ * view, and under the nav the scene is already a soft scrim, so the alpha glass reads the same on
+ * every API level).
+ */
 @Composable
-private fun MadinahNavigationItem(item: NavItemSpec, modifier: Modifier) {
+private fun navSurface(glass: NavGlass): Modifier {
+    val shape = RoundedCornerShape(22.dp)
+    val night = LocalNightMode.current
+    return when (glass) {
+        NavGlass.Off -> Modifier.luxCard(shape = shape, elevation = 10.dp, opaque = true)
+        NavGlass.Light -> {
+            val fill = MaterialTheme.colorScheme.surface.copy(alpha = if (night) 0.66f else 0.74f)
+            Modifier
+                .shadow(8.dp, shape, clip = false, ambientColor = Color.Black.copy(alpha = 0.18f), spotColor = Color.Black.copy(alpha = 0.18f))
+                .background(fill, shape)
+                .border(com.quransunah.app.ui.theme.luxHairline(), shape)
+        }
+        NavGlass.Dark -> Modifier
+            .shadow(8.dp, shape, clip = false, ambientColor = Color.Black.copy(alpha = 0.3f), spotColor = Color.Black.copy(alpha = 0.3f))
+            .background(Color(0xFF14100C).copy(alpha = 0.46f), shape)
+            .border(1.dp, Color.White.copy(alpha = 0.16f), shape)
+    }
+}
+
+@Composable
+private fun MadinahNavigationItem(item: NavItemSpec, modifier: Modifier, dark: Boolean = false) {
     val colors = MaterialTheme.colorScheme
     val indicator by animateColorAsState(
-        if (item.selected) colors.secondaryContainer else Color.Transparent,
+        if (!item.selected) Color.Transparent else if (dark) Color.White.copy(alpha = 0.18f) else colors.secondaryContainer,
         animationSpec = tween(200),
         label = "navigation indicator",
     )
     val tint by animateColorAsState(
-        if (item.selected) colors.primary else colors.onSurfaceVariant,
+        if (dark) (if (item.selected) Color.White else Color.White.copy(alpha = 0.72f))
+        else if (item.selected) colors.primary else colors.onSurfaceVariant,
         animationSpec = tween(200),
         label = "navigation tint",
     )

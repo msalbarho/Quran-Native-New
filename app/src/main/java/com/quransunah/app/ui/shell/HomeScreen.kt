@@ -4,6 +4,8 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -27,6 +29,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -48,7 +51,10 @@ import com.quransunah.app.core.ArabicRtl
 import com.quransunah.app.core.EasternArabic
 import com.quransunah.app.core.WirdPlan
 import com.quransunah.app.ui.index.SurahNames
-import com.quransunah.app.ui.theme.IslamicSceneBackground
+import com.quransunah.app.ui.theme.luxEntrance
+import com.quransunah.app.ui.theme.rememberMotionEnabled
+import com.quransunah.app.ui.theme.MosqueSceneBackground
+import com.quransunah.app.ui.theme.SceneScrim
 import com.quransunah.app.ui.theme.LocalNightMode
 import com.quransunah.app.ui.theme.LuxCard
 import com.quransunah.app.ui.theme.LuxChevron
@@ -101,25 +107,30 @@ fun HomeScreen(
     } else {
         null
     }
-    val features = listOf(
-        HomeFeature(R.string.home_listening_title, R.string.home_listening_description, R.drawable.ic_headset, R.drawable.home_listening, onOpenListening),
-        HomeFeature(R.string.home_training_title, R.string.home_training_description, R.drawable.ic_training_brain, R.drawable.home_training, onOpenTraining),
-        HomeFeature(R.string.home_index_title, R.string.home_index_description, R.drawable.ic_format_list_bulleted, R.drawable.home_index, onOpenIndex),
-    )
+    // Quick actions: everything that left the long Home list stays one tap away (الفهرس lives in the nav,
+    // the wird is the card above).
     val quick = listOf(
+        HomeFeature(R.string.home_listening_title, null, R.drawable.ic_headset, null, onOpenListening),
+        HomeFeature(R.string.home_training_title, null, R.drawable.ic_training_brain, null, onOpenTraining),
         HomeFeature(R.string.home_saved_places, null, R.drawable.ic_bookmark, null, onOpenSavedPlaces),
-        HomeFeature(R.string.wird_title, null, R.drawable.ic_nav_quran, null, openWird),
         HomeFeature(R.string.search_title, null, R.drawable.ic_search, null, onOpenSearch),
     )
 
     ModernMadinahTheme {
-        val colors = MaterialTheme.colorScheme
-        Box(modifier) {
-            IslamicSceneBackground(Modifier.matchParentSize())
+        val scroll = rememberScrollState()
+        val motion = rememberMotionEnabled()
+        BoxWithConstraints(modifier) {
+            val sceneGap = (maxHeight * 0.30f - 96.dp).coerceIn(12.dp, 260.dp)
+            MosqueSceneBackground(
+                Modifier.matchParentSize(),
+                scrim = SceneScrim.Home,
+                anchorY = 0.20f,
+                parallax = { if (motion) scroll.value.toFloat() else 0f },
+            )
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
+                    .verticalScroll(scroll)
                     .statusBarsPadding()
                     .navigationBarsPadding()
                     .padding(bottom = BottomNavBarHeight + 20.dp),
@@ -130,10 +141,13 @@ fun HomeScreen(
                         .widthIn(max = 640.dp)
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp),
-                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
-                    HomeHeader(onOpenSearch, onOpenSettings)
-                    ContinueReadingCard(position, currentPage, onOpenReading)
+                    HomeHeader(onOpenSearch, onOpenSettings, Modifier.luxEntrance(0))
+                    // The scene owns the top third; content starts below the mosque.
+                    Spacer(Modifier.height(sceneGap))
+                    Box(Modifier.luxEntrance(1)) { ContinueReadingCard(position, currentPage, onOpenReading) }
+                    Box(Modifier.luxEntrance(2)) {
                     WirdCard(
                         state = wirdPlan,
                         todayEpochDay = todayEpochDay,
@@ -141,19 +155,11 @@ fun HomeScreen(
                         onOpenSetup = { wirdSetupOpen = true },
                         modifier = Modifier.fillMaxWidth(),
                     )
-                    LuxSectionLabel(stringResource(R.string.madinah_study_group), Modifier.padding(start = 6.dp, top = 2.dp))
-                    LuxCard(Modifier.fillMaxWidth()) {
-                        Column {
-                            features.forEachIndexed { i, f ->
-                                FeatureRow(f)
-                                if (i < features.lastIndex) {
-                                    HorizontalDivider(Modifier.padding(horizontal = 16.dp), color = colors.outlineVariant.copy(alpha = 0.7f))
-                                }
-                            }
-                        }
                     }
-                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        quick.forEach { QuickTile(it, Modifier.weight(1f)) }
+                    LuxCard(Modifier.fillMaxWidth().luxEntrance(3), elevation = 4.dp) {
+                        Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 6.dp)) {
+                            quick.forEach { QuickAction(it, Modifier.weight(1f)) }
+                        }
                     }
                 }
             }
@@ -163,6 +169,7 @@ fun HomeScreen(
                 onIndexPress = onOpenIndex,
                 onTrainingPress = onOpenTraining,
                 onSettingsPress = onOpenSettings,
+                glass = NavGlass.Light,
                 modifier = Modifier.align(Alignment.BottomCenter),
             )
         }
@@ -185,10 +192,23 @@ fun HomeScreen(
 }
 
 @Composable
-private fun HomeHeader(onSearch: () -> Unit, onSettings: () -> Unit) {
+private fun HomeHeader(onSearch: () -> Unit, onSettings: () -> Unit, modifier: Modifier = Modifier) {
     val colors = MaterialTheme.colorScheme
-    Row(Modifier.fillMaxWidth().padding(top = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+    // Time-of-day greeting from the device clock only (no new data).
+    val morning = remember {
+        val hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
+        hour in 4..11
+    }
+    Row(modifier.fillMaxWidth().padding(top = 14.dp), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Box(Modifier.size(6.dp).clip(CircleShape).background(com.quransunah.app.ui.theme.LuxGold.Line))
+                Text(
+                    stringResource(if (morning) R.string.home_greeting_morning else R.string.home_greeting_evening),
+                    color = colors.onSurfaceVariant,
+                    style = MaterialTheme.typography.labelLarge,
+                )
+            }
             Text(
                 stringResource(R.string.home_title),
                 color = colors.primary,
@@ -209,115 +229,61 @@ private fun HomeHeader(onSearch: () -> Unit, onSettings: () -> Unit) {
 @Composable
 private fun ContinueReadingCard(position: String?, page: Int, onOpenReading: () -> Unit) {
     val colors = MaterialTheme.colorScheme
-    val night = LocalNightMode.current
-    val cardColor = luxCardColor()
-    LuxCard(Modifier.fillMaxWidth(), onClick = onOpenReading, elevation = 10.dp) {
-        Column {
-            Box(Modifier.fillMaxWidth().height(148.dp)) {
-                Image(
-                    painter = painterResource(R.drawable.home_continue_reading),
-                    contentDescription = null,
-                    contentScale = ContentScale.Crop,
-                    alpha = if (night) 0.55f else 1f,
-                    modifier = Modifier.matchParentSize(),
-                )
-                Box(
-                    Modifier
-                        .matchParentSize()
-                        .background(Brush.verticalGradient(0f to Color.Transparent, 0.55f to Color.Transparent, 1f to cardColor.copy(alpha = 1f))),
-                )
-                Surface(
-                    shape = LuxShape.Pill,
-                    color = colors.primary.copy(alpha = 0.88f),
-                    contentColor = colors.onPrimary,
-                    modifier = Modifier.align(Alignment.TopStart).padding(12.dp),
-                ) {
-                    Text(
-                        stringResource(R.string.madinah_last_read),
-                        style = MaterialTheme.typography.labelMedium,
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp),
-                    )
-                }
-            }
-            Row(
-                Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 16.dp, top = 4.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                LuxIconTile(R.drawable.ic_nav_quran, size = 48.dp, iconSize = 24.dp)
-                Spacer(Modifier.size(12.dp))
-                Column(Modifier.weight(1f)) {
-                    Text(stringResource(R.string.home_reading_title), style = MaterialTheme.typography.titleLarge, color = colors.onSurface)
-                    Text(
-                        listOfNotNull(position, stringResource(R.string.madinah_current_page, EasternArabic.format(page))).joinToString(" · "),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = colors.onSurfaceVariant,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-                Spacer(Modifier.size(8.dp))
-                Box(
-                    Modifier.size(48.dp).clip(CircleShape).background(colors.primary),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    LuxChevron(color = colors.onPrimary, size = 22.dp)
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun FeatureRow(f: HomeFeature) {
-    val colors = MaterialTheme.colorScheme
-    Surface(onClick = f.action, color = Color.Transparent) {
+    LuxCard(Modifier.fillMaxWidth(), onClick = onOpenReading, elevation = 8.dp) {
         Row(
-            Modifier.fillMaxWidth().heightIn(min = 76.dp).padding(horizontal = 14.dp, vertical = 10.dp),
+            Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            if (f.art != null) {
-                Image(
-                    painterResource(f.art),
-                    contentDescription = null,
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier.size(56.dp).clip(RoundedCornerShape(16.dp)),
-                )
-            } else {
-                LuxIconTile(f.icon, size = 56.dp)
-            }
+            LuxIconTile(R.drawable.ic_nav_quran, size = 46.dp, iconSize = 23.dp)
             Spacer(Modifier.size(12.dp))
             Column(Modifier.weight(1f)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    androidx.compose.material3.Icon(painterResource(f.icon), null, Modifier.size(17.dp), tint = colors.primary)
-                    Spacer(Modifier.size(6.dp))
-                    Text(stringResource(f.title), style = MaterialTheme.typography.titleMedium, color = colors.onSurface)
-                }
-                f.description?.let {
-                    Text(stringResource(it), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
-                }
+                Text(
+                    stringResource(R.string.madinah_last_read),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = colors.onSurfaceVariant,
+                )
+                Text(stringResource(R.string.home_reading_title), style = MaterialTheme.typography.titleLarge, color = colors.onSurface)
+                Text(
+                    listOfNotNull(position, stringResource(R.string.madinah_current_page, EasternArabic.format(page))).joinToString(" · "),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.onSurfaceVariant,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
-            LuxChevron()
+            Spacer(Modifier.size(8.dp))
+            Box(
+                Modifier.size(46.dp).clip(CircleShape).background(colors.primary),
+                contentAlignment = Alignment.Center,
+            ) {
+                LuxChevron(color = colors.onPrimary, size = 22.dp)
+            }
         }
     }
 }
 
 @Composable
-private fun QuickTile(f: HomeFeature, modifier: Modifier = Modifier) {
+private fun QuickAction(f: HomeFeature, modifier: Modifier = Modifier) {
     val colors = MaterialTheme.colorScheme
-    LuxCard(modifier.heightIn(min = 96.dp), onClick = f.action, shape = LuxShape.CardSmall, elevation = 4.dp) {
-        Column(
-            Modifier.padding(horizontal = 8.dp, vertical = 12.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
-        ) {
-            LuxIconTile(f.icon, size = 40.dp, iconSize = 20.dp)
-            Text(
-                stringResource(f.title),
-                style = MaterialTheme.typography.labelLarge,
-                color = colors.onSurface,
-                maxLines = 2,
-                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-            )
-        }
+    Column(
+        modifier
+            .clip(RoundedCornerShape(16.dp))
+            .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = f.action)
+            .heightIn(min = 84.dp)
+            .padding(horizontal = 2.dp, vertical = 8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically),
+    ) {
+        LuxIconTile(f.icon, size = 42.dp, iconSize = 21.dp)
+        Text(
+            stringResource(f.title),
+            style = MaterialTheme.typography.labelMedium,
+            fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
+            color = colors.onSurface,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+        )
     }
 }
+

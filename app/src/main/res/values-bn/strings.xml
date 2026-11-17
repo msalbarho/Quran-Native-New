@@ -340,4 +340,6 @@
     <string name="mushaf_page_of">পৃষ্ঠা %1$s/%2$s</string>
     <string name="settings_scene_background">মসজিদের পটভূমি ও গতি</string>
     <string name="settings_scene_background_hint">চিত্রিত পটভূমি ও হালকা স্ক্রল গতি</string>
+    <string name="home_greeting_morning">সুপ্রভাত</string>
+    <string name="home_greeting_evening">শুভ সন্ধ্যা</string>
 </resources>

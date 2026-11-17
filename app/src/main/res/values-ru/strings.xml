@@ -340,4 +340,6 @@
     <string name="mushaf_page_of">Страница %1$s из %2$s</string>
     <string name="settings_scene_background">Фон с мечетью и движение</string>
     <string name="settings_scene_background_hint">Иллюстрированный фон и лёгкое движение при прокрутке</string>
+    <string name="home_greeting_morning">Доброе утро</string>
+    <string name="home_greeting_evening">Добрый вечер</string>
 </resources>

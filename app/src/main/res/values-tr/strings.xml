@@ -340,4 +340,6 @@
     <string name="mushaf_page_of">Sayfa %1$s / %2$s</string>
     <string name="settings_scene_background">Cami arka planı ve hareket</string>
     <string name="settings_scene_background_hint">Resimli arka plan ve hafif kaydırma hareketi</string>
+    <string name="home_greeting_morning">Günaydın</string>
+    <string name="home_greeting_evening">İyi akşamlar</string>
 </resources>

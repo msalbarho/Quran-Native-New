@@ -340,4 +340,6 @@
     <string name="mushaf_page_of">Shafi %1$s na %2$s</string>
     <string name="settings_scene_background">Bangon masallaci da motsi</string>
     <string name="settings_scene_background_hint">Hoton bango da ɗan motsi yayin gungurawa</string>
+    <string name="home_greeting_morning">Barka da safiya</string>
+    <string name="home_greeting_evening">Barka da yamma</string>
 </resources>

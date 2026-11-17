@@ -340,4 +340,6 @@
     <string name="mushaf_page_of">पृष्ठ %1$s / %2$s</string>
     <string name="settings_scene_background">मस्जिद पृष्ठभूमि और गति</string>
     <string name="settings_scene_background_hint">चित्रित पृष्ठभूमि और हल्की स्क्रॉल गति</string>
+    <string name="home_greeting_morning">सुप्रभात</string>
+    <string name="home_greeting_evening">शुभ संध्या</string>
 </resources>

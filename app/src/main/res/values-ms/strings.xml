@@ -340,4 +340,6 @@
     <string name="mushaf_page_of">Halaman %1$s dari %2$s</string>
     <string name="settings_scene_background">Latar masjid &amp; gerakan</string>
     <string name="settings_scene_background_hint">Latar bergambar dan gerakan tatal lembut</string>
+    <string name="home_greeting_morning">Selamat pagi</string>
+    <string name="home_greeting_evening">Selamat petang</string>
 </resources>
