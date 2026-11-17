@@ -169,6 +169,7 @@
     <string name="settings_language_system">Kawaida ya mfumo</string>
     <string name="settings_choose_language">Chagua lugha</string>
     <string name="settings_no_languages">Hakuna lugha inayolingana</string>
+    <string name="settings_search_language">Tafuta lugha…</string>
     <string name="settings_theme_light">Mchana</string>
     <string name="settings_theme_dark">Usiku</string>
     <string name="settings_app_color">Rangi ya programu</string>

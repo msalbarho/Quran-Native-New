@@ -169,6 +169,7 @@
     <string name="settings_language_system">Tsoho na tsarin</string>
     <string name="settings_choose_language">Zaɓi harshe</string>
     <string name="settings_no_languages">Babu harshe ta dace</string>
+    <string name="settings_search_language">Nemi harshe…</string>
     <string name="settings_theme_light">Rana</string>
     <string name="settings_theme_dark">Dare</string>
     <string name="settings_app_color">Launin manhaja</string>

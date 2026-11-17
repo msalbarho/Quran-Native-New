@@ -87,9 +87,14 @@ internal fun ShareImagePreviewDialog(
                             horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            androidx.compose.material3.FilledTonalButton(
+                            androidx.compose.material3.OutlinedButton(
                                 onClick = onDismiss,
                                 shape = RoundedCornerShape(16.dp),
+                                border = androidx.compose.foundation.BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary),
+                                colors = androidx.compose.material3.ButtonDefaults.outlinedButtonColors(
+                                    containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+                                    contentColor = MaterialTheme.colorScheme.primary,
+                                ),
                                 modifier = Modifier.weight(1f).heightIn(min = 52.dp),
                             ) {
                                 Text(stringResource(R.string.close))

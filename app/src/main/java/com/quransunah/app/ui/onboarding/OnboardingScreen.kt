@@ -154,6 +154,25 @@ fun OnboardingScreen(
         }
     }
 
+    val barsView = androidx.compose.ui.platform.LocalView.current
+    val barsNight = LocalNightMode.current
+    if (!barsView.isInEditMode) {
+        // Status/nav glyphs follow the guide background (dark glyphs on day paper, light at night).
+        androidx.compose.runtime.DisposableEffect(barsView, barsNight) {
+            val window = (barsView.context as? android.app.Activity)?.window
+            val controller = window?.let { androidx.core.view.WindowCompat.getInsetsController(it, barsView) }
+            val prevStatus = controller?.isAppearanceLightStatusBars
+            val prevNav = controller?.isAppearanceLightNavigationBars
+            controller?.isAppearanceLightStatusBars = !barsNight
+            controller?.isAppearanceLightNavigationBars = !barsNight
+            onDispose {
+                if (controller != null) {
+                    prevStatus?.let { controller.isAppearanceLightStatusBars = it }
+                    prevNav?.let { controller.isAppearanceLightNavigationBars = it }
+                }
+            }
+        }
+    }
     CompositionLocalProvider(LocalLayoutDirection provides direction) {
         Box(modifier.fillMaxSize().background(paper.pageBackground)) {
         com.quransunah.app.ui.theme.IslamicSceneBackground(Modifier.matchParentSize())

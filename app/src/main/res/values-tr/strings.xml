@@ -169,6 +169,7 @@
     <string name="settings_language_system">Sistem dili</string>
     <string name="settings_choose_language">Dil seç</string>
     <string name="settings_no_languages">Dil yok</string>
+    <string name="settings_search_language">Dil ara…</string>
     <string name="settings_theme_light">Gündüz</string>
     <string name="settings_theme_dark">Gece</string>
     <string name="settings_app_color">Uygulama rengi</string>

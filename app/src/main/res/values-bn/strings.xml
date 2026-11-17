@@ -169,6 +169,7 @@
     <string name="settings_language_system">সিস্টেম ডিফল্ট</string>
     <string name="settings_choose_language">ভাষা নির্বাচন করুন</string>
     <string name="settings_no_languages">মিলে এমন কোনো ভাষা নেই</string>
+    <string name="settings_search_language">ভাষা খুঁজুন…</string>
     <string name="settings_theme_light">দিন</string>
     <string name="settings_theme_dark">রাত</string>
     <string name="settings_app_color">অ্যাপের রঙ</string>

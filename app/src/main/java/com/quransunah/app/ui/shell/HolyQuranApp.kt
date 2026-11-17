@@ -175,6 +175,7 @@ private fun BrandSplash(isPreparing: Boolean) {
         }
     }
     val view = LocalView.current
+    val splashNight = com.quransunah.app.ui.theme.LocalNightMode.current
     if (!view.isInEditMode) {
         DisposableEffect(view) {
             val window = (view.context as? Activity)?.window
@@ -188,6 +189,12 @@ private fun BrandSplash(isPreparing: Boolean) {
                 if (window != null && Build.VERSION.SDK_INT >= 29) {
                     window.isNavigationBarContrastEnforced = restoreNavContrast
                     window.isStatusBarContrastEnforced = restoreStatusContrast
+                }
+                // The splash forces light glyphs over its artwork; hand the bars back to the theme.
+                if (window != null) {
+                    val controller = WindowCompat.getInsetsController(window, view)
+                    controller.isAppearanceLightStatusBars = !splashNight
+                    controller.isAppearanceLightNavigationBars = !splashNight
                 }
             }
         }

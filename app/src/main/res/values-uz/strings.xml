@@ -169,6 +169,7 @@
     <string name="settings_language_system">Tizim standarti</string>
     <string name="settings_choose_language">Tilni tanlash</string>
     <string name="settings_no_languages">Mos til yoʻq</string>
+    <string name="settings_search_language">Tilni qidirish…</string>
     <string name="settings_theme_light">Kunduzi</string>
     <string name="settings_theme_dark">Tuni</string>
     <string name="settings_app_color">Ilova rangi</string>

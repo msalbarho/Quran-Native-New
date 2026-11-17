@@ -169,6 +169,7 @@
     <string name="settings_language_system">Язык системы</string>
     <string name="settings_choose_language">Выбрать язык</string>
     <string name="settings_no_languages">Языки не найдены</string>
+    <string name="settings_search_language">Поиск языка…</string>
     <string name="settings_theme_light">День</string>
     <string name="settings_theme_dark">Ночь</string>
     <string name="settings_app_color">Цвет приложения</string>

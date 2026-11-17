@@ -197,6 +197,7 @@
     <string name="settings_language_system">Device language</string>
     <string name="settings_choose_language">Choose language</string>
     <string name="settings_no_languages">No matching language</string>
+    <string name="settings_search_language">Search languages…</string>
     <string name="settings_theme_light">Day</string>
     <string name="settings_theme_dark">Night</string>
     <string name="settings_app_color">App color</string>

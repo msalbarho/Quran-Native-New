@@ -169,6 +169,7 @@
     <string name="settings_language_system">Bahasa sistem</string>
     <string name="settings_choose_language">Pilih bahasa</string>
     <string name="settings_no_languages">Bahasa tak cocok</string>
+    <string name="settings_search_language">Cari bahasa…</string>
     <string name="settings_theme_light">Siang</string>
     <string name="settings_theme_dark">Malam</string>
     <string name="settings_app_color">Warna aplikasi</string>

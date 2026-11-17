@@ -169,6 +169,7 @@
     <string name="settings_language_system">Naqshade nidaamka</string>
     <string name="settings_choose_language">Dooro luqad</string>
     <string name="settings_no_languages">Luqad la mid ah ma jiro</string>
+    <string name="settings_search_language">Raadi luqad…</string>
     <string name="settings_theme_light">Maalin</string>
     <string name="settings_theme_dark">Habeen</string>
     <string name="settings_app_color">Midabka app-ka</string>

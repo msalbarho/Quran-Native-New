@@ -169,6 +169,7 @@
     <string name="settings_language_system">ⵓⵙⵙⴱⴷⴷ ⵏ ⵓⵙⵉⵙⵜⵎ</string>
     <string name="settings_choose_language">ⴼⵔⵏ ⵜⵓⵜⵍⴰⵢⵜ</string>
     <string name="settings_no_languages">ⵓⵔ ⵍⵍⵉⵏ ⵜⵓⵜⵍⴰⵢⵜ ⵉⵎⵙⴰⵙⴰⵏ</string>
+    <string name="settings_search_language">ⵔⵣⵓ ⵜⵓⵜⵍⴰⵢⵜ…</string>
     <string name="settings_theme_light">ⴰⵙⵙ</string>
     <string name="settings_theme_dark">ⵢⵉⴹ</string>
     <string name="settings_app_color">ⴰⴽⵍⵓ ⵏ ⵓⵙⵏⴼⴰⵔ</string>

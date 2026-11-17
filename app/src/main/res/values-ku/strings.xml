@@ -169,6 +169,7 @@
     <string name="settings_language_system">Berdestê pergalê</string>
     <string name="settings_choose_language">Ziman hilbijêre</string>
     <string name="settings_no_languages">Zimanê lihevhatî tune</string>
+    <string name="settings_search_language">Li ziman bigere…</string>
     <string name="settings_theme_light">Roj</string>
     <string name="settings_theme_dark">Şev</string>
     <string name="settings_app_color">Rengê sepanê</string>

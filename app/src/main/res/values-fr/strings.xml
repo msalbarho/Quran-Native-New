@@ -169,6 +169,7 @@
     <string name="settings_language_system">Langue du système</string>
     <string name="settings_choose_language">Choisir la langue</string>
     <string name="settings_no_languages">Aucune langue correspondante</string>
+    <string name="settings_search_language">Rechercher une langue…</string>
     <string name="settings_theme_light">Jour</string>
     <string name="settings_theme_dark">Nuit</string>
     <string name="settings_app_color">Couleur de l’application</string>

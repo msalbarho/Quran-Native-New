@@ -169,6 +169,7 @@
     <string name="settings_language_system">سسٹم کی زبان</string>
     <string name="settings_choose_language">زبان منتخب کریں</string>
     <string name="settings_no_languages">کوئی زبان نہیں ملی</string>
+    <string name="settings_search_language">زبان تلاش کریں…</string>
     <string name="settings_theme_light">دن</string>
     <string name="settings_theme_dark">رات</string>
     <string name="settings_app_color">ایپ کا رنگ</string>

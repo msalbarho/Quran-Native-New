@@ -353,10 +353,32 @@ private fun LanguagePickerDialog(
                         .fillMaxWidth()
                         .padding(horizontal = 14.dp)
                         .padding(bottom = 4.dp)
-                        .clip(fieldShape)
-                        .background(fieldFill)
-                        .border(1.dp, paper.accent.copy(alpha = if (night) 0.34f else 0.18f), fieldShape)
-                        .padding(horizontal = 10.dp, vertical = 8.dp),
+                        .clip(RoundedCornerShape(50))
+                        .background(MaterialTheme.colorScheme.surfaceContainerLowest)
+                        .border(1.dp, com.quransunah.app.ui.theme.LuxGold.Line.copy(alpha = if (night) 0.34f else 0.45f), RoundedCornerShape(50))
+                        .padding(horizontal = 14.dp, vertical = 12.dp),
+                    decorationBox = { inner ->
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            androidx.compose.material3.Icon(
+                                painter = androidx.compose.ui.res.painterResource(R.drawable.ic_search),
+                                contentDescription = null,
+                                tint = paper.accent,
+                                modifier = Modifier.size(20.dp),
+                            )
+                            Spacer(Modifier.size(10.dp))
+                            Box(Modifier.weight(1f)) {
+                                if (query.isEmpty()) {
+                                    Text(
+                                        text = stringResource(R.string.settings_search_language),
+                                        color = paper.textMuted,
+                                        fontSize = 15.sp,
+                                        maxLines = 1,
+                                    )
+                                }
+                                inner()
+                            }
+                        }
+                    },
                 )
             },
         ) {

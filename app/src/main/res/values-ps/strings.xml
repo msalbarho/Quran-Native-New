@@ -169,6 +169,7 @@
     <string name="settings_language_system">سیسټم ډیفالټ</string>
     <string name="settings_choose_language">ژبه وټاکئ</string>
     <string name="settings_no_languages">ناموند ژبه نشته</string>
+    <string name="settings_search_language">ژبه ولټوئ…</string>
     <string name="settings_theme_light">ورځ</string>
     <string name="settings_theme_dark">شپه</string>
     <string name="settings_app_color">د اپ رنګ</string>

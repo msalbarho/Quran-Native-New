@@ -169,6 +169,7 @@
     <string name="settings_language_system">ਸਿਸਟਮ ਡਿਫਾਲਟ</string>
     <string name="settings_choose_language">ਭਾਸ਼ਾ ਚੁਣੋ</string>
     <string name="settings_no_languages">ਕੋਈ ਮੇਲ ਨਹੀਂ ਭਾਸ਼ਾ</string>
+    <string name="settings_search_language">ਭਾਸ਼ਾ ਖੋਜੋ…</string>
     <string name="settings_theme_light">ਦਿਨ</string>
     <string name="settings_theme_dark">ਰਾਤ</string>
     <string name="settings_app_color">ਐਪ ਦਾ ਰੰਗ</string>

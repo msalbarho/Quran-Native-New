@@ -169,6 +169,7 @@
     <string name="settings_language_system">پیش‌فرض سیستم</string>
     <string name="settings_choose_language">انتخاب زبان</string>
     <string name="settings_no_languages">زبانی مطابق یافت نشد</string>
+    <string name="settings_search_language">جستجوی زبان…</string>
     <string name="settings_theme_light">روز</string>
     <string name="settings_theme_dark">شب</string>
     <string name="settings_app_color">رنگ برنامه</string>

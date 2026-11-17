@@ -169,6 +169,7 @@
     <string name="settings_language_system">Systemstandard</string>
     <string name="settings_choose_language">Velg språk</string>
     <string name="settings_no_languages">Ingen samsvarende språk</string>
+    <string name="settings_search_language">Søk etter språk…</string>
     <string name="settings_theme_light">Dag</string>
     <string name="settings_theme_dark">Natt</string>
     <string name="settings_app_color">Appfarge</string>

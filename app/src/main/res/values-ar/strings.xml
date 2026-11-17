@@ -197,6 +197,7 @@
     <string name="settings_language_system">لغة الجهاز</string>
     <string name="settings_choose_language">اختيار اللغة</string>
     <string name="settings_no_languages">لا توجد لغة مطابقة</string>
+    <string name="settings_search_language">ابحث عن لغة…</string>
     <string name="settings_theme_light">نهاري</string>
     <string name="settings_theme_dark">ليلي</string>
     <string name="settings_app_color">لون التطبيق</string>

@@ -169,6 +169,7 @@
     <string name="settings_language_system">सिस्टम डिफ़ॉल्ट</string>
     <string name="settings_choose_language">भाषा चुनें</string>
     <string name="settings_no_languages">कोई मेल खाती भाषा नहीं</string>
+    <string name="settings_search_language">भाषा खोजें…</string>
     <string name="settings_theme_light">दिन</string>
     <string name="settings_theme_dark">रात</string>
     <string name="settings_app_color">ऐप का रंग</string>
