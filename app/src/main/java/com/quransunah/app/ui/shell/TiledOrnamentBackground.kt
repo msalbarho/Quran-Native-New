@@ -135,6 +135,7 @@ internal fun TiledOrnamentBackground(modifier: Modifier = Modifier, alpha: Float
 }
 
 /** Card/background strength (accent-tinted). Busy lists use [OrnamentAlphaList]. */
-internal const val OrnamentAlphaDay = 0.10f
-internal const val OrnamentAlphaNight = 0.12f
-internal const val OrnamentAlphaList = 0.055f
+// Midway between the original faint tiles and the darker pass (Mahmoud t246u).
+internal const val OrnamentAlphaDay = 0.065f
+internal const val OrnamentAlphaNight = 0.085f
+internal const val OrnamentAlphaList = 0.04f

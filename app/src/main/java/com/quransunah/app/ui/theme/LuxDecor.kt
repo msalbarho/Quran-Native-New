@@ -257,7 +257,7 @@ internal fun IslamicSceneBackground(
                 onDrawBehind { drawRect(glow) }
             }
             // The shared intri11 pattern (7 tiles across the screen) replaces the old star lattice.
-            .ornamentTiles(alpha = if (night) 0.11f else 0.095f),
+            .ornamentTiles(alpha = if (night) com.quransunah.app.ui.shell.OrnamentAlphaNight else com.quransunah.app.ui.shell.OrnamentAlphaDay),
     ) {
         if (mosque) MosqueSkyline(ornament, mosqueAlpha, mosqueHeightFraction, Modifier.align(Alignment.BottomCenter))
     }

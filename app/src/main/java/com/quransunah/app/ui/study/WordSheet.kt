@@ -207,6 +207,10 @@ fun WordSheet(
             Box(Modifier.fillMaxWidth().fillMaxHeight(0.84f)) {
                 com.quransunah.app.ui.theme.IslamicSceneBackground(Modifier.matchParentSize(), mosque = false)
                 Column(Modifier.fillMaxSize()) {
+                    // Handle inside the tiled area: one continuous pattern from the top edge down.
+                    if (!inspection) {
+                        androidx.compose.material3.BottomSheetDefaults.DragHandle(Modifier.align(Alignment.CenterHorizontally))
+                    }
                     WordSheetHeader(ayahTools = word.isAyahMarker, onClose = requestClose)
                     body(Modifier.weight(1f))
                 }
@@ -221,6 +225,7 @@ fun WordSheet(
                 shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
                 containerColor = colors.background,
                 contentColor = colors.onSurface,
+                dragHandle = null,
                 content = { sheetContent() },
             )
         }
@@ -598,7 +603,9 @@ private fun SheetSection(
     val shape = RoundedCornerShape(22.dp)
     Column(
         modifier = Modifier.fillMaxWidth()
-            .luxCard(shape, elevation = 3.dp).ornamentTiles(shape)
+            // Opaque card, no second tile layer: the sheet's single pattern frames the cards
+            // and the text always sits on a plain surface.
+            .luxCard(shape, elevation = 3.dp, opaque = true)
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {

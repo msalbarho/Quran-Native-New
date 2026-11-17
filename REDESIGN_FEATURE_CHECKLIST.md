@@ -152,3 +152,5 @@ Legend: `[ ]` not yet verified · `[x]` verified on Galaxy A72 after redesign ·
 - [x] Video maker: already page glyphs; now markers from the page font too
 - [x] Share-image background: random from all 50 each time the preview opens, never the previous pick twice; the shared JPEG uses exactly the previewed background
 - «عثماني» option = KFGQPC Hafs Unicode text with the drawn gold marker (kept, not removed)
+- [x] intri11 ornaments lighter everywhere (day 6.5 %, night 8.5 %, busy lists 4 %), scene backgrounds use the same constants
+- [x] Word/ayah sheet: one continuous intri11 layer from the top edge (drag handle inside the tiled area), opaque plain cards, no second tile layer
