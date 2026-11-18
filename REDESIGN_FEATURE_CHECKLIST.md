@@ -169,7 +169,7 @@ Legend: `[ ]` not yet verified · `[x]` verified on Galaxy A72 after redesign ·
 ## Handoff execution — 2026-11-18
 - [x] t255/t257/t258 Home measures header/cards and derives the first-card target from sceneImageRect and the measured book/stand point (84% of source height). On A72 font 1.1 the four quick actions fit above navigation; large content retains scrolling.
 - [ ] t256/t259/t249 Eight palettes × day/night after scrim and measured Home.
-- [ ] Phase 3 accessibility/offline/localization and on-demand asset plan.
-- [ ] Phase 4 listening resume, sleep timer, reminder, search highlight, widget and reading stats.
+- [x] Phase 3: labelled dismissal backdrops, passive gesture blockers removed from TalkBack, 48dp settings controls, readable surah-name semantics, friendly download/playback/Whisper failures, redesign strings in every configured locale; PAD plan only. Device audit continuing.
+- [x] Phase 4: saved SURAH/AYAH playback resume, existing sleep timer UI (15/30/60/end-of-surah/off), opt-in inexact daily reminder, search word IDs, RemoteViews last-page widget, local reading visits/streak/page turns. Existing blue playing-ayah highlight retained.
 - [ ] Phase 5 local daily ayah, long-press bookmark, version notes and store screenshots.
 - [ ] Cleanup/build/lint and final phone restoration.

@@ -68,6 +68,7 @@ data class UserSettings(
 @Singleton
 class UserPreferences @Inject constructor(
     private val dataStore: DataStore<Preferences>,
+    @dagger.hilt.android.qualifiers.ApplicationContext private val context: android.content.Context,
 ) {
     private val liveTextSize = MutableStateFlow<Float?>(null)
 
@@ -162,8 +163,25 @@ class UserPreferences @Inject constructor(
         }
     }
 
+    val readingStats = dataStore.data.map { stats(it) }.distinctUntilChanged()
+
+    private fun stats(p: Preferences) = com.quransunah.app.core.ReadingStats(
+        p[Keys.READING_DAY] ?: Long.MIN_VALUE, p[Keys.READING_STREAK] ?: 0,
+        p[Keys.READING_DAYS] ?: 0, p[Keys.READING_TURNS] ?: 0,
+    )
+
     suspend fun setLastPage(page: Int) {
-        dataStore.edit { it[Keys.LAST_PAGE] = page.coerceIn(1, AppConstants.TOTAL_PAGES) }
+        val nextPage = page.coerceIn(1, AppConstants.TOTAL_PAGES)
+        dataStore.edit {
+            val next = stats(it).visit(com.quransunah.app.core.localEpochDay(),
+                it[Keys.LAST_PAGE]?.let { old -> old != nextPage } ?: false)
+            it[Keys.LAST_PAGE] = nextPage
+            it[Keys.READING_DAY] = next.lastDay
+            it[Keys.READING_STREAK] = next.streak
+            it[Keys.READING_DAYS] = next.totalDays
+            it[Keys.READING_TURNS] = next.pageTurns
+        }
+        runCatching { com.quransunah.app.widget.ReadingWidget.refresh(context, nextPage) }
     }
 
     suspend fun setLastTab(tab: String) {
@@ -349,6 +367,10 @@ class UserPreferences @Inject constructor(
     }
 
     private object Keys {
+        val READING_DAY = longPreferencesKey("reading_epoch_day")
+        val READING_STREAK = intPreferencesKey("reading_streak")
+        val READING_DAYS = intPreferencesKey("reading_total_days")
+        val READING_TURNS = intPreferencesKey("reading_page_turns")
         val RECITATION_ENGINE = stringPreferencesKey("recitation_engine")
         val ZIPFORMER_NOTICE = booleanPreferencesKey("zipformer_notice_seen")
         val LAST_RECITATION_SUMMARY = stringPreferencesKey("last_recitation_summary")

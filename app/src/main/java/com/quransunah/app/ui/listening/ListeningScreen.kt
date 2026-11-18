@@ -44,6 +44,8 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
@@ -118,11 +120,14 @@ fun ListeningScreen(
 ) {
     val ui by viewModel.uiState.collectAsStateWithLifecycle()
     val playback by viewModel.playback.collectAsStateWithLifecycle()
+    val sleepTimer by viewModel.sleepTimer.collectAsStateWithLifecycle()
     val inspection = LocalInspectionMode.current
     MadinahPickerTheme {
     ListeningScreenContent(
         ui = ui,
         playback = playback,
+        sleepTimer = sleepTimer,
+        onSleepTimer = viewModel::setSleepTimer,
         fontManager = if (inspection) null else viewModel.fontManager,
         nightMode = nightMode,
         onThemeToggle = onThemeToggle,
@@ -163,6 +168,8 @@ fun ListeningScreenContent(
     onSeek: (Long) -> Unit,
     onSelectRepeat: (SurahRepeatMode) -> Unit,
     modifier: Modifier = Modifier,
+    sleepTimer: com.quransunah.app.domain.model.SleepTimerState = com.quransunah.app.domain.model.SleepTimerState(),
+    onSleepTimer: (com.quransunah.app.domain.model.SleepTimerMode) -> Unit = {},
 ) {
     val paper = LocalPaperColors.current
     val languageTag = ArabicRtl.currentTag(LocalContext.current)
@@ -265,6 +272,7 @@ fun ListeningScreenContent(
                     onSeek = onSeek,
                     onSelectRepeat = onSelectRepeat,
                 )
+                SleepTimerControl(sleepTimer, onSleepTimer)
                 ListeningControlSheet(
                     surahName = surahName,
                     reciterName = reciterName,
@@ -392,9 +400,10 @@ private fun SceneAnchoredTitle(fallbackTopGap: androidx.compose.ui.unit.Dp, cont
     var origin by remember { mutableStateOf<androidx.compose.ui.geometry.Offset?>(null) }
     val gapPx = with(androidx.compose.ui.platform.LocalDensity.current) { fallbackTopGap.roundToPx() }
     val scrimInk = LocalGlass.current.ink
+    val lightTitle = LocalNightMode.current
     androidx.compose.ui.layout.Layout(
         // Soft feathered glow behind the surah name keeps it readable on every palette (t259u).
-        content = { Box(Modifier.softTextScrim(scrimInk, LocalPaperColors.current.surface)) { content() } },
+        content = { Box(Modifier.softTextScrim(scrimInk, LocalPaperColors.current.surface, lightTextOverride = lightTitle)) { content() } },
         modifier = Modifier
             .fillMaxWidth()
             .onGloballyPositioned { coordinates ->
@@ -1242,5 +1251,28 @@ private fun ListeningScreenPreview() {
             onSeek = {},
             onSelectRepeat = {},
         )
+    }
+}
+
+@Composable
+private fun SleepTimerControl(
+    state: com.quransunah.app.domain.model.SleepTimerState,
+    onSelect: (com.quransunah.app.domain.model.SleepTimerMode) -> Unit,
+) {
+    var open by remember { mutableStateOf(false) }
+    val modes = com.quransunah.app.domain.model.SleepTimerMode.entries
+    val labels = listOf(R.string.sleep_off, R.string.sleep_15, R.string.sleep_30, R.string.sleep_60, R.string.sleep_surah)
+    androidx.compose.material3.TextButton(onClick = { open = true }, modifier = Modifier.heightIn(min = 48.dp)) {
+        Text(stringResource(R.string.sleep_timer) + " · " + stringResource(labels[modes.indexOf(state.mode)]), color = Glass.Ink)
+    }
+    if (open) com.quransunah.app.ui.shell.ThemedListDialog(
+        title = stringResource(R.string.sleep_timer), onDismiss = { open = false },
+    ) {
+        modes.forEachIndexed { index, _ ->
+            androidx.compose.material3.TextButton(
+                onClick = { onSelect(modes[index]); open = false },
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).semantics { selected = state.mode == modes[index] },
+            ) { Text(stringResource(labels[index])) }
+        }
     }
 }

@@ -59,14 +59,15 @@ fun WirdCard(
     onStartReading: () -> Unit,
     onOpenSetup: () -> Unit,
     modifier: Modifier = Modifier,
+    compact: Boolean = false,
 ) {
     val colors = MaterialTheme.colorScheme
     val app = LocalAppFontFamily.current
     Column(
         modifier = modifier
             .luxCard(WirdShape).ornamentTiles(WirdShape)
-            .padding(horizontal = 18.dp, vertical = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+            .padding(horizontal = 18.dp, vertical = if (compact) 10.dp else 16.dp),
+        verticalArrangement = Arrangement.spacedBy(if (compact) 6.dp else 10.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             LuxIconTile(R.drawable.ic_nav_quran, size = 40.dp, iconSize = 20.dp)
@@ -74,14 +75,14 @@ fun WirdCard(
             Text(
                 text = stringResource(R.string.wird_title),
                 color = colors.onSurface,
-                style = MaterialTheme.typography.titleLarge,
+                style = if (compact) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge,
                 modifier = Modifier.weight(1f),
             )
             if (state != null) {
                 val desc = stringResource(R.string.wird_change_plan)
                 Box(
                     modifier = Modifier
-                        .size(44.dp)
+                        .size(48.dp)
                         .clip(WirdButtonShape)
                         .background(colors.secondaryContainer.copy(alpha = 0.6f))
                         .semantics { contentDescription = desc }
@@ -135,8 +136,9 @@ fun WirdCard(
             text = body,
             color = colors.onSurface,
             fontFamily = app,
-            fontWeight = FontWeight.Bold,
-            fontSize = 16.sp,
+            fontWeight = if (compact) FontWeight.Medium else FontWeight.Bold,
+            fontSize = if (compact) 14.sp else 16.sp,
+            lineHeight = if (compact) 20.sp else 24.sp,
         )
         status?.let {
             Text(text = it, color = colors.primary, fontFamily = app, fontWeight = FontWeight.Medium, fontSize = 13.sp)
@@ -188,7 +190,7 @@ fun WirdCard(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(top = 4.dp)
-                .heightIn(min = 52.dp)
+                .heightIn(min = if (compact) 48.dp else 52.dp)
                 .clip(WirdButtonShape)
                 .background(colors.primary)
                 .clickable(onClick = action),

@@ -61,6 +61,7 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+        if (intent.getBooleanExtra("open_last_reading", false)) viewModel.openLastReading()
         maybeYieldToCarDisplay()
     }
 
@@ -110,6 +111,7 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: android.content.Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
+        if (intent.getBooleanExtra("open_last_reading", false)) viewModel.openLastReading()
         maybeYieldToCarDisplay()
     }
 

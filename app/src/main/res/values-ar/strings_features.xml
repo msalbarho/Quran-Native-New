@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="continue_listening">تابع الاستماع · %1$s</string>
+    <string name="reading_stats">نشاط القراءة</string>
+    <string name="reading_stats_summary">%1$s أيام متتالية · %2$s أيام قراءة · %3$s انتقالات صفحات</string>
+    <string name="reading_stats_hint">زيارات وانتقالات محفوظة على جهازك؛ لا نقيس مدة القراءة.</string>
+    <string name="sleep_timer">مؤقت النوم</string>
+    <string name="sleep_off">بدون مؤقت</string>
+    <string name="sleep_15">١٥ دقيقة</string>
+    <string name="sleep_30">٣٠ دقيقة</string>
+    <string name="sleep_60">٦٠ دقيقة</string>
+    <string name="sleep_surah">نهاية السورة</string>
+    <string name="wird_reminder">تذكير الورد اليومي</string>
+    <string name="wird_reminder_hint">تذكير اختياري قرابة التاسعة صباحًا، وفق إعدادات بطارية الهاتف.</string>
+    <string name="wird_reminder_body">وقت هادئ لقراءة وردك من القرآن الكريم.</string>
+    <string name="notification_permission_denied">اسمح بالإشعارات من إعدادات الهاتف لتفعيل التذكير.</string>
+    <string name="widget_reading">تابع القراءة</string>
+    <string name="widget_page">الصفحة %1$d</string>
+    <string name="daily_ayah">آية اليوم</string>
+    <string name="daily_ayah_open">اقرأ في المصحف</string>
+    <string name="whats_new">ما الجديد</string>
+    <string name="whats_new_body">متابعة الاستماع من الرئيسية، ومؤقت النوم، وتذكير يومي اختياري، ونشاط القراءة وودجت للقراءة. اكتشف آية اليوم واحفظ الآية بالضغط المطول على رقمها.</string>
+    <string name="bookmark_saved_hint">حُفظت الآية في المواضع المحفوظة</string>
+    <string name="bookmark_save_failed">تعذر حفظ الآية. حاول مرة أخرى.</string>
+</resources>

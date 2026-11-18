@@ -104,6 +104,9 @@ fun HomeScreen(
     modifier: Modifier = Modifier,
     night: Boolean = false,
     onThemeToggle: () -> Unit = {},
+    savedPlayback: com.quransunah.app.domain.model.PlaybackProgress = com.quransunah.app.domain.model.PlaybackProgress(),
+    readingStats: com.quransunah.app.core.ReadingStats = com.quransunah.app.core.ReadingStats(),
+    onContinueListening: () -> Unit = onOpenListening,
 ) {
     var wirdSetupOpen by rememberSaveable { mutableStateOf(false) }
     val openWird = {
@@ -179,9 +182,11 @@ fun HomeScreen(
                         verticalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
                     Box(Modifier.luxEntrance(1)) { ContinueReadingCard(position, currentPage, onOpenReading) }
+                    HomeReadingActivity(savedPlayback, readingStats, todayEpochDay, onContinueListening)
                     Box(Modifier.luxEntrance(2)) {
                     WirdCard(
                         state = wirdPlan,
+                        compact = true,
                         todayEpochDay = todayEpochDay,
                         onStartReading = onStartWird,
                         onOpenSetup = { wirdSetupOpen = true },
@@ -360,7 +365,7 @@ private fun HomeCalligraphicTitle(night: Boolean) {
         modifier = Modifier
             // ~55 % of the former size (t257u) so Home fits on one screen; splash keeps its own size.
             .padding(vertical = 2.dp)
-            .softTextScrim(ink, paper.surface)
+            .softTextScrim(ink, paper.surface, lightTextOverride = night)
             .fillMaxWidth(0.51f)
             .widthIn(max = 165.dp),
     )

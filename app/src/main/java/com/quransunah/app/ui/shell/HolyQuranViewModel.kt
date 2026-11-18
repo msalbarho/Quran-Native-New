@@ -148,6 +148,46 @@ class HolyQuranViewModel @Inject constructor(
         AppConstants.TEXT_MUSHAF_DEFAULT_SP,
     )
 
+    val savedPlayback = preferences.playbackProgress.stateIn(viewModelScope, SharingStarted.Eagerly, com.quransunah.app.domain.model.PlaybackProgress())
+    val readingStats = preferences.readingStats.stateIn(viewModelScope, SharingStarted.Eagerly, com.quransunah.app.core.ReadingStats())
+    private val _searchWordId = MutableStateFlow<Int?>(null)
+    private var searchHighlightJob: Job? = null
+
+    fun openLastReading() {
+        viewModelScope.launch { jumpToPageNumber(preferences.settings.first().lastPage) }
+    }
+
+    fun continueListening() {
+        val progress = savedPlayback.value
+        if (progress.domain != PlaybackDomain.SURAH && progress.domain != PlaybackDomain.AYAH) return
+        viewModelScope.launch {
+            if (progress.domain == PlaybackDomain.SURAH) {
+                val reciter = progress.reciterId?.toIntOrNull() ?: settings.value.lastReciterId
+                preferences.setLastReciterId(reciter)
+                preferences.setLastListeningSurah(progress.surah)
+                selectTab(AppTab.Listening)
+            } else {
+                jumpToAyah(progress.surah, progress.ayah.coerceAtLeast(1),
+                    mushafRepository.getPageForAyah(progress.surah, progress.ayah.coerceAtLeast(1)))
+            }
+            val current = playback.value
+            val same = current.domain == progress.domain && current.surah == progress.surah &&
+                (progress.domain != PlaybackDomain.SURAH || current.moshafId == progress.moshafId) &&
+                (progress.domain != PlaybackDomain.AYAH || current.reciterId == progress.reciterId && current.ayah == progress.ayah)
+            if (same && current.durationMs > 0) { audioPlayer.resume(); return@launch }
+            val result = when (progress.domain) {
+                PlaybackDomain.SURAH -> audioPlayer.playSurah(
+                    progress.reciterId?.toIntOrNull() ?: settings.value.lastReciterId,
+                    progress.moshafId ?: return@launch, progress.surah,
+                    startAyah = if (progress.positionMs > 0) 1 else progress.ayah.coerceAtLeast(1))
+                PlaybackDomain.AYAH -> audioPlayer.playAyah(progress.reciterId ?: settings.value.lastAyahReciterId,
+                    progress.surah, progress.ayah.coerceAtLeast(1))
+                else -> return@launch
+            }
+            if (result.isSuccess) audioPlayer.seekTo(progress.positionMs)
+        }
+    }
+
     val wirdPlan: StateFlow<com.quransunah.app.core.WirdPlan.State?> = preferences.wirdPlan
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
@@ -215,8 +255,9 @@ class HolyQuranViewModel @Inject constructor(
         _jumpHighlight,
         _selectedWord,
         _overlay,
-    ) { snap, jump, word, overlay ->
-        highlightFrom(snap, jump, word, overlay)
+        _searchWordId,
+    ) { snap, jump, word, overlay, searchWord ->
+        highlightFrom(snap, jump, word, overlay).let { if (searchWord != null && jump != null) it.copy(wordId = searchWord) else it }
     }.distinctUntilChanged()
         .stateIn(viewModelScope, SharingStarted.Eagerly, ReadingHighlight())
 
@@ -579,6 +620,22 @@ class HolyQuranViewModel @Inject constructor(
         closePicker()
         closeStudyOverlays()
         jumpToAyah(hit.surah, hit.ayah, hit.pageNumber)
+        val ref = AyahRef(hit.surah, hit.ayah)
+        searchHighlightJob = viewModelScope.launch {
+            val id = withContext(Dispatchers.IO) {
+                val words = mushafRepository.getAyahWords(hit.surah, hit.ayah).filterNot { it.isAyahMarker }.sortedBy { it.wordIndex }
+                com.quransunah.app.core.SearchWordMatch.find(words, hit)
+            }
+            if (_jumpHighlight.value != ref) return@launch
+            _searchWordId.value = id
+            if (id != null) {
+                val targetPage = pageContainingWord(hit.surah, hit.ayah, id)
+                if (_jumpHighlight.value == ref) {
+                    _pendingPagerPage.value = targetPage
+                    goToPage(targetPage)
+                }
+            }
+        }
     }
 
     fun jumpToBookmark(bookmark: ReadingBookmark) {
@@ -658,6 +715,8 @@ class HolyQuranViewModel @Inject constructor(
     }
 
     fun jumpToAyah(surah: Int, ayah: Int, pageNumber: Int) {
+        searchHighlightJob?.cancel()
+        _searchWordId.value = null
         selectTab(AppTab.Reading)
         followAudio = false
         _chromeVisible.value = true

@@ -257,6 +257,7 @@ fun SettingsScreenContent(
                 onWhisperDelete = onWhisperDelete,
             )
         }
+        DailyWirdSetting()
         HorizontalDivider(
             modifier = Modifier.padding(top = 12.dp, bottom = 8.dp),
             color = paper.tone500.copy(alpha = 0.72f),

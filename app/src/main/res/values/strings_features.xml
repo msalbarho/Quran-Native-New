@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="continue_listening">Continue listening · %1$s</string>
+    <string name="reading_stats">Reading activity</string>
+    <string name="reading_stats_summary">%1$s day streak · %2$s reading days · %3$s page turns</string>
+    <string name="reading_stats_hint">Local visits and page changes; no reading time is measured.</string>
+    <string name="sleep_timer">Sleep timer</string>
+    <string name="sleep_off">Off</string>
+    <string name="sleep_15">15 minutes</string>
+    <string name="sleep_30">30 minutes</string>
+    <string name="sleep_60">60 minutes</string>
+    <string name="sleep_surah">End of surah</string>
+    <string name="wird_reminder">Daily wird reminder</string>
+    <string name="wird_reminder_hint">Optional reminder around 9 AM, according to your phone’s battery settings.</string>
+    <string name="wird_reminder_body">Take a quiet moment for today’s Quran reading.</string>
+    <string name="notification_permission_denied">Allow notifications in system settings to enable the reminder.</string>
+    <string name="widget_reading">Continue reading</string>
+    <string name="widget_page">Page %1$d</string>
+    <string name="daily_ayah">Ayah of the day</string>
+    <string name="daily_ayah_open">Read in Mushaf</string>
+    <string name="whats_new">What’s new</string>
+    <string name="whats_new_body">Continue listening from Home, sleep timer, optional daily reminder, reading activity and a reading widget. Discover the daily ayah and bookmark an ayah by holding its number.</string>
+    <string name="bookmark_saved_hint">Ayah saved to bookmarks</string>
+    <string name="bookmark_save_failed">Could not save the ayah. Please try again.</string>
+</resources>
