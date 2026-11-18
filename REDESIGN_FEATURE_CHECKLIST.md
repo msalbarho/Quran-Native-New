@@ -166,3 +166,10 @@ Legend: `[ ]` not yet verified · `[x]` verified on Galaxy A72 after redesign ·
 - [x] Offline/error states with retry: Tafsir, Video maker (reload only), word-sheet share error
 - [x] Theme audit: palette-following calligraphy title (accent by day, light tint at night, ≥ 4:1), greeting/subtitle ≥ 6:1, Listening ink/muted deeper; Home title ~55 % size
 - Remaining work: see CODEX_HANDOFF.md
+## Handoff execution — 2026-11-18
+- [x] t255/t257/t258 Home measures header/cards and derives the first-card target from sceneImageRect and the measured book/stand point (84% of source height). On A72 font 1.1 the four quick actions fit above navigation; large content retains scrolling.
+- [ ] t256/t259/t249 Eight palettes × day/night after scrim and measured Home.
+- [ ] Phase 3 accessibility/offline/localization and on-demand asset plan.
+- [ ] Phase 4 listening resume, sleep timer, reminder, search highlight, widget and reading stats.
+- [ ] Phase 5 local daily ayah, long-press bookmark, version notes and store screenshots.
+- [ ] Cleanup/build/lint and final phone restoration.

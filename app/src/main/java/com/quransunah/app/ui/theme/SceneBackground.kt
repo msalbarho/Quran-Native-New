@@ -70,11 +70,9 @@ internal fun sceneImageRect(w: Float, h: Float, anchorY: Float): androidx.compos
 /** Free sky between the two main minarets and above the dome, as fractions of the picture. */
 internal data class SceneTitleSlot(val centerX: Float, val centerY: Float, val maxWidth: Float, val maxHeight: Float)
 
-/** Measured on the source art: dusk minarets x 0.237 / 0.658, tips y ≈ 0.50, dome top ≈ 0.57; day 0.193 / 0.593, tips ≈ 0.47–0.52, dome ≈ 0.59. */
-internal fun sceneTitleSlot(kind: SceneKind): SceneTitleSlot = when (kind) {
-    SceneKind.Dusk -> SceneTitleSlot(centerX = 0.448f, centerY = 0.535f, maxWidth = 0.34f, maxHeight = 0.062f)
-    SceneKind.Day -> SceneTitleSlot(centerX = 0.393f, centerY = 0.548f, maxWidth = 0.32f, maxHeight = 0.060f)
-}
+/** One shared sky anchor: switching day/night changes colour, never title geometry. */
+internal fun sceneTitleSlot(@Suppress("UNUSED_PARAMETER") kind: SceneKind): SceneTitleSlot =
+    SceneTitleSlot(centerX = 0.42f, centerY = 0.54f, maxWidth = 0.32f, maxHeight = 0.060f)
 
 /**
  * Full-bleed mosque scene. One grey WebP per scene is gradient-mapped at runtime with the active

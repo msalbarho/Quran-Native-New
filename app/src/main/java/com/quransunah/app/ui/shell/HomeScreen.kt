@@ -43,6 +43,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -127,7 +132,23 @@ fun HomeScreen(
         val scroll = rememberScrollState()
         val motion = rememberMotionEnabled()
         BoxWithConstraints(modifier) {
-            val sceneGap = (maxHeight * 0.30f - 96.dp).coerceIn(12.dp, 260.dp)
+            val density = LocalDensity.current
+            var headerHeight by remember { mutableStateOf(0) }
+            var cardsHeight by remember { mutableStateOf(0) }
+            val statusInset = WindowInsets.statusBars.getTop(density)
+            val navigationInset = WindowInsets.navigationBars.getBottom(density)
+            val sceneRect = com.quransunah.app.ui.theme.sceneImageRect(
+                constraints.maxWidth.toFloat(), constraints.maxHeight.toFloat(), 0.20f,
+            )
+            // The book's fold/stand is at 84% of the source scene height.
+            val bookY = sceneRect.top + sceneRect.height * 0.84f
+            val contentBottom = constraints.maxHeight - navigationInset -
+                with(density) { (BottomNavBarHeight + 20.dp).toPx() }
+            val desiredGap = bookY - statusInset - headerHeight
+            val fittingGap = contentBottom - statusInset - headerHeight - cardsHeight
+            val sceneGap = with(density) {
+                minOf(desiredGap, fittingGap).coerceAtLeast(0f).toDp()
+            }
             MosqueSceneBackground(
                 Modifier.matchParentSize(),
                 scrim = SceneScrim.Home,
@@ -148,11 +169,15 @@ fun HomeScreen(
                         .widthIn(max = 640.dp)
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp),
-                    verticalArrangement = Arrangement.spacedBy(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(0.dp),
                 ) {
-                    HomeHeader(onOpenSearch, onOpenSettings, night, onThemeToggle, Modifier.luxEntrance(0))
+                    HomeHeader(onOpenSearch, onOpenSettings, night, onThemeToggle, Modifier.onGloballyPositioned { headerHeight = it.size.height }.luxEntrance(0))
                     // The scene owns the top third; content starts below the mosque.
                     Spacer(Modifier.height(sceneGap))
+                    Column(
+                        Modifier.onGloballyPositioned { cardsHeight = it.size.height },
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
                     Box(Modifier.luxEntrance(1)) { ContinueReadingCard(position, currentPage, onOpenReading) }
                     Box(Modifier.luxEntrance(2)) {
                     WirdCard(
@@ -167,6 +192,7 @@ fun HomeScreen(
                         Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 6.dp)) {
                             quick.forEach { QuickAction(it, Modifier.weight(1f)) }
                         }
+                    }
                     }
                 }
             }
@@ -228,7 +254,7 @@ private fun HomeHeader(onSearch: () -> Unit, onSettings: () -> Unit, night: Bool
                 border = buttonBorder,
             )
             Row(
-                Modifier.weight(1f).padding(horizontal = 8.dp),
+                Modifier.weight(1f).softTextScrim(softText, paperBg).padding(horizontal = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
@@ -246,6 +272,7 @@ private fun HomeHeader(onSearch: () -> Unit, onSettings: () -> Unit, night: Bool
         HomeCalligraphicTitle(night)
         Text(
             stringResource(R.string.madinah_home_subtitle),
+            modifier = Modifier.softTextScrim(softText, paperBg),
             color = softText,
             style = MaterialTheme.typography.bodyMedium,
         )
