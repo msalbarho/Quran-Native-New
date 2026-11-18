@@ -45,7 +45,19 @@
   Home title ~55 % size (cap 165dp), less padding. Splash title unchanged (brown).
 - New strings: `res/values{,-ar,-nb}/strings_redesign.xml` (other locales fall back to English — translate them).
 
+## Unverified WIP (compiles, NOT checked on the device)
+- t256 title colour: `HomeScreen.kt` `HomeCalligraphicTitle` uses `contrastingTint` (palette accent by day, lighter tint at night). Verify all 8 palettes.
+- t257 Home title ~55 % (`fillMaxWidth(0.51f).widthIn(max = 165.dp)`), splash unchanged.
+- t259 soft scrim: `ui/shell/SoftTextScrim.kt` (`Modifier.softTextScrim`) behind the Home title and the Listening surah name
+  (`ListeningScreen.kt` `SceneAnchoredTitle`). Check it looks soft (no edges) in every palette/mode; tune alphas.
+- Theme audit screenshots taken BEFORE the scrim: `C:\Users\msalb\redesign-shots\themes_before\` (pre-fix) and
+  `themes\` (after contrast fixes, before scrim). Contact sheets not made yet.
+
 ## Remaining work, in this order
+0. t255 / t257 / t258 Home fits one screen (title ~55 %, first card top at the open book's middle, anchored to the
+   image's drawn rect) → t256 title colour per palette (verify) → t259 scrim (verify) → t249 audit: run `themes.ps1`
+   + `python contrast.py`, make `final2\themes_home.png` and `final2\themes_listening.png`, restore palette عنبر + day.
+   Then items 3–7 below (Phase 3, 4, 5, cleanup, final report).
 1. **Home fits ONE screen, no scrolling (t255u, FIRST).** `ui/shell/HomeScreen.kt`: wrap in `BoxWithConstraints`,
    compute available height (minus status bar + `BottomNavBarHeight`), tighten spacing, move cards up, scale the scene/
    header height, title and greeting on short screens; keep `verticalScroll` only as a fallback (tiny screen / big font).

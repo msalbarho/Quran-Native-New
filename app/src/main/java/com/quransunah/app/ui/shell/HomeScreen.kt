@@ -333,6 +333,7 @@ private fun HomeCalligraphicTitle(night: Boolean) {
         modifier = Modifier
             // ~55 % of the former size (t257u) so Home fits on one screen; splash keeps its own size.
             .padding(vertical = 2.dp)
+            .softTextScrim(ink, paper.surface)
             .fillMaxWidth(0.51f)
             .widthIn(max = 165.dp),
     )

@@ -96,6 +96,7 @@ import com.quransunah.app.ui.theme.luxHero
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.LinearProgressIndicator
 import com.quransunah.app.ui.theme.LocalPaperColors
+import com.quransunah.app.ui.shell.softTextScrim
 import com.quransunah.app.ui.theme.PaperColors
 
 private val PickerShape = RoundedCornerShape(16.dp)
@@ -390,8 +391,10 @@ private fun SceneAnchoredTitle(fallbackTopGap: androidx.compose.ui.unit.Dp, cont
     val scroll = LocalListeningScroll.current
     var origin by remember { mutableStateOf<androidx.compose.ui.geometry.Offset?>(null) }
     val gapPx = with(androidx.compose.ui.platform.LocalDensity.current) { fallbackTopGap.roundToPx() }
+    val scrimInk = LocalGlass.current.ink
     androidx.compose.ui.layout.Layout(
-        content = content,
+        // Soft feathered glow behind the surah name keeps it readable on every palette (t259u).
+        content = { Box(Modifier.softTextScrim(scrimInk, LocalPaperColors.current.surface)) { content() } },
         modifier = Modifier
             .fillMaxWidth()
             .onGloballyPositioned { coordinates ->
