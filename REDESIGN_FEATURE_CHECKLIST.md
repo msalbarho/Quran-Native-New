@@ -180,3 +180,10 @@ Legend: `[ ]` not yet verified · `[x]` verified on Galaxy A72 after redesign ·
 - [x] Training header reserves 48dp for its Settings action; repeat selectors in Listening are at least 48dp.
 - [x] Home's added activity cards use two-line compact labels; small paddings/quick-action artwork preserve the measured book anchor and all actions.
 - [x] 37 selected JVM regression tests passed, including share layout/video timing and new date/search/stat logic.
+
+## 15. t268 — meanings in the Mushaf bar + cleanup (2026-11-18, Galaxy A72, debug)
+- [x] Mushaf top bar RTL: Home, Search, Tajweed, Meanings/Translation, Day/Night, Settings, ⋮. 48dp slots; bar stays in the header slot and does not cover line 1. Verified on A72 at font 1.1.
+- [x] Meanings/Translation removed from the ⋮ menu. Settings and Day/Night were already bar-only and remain absent from every overflow menu.
+- [x] Deleted untracked phase/audit folders and zips in the project root (~107.5 MB). Removed unused TitleRule and leftover toolbar locals. Kept «عثماني»/hafs.ttf, Android Auto, launcher icon, CODEX_HANDOFF.md, REDESIGN_FEATURE_CHECKLIST.md, ON_DEMAND_ASSETS_PLAN.md, and `25 4.2.0` (gitignored Play assets).
+- [x] Debug APK built offline, installed with `adb -s R58R52QMR7Z install -r`, reading position restored to page 498. Shots: `C:\Users\msalb\redesign-shots\t268\mushaf_bar.png`, `mushaf_menu.png`.
+- Not done: remaining lint (missing translations, RestrictedApi, WrongConstant); unused-resource lint pass after this change; deleting `25 4.2.0`.
