@@ -6,15 +6,10 @@
     <string name="tab_listening">श्रवण</string>
     <string name="tab_settings">सेटिंग्स</string>
     <string name="home_title">पवित्र क़ुरआन</string>
-    <string name="home_subtitle">तिलावत और याद करने के लिए आपका शांत साथी</string>
     <string name="home_reading_title">पढ़ना वहीं से जारी रखें</string>
     <string name="home_last_page">%1$s • आयत %2$s</string>
     <string name="home_training_title">प्रशिक्षण और स्मरण</string>
-    <string name="home_training_description">अपनी याददाश्त दोहराएँ और जाँचें</string>
     <string name="home_listening_title">श्रवण</string>
-    <string name="home_listening_description">क़ुरआन की तिलावत सुनें</string>
-    <string name="home_index_title">विषय-सूची</string>
-    <string name="home_index_description">सूरह, पारे और हिज़्ब देखें</string>
     <string name="home_saved_places">सहेजे स्थान</string>
     <string name="home_settings">सेटिंग्स</string>
     <string name="hydration_retry">पुनः प्रयास करें</string>
@@ -107,7 +102,6 @@
     <string name="audio_reciter">क़ारी</string>
     <string name="audio_surah">सूरा</string>
     <string name="audio_download">ऑडियो डाउनलोड करें</string>
-    <string name="audio_download_failed">ऑडियो सर्वर तक पहुँच नहीं सके। बाद में पुनः प्रयास करें।</string>
     <string name="audio_reciters_error">क़ारियों की सूची लोड नहीं हो सकी।</string>
     <string name="audio_retry">पुनः प्रयास करें</string>
     <string name="audio_downloading">डाउनलोड हो रहा है… (%1$s/%2$s)</string>
@@ -123,8 +117,6 @@
     <string name="word_share_image">छवि के रूप में साझा करें</string>
     <string name="word_preparing">तैयार हो रहा है…</string>
     <string name="word_share_video">वीडियो के रूप में साझा करें</string>
-    <string name="word_video_reader">वीडियो क़ारी</string>
-    <string name="word_wait_video">कृपया प्रतीक्षा करें, वीडियो बनाया जा रहा है। इसमें कुछ मिनट लग सकते हैं।</string>
     <string name="tafsir_title_with_ref">तफ़सीर · सूरा %1$s · आयत %2$s</string>
     <string name="tafsir_loading">तफ़सीर लोड हो रही है…</string>
     <string name="tafsir_empty">इस आयत के लिए कोई तफ़सीर उपलब्ध नहीं है</string>
@@ -205,7 +197,6 @@
     <string name="settings_about_contact">संपर्क और सुझाव: %1$s</string>
     <string name="reading_mode_mushaf">मुसहफ़</string>
     <string name="reading_mode_meanings">अर्थ</string>
-    <string name="translation_language">अनुवाद भाषा</string>
     <string name="translation_choose">अनुवाद भाषा चुनें</string>
     <string name="translation_selector">अनुवाद चुनें: %1$s</string>
     <string name="copied">कॉपी हो गया</string>
@@ -248,8 +239,6 @@
     <string name="training_history_ended">समाप्त: %1$s</string>
     <string name="training_history_active">जारी</string>
     <string name="index_search_all">आयत, नंबर या सूरा का नाम खोजें…</string>
-    <string name="memorization_plan_custom_name">हिफ्ज़ योजना</string>
-    <string name="memorization_plan_sequential_name">क्रमिक हिफ्ज़</string>
     <string name="mushaf_hizb_full">हिज़्ब</string>
     <string name="mushaf_hizb_quarter">चौथाई</string>
     <string name="mushaf_hizb_half">आधा</string>
@@ -266,7 +255,6 @@
     <string name="training_correct">सही</string>
     <string name="training_possible_error">संभावित गलती</string>
     <string name="training_uncertain">समीक्षा ज़रूरी</string>
-    <string name="training_unread">आँका नहीं गया</string>
     <string name="training_retake">फिर से तिलावत</string>
     <string name="training_review_errors">गलतियाँ देखें</string>
     <string name="training_range_invalid">मान्य सीमा चुनें: अंतिम आयत पहली के समान या उसके बाद हो</string>
@@ -281,7 +269,6 @@
     <string name="video_step_background">पृष्ठभूमि</string>
     <string name="video_step_style">शैली</string>
     <string name="video_step_share">साझा करें</string>
-    <string name="video_range_hint">आरंभ और अंत चुनें • अधिकतम १० आयतें</string>
     <string name="video_from_ayah">आयत से</string>
     <string name="video_to_ayah">आयत तक</string>
     <string name="video_reciter">क़ारी</string>
@@ -290,7 +277,6 @@
     <string name="video_background_item">पृष्ठभूमि %1$s</string>
     <string name="video_drag_hint">आयत या सूरह का नाम खिसकाने के लिए सुनहरा फ़्रेम खींचें</string>
     <string name="video_tab_font">फ़ॉन्ट</string>
-    <string name="video_tab_colors">रंग</string>
     <string name="video_tab_title">शीर्षक</string>
     <string name="video_tab_text">पाठ</string>
     <string name="video_tab_tracking">अनुसरण</string>
@@ -304,9 +290,7 @@
     <string name="video_name_frame">नाम का फ़्रेम</string>
     <string name="video_frame_mushaf">मुसहफ़</string>
     <string name="video_frame_ornate">सजाया</string>
-    <string name="video_frame_medal">पदक</string>
     <string name="video_backdrop">पाठ के पीछे गहरा पटल</string>
-    <string name="video_text_color">पाठ का रंग</string>
     <string name="video_color_white">सफ़ेद</string>
     <string name="video_color_tajweed">तजवीद</string>
     <string name="video_verse_number">आयत संख्या</string>
@@ -335,9 +319,7 @@
     <string name="video_swatch_violet">बैंगनी</string>
     <string name="video_swatch_green">हरा</string>
     <string name="video_swatch_red">लाल</string>
-    <string name="video_watermark">क़ुरआन — तिलावत और श्रवण</string>
     <string name="video_preview_restart">फिर चलाएँ</string>
-    <string name="mushaf_page_of">पृष्ठ %1$s / %2$s</string>
     <string name="settings_scene_background">मस्जिद पृष्ठभूमि और गति</string>
     <string name="settings_scene_background_hint">चित्रित पृष्ठभूमि और हल्की स्क्रॉल गति</string>
     <string name="home_greeting_morning">सुप्रभात</string>

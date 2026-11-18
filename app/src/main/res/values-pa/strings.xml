@@ -6,15 +6,10 @@
     <string name="tab_listening">ਸੁਣਨਾ</string>
     <string name="tab_settings">ਸੈਟਿੰਗਾਂ</string>
     <string name="home_title">ਪਵਿੱਤਰ ਕੁਰਆਨ</string>
-    <string name="home_subtitle">ਤਿਲਾਵਤ ਅਤੇ ਹਿੱਫ਼ਜ਼ ਲਈ ਤੁਹਾਡਾ ਸ਼ਾਂਤ ਸਾਥੀ</string>
     <string name="home_reading_title">ਜਿੱਥੇ ਛੱਡਿਆ ਸੀ ਉੱਥੋਂ</string>
     <string name="home_last_page">%1$s • ਆਇਤ %2$s</string>
     <string name="home_training_title">ਸਿਖਲਾਈ ਅਤੇ ਹਿੱਫ਼ਜ਼</string>
-    <string name="home_training_description">ਆਪਣਾ ਹਿੱਫ਼ਜ਼ ਦੁਹਰਾਓ ਅਤੇ ਜਾਂਚੋ</string>
     <string name="home_listening_title">ਸੁਣਨਾ</string>
-    <string name="home_listening_description">ਕੁਰਆਨ ਦੀਆਂ ਤਿਲਾਵਤਾਂ ਸੁਣੋ</string>
-    <string name="home_index_title">ਸੂਚੀ</string>
-    <string name="home_index_description">ਸੂਰਤਾਂ, ਪਾਰੇ ਅਤੇ ਹਿਜ਼ਬ ਵੇਖੋ</string>
     <string name="home_saved_places">ਸੰਭਾਲੀਆਂ ਥਾਵਾਂ</string>
     <string name="home_settings">ਸੈਟਿੰਗਾਂ</string>
     <string name="hydration_retry">ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ</string>
@@ -107,7 +102,6 @@
     <string name="audio_reciter">ਕਾਰੀ</string>
     <string name="audio_surah">ਸੂਰਹ</string>
     <string name="audio_download">ਆਡੀਓ ਡਾਊਨਲੋਡ ਕਰੋ</string>
-    <string name="audio_download_failed">ਆਡੀਓ ਸਰਵਰ ਤੱਕ ਨਹੀਂ ਪਹੁੰਚਿਆ ਜਾ ਸਕਿਆ। ਕੁਝ ਸਮੇਂ ਬਾਅਦ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
     <string name="audio_reciters_error">ਕਾਰੀ ਸੂਚੀ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੀ।</string>
     <string name="audio_retry">ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ</string>
     <string name="audio_downloading">ਡਾਊਨਲੋਡ ਹੋ ਰਿਹਾ ਹੈ… (%1$s/%2$s)</string>
@@ -123,8 +117,6 @@
     <string name="word_share_image">ਚਿੱਤਰ ਵਜੋਂ ਸਾਂਝਾ ਕਰੋ</string>
     <string name="word_preparing">ਤਿਆਰ ਹੋ ਰਿਹਾ ਹੈ…</string>
     <string name="word_share_video">ਵੀਡੀਓ ਵਜੋਂ ਸਾਂਝਾ ਕਰੋ</string>
-    <string name="word_video_reader">ਵੀਡੀਓ ਕਾਰੀ</string>
-    <string name="word_wait_video">ਕਿਰਪਾ ਕਰਕੇ ਉਦੋਂ ਤੱਕ ਉਡੀਕੋ ਜਦੋਂ ਵੀਡੀਓ ਬਣਦੀ ਹੈ। ਇਸ ਵਿੱਚ ਕੁਝ ਮਿੰਟ ਲੱਗ ਸਕਦੇ ਹਨ।</string>
     <string name="tafsir_title_with_ref">ਤਫ਼ਸੀਰ · ਸੂਰਹ %1$s · ਆਯਤ %2$s</string>
     <string name="tafsir_loading">ਤਫ਼ਸੀਰ ਲੋਡ ਹੋ ਰਹੀ ਹੈ…</string>
     <string name="tafsir_empty">ਇਸ ਆਯਤ ਲਈ ਕੋਈ ਤਫ਼ਸੀਰ ਉਪਲਬਧ ਨਹੀਂ ਹੈ</string>
@@ -205,7 +197,6 @@
     <string name="settings_about_contact">ਸੰਪਰਕ ਅਤੇ ਸੁਝਾਅ: %1$s</string>
     <string name="reading_mode_mushaf">ਮੁਸ਼ਹਫ਼</string>
     <string name="reading_mode_meanings">ਅਰਥ</string>
-    <string name="translation_language">ਅਨੁਵਾਦ ਭਾਸ਼ਾ</string>
     <string name="translation_choose">ਅਨੁਵਾਦ ਭਾਸ਼ਾ ਚੁਣੋ</string>
     <string name="translation_selector">ਅਨੁਵਾਦ ਚੁਣੋ: %1$s</string>
     <string name="copied">ਕਾਪੀ ਹੋ ਗਿਆ</string>
@@ -248,8 +239,6 @@
     <string name="training_history_ended">ਸਮਾਪਤ: %1$s</string>
     <string name="training_history_active">ਜਾਰੀ</string>
     <string name="index_search_all">ਆਯਤ, ਨੰਬਰ ਜਾਂ ਸੂਰਹ ਦਾ ਨਾਮ ਲੱਭੋ…</string>
-    <string name="memorization_plan_custom_name">ਹਿਫ਼ਜ਼ ਯੋਜਨਾ</string>
-    <string name="memorization_plan_sequential_name">ਤਰਤੀਬਵਾਰ ਹਿਫ਼ਜ਼</string>
     <string name="mushaf_hizb_full">ਹਿਜ਼ਬ</string>
     <string name="mushaf_hizb_quarter">ਚੌਥਾਈ</string>
     <string name="mushaf_hizb_half">ਅੱਧ</string>
@@ -266,7 +255,6 @@
     <string name="training_correct">ਸਹੀ</string>
     <string name="training_possible_error">ਸੰਭਾਵੀ ਗਲਤੀ</string>
     <string name="training_uncertain">ਸਮੀਖਿਆ ਲੋੜੀਂਦੀ</string>
-    <string name="training_unread">ਮੁਲਾਂਕਣ ਨਹੀਂ ਹੋਇਆ</string>
     <string name="training_retake">ਮੁੜ ਤਿਲਾਵਤ</string>
     <string name="training_review_errors">ਗਲਤੀਆਂ ਵੇਖੋ</string>
     <string name="training_range_invalid">ਵੈਧ ਸੀਮਾ ਚੁਣੋ: ਆਖਰੀ ਆਇਤ ਪਹਿਲੀ ਵਰਗੀ ਜਾਂ ਉਸ ਤੋਂ ਬਾਅਦ ਹੋਵੇ</string>
@@ -281,7 +269,6 @@
     <string name="video_step_background">ਪਿਛੋਕੜ</string>
     <string name="video_step_style">ਸ਼ੈਲੀ</string>
     <string name="video_step_share">ਸਾਂਝਾ</string>
-    <string name="video_range_hint">ਸ਼ੁਰੂ ਅਤੇ ਅੰਤ ਚੁਣੋ • ਵੱਧ ਤੋਂ ਵੱਧ ੧੦ ਆਇਤਾਂ</string>
     <string name="video_from_ayah">ਆਇਤ ਤੋਂ</string>
     <string name="video_to_ayah">ਆਇਤ ਤੱਕ</string>
     <string name="video_reciter">ਕਾਰੀ</string>
@@ -290,7 +277,6 @@
     <string name="video_background_item">ਪਿਛੋਕੜ %1$s</string>
     <string name="video_drag_hint">ਆਇਤ ਜਾਂ ਸੂਰਤ ਦਾ ਨਾਮ ਹਿਲਾਉਣ ਲਈ ਸੁਨਹਿਰੀ ਫਰੇਮ ਖਿੱਚੋ</string>
     <string name="video_tab_font">ਫ਼ੋਂਟ</string>
-    <string name="video_tab_colors">ਰੰਗ</string>
     <string name="video_tab_title">ਸਿਰਲੇਖ</string>
     <string name="video_tab_text">ਲਿਖਤ</string>
     <string name="video_tab_tracking">ਪਿੱਛਾ</string>
@@ -304,9 +290,7 @@
     <string name="video_name_frame">ਨਾਮ ਦਾ ਫਰੇਮ</string>
     <string name="video_frame_mushaf">ਮੁਸ਼ਫ਼</string>
     <string name="video_frame_ornate">ਸਜਿਆ</string>
-    <string name="video_frame_medal">ਮੈਡਲ</string>
     <string name="video_backdrop">ਲਿਖਤ ਪਿੱਛੇ ਗੂੜ੍ਹਾ ਪੱਟ</string>
-    <string name="video_text_color">ਲਿਖਤ ਦਾ ਰੰਗ</string>
     <string name="video_color_white">ਚਿੱਟਾ</string>
     <string name="video_color_tajweed">ਤਜਵੀਦ</string>
     <string name="video_verse_number">ਆਇਤ ਨੰਬਰ</string>
@@ -335,9 +319,7 @@
     <string name="video_swatch_violet">ਜਾਮਨੀ</string>
     <string name="video_swatch_green">ਹਰਾ</string>
     <string name="video_swatch_red">ਲਾਲ</string>
-    <string name="video_watermark">ਕੁਰਆਨ — ਤਿਲਾਵਤ ਅਤੇ ਸੁਣਨਾ</string>
     <string name="video_preview_restart">ਮੁੜ ਚਲਾਓ</string>
-    <string name="mushaf_page_of">%2$s ਵਿੱਚੋਂ ਪੰਨਾ %1$s</string>
     <string name="settings_scene_background">ਮਸਜਿਦ ਪਿਛੋਕੜ ਅਤੇ ਹਿਲਜੁਲ</string>
     <string name="settings_scene_background_hint">ਚਿੱਤਰਿਤ ਪਿਛੋਕੜ ਅਤੇ ਹਲਕੀ ਸਕ੍ਰੋਲ ਹਿਲਜੁਲ</string>
     <string name="home_greeting_morning">ਸ਼ੁਭ ਸਵੇਰ</string>

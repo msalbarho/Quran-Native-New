@@ -12,7 +12,6 @@
     <string name="recitation_whisper_downloading">ডাউনলোড হচ্ছে… %1$d%%</string>
     <string name="recitation_whisper_ready">মডেল প্রস্তুত</string>
     <string name="recitation_whisper_delete">মডেল মুছুন</string>
-    <string name="recitation_whisper_failed">ডাউনলোড ব্যর্থ: %1$s</string>
     <string name="recitation_license_model">Zipformer Quran 3.1 লাইসেন্স (NPL-1.2)</string>
     <string name="recitation_license_sherpa">sherpa-onnx লাইসেন্স (Apache-2.0)</string>
     <string name="recitation_zipformer_notice">অ্যাপটি Quran Lab-এর Zipformer Quran 3.1 মডেল ব্যবহার করে আপনার ডিভাইসে ইন্টারনেট ছাড়াই আপনার তিলাওয়াত শোনে এবং প্রতিটি শব্দ বলার সাথে সাথে রঙিন করে।</string>

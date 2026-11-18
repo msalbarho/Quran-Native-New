@@ -6,15 +6,10 @@
     <string name="tab_listening">Dhegaysi</string>
     <string name="tab_settings">Dejinta</string>
     <string name="home_title">Qur\'aanka Kooduksan</string>
-    <string name="home_subtitle">Jaaligaaga deggan ee akhriska iyo xafidka</string>
     <string name="home_reading_title">Ka sii wad meeshii aad joogsatay</string>
     <string name="home_last_page">%1$s • aayadda %2$s</string>
     <string name="home_training_title">Tababarka iyo xafidka</string>
-    <string name="home_training_description">Dib u eeg xafidka oo tijaabi</string>
     <string name="home_listening_title">Dhegaysi</string>
-    <string name="home_listening_description">Dhageyso akhriska Quraanka</string>
-    <string name="home_index_title">Liiska</string>
-    <string name="home_index_description">Baadh suuradaha, juz-yada iyo xisbiyada</string>
     <string name="home_saved_places">Meelaha kaydsan</string>
     <string name="home_settings">Dejinta</string>
     <string name="hydration_retry">Isku day mar kale</string>
@@ -107,7 +102,6 @@
     <string name="audio_reciter">Qarii</string>
     <string name="audio_surah">Suurad</string>
     <string name="audio_download">Soo dejiso codka</string>
-    <string name="audio_download_failed">Ma gaadhi adeegga codka. Isku day mark dambe.</string>
     <string name="audio_reciters_error">Liiska qariiinta lama soo dejin karin.</string>
     <string name="audio_retry">Isku day mar kale</string>
     <string name="audio_downloading">Soo dejin… (%1$s/%2$s)</string>
@@ -123,8 +117,6 @@
     <string name="word_share_image">Wadaag sida sawir</string>
     <string name="word_preparing">Waxaa la diyaarinayaa…</string>
     <string name="word_share_video">Wadaag sida fiidyo</string>
-    <string name="word_video_reader">Qariiyada fiidyaha</string>
-    <string name="word_wait_video">Fadlan sug inta la sameynayo fiidyaha. Waxay qaadan kartaa daqiiqado.</string>
     <string name="tafsir_title_with_ref">Tafsir · Suurad %1$s · aayad %2$s</string>
     <string name="tafsir_loading">Soo dejin tafsirka…</string>
     <string name="tafsir_empty">Tafsir kama heli karo aayadan</string>
@@ -205,7 +197,6 @@
     <string name="settings_about_contact">Xiriir iyo soo jeedin: %1$s</string>
     <string name="reading_mode_mushaf">Mushaf</string>
     <string name="reading_mode_meanings">Macnayaasha</string>
-    <string name="translation_language">Luqadda tarjumaada</string>
     <string name="translation_choose">Dooro luqadda tarjumaada</string>
     <string name="translation_selector">Dooro tarjumaad: %1$s</string>
     <string name="copied">Waa la koobiyay</string>
@@ -248,8 +239,6 @@
     <string name="training_history_ended">Dhammaad: %1$s</string>
     <string name="training_history_active">Socda</string>
     <string name="index_search_all">Raadi aayad, lambar ama magaca suuradda…</string>
-    <string name="memorization_plan_custom_name">Qorshaha xafidka</string>
-    <string name="memorization_plan_sequential_name">Xafid taxane ah</string>
     <string name="mushaf_hizb_full">Hizb</string>
     <string name="mushaf_hizb_quarter">Rubuc</string>
     <string name="mushaf_hizb_half">Badh</string>
@@ -266,7 +255,6 @@
     <string name="training_correct">Saxda ah</string>
     <string name="training_possible_error">Khalad suurtagal ah</string>
     <string name="training_uncertain">Waxay u baahan tahay dib-u-eegis</string>
-    <string name="training_unread">Lama qiimeyn</string>
     <string name="training_retake">Dib u akhri</string>
     <string name="training_review_errors">Dib u eeg khaladaadka</string>
     <string name="training_range_invalid">Dooro xad sax ah: aayadda u dambeysa waa tan ugu horeysa ama ka dambeysa</string>
@@ -281,7 +269,6 @@
     <string name="video_step_background">Asal</string>
     <string name="video_step_style">Qaab</string>
     <string name="video_step_share">Wadaag</string>
-    <string name="video_range_hint">Dooro bilowga iyo dhamaadka • ilaa 10 aayadood</string>
     <string name="video_from_ayah">Aayada ka</string>
     <string name="video_to_ayah">Aayada ilaa</string>
     <string name="video_reciter">Qaari</string>
@@ -290,7 +277,6 @@
     <string name="video_background_item">Asal %1$s</string>
     <string name="video_drag_hint">Jiid fareemka dahabiga ah si aad u raro aayada ama magaca suuradda</string>
     <string name="video_tab_font">Farta</string>
-    <string name="video_tab_colors">Midabada</string>
     <string name="video_tab_title">Cinwaan</string>
     <string name="video_tab_text">Qoraal</string>
     <string name="video_tab_tracking">Raadinta</string>
@@ -304,9 +290,7 @@
     <string name="video_name_frame">Fareemka magaca</string>
     <string name="video_frame_mushaf">Musxaf</string>
     <string name="video_frame_ornate">La qurxiyay</string>
-    <string name="video_frame_medal">Bilad</string>
     <string name="video_backdrop">Gogol madow qoraalka gadaashiisa</string>
-    <string name="video_text_color">Midabka qoraalka</string>
     <string name="video_color_white">Caddaan</string>
     <string name="video_color_tajweed">Tajwiid</string>
     <string name="video_verse_number">Lambarka aayada</string>
@@ -335,9 +319,7 @@
     <string name="video_swatch_violet">Guduud</string>
     <string name="video_swatch_green">Cagaar</string>
     <string name="video_swatch_red">Cas</string>
-    <string name="video_watermark">Quraanka kariimka — akhris iyo dhageysi</string>
     <string name="video_preview_restart">Dib u ciyaar</string>
-    <string name="mushaf_page_of">Bogga %1$s ka mid ah %2$s</string>
     <string name="settings_scene_background">Asalka masjidka iyo dhaqdhaqaaqa</string>
     <string name="settings_scene_background_hint">Asal sawirro leh iyo dhaqdhaqaaq fudud</string>
     <string name="home_greeting_morning">Subax wanaagsan</string>

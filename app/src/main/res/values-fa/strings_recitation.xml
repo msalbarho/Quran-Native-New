@@ -12,7 +12,6 @@
     <string name="recitation_whisper_downloading">در حال دانلود… %1$d%%</string>
     <string name="recitation_whisper_ready">مدل آماده است</string>
     <string name="recitation_whisper_delete">حذف مدل</string>
-    <string name="recitation_whisper_failed">دانلود ناموفق بود: %1$s</string>
     <string name="recitation_license_model">مجوز Zipformer Quran 3.1 (NPL-1.2)</string>
     <string name="recitation_license_sherpa">مجوز sherpa-onnx (Apache-2.0)</string>
     <string name="recitation_zipformer_notice">برنامه با استفاده از مدل Zipformer Quran 3.1 ساخت Quran Lab، تلاوت شما را روی دستگاه و بدون اینترنت می‌شنود و هر کلمه را هنگام ادا رنگ می‌کند.</string>

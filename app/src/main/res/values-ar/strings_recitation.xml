@@ -12,7 +12,6 @@
     <string name="recitation_whisper_downloading">جارٍ التنزيل… %1$d%%</string>
     <string name="recitation_whisper_ready">النموذج جاهز</string>
     <string name="recitation_whisper_delete">حذف النموذج</string>
-    <string name="recitation_whisper_failed">تعذّر التنزيل: %1$s</string>
     <string name="recitation_license_model">ترخيص Zipformer Quran 3.1 (NPL-1.2)</string>
     <string name="recitation_license_sherpa">ترخيص sherpa-onnx (Apache-2.0)</string>
     <string name="recitation_zipformer_notice">يستمع التطبيق إلى تلاوتك على جهازك دون إنترنت ويلوّن الكلمات فور نطقها باستخدام نموذج Zipformer Quran 3.1 من Quran Lab.</string>
@@ -35,8 +34,6 @@
     <string name="training_engine_picker_hint">اختر محرك التعرف؛ لا يمكن اختيار المحركات غير المتاحة.</string>
     <string name="training_engine_available">متاح على هذا الجهاز</string>
     <string name="training_session_starting">جارٍ بدء التسميع…</string>
-    <string name="training_session_active">الجلسة نشطة</string>
-    <string name="training_history_type">جلسة تدريب</string>
     <string name="training_range_format_hint">اكتب كل حد بصيغة السورة:الآية، مثل 2:5.</string>
     <string name="training_apply_range">اعتماد المقطع</string>
     <string name="training_previous">السابقة</string>

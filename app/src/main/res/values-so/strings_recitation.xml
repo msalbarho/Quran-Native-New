@@ -12,7 +12,6 @@
     <string name="recitation_whisper_downloading">Waa la soo dejinayaa… %1$d%%</string>
     <string name="recitation_whisper_ready">Moodelku waa diyaar</string>
     <string name="recitation_whisper_delete">Tirtir moodelka</string>
-    <string name="recitation_whisper_failed">Soo dejintu way guuldareysatay: %1$s</string>
     <string name="recitation_license_model">Shatiga Zipformer Quran 3.1 (NPL-1.2)</string>
     <string name="recitation_license_sherpa">Shatiga sherpa-onnx (Apache-2.0)</string>
     <string name="recitation_zipformer_notice">Barnaamijku wuxuu dhegeystaa akhriskaaga qalabkaaga internet la\'aan wuxuuna midabeeyaa eray kasta markaad dhahdo, isagoo isticmaalaya moodelka Zipformer Quran 3.1 ee Quran Lab.</string>

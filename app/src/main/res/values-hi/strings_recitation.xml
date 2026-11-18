@@ -12,7 +12,6 @@
     <string name="recitation_whisper_downloading">डाउनलोड हो रहा है… %1$d%%</string>
     <string name="recitation_whisper_ready">मॉडल तैयार है</string>
     <string name="recitation_whisper_delete">मॉडल हटाएँ</string>
-    <string name="recitation_whisper_failed">डाउनलोड विफल: %1$s</string>
     <string name="recitation_license_model">Zipformer Quran 3.1 लाइसेंस (NPL-1.2)</string>
     <string name="recitation_license_sherpa">sherpa-onnx लाइसेंस (Apache-2.0)</string>
     <string name="recitation_zipformer_notice">ऐप Quran Lab के Zipformer Quran 3.1 मॉडल से आपकी तिलावत आपके डिवाइस पर बिना इंटरनेट के सुनता है और हर शब्द बोलते ही उसे रंग देता है।</string>

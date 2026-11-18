@@ -12,7 +12,6 @@
     <string name="recitation_whisper_downloading">Inapakua… %1$d%%</string>
     <string name="recitation_whisper_ready">Modeli iko tayari</string>
     <string name="recitation_whisper_delete">Futa modeli</string>
-    <string name="recitation_whisper_failed">Upakuaji umeshindwa: %1$s</string>
     <string name="recitation_license_model">Leseni ya Zipformer Quran 3.1 (NPL-1.2)</string>
     <string name="recitation_license_sherpa">Leseni ya sherpa-onnx (Apache-2.0)</string>
     <string name="recitation_zipformer_notice">Programu inasikiliza kisomo chako kwenye kifaa bila intaneti na kupaka rangi kila neno unapolitamka, kwa kutumia modeli ya Zipformer Quran 3.1 ya Quran Lab.</string>

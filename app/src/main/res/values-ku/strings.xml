@@ -6,15 +6,10 @@
     <string name="tab_listening">Guhdarî</string>
     <string name="tab_settings">Mîheng</string>
     <string name="home_title">Qur\'ana Pîroz</string>
-    <string name="home_subtitle">Hevalbendê te yê aram ji bo xwendin û jiberkirinê</string>
     <string name="home_reading_title">Ji cihê ku rawestiyayî berdewam bike</string>
     <string name="home_last_page">%1$s • ayet %2$s</string>
     <string name="home_training_title">Rahênan û jiberkirin</string>
-    <string name="home_training_description">Hifza xwe dubare bike û biceribîne</string>
     <string name="home_listening_title">Guhdarî</string>
-    <string name="home_listening_description">Guhdarîya tilaweta Qur\'anê bike</string>
-    <string name="home_index_title">Naverok</string>
-    <string name="home_index_description">Li sûre, cuz û hizban bigere</string>
     <string name="home_saved_places">Cihên tomarkirî</string>
     <string name="home_settings">Mîheng</string>
     <string name="hydration_retry">Dîsa biceribîne</string>
@@ -107,7 +102,6 @@
     <string name="audio_reciter">Qarî</string>
     <string name="audio_surah">Sûre</string>
     <string name="audio_download">Deng daxîne</string>
-    <string name="audio_download_failed">Nekarî em bigihîjin servera dengî. Paşê dîsa biceribîne.</string>
     <string name="audio_reciters_error">Lîsteya qariyan nehat barkirin.</string>
     <string name="audio_retry">Dîsa biceribîne</string>
     <string name="audio_downloading">Tê daxistin… (%1$s/%2$s)</string>
@@ -123,8 +117,6 @@
     <string name="word_share_image">Wek wêne parve bike</string>
     <string name="word_preparing">Tê amadekirin…</string>
     <string name="word_share_video">Wek vîdyo parve bike</string>
-    <string name="word_video_reader">Qariyê vîdyoyê</string>
-    <string name="word_wait_video">Ji kerema xwe li bendê be dema vîdyo tê çêkirin. Ev dikare çend deqîqeyan bigire.</string>
     <string name="tafsir_title_with_ref">Tefsîr · Sûre %1$s · ayet %2$s</string>
     <string name="tafsir_loading">Tefsîr tê barkirin…</string>
     <string name="tafsir_empty">Ji bo vê ayetê tefsîr tune</string>
@@ -205,7 +197,6 @@
     <string name="settings_about_contact">Têkilî û pêşniyar: %1$s</string>
     <string name="reading_mode_mushaf">Mushaf</string>
     <string name="reading_mode_meanings">Wate</string>
-    <string name="translation_language">Zimanê wergerê</string>
     <string name="translation_choose">Zimanê wergerê hilbijêre</string>
     <string name="translation_selector">Wergerê hilbijêre: %1$s</string>
     <string name="copied">Hate kopîkirin</string>
@@ -248,8 +239,6 @@
     <string name="training_history_ended">Dawî: %1$s</string>
     <string name="training_history_active">Didome</string>
     <string name="index_search_all">Li ayet, jimare an navê sûreyê bigere…</string>
-    <string name="memorization_plan_custom_name">Plana jiberkirinê</string>
-    <string name="memorization_plan_sequential_name">Jiberkirina rêzkirî</string>
     <string name="mushaf_hizb_full">Hizb</string>
     <string name="mushaf_hizb_quarter">Çarek</string>
     <string name="mushaf_hizb_half">Nîv</string>
@@ -266,7 +255,6 @@
     <string name="training_correct">Yên rast</string>
     <string name="training_possible_error">Şaşiya muhtemel</string>
     <string name="training_uncertain">Pêdivî bi vekolînê ye</string>
-    <string name="training_unread">Nehatiye nirxandin</string>
     <string name="training_retake">Dîsa bixwîne</string>
     <string name="training_review_errors">Şaşiyan kontrol bike</string>
     <string name="training_range_invalid">Navberek derbasdar hilbijêre: ayeta dawî eynî ya yekem e an piştî wê ye</string>
@@ -281,7 +269,6 @@
     <string name="video_step_background">Paşxane</string>
     <string name="video_step_style">Şêwe</string>
     <string name="video_step_share">Parve bike</string>
-    <string name="video_range_hint">Destpêk û dawiyê hilbijêre • herî zêde 10 ayet</string>
     <string name="video_from_ayah">Ji ayetê</string>
     <string name="video_to_ayah">Heta ayetê</string>
     <string name="video_reciter">Qarî</string>
@@ -290,7 +277,6 @@
     <string name="video_background_item">Paşxane %1$s</string>
     <string name="video_drag_hint">Çarçoveya zêrîn bikişîne da ayet an navê sûreyê bilivîne</string>
     <string name="video_tab_font">Tîp</string>
-    <string name="video_tab_colors">Reng</string>
     <string name="video_tab_title">Sernav</string>
     <string name="video_tab_text">Nivîs</string>
     <string name="video_tab_tracking">Şopandin</string>
@@ -304,9 +290,7 @@
     <string name="video_name_frame">Çarçoveya nav</string>
     <string name="video_frame_mushaf">Mushaf</string>
     <string name="video_frame_ornate">Xemilandî</string>
-    <string name="video_frame_medal">Madalyon</string>
     <string name="video_backdrop">Rûyê tarî li pişt nivîsê</string>
-    <string name="video_text_color">Rengê nivîsê</string>
     <string name="video_color_white">Spî</string>
     <string name="video_color_tajweed">Tecwîd</string>
     <string name="video_verse_number">Hejmara ayetê</string>
@@ -335,9 +319,7 @@
     <string name="video_swatch_violet">Mor</string>
     <string name="video_swatch_green">Kesk</string>
     <string name="video_swatch_red">Sor</string>
-    <string name="video_watermark">Qurana pîroz — xwendin û guhdarî</string>
     <string name="video_preview_restart">Ji nû ve</string>
-    <string name="mushaf_page_of">Rûpel %1$s ji %2$s</string>
     <string name="settings_scene_background">Paşxaneya mizgeftê û tevger</string>
     <string name="settings_scene_background_hint">Paşxaneya wêneyî û tevgera nerm a gerandinê</string>
     <string name="home_greeting_morning">Rojbaş</string>

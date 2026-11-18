@@ -12,7 +12,6 @@
     <string name="recitation_whisper_downloading">ڈاؤن لوڈ ہو رہا ہے… %1$d%%</string>
     <string name="recitation_whisper_ready">ماڈل تیار ہے</string>
     <string name="recitation_whisper_delete">ماڈل حذف کریں</string>
-    <string name="recitation_whisper_failed">ڈاؤن لوڈ ناکام: %1$s</string>
     <string name="recitation_license_model">Zipformer Quran 3.1 لائسنس (NPL-1.2)</string>
     <string name="recitation_license_sherpa">sherpa-onnx لائسنس (Apache-2.0)</string>
     <string name="recitation_zipformer_notice">ایپ Quran Lab کے Zipformer Quran 3.1 ماڈل کے ذریعے آپ کی تلاوت آپ کے آلے پر بغیر انٹرنیٹ کے سنتی ہے اور ہر لفظ ادا کرتے ہی اسے رنگ دیتی ہے۔</string>

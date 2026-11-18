@@ -6,15 +6,10 @@
     <string name="tab_listening">شنیدن</string>
     <string name="tab_settings">تنظیمات</string>
     <string name="home_title">قرآن مجید</string>
-    <string name="home_subtitle">همراه آرام شما برای تلاوت و حفظ</string>
     <string name="home_reading_title">از جایی که ماندید ادامه دهید</string>
     <string name="home_last_page">%1$s • آیه %2$s</string>
     <string name="home_training_title">تمرین و حفظ</string>
-    <string name="home_training_description">حفظ خود را مرور کنید و بیازمایید</string>
     <string name="home_listening_title">شنیدن</string>
-    <string name="home_listening_description">تلاوت‌های قرآن را بشنوید</string>
-    <string name="home_index_title">فهرست</string>
-    <string name="home_index_description">سوره‌ها، جزءها و حزب‌ها را ببینید</string>
     <string name="home_saved_places">موقعیت‌های ذخیره‌شده</string>
     <string name="home_settings">تنظیمات</string>
     <string name="hydration_retry">تلاش دوباره</string>
@@ -107,7 +102,6 @@
     <string name="audio_reciter">قاری</string>
     <string name="audio_surah">سوره</string>
     <string name="audio_download">دانلود صوت</string>
-    <string name="audio_download_failed">سرور صوتی در دسترس نیست. بعداً دوباره تلاش کنید.</string>
     <string name="audio_reciters_error">فهرست قاریان بارگیری نشد.</string>
     <string name="audio_retry">تلاش دوباره</string>
     <string name="audio_downloading">در حال دانلود… (%1$s/%2$s)</string>
@@ -123,8 +117,6 @@
     <string name="word_share_image">اشتراک‌گذاری به‌صورت تصویر</string>
     <string name="word_preparing">در حال آماده‌سازی…</string>
     <string name="word_share_video">اشتراک‌گذاری به‌صورت ویدیو</string>
-    <string name="word_video_reader">قاری ویدیو</string>
-    <string name="word_wait_video">لطفاً تا ساخته شدن ویدیو صبر کنید. این کار ممکن است چند دقیقه طول بکشد.</string>
     <string name="tafsir_title_with_ref">تفسیر · سوره %1$s · آیه %2$s</string>
     <string name="tafsir_loading">در حال بارگیری تفسیر…</string>
     <string name="tafsir_empty">برای این آیه تفسیری در دسترس نیست</string>
@@ -205,7 +197,6 @@
     <string name="settings_about_contact">تماس و پیشنهادها: %1$s</string>
     <string name="reading_mode_mushaf">مصحف</string>
     <string name="reading_mode_meanings">معانی</string>
-    <string name="translation_language">زبان ترجمه</string>
     <string name="translation_choose">زبان ترجمه را انتخاب کنید</string>
     <string name="translation_selector">انتخاب ترجمه: %1$s</string>
     <string name="copied">کپی شد</string>
@@ -248,8 +239,6 @@
     <string name="training_history_ended">پایان: %1$s</string>
     <string name="training_history_active">در حال انجام</string>
     <string name="index_search_all">جستجوی آیه، شماره یا نام سوره…</string>
-    <string name="memorization_plan_custom_name">برنامهٔ حفظ</string>
-    <string name="memorization_plan_sequential_name">حفظ ترتیبی</string>
     <string name="mushaf_hizb_full">حزب</string>
     <string name="mushaf_hizb_quarter">ربع</string>
     <string name="mushaf_hizb_half">نصف</string>
@@ -266,7 +255,6 @@
     <string name="training_correct">درست‌ها</string>
     <string name="training_possible_error">خطای احتمالی</string>
     <string name="training_uncertain">نیاز به بازبینی</string>
-    <string name="training_unread">ارزیابی‌نشده</string>
     <string name="training_retake">تلاوت دوباره</string>
     <string name="training_review_errors">مرور خطاها</string>
     <string name="training_range_invalid">یک بازهٔ معتبر انتخاب کنید: آیهٔ آخر همان آیهٔ اول یا بعد از آن باشد</string>
@@ -281,7 +269,6 @@
     <string name="video_step_background">پس‌زمینه</string>
     <string name="video_step_style">قالب</string>
     <string name="video_step_share">اشتراک</string>
-    <string name="video_range_hint">آغاز و پایان را برگزینید • تا ۱۰ آیه</string>
     <string name="video_from_ayah">از آیه</string>
     <string name="video_to_ayah">تا آیه</string>
     <string name="video_reciter">قاری</string>
@@ -290,7 +277,6 @@
     <string name="video_background_item">پس‌زمینه %1$s</string>
     <string name="video_drag_hint">قاب طلایی را بکشید تا آیه یا نام سوره جابه‌جا شود</string>
     <string name="video_tab_font">قلم</string>
-    <string name="video_tab_colors">رنگ‌ها</string>
     <string name="video_tab_title">عنوان</string>
     <string name="video_tab_text">متن</string>
     <string name="video_tab_tracking">پیگیری</string>
@@ -304,9 +290,7 @@
     <string name="video_name_frame">قاب نام</string>
     <string name="video_frame_mushaf">مصحف</string>
     <string name="video_frame_ornate">مزین</string>
-    <string name="video_frame_medal">مدال</string>
     <string name="video_backdrop">زمینه تیره پشت متن</string>
-    <string name="video_text_color">رنگ متن</string>
     <string name="video_color_white">سفید</string>
     <string name="video_color_tajweed">تجوید</string>
     <string name="video_verse_number">شماره آیه</string>
@@ -335,9 +319,7 @@
     <string name="video_swatch_violet">بنفش</string>
     <string name="video_swatch_green">سبز</string>
     <string name="video_swatch_red">قرمز</string>
-    <string name="video_watermark">قرآن کریم — تلاوت و شنیدن</string>
     <string name="video_preview_restart">پخش دوباره</string>
-    <string name="mushaf_page_of">صفحه %1$s از %2$s</string>
     <string name="settings_scene_background">پس‌زمینهٔ مسجد و حرکت</string>
     <string name="settings_scene_background_hint">پس‌زمینهٔ تصویری و حرکت ملایم پیمایش</string>
     <string name="home_greeting_morning">صبح بخیر</string>

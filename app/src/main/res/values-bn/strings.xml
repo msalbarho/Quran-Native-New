@@ -6,15 +6,10 @@
     <string name="tab_listening">শ্রবণ</string>
     <string name="tab_settings">সেটিংস</string>
     <string name="home_title">পবিত্র কুরআন</string>
-    <string name="home_subtitle">তিলাওয়াত ও হিফজের জন্য আপনার প্রশান্ত সঙ্গী</string>
     <string name="home_reading_title">যেখানে থেমেছিলেন সেখান থেকে</string>
     <string name="home_last_page">%1$s • আয়াত %2$s</string>
     <string name="home_training_title">প্রশিক্ষণ ও হিফজ</string>
-    <string name="home_training_description">হিফজ আবার দেখুন ও পরীক্ষা করুন</string>
     <string name="home_listening_title">শ্রবণ</string>
-    <string name="home_listening_description">কোরআনের তিলাওয়াত শুনুন</string>
-    <string name="home_index_title">সূচী</string>
-    <string name="home_index_description">সূরা, পারা ও হিজব দেখুন</string>
     <string name="home_saved_places">সংরক্ষিত অবস্থান</string>
     <string name="home_settings">সেটিংস</string>
     <string name="hydration_retry">পুনরায় চেষ্টা করুন</string>
@@ -107,7 +102,6 @@
     <string name="audio_reciter">ক্বারী</string>
     <string name="audio_surah">সূরা</string>
     <string name="audio_download">অডিও ডাউনলোড করুন</string>
-    <string name="audio_download_failed">অডিও সার্ভারে পৌঁছানো যায়নি। পরে আবার চেষ্টা করুন।</string>
     <string name="audio_reciters_error">ক্বারীদের তালিকা লোড করা যায়নি।</string>
     <string name="audio_retry">পুনরায় চেষ্টা করুন</string>
     <string name="audio_downloading">ডাউনলোড হচ্ছে… (%1$s/%2$s)</string>
@@ -123,8 +117,6 @@
     <string name="word_share_image">ছবি হিসেবে শেয়ার করুন</string>
     <string name="word_preparing">প্রস্তুত হচ্ছে…</string>
     <string name="word_share_video">ভিডিও হিসেবে শেয়ার করুন</string>
-    <string name="word_video_reader">ভিডিওর ক্বারী</string>
-    <string name="word_wait_video">ভিডিও তৈরি হওয়া পর্যন্ত অপেক্ষা করুন। এতে কয়েক মিনিট লাগতে পারে।</string>
     <string name="tafsir_title_with_ref">তাফসীর · সূরা %1$s · আয়াত %2$s</string>
     <string name="tafsir_loading">তাফসীর লোড হচ্ছে…</string>
     <string name="tafsir_empty">এই আয়াতের জন্য কোনো তাফসীর নেই</string>
@@ -205,7 +197,6 @@
     <string name="settings_about_contact">যোগাযোগ ও পরামর্শ: %1$s</string>
     <string name="reading_mode_mushaf">মুশহাফ</string>
     <string name="reading_mode_meanings">অর্থ</string>
-    <string name="translation_language">অনুবাদের ভাষা</string>
     <string name="translation_choose">অনুবাদের ভাষা বেছে নিন</string>
     <string name="translation_selector">অনুবাদ বেছে নিন: %1$s</string>
     <string name="copied">কপি হয়েছে</string>
@@ -248,8 +239,6 @@
     <string name="training_history_ended">শেষ: %1$s</string>
     <string name="training_history_active">চলমান</string>
     <string name="index_search_all">আয়াত, নম্বর বা সূরার নাম খুঁজুন…</string>
-    <string name="memorization_plan_custom_name">হিফজের পরিকল্পনা</string>
-    <string name="memorization_plan_sequential_name">ধারাবাহিক হিফজ</string>
     <string name="mushaf_hizb_full">হিজব</string>
     <string name="mushaf_hizb_quarter">সিকি</string>
     <string name="mushaf_hizb_half">অর্ধেক</string>
@@ -266,7 +255,6 @@
     <string name="training_correct">সঠিকগুলো</string>
     <string name="training_possible_error">সম্ভাব্য ভুল</string>
     <string name="training_uncertain">পর্যালোচনা দরকার</string>
-    <string name="training_unread">মূল্যায়ন হয়নি</string>
     <string name="training_retake">আবার তিলাওয়াত</string>
     <string name="training_review_errors">ভুলগুলো দেখুন</string>
     <string name="training_range_invalid">একটি বৈধ পরিসর বাছুন: শেষ আয়াত প্রথমটির সমান বা তার পরে</string>
@@ -281,7 +269,6 @@
     <string name="video_step_background">পটভূমি</string>
     <string name="video_step_style">শৈলী</string>
     <string name="video_step_share">শেয়ার</string>
-    <string name="video_range_hint">শুরু ও শেষ বেছে নিন • সর্বোচ্চ ১০ আয়াত</string>
     <string name="video_from_ayah">আয়াত থেকে</string>
     <string name="video_to_ayah">আয়াত পর্যন্ত</string>
     <string name="video_reciter">কারী</string>
@@ -290,7 +277,6 @@
     <string name="video_background_item">পটভূমি %1$s</string>
     <string name="video_drag_hint">আয়াত বা সূরার নাম সরাতে সোনালি ফ্রেম টানুন</string>
     <string name="video_tab_font">ফন্ট</string>
-    <string name="video_tab_colors">রঙ</string>
     <string name="video_tab_title">শিরোনাম</string>
     <string name="video_tab_text">পাঠ</string>
     <string name="video_tab_tracking">অনুসরণ</string>
@@ -304,9 +290,7 @@
     <string name="video_name_frame">নামের ফ্রেম</string>
     <string name="video_frame_mushaf">মুসহাফ</string>
     <string name="video_frame_ornate">অলংকৃত</string>
-    <string name="video_frame_medal">পদক</string>
     <string name="video_backdrop">পাঠের পেছনে গাঢ় পট</string>
-    <string name="video_text_color">পাঠের রঙ</string>
     <string name="video_color_white">সাদা</string>
     <string name="video_color_tajweed">তাজবিদ</string>
     <string name="video_verse_number">আয়াত সংখ্যা</string>
@@ -335,9 +319,7 @@
     <string name="video_swatch_violet">বেগুনি</string>
     <string name="video_swatch_green">সবুজ</string>
     <string name="video_swatch_red">লাল</string>
-    <string name="video_watermark">কোরআন — তিলাওয়াত ও শ্রবণ</string>
     <string name="video_preview_restart">আবার চালান</string>
-    <string name="mushaf_page_of">পৃষ্ঠা %1$s/%2$s</string>
     <string name="settings_scene_background">মসজিদের পটভূমি ও গতি</string>
     <string name="settings_scene_background_hint">চিত্রিত পটভূমি ও হালকা স্ক্রল গতি</string>
     <string name="home_greeting_morning">সুপ্রভাত</string>

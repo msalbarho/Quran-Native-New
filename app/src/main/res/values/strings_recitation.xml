@@ -12,7 +12,6 @@
     <string name="recitation_whisper_downloading">Downloading… %1$d%%</string>
     <string name="recitation_whisper_ready">Model ready</string>
     <string name="recitation_whisper_delete">Delete model</string>
-    <string name="recitation_whisper_failed">Download failed: %1$s</string>
     <string name="recitation_license_model">Zipformer Quran 3.1 licence (NPL-1.2)</string>
     <string name="recitation_license_sherpa">sherpa-onnx licence (Apache-2.0)</string>
     <string name="recitation_zipformer_notice">The app listens to your recitation on your device without internet and colours each word as you say it, using the Zipformer Quran 3.1 model by Quran Lab.</string>
@@ -35,8 +34,6 @@
     <string name="training_engine_picker_hint">Choose a recognition engine. Unavailable engines cannot be selected.</string>
     <string name="training_engine_available">Available on this device</string>
     <string name="training_session_starting">Starting recitation…</string>
-    <string name="training_session_active">Session active</string>
-    <string name="training_history_type">Training session</string>
     <string name="training_range_format_hint">Enter each endpoint as surah:ayah (for example 2:5).</string>
     <string name="training_apply_range">Apply passage</string>
     <string name="training_previous">Previous</string>

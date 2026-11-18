@@ -12,7 +12,6 @@
     <string name="recitation_whisper_downloading">Memuat turun… %1$d%%</string>
     <string name="recitation_whisper_ready">Model sedia</string>
     <string name="recitation_whisper_delete">Padam model</string>
-    <string name="recitation_whisper_failed">Muat turun gagal: %1$s</string>
     <string name="recitation_license_model">Lesen Zipformer Quran 3.1 (NPL-1.2)</string>
     <string name="recitation_license_sherpa">Lesen sherpa-onnx (Apache-2.0)</string>
     <string name="recitation_zipformer_notice">Aplikasi mendengar bacaan anda pada peranti tanpa internet dan mewarnakan setiap perkataan semasa anda menyebutnya, menggunakan model Zipformer Quran 3.1 oleh Quran Lab.</string>

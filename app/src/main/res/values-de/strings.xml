@@ -6,15 +6,10 @@
     <string name="tab_listening">Anhören</string>
     <string name="tab_settings">Einstellungen</string>
     <string name="home_title">Heiliger Koran</string>
-    <string name="home_subtitle">Dein ruhiger Begleiter für Rezitation und Auswendiglernen</string>
     <string name="home_reading_title">Weiter dort, wo du aufgehört hast</string>
     <string name="home_last_page">%1$s • Vers %2$s</string>
     <string name="home_training_title">Training und Auswendiglernen</string>
-    <string name="home_training_description">Wiederhole dein Auswendiglernen und prüfe es</string>
     <string name="home_listening_title">Anhören</string>
-    <string name="home_listening_description">Höre Koranrezitationen</string>
-    <string name="home_index_title">Index</string>
-    <string name="home_index_description">Suren, Dschuz und Hizb ansehen</string>
     <string name="home_saved_places">Gespeicherte Positionen</string>
     <string name="home_settings">Einstellungen</string>
     <string name="hydration_retry">Wiederholen</string>
@@ -107,7 +102,6 @@
     <string name="audio_reciter">Rezitator</string>
     <string name="audio_surah">Sure</string>
     <string name="audio_download">Audio herunterladen</string>
-    <string name="audio_download_failed">Audioserver nicht erreichbar. Später erneut versuchen.</string>
     <string name="audio_reciters_error">Rezitatorenliste konnte nicht geladen werden.</string>
     <string name="audio_retry">Wiederholen</string>
     <string name="audio_downloading">Wird heruntergeladen… (%1$s/%2$s)</string>
@@ -123,8 +117,6 @@
     <string name="word_share_image">Als Bild teilen</string>
     <string name="word_preparing">Wird vorbereitet…</string>
     <string name="word_share_video">Als Video teilen</string>
-    <string name="word_video_reader">Video-Rezitator</string>
-    <string name="word_wait_video">Bitte warten, während das Video erstellt wird.</string>
     <string name="tafsir_title_with_ref">Tafsir · Sure %1$s · Vers %2$s</string>
     <string name="tafsir_loading">Tafsir wird geladen…</string>
     <string name="tafsir_empty">Kein Tafsir für diesen Vers verfügbar</string>
@@ -205,7 +197,6 @@
     <string name="settings_about_contact">Kontakt und Vorschläge: %1$s</string>
     <string name="reading_mode_mushaf">Mushaf</string>
     <string name="reading_mode_meanings">Bedeutungen</string>
-    <string name="translation_language">Übersetzungssprache</string>
     <string name="translation_choose">Übersetzungssprache wählen</string>
     <string name="translation_selector">Übersetzung wählen: %1$s</string>
     <string name="copied">Kopiert</string>
@@ -248,8 +239,6 @@
     <string name="training_history_ended">Ende: %1$s</string>
     <string name="training_history_active">Läuft</string>
     <string name="index_search_all">Vers, Nummer oder Surenname suchen…</string>
-    <string name="memorization_plan_custom_name">Auswendiglern-Plan</string>
-    <string name="memorization_plan_sequential_name">Fortlaufendes Auswendiglernen</string>
     <string name="mushaf_hizb_full">Hizb</string>
     <string name="mushaf_hizb_quarter">Viertel</string>
     <string name="mushaf_hizb_half">Halb</string>
@@ -266,7 +255,6 @@
     <string name="training_correct">Richtig</string>
     <string name="training_possible_error">Möglicher Fehler</string>
     <string name="training_uncertain">Zu überprüfen</string>
-    <string name="training_unread">Nicht bewertet</string>
     <string name="training_retake">Erneut rezitieren</string>
     <string name="training_review_errors">Fehler überprüfen</string>
     <string name="training_range_invalid">Wähle einen gültigen Bereich: Der letzte Vers ist gleich dem ersten oder liegt danach</string>
@@ -281,7 +269,6 @@
     <string name="video_step_background">Hintergrund</string>
     <string name="video_step_style">Stil</string>
     <string name="video_step_share">Teilen</string>
-    <string name="video_range_hint">Anfang und Ende wählen • bis zu 10 Verse</string>
     <string name="video_from_ayah">Von Vers</string>
     <string name="video_to_ayah">Bis Vers</string>
     <string name="video_reciter">Rezitator</string>
@@ -290,7 +277,6 @@
     <string name="video_background_item">Hintergrund %1$s</string>
     <string name="video_drag_hint">Goldrahmen ziehen, um Vers oder Surennamen zu verschieben</string>
     <string name="video_tab_font">Schrift</string>
-    <string name="video_tab_colors">Farben</string>
     <string name="video_tab_title">Titel</string>
     <string name="video_tab_text">Text</string>
     <string name="video_tab_tracking">Verfolgung</string>
@@ -304,9 +290,7 @@
     <string name="video_name_frame">Namensrahmen</string>
     <string name="video_frame_mushaf">Mushaf</string>
     <string name="video_frame_ornate">Verziert</string>
-    <string name="video_frame_medal">Medaillon</string>
     <string name="video_backdrop">Dunkle Fläche hinter dem Text</string>
-    <string name="video_text_color">Textfarbe</string>
     <string name="video_color_white">Weiß</string>
     <string name="video_color_tajweed">Tadschwīd</string>
     <string name="video_verse_number">Versnummer</string>
@@ -335,9 +319,7 @@
     <string name="video_swatch_violet">Violett</string>
     <string name="video_swatch_green">Grün</string>
     <string name="video_swatch_red">Rot</string>
-    <string name="video_watermark">Heiliger Koran — Rezitation und Hören</string>
     <string name="video_preview_restart">Erneut abspielen</string>
-    <string name="mushaf_page_of">Seite %1$s von %2$s</string>
     <string name="settings_scene_background">Moschee-Hintergrund &amp; Bewegung</string>
     <string name="settings_scene_background_hint">Bildhintergrund und dezente Scrollbewegung</string>
     <string name="home_greeting_morning">Guten Morgen</string>

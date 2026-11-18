@@ -12,7 +12,6 @@
     <string name="recitation_whisper_downloading">Yuklab olinmoqda… %1$d%%</string>
     <string name="recitation_whisper_ready">Model tayyor</string>
     <string name="recitation_whisper_delete">Modelni oʻchirish</string>
-    <string name="recitation_whisper_failed">Yuklab olish muvaffaqiyatsiz: %1$s</string>
     <string name="recitation_license_model">Zipformer Quran 3.1 litsenziyasi (NPL-1.2)</string>
     <string name="recitation_license_sherpa">sherpa-onnx litsenziyasi (Apache-2.0)</string>
     <string name="recitation_zipformer_notice">Ilova Quran Lab tomonidan yaratilgan Zipformer Quran 3.1 modeli yordamida tilovatingizni qurilmangizda internetsiz tinglaydi va har bir soʻzni aytganingizda rangga boʻyaydi.</string>

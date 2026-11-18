@@ -12,7 +12,6 @@
     <string name="recitation_whisper_downloading">Wird heruntergeladen… %1$d%%</string>
     <string name="recitation_whisper_ready">Modell bereit</string>
     <string name="recitation_whisper_delete">Modell löschen</string>
-    <string name="recitation_whisper_failed">Download fehlgeschlagen: %1$s</string>
     <string name="recitation_license_model">Lizenz Zipformer Quran 3.1 (NPL-1.2)</string>
     <string name="recitation_license_sherpa">Lizenz sherpa-onnx (Apache-2.0)</string>
     <string name="recitation_zipformer_notice">Die App hört deine Rezitation auf deinem Gerät ohne Internet und färbt jedes Wort beim Sprechen ein – mit dem Modell Zipformer Quran 3.1 von Quran Lab.</string>

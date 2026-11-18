@@ -6,15 +6,10 @@
     <string name="tab_listening">Lytting</string>
     <string name="tab_settings">Innstillinger</string>
     <string name="home_title">Den hellige Quran</string>
-    <string name="home_subtitle">Din rolige følgesvenn for resitasjon og memorering</string>
     <string name="home_reading_title">Fortsett der du slapp</string>
     <string name="home_last_page">%1$s • vers %2$s</string>
     <string name="home_training_title">Trening og memorering</string>
-    <string name="home_training_description">Gjenta memoreringen og test den</string>
     <string name="home_listening_title">Lytting</string>
-    <string name="home_listening_description">Lytt til koranresitasjoner</string>
-    <string name="home_index_title">Indeks</string>
-    <string name="home_index_description">Bla i suraer, deler og hizb</string>
     <string name="home_saved_places">Lagrede posisjoner</string>
     <string name="home_settings">Innstillinger</string>
     <string name="hydration_retry">Prøv på nytt</string>
@@ -107,7 +102,6 @@
     <string name="audio_reciter">Resitatør</string>
     <string name="audio_surah">Surah</string>
     <string name="audio_download">Last ned lyd</string>
-    <string name="audio_download_failed">Klarte ikke å nå lydserveren. Prøv igjen senere.</string>
     <string name="audio_reciters_error">Klarte ikke å laste resitatørlisten.</string>
     <string name="audio_retry">Prøv på nytt</string>
     <string name="audio_downloading">Laster ned… (%1$s/%2$s)</string>
@@ -123,8 +117,6 @@
     <string name="word_share_image">Del som bilde</string>
     <string name="word_preparing">Forbereder…</string>
     <string name="word_share_video">Del som video</string>
-    <string name="word_video_reader">Videoresitatør</string>
-    <string name="word_wait_video">Vennligst vent mens videoen opprettes. Dette kan ta noen minutter.</string>
     <string name="tafsir_title_with_ref">Tafsir · Surah %1$s · ayah %2$s</string>
     <string name="tafsir_loading">Laster tafsir…</string>
     <string name="tafsir_empty">Ingen tafsir er tilgjengelig for denne ayah</string>
@@ -205,7 +197,6 @@
     <string name="settings_about_contact">Kontakt og forslag: %1$s</string>
     <string name="reading_mode_mushaf">Mushaf</string>
     <string name="reading_mode_meanings">Betydninger</string>
-    <string name="translation_language">Oversettelsesspråk</string>
     <string name="translation_choose">Velg oversettelsesspråk</string>
     <string name="translation_selector">Velg oversettelse: %1$s</string>
     <string name="copied">Kopiert</string>
@@ -248,8 +239,6 @@
     <string name="training_history_ended">Avsluttet: %1$s</string>
     <string name="training_history_active">Pågår</string>
     <string name="index_search_all">Søk etter ayah, nummer eller surahnavn…</string>
-    <string name="memorization_plan_custom_name">Memoreringsplan</string>
-    <string name="memorization_plan_sequential_name">Sekvensiell memorering</string>
     <string name="mushaf_hizb_full">Hizb</string>
     <string name="mushaf_hizb_quarter">Kvarter</string>
     <string name="mushaf_hizb_half">Halv</string>
@@ -266,7 +255,6 @@
     <string name="training_correct">Riktige</string>
     <string name="training_possible_error">Mulig feil</string>
     <string name="training_uncertain">Trenger gjennomgang</string>
-    <string name="training_unread">Ikke vurdert</string>
     <string name="training_retake">Resiter på nytt</string>
     <string name="training_review_errors">Gå gjennom feil</string>
     <string name="training_range_invalid">Velg et gyldig område: det siste verset er det samme som det første eller kommer etter</string>
@@ -281,7 +269,6 @@
     <string name="video_step_background">Bakgrunn</string>
     <string name="video_step_style">Stil</string>
     <string name="video_step_share">Del</string>
-    <string name="video_range_hint">Velg start og slutt • opptil 10 vers</string>
     <string name="video_from_ayah">Fra vers</string>
     <string name="video_to_ayah">Til vers</string>
     <string name="video_reciter">Resitatør</string>
@@ -290,7 +277,6 @@
     <string name="video_background_item">Bakgrunn %1$s</string>
     <string name="video_drag_hint">Dra den gylne rammen for å flytte verset eller surenavnet</string>
     <string name="video_tab_font">Skrift</string>
-    <string name="video_tab_colors">Farger</string>
     <string name="video_tab_title">Tittel</string>
     <string name="video_tab_text">Tekst</string>
     <string name="video_tab_tracking">Følging</string>
@@ -304,9 +290,7 @@
     <string name="video_name_frame">Navneramme</string>
     <string name="video_frame_mushaf">Mushaf</string>
     <string name="video_frame_ornate">Ornament</string>
-    <string name="video_frame_medal">Medaljong</string>
     <string name="video_backdrop">Mørkt felt bak teksten</string>
-    <string name="video_text_color">Tekstfarge</string>
     <string name="video_color_white">Hvit</string>
     <string name="video_color_tajweed">Tajweed</string>
     <string name="video_verse_number">Versnummer</string>
@@ -335,9 +319,7 @@
     <string name="video_swatch_violet">Fiolett</string>
     <string name="video_swatch_green">Grønn</string>
     <string name="video_swatch_red">Rød</string>
-    <string name="video_watermark">Den hellige Koranen — resitasjon og lytting</string>
     <string name="video_preview_restart">Spill på nytt</string>
-    <string name="mushaf_page_of">Side %1$s av %2$s</string>
     <string name="settings_scene_background">Moskébakgrunn og bevegelse</string>
     <string name="settings_scene_background_hint">Illustrert bakgrunn og diskret rullebevegelse</string>
     <string name="home_greeting_morning">God morgen</string>

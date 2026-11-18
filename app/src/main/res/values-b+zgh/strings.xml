@@ -6,15 +6,10 @@
     <string name="tab_listening">ⴰⵙⴼⵍⴷ</string>
     <string name="tab_settings">ⵜⵉⵙⵖⵓⵏⵉⵏ</string>
     <string name="home_title">ⵍⵇⵓⵔⴰⵏ ⴰⵎⵇⴷⴰⵙ</string>
-    <string name="home_subtitle">ⴰⵎⴷⴷⴰⴽⵍ ⵉⵏⵓ ⴰⵀⵓⵏ ⵅⴼ ⵜⵉⵖⵔⵉ ⴷ ⵓⵃⴹⵓ</string>
     <string name="home_reading_title">ⴽⵎⵎⵍ ⵙⴳ ⵎⴰⵏⵉ ⵜⴱⴷⴷⵜ</string>
     <string name="home_last_page">%1$s • ⴰⵢⴰ %2$s</string>
     <string name="home_training_title">ⴰⵙⵙⵍⵎⴷ ⴷ ⵓⵃⴹⵓ</string>
-    <string name="home_training_description">ⴰⵍⵙ ⴰⵃⴹⵓ ⵏⵏⴽ ⵓ ⵜⴰⵔⵎⵜ</string>
     <string name="home_listening_title">ⴰⵙⴼⵍⴷ</string>
-    <string name="home_listening_description">ⵙⴼⵍⴷ ⵉ ⵜⵖⵓⵔⵉⵡⵉⵏ ⵏ ⵓⵇⵓⵔⴰⵏ</string>
-    <string name="home_index_title">ⵜⴰⵍⴳⴰⵎⵜ</string>
-    <string name="home_index_description">ⵙⵙⵉⴳⴳⵍ ⵜⵉⵙⵓⵔⴰⵜⵉⵏ ⴷ ⵉⵊⵣⴰⵡⵏ ⴷ ⵉⵃⵣⴰⴱ</string>
     <string name="home_saved_places">ⵉⴷⵖⴰⵔⵏ ⵉⵜⵜⵓⵙⴽⵍⵙⵏ</string>
     <string name="home_settings">ⵜⵉⵙⵖⵓⵏⵉⵏ</string>
     <string name="hydration_retry">ⴰⵔⵎ ⴷⴰⵖ</string>
@@ -107,7 +102,6 @@
     <string name="audio_reciter">ⴰⵖⵔⴰⵢ</string>
     <string name="audio_surah">ⵜⵙⵓⵔⵜ</string>
     <string name="audio_download">ⴷⴰⵡⵏⵍⵓⴷ ⵉⵎⵙⵍⵉ</string>
-    <string name="audio_download_failed">ⵓⵔ ⵏⵓⴼⴰ ⴰⴷ ⵏⴰⵡⴹ ⵙ ⵓⵙⵉⵔⴼⵉⵔ ⵏ ⵉⵎⵙⵍⵉ. ⴰⵔⵎ ⴷⴰⵖ ⵖⵉⵍⴰⴷ.</string>
     <string name="audio_reciters_error">ⵓⵔ ⵏⵓⴼⴰ ⴰⴷ ⵏⵙⵙⵉⴽⵍ ⵜⴰⵍⴳⴰⵎⵜ ⵏ ⵉⵖⵔⴰⵢⵏ.</string>
     <string name="audio_retry">ⴰⵔⵎ ⴷⴰⵖ</string>
     <string name="audio_downloading">ⵢⵜⵜⵓⴷⴰⵡⵏⵍⵓⴷ… (%1$s/%2$s)</string>
@@ -123,8 +117,6 @@
     <string name="word_share_image">ⴱⴹⵓ ⴰⵎ ⵜⴰⵡⵍⴰⴼⵜ</string>
     <string name="word_preparing">ⵢⵜⵜⵓⵙⴳⵣ…</string>
     <string name="word_share_video">ⴱⴹⵓ ⴰⵎ ⴱⵉⴷⵢⵓ</string>
-    <string name="word_video_reader">ⴰⵖⵔⴰⵢ ⵏ ⴱⵉⴷⵢⵓ</string>
-    <string name="word_wait_video">ⵔⵊⵊⵓ ⴰⴽⵓⴷ ⴱⵉⴷⵢⵓ ⵢⵜⵜⵓⵙⴽⴰⵔ. ⴰⴷ ⵢⴰⵡⴹ ⴽⵔⴰ ⵏ ⵜⵓⵙⴷⵉⴷⵉⵏ.</string>
     <string name="tafsir_title_with_ref">ⵜⴰⴼⵙⵉⵔⵜ · ⵜⵙⵓⵔⵜ %1$s · ⵜⴰⵢⴰⵜ %2$s</string>
     <string name="tafsir_loading">ⵜⴰⴼⵙⵉⵔⵜ ⵜⵜⵓⵙⵙⵉⴽⵍ…</string>
     <string name="tafsir_empty">ⵓⵔ ⵍⵍⵉⵏ ⵜⴰⴼⵙⵉⵔⵜ ⵉ ⵜⴰⵢⴰⵜ ⴰⴷ</string>
@@ -205,7 +197,6 @@
     <string name="settings_about_contact">ⴰⵎⵢⴰⵡⴰⴹ ⴷ ⵜⵉⵙⵉⵖⵉⵏ: %1$s</string>
     <string name="reading_mode_mushaf">ⵎⵓⵙⵃⴰⴼ</string>
     <string name="reading_mode_meanings">ⵉⵎⵏⵏⵉⵜⵏ</string>
-    <string name="translation_language">ⵜⵓⵜⵍⴰⵢⵜ ⵏ ⵜⵙⵓⵖⵍⵜ</string>
     <string name="translation_choose">ⴼⵔⵏ ⵜⵓⵜⵍⴰⵢⵜ ⵏ ⵜⵙⵓⵖⵍⵜ</string>
     <string name="translation_selector">ⵙⵜⵉ ⵜⴰⵙⵓⵖⵍⵜ: %1$s</string>
     <string name="copied">ⵉⵜⵜⵓⵙⵙⵏⵖⵍ</string>
@@ -248,8 +239,6 @@
     <string name="training_history_ended">ⵜⴽⵎⵎⵍ: %1$s</string>
     <string name="training_history_active">ⵉⵜⵜⴷⴷⵓ</string>
     <string name="index_search_all">ⵔⵣⵓ ⵜⴰⵢⴰⵜ, ⵓⵟⵟⵓⵏ ⵏⵖ ⵉⵙⵎ ⵏ ⵜⵙⵓⵔⵜ…</string>
-    <string name="memorization_plan_custom_name">ⵓⵙⵙⵉⵙⵎ ⵏ ⵓⴃⴹⵓ</string>
-    <string name="memorization_plan_sequential_name">ⴰⵃⴼⴰⴹ ⵙ ⵓⵎⵢⴰⵡ</string>
     <string name="mushaf_hizb_full">ⵃⵉⵣⴱ</string>
     <string name="mushaf_hizb_quarter">ⵕⵓⴱⵄ</string>
     <string name="mushaf_hizb_half">ⴰⵣⴳⵏ</string>
@@ -266,7 +255,6 @@
     <string name="training_correct">ⵉⵚⵃⴰⵏ</string>
     <string name="training_possible_error">ⵜⵓⵣⴳⵍⵜ ⵜⴰⵣⵎⵔⵜ</string>
     <string name="training_uncertain">ⵉⵅⵚⵚⴰ ⴰⵙⵙⵉⴼⴹ</string>
-    <string name="training_unread">ⵓⵔ ⵜⵜⵓⵙⵙⵉⴼⴹ</string>
     <string name="training_retake">ⴰⵍⵙ ⵜⴰⵖⵓⵔⵉ</string>
     <string name="training_review_errors">ⵙⵙⵉⴼⴹ ⵜⵓⵣⴳⵍⵉⵏ</string>
     <string name="training_range_invalid">ⴼⵔⵏ ⴰⵙⵡⵉⵔ ⵉⵚⵃⴰⵏ: ⵜⴰⵢⵜ ⵜⴰⵎⴳⴳⴰⵔⵓⵜ ⴷ ⵜⴰⵎⵣⵡⴰⵔⵓⵜ ⵏⵖ ⴷⴼⴼⵉⵔⵙ</string>
@@ -281,7 +269,6 @@
     <string name="video_step_background">ⴰⴳⵯⵏⵙ</string>
     <string name="video_step_style">ⴰⵙⵎⵓⵜⵜⴳ</string>
     <string name="video_step_share">ⴱⴹⵓ</string>
-    <string name="video_range_hint">ⵙⵜⵉ ⴰⵎⵣⵡⴰⵔⵓ ⴷ ⵜⴳⴰⵔⴰ • ⴰⵔ 10 ⵏ ⵜⵢⴰⵜ</string>
     <string name="video_from_ayah">ⵙⴳ ⵜⴰⵢⴰ</string>
     <string name="video_to_ayah">ⴰⵔ ⵜⴰⵢⴰ</string>
     <string name="video_reciter">ⴰⵎⵖⵔⵉ</string>
@@ -290,7 +277,6 @@
     <string name="video_background_item">ⴰⴳⵯⵏⵙ %1$s</string>
     <string name="video_drag_hint">ⵙⵙⵓⵎⵓⵜ ⴰⵙⴳⴳⵯⵙ ⴰⵡⵔⴰⵖ ⴰⴼⴰⴷ ⴰⴷ ⵜⵙⵎⵓⵜⵜⵉⴷ ⵜⴰⵢⴰ ⵏⵖ ⵉⵙⵎ ⵏ ⵜⵙⵓⵔⵜ</string>
     <string name="video_tab_font">ⵜⵉⵔⵔⴰ</string>
-    <string name="video_tab_colors">ⵉⴽⵯⵍⴰⵏ</string>
     <string name="video_tab_title">ⴰⵣⵡⵍ</string>
     <string name="video_tab_text">ⴰⴹⵕⵉⵚ</string>
     <string name="video_tab_tracking">ⴰⴹⴼⴰⵕ</string>
@@ -304,9 +290,7 @@
     <string name="video_name_frame">ⴰⵙⴳⴳⵯⵙ ⵏ ⵢⵉⵙⵎ</string>
     <string name="video_frame_mushaf">ⵎⵓⵚⵃⴰⴼ</string>
     <string name="video_frame_ornate">ⵉⵜⵜⵓⵥⵥⴰⵏ</string>
-    <string name="video_frame_medal">ⵜⴰⵎⴷⴰⵍⵜ</string>
     <string name="video_backdrop">ⴰⴳⵯⵏⵙ ⴰⴱⵔⴽⴰⵏ ⴷⴼⴼⵉⵔ ⵓⴹⵕⵉⵚ</string>
-    <string name="video_text_color">ⴰⴽⵍⵓ ⵏ ⵓⴹⵕⵉⵚ</string>
     <string name="video_color_white">ⴰⵎⵍⵍⴰⵍ</string>
     <string name="video_color_tajweed">ⵜⴰⵊⵡⵉⴷ</string>
     <string name="video_verse_number">ⵓⵟⵟⵓⵏ ⵏ ⵜⴰⵢⴰ</string>
@@ -335,9 +319,7 @@
     <string name="video_swatch_violet">ⴰⵎⴽⵕⴰⴹ</string>
     <string name="video_swatch_green">ⴰⵣⴳⵣⴰⵡ</string>
     <string name="video_swatch_red">ⴰⵣⴳⴳⵯⴰⵖ</string>
-    <string name="video_watermark">ⵍⵇⵓⵔⴰⵏ — ⵜⵉⵖⵔⵉ ⴷ ⵓⵙⴼⵍⴷ</string>
     <string name="video_preview_restart">ⴰⵍⵙ ⵜⵉⵙⴽⴰⵏⵜ</string>
-    <string name="mushaf_page_of">ⵜⴰⵙⵏⴰ %1$s ⵙⴳ %2$s</string>
     <string name="settings_scene_background">ⴰⴳⵉⵍⴰⵍ ⵏ ⵜⵎⵣⴳⵉⴷⴰ</string>
     <string name="settings_scene_background_hint">ⴰⴳⵉⵍⴰⵍ ⴷ ⵜⵎⵓⵙⵙⵓ</string>
     <string name="home_greeting_morning">ⵜⵉⴼⴰⵡⵉⵏ</string>

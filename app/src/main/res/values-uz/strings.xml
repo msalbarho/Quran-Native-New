@@ -6,15 +6,10 @@
     <string name="tab_listening">Tinglash</string>
     <string name="tab_settings">Sozlamalar</string>
     <string name="home_title">Muqaddas Qurʼon</string>
-    <string name="home_subtitle">Qiroat va hifz uchun sokin hamrohingiz</string>
     <string name="home_reading_title">Toʻxtagan joyingizdan davom eting</string>
     <string name="home_last_page">%1$s • oyat %2$s</string>
     <string name="home_training_title">Mashq va hifz</string>
-    <string name="home_training_description">Hifzingizni takrorlang va sinang</string>
     <string name="home_listening_title">Tinglash</string>
-    <string name="home_listening_description">Qurʼon tilovatlarini tinglang</string>
-    <string name="home_index_title">Fihrist</string>
-    <string name="home_index_description">Suralar, juzlar va hizblarni koʻring</string>
     <string name="home_saved_places">Saqlangan joylar</string>
     <string name="home_settings">Sozlamalar</string>
     <string name="hydration_retry">Qayta urinib koʻring</string>
@@ -107,7 +102,6 @@
     <string name="audio_reciter">Qari</string>
     <string name="audio_surah">Sura</string>
     <string name="audio_download">Audio yuklab olish</string>
-    <string name="audio_download_failed">Audio serverga ulanib boʻlmadi. Birozdan keyin qayta urinib koʻring.</string>
     <string name="audio_reciters_error">Qorilar roʻyxatini yuklab boʻlmadi.</string>
     <string name="audio_retry">Qayta urinib koʻring</string>
     <string name="audio_downloading">Yuklab olinmoqda… (%1$s/%2$s)</string>
@@ -123,8 +117,6 @@
     <string name="word_share_image">Rasm sifatida ulashish</string>
     <string name="word_preparing">Tayyorlanmoqda…</string>
     <string name="word_share_video">Video sifatida ulashish</string>
-    <string name="word_video_reader">Video qari</string>
-    <string name="word_wait_video">Video tayyorlanishini kuting. Bu bir necha daqiqa olishi mumkin.</string>
     <string name="tafsir_title_with_ref">Tafsir · %1$s-sura · %2$s-oyat</string>
     <string name="tafsir_loading">Tafsir yuklanmoqda…</string>
     <string name="tafsir_empty">Bu oyat uchun tafsir mavjud emas</string>
@@ -205,7 +197,6 @@
     <string name="settings_about_contact">Aloqa va takliflar: %1$s</string>
     <string name="reading_mode_mushaf">Mushaf</string>
     <string name="reading_mode_meanings">Ma’nolar</string>
-    <string name="translation_language">Tarjima tili</string>
     <string name="translation_choose">Tarjima tilini tanlang</string>
     <string name="translation_selector">Tarjimani tanlang: %1$s</string>
     <string name="copied">Nusxa olindi</string>
@@ -248,8 +239,6 @@
     <string name="training_history_ended">Tugashi: %1$s</string>
     <string name="training_history_active">Davom etmoqda</string>
     <string name="index_search_all">Oyat, raqam yoki sura nomini qidiring…</string>
-    <string name="memorization_plan_custom_name">Hifz rejasi</string>
-    <string name="memorization_plan_sequential_name">Ketma-ket hifz</string>
     <string name="mushaf_hizb_full">Hizb</string>
     <string name="mushaf_hizb_quarter">Rub</string>
     <string name="mushaf_hizb_half">Yarim</string>
@@ -266,7 +255,6 @@
     <string name="training_correct">Toʻgʻrilari</string>
     <string name="training_possible_error">Ehtimoliy xato</string>
     <string name="training_uncertain">Koʻrib chiqish kerak</string>
-    <string name="training_unread">Baholanmagan</string>
     <string name="training_retake">Qayta oʻqish</string>
     <string name="training_review_errors">Xatolarni koʻrib chiqish</string>
     <string name="training_range_invalid">Toʻgʻri oraliqni tanlang: oxirgi oyat birinchisi bilan bir xil yoki undan keyin boʻlsin</string>
@@ -281,7 +269,6 @@
     <string name="video_step_background">Fon</string>
     <string name="video_step_style">Uslub</string>
     <string name="video_step_share">Ulashish</string>
-    <string name="video_range_hint">Boshlanish va tugashni tanlang • ko‘pi bilan 10 oyat</string>
     <string name="video_from_ayah">Oyatdan</string>
     <string name="video_to_ayah">Oyatgacha</string>
     <string name="video_reciter">Qori</string>
@@ -290,7 +277,6 @@
     <string name="video_background_item">Fon %1$s</string>
     <string name="video_drag_hint">Oyat yoki sura nomini siljitish uchun oltin ramkani torting</string>
     <string name="video_tab_font">Shrift</string>
-    <string name="video_tab_colors">Ranglar</string>
     <string name="video_tab_title">Sarlavha</string>
     <string name="video_tab_text">Matn</string>
     <string name="video_tab_tracking">Kuzatuv</string>
@@ -304,9 +290,7 @@
     <string name="video_name_frame">Nom ramkasi</string>
     <string name="video_frame_mushaf">Mushaf</string>
     <string name="video_frame_ornate">Bezakli</string>
-    <string name="video_frame_medal">Medal</string>
     <string name="video_backdrop">Matn ortidagi to‘q fon</string>
-    <string name="video_text_color">Matn rangi</string>
     <string name="video_color_white">Oq</string>
     <string name="video_color_tajweed">Tajvid</string>
     <string name="video_verse_number">Oyat raqami</string>
@@ -335,9 +319,7 @@
     <string name="video_swatch_violet">Binafsha</string>
     <string name="video_swatch_green">Yashil</string>
     <string name="video_swatch_red">Qizil</string>
-    <string name="video_watermark">Qur’oni karim — tilovat va tinglash</string>
     <string name="video_preview_restart">Qaytadan</string>
-    <string name="mushaf_page_of">%2$s dan %1$s-sahifa</string>
     <string name="settings_scene_background">Masjid foni va harakat</string>
     <string name="settings_scene_background_hint">Rasmli fon va yengil aylantirish harakati</string>
     <string name="home_greeting_morning">Xayrli tong</string>

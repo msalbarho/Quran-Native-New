@@ -6,15 +6,10 @@
     <string name="tab_listening">Dinleme</string>
     <string name="tab_settings">Ayarlar</string>
     <string name="home_title">Yüce Kur\'an</string>
-    <string name="home_subtitle">Tilavet ve ezber için sakin yol arkadaşın</string>
     <string name="home_reading_title">Kaldığın yerden devam et</string>
     <string name="home_last_page">%1$s • ayet %2$s</string>
     <string name="home_training_title">Egzersiz ve ezber</string>
-    <string name="home_training_description">Ezberini gözden geçir ve dene</string>
     <string name="home_listening_title">Dinleme</string>
-    <string name="home_listening_description">Kur\'an tilavetlerini dinle</string>
-    <string name="home_index_title">Fihrist</string>
-    <string name="home_index_description">Sure, cüz ve hizblere göz at</string>
     <string name="home_saved_places">Kayıtlı konumlar</string>
     <string name="home_settings">Ayarlar</string>
     <string name="hydration_retry">Tekrar dene</string>
@@ -107,7 +102,6 @@
     <string name="audio_reciter">Okuyucu</string>
     <string name="audio_surah">Sure</string>
     <string name="audio_download">Ses indir</string>
-    <string name="audio_download_failed">Sunucuya ulaşılamadı.</string>
     <string name="audio_reciters_error">Okuyucular yüklenemedi.</string>
     <string name="audio_retry">Tekrar dene</string>
     <string name="audio_downloading">İndiriliyor… (%1$s/%2$s)</string>
@@ -123,8 +117,6 @@
     <string name="word_share_image">Resim paylaş</string>
     <string name="word_preparing">Hazırlanıyor…</string>
     <string name="word_share_video">Video paylaş</string>
-    <string name="word_video_reader">Video okuyucu</string>
-    <string name="word_wait_video">Video oluşurken bekle.</string>
     <string name="tafsir_title_with_ref">Tefsir · %1$s · %2$s</string>
     <string name="tafsir_loading">Tefsir yükleniyor…</string>
     <string name="tafsir_empty">Tefsir yok</string>
@@ -205,7 +197,6 @@
     <string name="settings_about_contact">İletişim: %1$s</string>
     <string name="reading_mode_mushaf">Mushaf</string>
     <string name="reading_mode_meanings">Anlamlar</string>
-    <string name="translation_language">Meal dili</string>
     <string name="translation_choose">Meal dilini seçin</string>
     <string name="translation_selector">Meal seçin: %1$s</string>
     <string name="copied">Kopyalandı</string>
@@ -248,8 +239,6 @@
     <string name="training_history_ended">Bitiş: %1$s</string>
     <string name="training_history_active">Devam ediyor</string>
     <string name="index_search_all">Ayet, numara veya sure adı ara…</string>
-    <string name="memorization_plan_custom_name">Ezber planı</string>
-    <string name="memorization_plan_sequential_name">Sıralı ezber</string>
     <string name="mushaf_hizb_full">Hizb</string>
     <string name="mushaf_hizb_quarter">Çeyrek</string>
     <string name="mushaf_hizb_half">Yarım</string>
@@ -266,7 +255,6 @@
     <string name="training_correct">Doğrular</string>
     <string name="training_possible_error">Olası hata</string>
     <string name="training_uncertain">Gözden geçirilmeli</string>
-    <string name="training_unread">Değerlendirilmedi</string>
     <string name="training_retake">Yeniden oku</string>
     <string name="training_review_errors">Hataları gözden geçir</string>
     <string name="training_range_invalid">Geçerli bir aralık seçin: son ayet ilk ayetle aynı ya da ondan sonra olmalı</string>
@@ -281,7 +269,6 @@
     <string name="video_step_background">Arka plan</string>
     <string name="video_step_style">Biçim</string>
     <string name="video_step_share">Paylaş</string>
-    <string name="video_range_hint">Başlangıç ve bitişi seçin • en fazla 10 ayet</string>
     <string name="video_from_ayah">Ayetten</string>
     <string name="video_to_ayah">Ayete</string>
     <string name="video_reciter">Kari</string>
@@ -290,7 +277,6 @@
     <string name="video_background_item">Arka plan %1$s</string>
     <string name="video_drag_hint">Ayeti veya sure adını taşımak için altın çerçeveyi sürükleyin</string>
     <string name="video_tab_font">Yazı</string>
-    <string name="video_tab_colors">Renkler</string>
     <string name="video_tab_title">Başlık</string>
     <string name="video_tab_text">Metin</string>
     <string name="video_tab_tracking">İzleme</string>
@@ -304,9 +290,7 @@
     <string name="video_name_frame">Ad çerçevesi</string>
     <string name="video_frame_mushaf">Mushaf</string>
     <string name="video_frame_ornate">Süslü</string>
-    <string name="video_frame_medal">Madalyon</string>
     <string name="video_backdrop">Metnin arkasında koyu zemin</string>
-    <string name="video_text_color">Metin rengi</string>
     <string name="video_color_white">Beyaz</string>
     <string name="video_color_tajweed">Tecvid</string>
     <string name="video_verse_number">Ayet numarası</string>
@@ -335,9 +319,7 @@
     <string name="video_swatch_violet">Mor</string>
     <string name="video_swatch_green">Yeşil</string>
     <string name="video_swatch_red">Kırmızı</string>
-    <string name="video_watermark">Kur’an-ı Kerim — tilavet ve dinleme</string>
     <string name="video_preview_restart">Yeniden oynat</string>
-    <string name="mushaf_page_of">Sayfa %1$s / %2$s</string>
     <string name="settings_scene_background">Cami arka planı ve hareket</string>
     <string name="settings_scene_background_hint">Resimli arka plan ve hafif kaydırma hareketi</string>
     <string name="home_greeting_morning">Günaydın</string>

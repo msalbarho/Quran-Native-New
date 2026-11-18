@@ -6,15 +6,10 @@
     <string name="tab_listening">الاستماع</string>
     <string name="tab_settings">الإعدادات</string>
     <string name="home_title">القرآن الكريم</string>
-    <string name="home_subtitle">مصحفك الهادئ للتلاوة والحفظ</string>
     <string name="home_reading_title">تابع من حيث توقفت</string>
     <string name="home_last_page">%1$s • الآية %2$s</string>
     <string name="home_training_title">التدريب والحفظ</string>
-    <string name="home_training_description">راجع حفظك واختبر إتقانك</string>
     <string name="home_listening_title">الاستماع</string>
-    <string name="home_listening_description">استمع إلى تلاوات القرآن الكريم</string>
-    <string name="home_index_title">الفهرس</string>
-    <string name="home_index_description">تصفّح السور والأجزاء والأحزاب</string>
     <string name="home_saved_places">المواضع المحفوظة</string>
     <string name="home_settings">الإعدادات</string>
     <string name="hydration_retry">إعادة المحاولة</string>
@@ -109,7 +104,6 @@
     <string name="audio_reciter">القارئ</string>
     <string name="audio_surah">السورة</string>
     <string name="audio_download">تحميل الصوت</string>
-    <string name="audio_download_failed">تعذر الوصول إلى خادم الصوت. أعد المحاولة بعد قليل.</string>
     <string name="audio_reciters_error">تعذر تحميل قائمة القراء.</string>
     <string name="audio_retry">إعادة المحاولة</string>
     <string name="audio_downloading">جاري التحميل… (%1$s/%2$s)</string>
@@ -126,19 +120,13 @@
     <string name="word_share_to_ayah">إلى الآية</string>
     <string name="word_share_image_max">حتى ٣ آيات للصورة</string>
     <string name="word_share_image">مشاركة كصورة</string>
-    <string name="word_share_ayah_range">من الآية إلى الآية</string>
-    <string name="word_share_range_image">مشاركة المقطع كصورة واحدة</string>
     <string name="word_preparing">جاري الإعداد…</string>
     <string name="word_share_video">مشاركة كفيديو</string>
-    <string name="word_video_reader">قارئ الفيديو</string>
-    <string name="word_wait_video">انتظر حتى انتهاء إنشاء الفيديو. قد يستغرق بعض الوقت ولا يتجاوز خمس دقائق.</string>
     <string name="tafsir_title_with_ref">تفسير الآية · سورة %1$s · آية %2$s</string>
     <string name="tafsir_loading">جاري تحميل التفسير…</string>
     <string name="tafsir_empty">لا يوجد تفسير متاح لهذه الآية</string>
     <string name="bookmarks_title">آخر موضع</string>
     <string name="training_progress_summary">ملخص التقدم</string>
-    <string name="memorization_loading">جارٍ تحميل تقدم الحفظ…</string>
-    <string name="memorization_progress_accessibility">نسبة الحفظ %1$d٪</string>
     <string name="training_rate_review">تحتاج مراجعة</string>
     <string name="training_show_all">إظهار الكل</string>
     <string name="training_hide_all">إخفاء الكل</string>
@@ -234,7 +222,6 @@
     <string name="settings_about_contact">للتواصل والمقترحات أو التعديلات: %1$s</string>
     <string name="reading_mode_mushaf">مصحف</string>
     <string name="reading_mode_meanings">معاني</string>
-    <string name="translation_language">لغة الترجمة</string>
     <string name="translation_choose">اختر لغة الترجمة</string>
     <string name="translation_selector">اختر الترجمة: %1$s</string>
     <string name="copied">تم النسخ</string>
@@ -259,8 +246,6 @@
     <string name="guide_madinah_body">إذا كنت تفضّل مصحف المدينة، أدر الجهاز إلى الوضع الأفقي ليظهر المصحف بحجم أكبر.</string>
     <string name="guide_meaning_sample">باسم الله الرحمن الرحيم</string>
     <string name="index_search_all">ابحث عن آية أو رقم أو اسم السورة…</string>
-    <string name="memorization_plan_custom_name">خطة التحفيظ</string>
-    <string name="memorization_plan_sequential_name">الحفظ بالتسلسل</string>
     <string name="mushaf_hizb_full">الحزب</string>
     <string name="mushaf_hizb_quarter">ربع</string>
     <string name="mushaf_hizb_half">نصف</string>
@@ -273,7 +258,6 @@
     <string name="training_correct">الصحيحة</string>
     <string name="training_possible_error">خطأ محتمل</string>
     <string name="training_uncertain">تحتاج مراجعة</string>
-    <string name="training_unread">غير مقيّمة</string>
     <string name="training_retake">إعادة التسميع</string>
     <string name="training_review_errors">مراجعة الأخطاء</string>
     <string name="training_range_invalid">اختر مدىً صالحاً: الآية الأخيرة هي الأولى أو بعدها</string>
@@ -310,7 +294,6 @@
     <string name="video_step_background">خلفية</string>
     <string name="video_step_style">تنسيق</string>
     <string name="video_step_share">مشاركة</string>
-    <string name="video_range_hint">اختر بداية المقطع ونهايته • حتى ١٠ آيات</string>
     <string name="video_from_ayah">من الآية</string>
     <string name="video_to_ayah">إلى الآية</string>
     <string name="video_reciter">القارئ</string>
@@ -319,7 +302,6 @@
     <string name="video_background_item">خلفية %1$s</string>
     <string name="video_drag_hint">اسحب الإطار الذهبي لتحريك الآية أو اسم السورة</string>
     <string name="video_tab_font">الخط</string>
-    <string name="video_tab_colors">الألوان</string>
     <string name="video_tab_title">العنوان</string>
     <string name="video_tab_text">النص</string>
     <string name="video_tab_tracking">التتبّع</string>
@@ -333,9 +315,7 @@
     <string name="video_name_frame">إطار الاسم</string>
     <string name="video_frame_mushaf">مصحف</string>
     <string name="video_frame_ornate">مزخرف</string>
-    <string name="video_frame_medal">ميدالية</string>
     <string name="video_backdrop">لوحة داكنة خلف النص</string>
-    <string name="video_text_color">لون النص</string>
     <string name="video_color_white">أبيض</string>
     <string name="video_color_tajweed">تجويد</string>
     <string name="video_verse_number">رقم الآية</string>
@@ -364,7 +344,6 @@
     <string name="video_swatch_violet">بنفسجي</string>
     <string name="video_swatch_green">أخضر</string>
     <string name="video_swatch_red">أحمر</string>
-    <string name="video_watermark">القرآن الكريم - تلاوة واستماع</string>
     <string name="video_preview_restart">إعادة المعاينة</string>
     <string name="madinah_home_subtitle">مصحف المدينة النبوية</string>
     <string name="madinah_last_read">آخر قراءة</string>
@@ -380,7 +359,6 @@
     <string name="madinah_search_title">البحث في القرآن</string>
     <string name="madinah_image_title">مشاركة آيات بصورة</string>
     <string name="madinah_image_preview_error">تعذّرت معاينة الصورة.</string>
-    <string name="mushaf_page_of">صفحة %1$s من %2$s</string>
     <string name="settings_scene_background">خلفية المسجد والحركة</string>
     <string name="settings_scene_background_hint">الخلفية المصوّرة وحركة التمرير الخفيفة</string>
     <string name="home_greeting_morning">صباح الخير</string>

@@ -12,7 +12,6 @@
     <string name="recitation_whisper_downloading">Téléchargement… %1$d%%</string>
     <string name="recitation_whisper_ready">Modèle prêt</string>
     <string name="recitation_whisper_delete">Supprimer le modèle</string>
-    <string name="recitation_whisper_failed">Échec du téléchargement : %1$s</string>
     <string name="recitation_license_model">Licence Zipformer Quran 3.1 (NPL-1.2)</string>
     <string name="recitation_license_sherpa">Licence sherpa-onnx (Apache-2.0)</string>
     <string name="recitation_zipformer_notice">L\'application écoute votre récitation sur votre appareil, sans Internet, et colore chaque mot au fur et à mesure, grâce au modèle Zipformer Quran 3.1 de Quran Lab.</string>

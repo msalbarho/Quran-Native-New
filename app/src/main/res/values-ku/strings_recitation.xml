@@ -12,7 +12,6 @@
     <string name="recitation_whisper_downloading">Tê daxistin… %1$d%%</string>
     <string name="recitation_whisper_ready">Model amade ye</string>
     <string name="recitation_whisper_delete">Modelê jê bibe</string>
-    <string name="recitation_whisper_failed">Daxistin bi ser neket: %1$s</string>
     <string name="recitation_license_model">Lîsansa Zipformer Quran 3.1 (NPL-1.2)</string>
     <string name="recitation_license_sherpa">Lîsansa sherpa-onnx (Apache-2.0)</string>
     <string name="recitation_zipformer_notice">Sepan li ser amûra te bê înternet guh dide xwendina te û her peyvê dema tu dibêjî reng dike, bi modela Zipformer Quran 3.1 ya Quran Lab.</string>

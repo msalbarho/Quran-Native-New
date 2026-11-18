@@ -6,15 +6,10 @@
     <string name="tab_listening">Sauraro</string>
     <string name="tab_settings">Saituna</string>
     <string name="home_title">Alkur\'ani Mai Tsarki</string>
-    <string name="home_subtitle">Abokinka mai nutsuwa don karantawa da hifzu</string>
     <string name="home_reading_title">Ci gaba daga inda ka tsaya</string>
     <string name="home_last_page">%1$s • aya %2$s</string>
     <string name="home_training_title">Horo da hifzu</string>
-    <string name="home_training_description">Sake hifzu kuma gwada shi</string>
     <string name="home_listening_title">Sauraro</string>
-    <string name="home_listening_description">Saurari karatun Alkur\'ani</string>
-    <string name="home_index_title">Jerin</string>
-    <string name="home_index_description">Duba surori, juzu\'i da hizbai</string>
     <string name="home_saved_places">Matsayayen da aka ajiya</string>
     <string name="home_settings">Saituna</string>
     <string name="hydration_retry">Sake gwadawa</string>
@@ -107,7 +102,6 @@
     <string name="audio_reciter">Mai karantawa</string>
     <string name="audio_surah">Sura</string>
     <string name="audio_download">Sauke sauti</string>
-    <string name="audio_download_failed">Ba a iya kai ga uwar mai sauti. Sake gwadawa daga baya.</string>
     <string name="audio_reciters_error">Ba a iya loda jerin masu karantawa.</string>
     <string name="audio_retry">Sake gwadawa</string>
     <string name="audio_downloading">Ana sauke… (%1$s/%2$s)</string>
@@ -123,8 +117,6 @@
     <string name="word_share_image">Raba kamar hoto</string>
     <string name="word_preparing">Ana shirya…</string>
     <string name="word_share_video">Raba kamar bidiyo</string>
-    <string name="word_video_reader">Mai karantawan bidiyo</string>
-    <string name="word_wait_video">Da fatan jira lokacin da ake ƙirƙirar bidiyo. Zai ɗauki ɗan ƙadan.</string>
     <string name="tafsir_title_with_ref">Bayani · Sura %1$s · aya %2$s</string>
     <string name="tafsir_loading">Ana loda bayani…</string>
     <string name="tafsir_empty">Babu bayani da ya samu ga wannan aya</string>
@@ -205,7 +197,6 @@
     <string name="settings_about_contact">Tuƙanci da shawarwari: %1$s</string>
     <string name="reading_mode_mushaf">Mushaf</string>
     <string name="reading_mode_meanings">Ma\'anoni</string>
-    <string name="translation_language">Harshen fassara</string>
     <string name="translation_choose">Zaɓi harshen fassara</string>
     <string name="translation_selector">Zaɓi fassara: %1$s</string>
     <string name="copied">An kwafa</string>
@@ -248,8 +239,6 @@
     <string name="training_history_ended">An ƙare: %1$s</string>
     <string name="training_history_active">Ana ci gaba</string>
     <string name="index_search_all">Nemo aya, lamba ko sunan sura…</string>
-    <string name="memorization_plan_custom_name">Tsarin hifzu</string>
-    <string name="memorization_plan_sequential_name">Hifzu a jere</string>
     <string name="mushaf_hizb_full">Hizb</string>
     <string name="mushaf_hizb_quarter">Rubu</string>
     <string name="mushaf_hizb_half">Rabi</string>
@@ -266,7 +255,6 @@
     <string name="training_correct">Daidai</string>
     <string name="training_possible_error">Yiwuwar kuskure</string>
     <string name="training_uncertain">Yana buƙatar bita</string>
-    <string name="training_unread">Ba a tantance ba</string>
     <string name="training_retake">Sake karatu</string>
     <string name="training_review_errors">Bitar kurakurai</string>
     <string name="training_range_invalid">Zaɓi kewayo mai inganci: aya ta ƙarshe daidai take da ta farko ko bayanta</string>
@@ -281,7 +269,6 @@
     <string name="video_step_background">Bango</string>
     <string name="video_step_style">Salo</string>
     <string name="video_step_share">Raba</string>
-    <string name="video_range_hint">Zaɓi farko da ƙarshe • har ayoyi 10</string>
     <string name="video_from_ayah">Daga aya</string>
     <string name="video_to_ayah">Zuwa aya</string>
     <string name="video_reciter">Kara</string>
@@ -290,7 +277,6 @@
     <string name="video_background_item">Bango %1$s</string>
     <string name="video_drag_hint">Ja firam ɗin zinariya don matsar da aya ko sunan sura</string>
     <string name="video_tab_font">Rubutu</string>
-    <string name="video_tab_colors">Launuka</string>
     <string name="video_tab_title">Take</string>
     <string name="video_tab_text">Nassi</string>
     <string name="video_tab_tracking">Bin sawu</string>
@@ -304,9 +290,7 @@
     <string name="video_name_frame">Firam na suna</string>
     <string name="video_frame_mushaf">Mushaf</string>
     <string name="video_frame_ornate">Mai ado</string>
-    <string name="video_frame_medal">Medal</string>
     <string name="video_backdrop">Fage mai duhu a bayan nassi</string>
-    <string name="video_text_color">Launin nassi</string>
     <string name="video_color_white">Fari</string>
     <string name="video_color_tajweed">Tajwidi</string>
     <string name="video_verse_number">Lambar aya</string>
@@ -335,9 +319,7 @@
     <string name="video_swatch_violet">Shuɗi</string>
     <string name="video_swatch_green">Kore</string>
     <string name="video_swatch_red">Ja</string>
-    <string name="video_watermark">Alkur’ani — karatu da sauraro</string>
     <string name="video_preview_restart">Sake fara</string>
-    <string name="mushaf_page_of">Shafi %1$s na %2$s</string>
     <string name="settings_scene_background">Bangon masallaci da motsi</string>
     <string name="settings_scene_background_hint">Hoton bango da ɗan motsi yayin gungurawa</string>
     <string name="home_greeting_morning">Barka da safiya</string>

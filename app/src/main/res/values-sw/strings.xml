@@ -6,15 +6,10 @@
     <string name="tab_listening">Kusikiliza</string>
     <string name="tab_settings">Mipangilio</string>
     <string name="home_title">Quran Takatifu</string>
-    <string name="home_subtitle">Mwenzi wako mtulivu wa kusoma na kukariri</string>
     <string name="home_reading_title">Endelea ulipoacha</string>
     <string name="home_last_page">%1$s • aya %2$s</string>
     <string name="home_training_title">Mafunzo na kukariri</string>
-    <string name="home_training_description">Kagua ulichokariri na ujaribu</string>
     <string name="home_listening_title">Kusikiliza</string>
-    <string name="home_listening_description">Sikiliza tilawa za Quran</string>
-    <string name="home_index_title">Faharasa</string>
-    <string name="home_index_description">Vinjari sura, juzuu na hizb</string>
     <string name="home_saved_places">Maeneo yaliyohifadhiwa</string>
     <string name="home_settings">Mipangilio</string>
     <string name="hydration_retry">Jaribu tena</string>
@@ -107,7 +102,6 @@
     <string name="audio_reciter">Msomaji</string>
     <string name="audio_surah">Surah</string>
     <string name="audio_download">Pakua sauti</string>
-    <string name="audio_download_failed">Haiwezekana kupata seva ya sauti. Jaribu tena baadaye.</string>
     <string name="audio_reciters_error">Haiwezekana kupakia orodha ya wasomaji.</string>
     <string name="audio_retry">Jaribu tena</string>
     <string name="audio_downloading">Inapakuliwa… (%1$s/%2$s)</string>
@@ -123,8 +117,6 @@
     <string name="word_share_image">Shiriki kama picha</string>
     <string name="word_preparing">Inaandaa…</string>
     <string name="word_share_video">Shiriki kama video</string>
-    <string name="word_video_reader">Msomaji wa video</string>
-    <string name="word_wait_video">Tafadhali subiri video inaitengenezwa. Hii inachukua dakika chache.</string>
     <string name="tafsir_title_with_ref">Tafsiri · Surah %1$s · aya %2$s</string>
     <string name="tafsir_loading">Inapakia tafsiri…</string>
     <string name="tafsir_empty">Hakuna tafsiri kinapatikana kwa aya hii</string>
@@ -205,7 +197,6 @@
     <string name="settings_about_contact">Mawasiliano na mapendekezo: %1$s</string>
     <string name="reading_mode_mushaf">Mushaf</string>
     <string name="reading_mode_meanings">Maana</string>
-    <string name="translation_language">Lugha ya tafsiri</string>
     <string name="translation_choose">Chagua lugha ya tafsiri</string>
     <string name="translation_selector">Chagua tafsiri: %1$s</string>
     <string name="copied">Imenakiliwa</string>
@@ -248,8 +239,6 @@
     <string name="training_history_ended">Iliisha: %1$s</string>
     <string name="training_history_active">Inaendelea</string>
     <string name="index_search_all">Tafuta aya, namba au jina la surah…</string>
-    <string name="memorization_plan_custom_name">Mpango wa kuhifadhi</string>
-    <string name="memorization_plan_sequential_name">Kuhifadhi kwa mpangilio</string>
     <string name="mushaf_hizb_full">Hizb</string>
     <string name="mushaf_hizb_quarter">Robo</string>
     <string name="mushaf_hizb_half">Nusu</string>
@@ -266,7 +255,6 @@
     <string name="training_correct">Sahihi</string>
     <string name="training_possible_error">Huenda ni kosa</string>
     <string name="training_uncertain">Inahitaji kukaguliwa</string>
-    <string name="training_unread">Haijatathminiwa</string>
     <string name="training_retake">Soma tena</string>
     <string name="training_review_errors">Kagua makosa</string>
     <string name="training_range_invalid">Chagua masafa halali: aya ya mwisho ni sawa na ya kwanza au baada yake</string>
@@ -281,7 +269,6 @@
     <string name="video_step_background">Mandhari</string>
     <string name="video_step_style">Mtindo</string>
     <string name="video_step_share">Shiriki</string>
-    <string name="video_range_hint">Chagua mwanzo na mwisho • hadi aya 10</string>
     <string name="video_from_ayah">Kutoka aya</string>
     <string name="video_to_ayah">Hadi aya</string>
     <string name="video_reciter">Msomaji</string>
@@ -290,7 +277,6 @@
     <string name="video_background_item">Mandhari %1$s</string>
     <string name="video_drag_hint">Buruta fremu ya dhahabu kusogeza aya au jina la sura</string>
     <string name="video_tab_font">Fonti</string>
-    <string name="video_tab_colors">Rangi</string>
     <string name="video_tab_title">Kichwa</string>
     <string name="video_tab_text">Maandishi</string>
     <string name="video_tab_tracking">Ufuatiliaji</string>
@@ -304,9 +290,7 @@
     <string name="video_name_frame">Fremu ya jina</string>
     <string name="video_frame_mushaf">Mushaf</string>
     <string name="video_frame_ornate">Iliyopambwa</string>
-    <string name="video_frame_medal">Nishani</string>
     <string name="video_backdrop">Sehemu nyeusi nyuma ya maandishi</string>
-    <string name="video_text_color">Rangi ya maandishi</string>
     <string name="video_color_white">Nyeupe</string>
     <string name="video_color_tajweed">Tajwidi</string>
     <string name="video_verse_number">Nambari ya aya</string>
@@ -335,9 +319,7 @@
     <string name="video_swatch_violet">Zambarau</string>
     <string name="video_swatch_green">Kijani</string>
     <string name="video_swatch_red">Nyekundu</string>
-    <string name="video_watermark">Quran Tukufu — tilawa na kusikiliza</string>
     <string name="video_preview_restart">Cheza tena</string>
-    <string name="mushaf_page_of">Ukurasa %1$s kati ya %2$s</string>
     <string name="settings_scene_background">Mandhari ya msikiti na mwendo</string>
     <string name="settings_scene_background_hint">Mandhari ya picha na mwendo mwepesi wa kusogeza</string>
     <string name="home_greeting_morning">Habari za asubuhi</string>

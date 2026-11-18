@@ -6,15 +6,10 @@
     <string name="tab_listening">Mendengarkan</string>
     <string name="tab_settings">Pengaturan</string>
     <string name="home_title">Al-Qur\'an</string>
-    <string name="home_subtitle">Teman tenang untuk tilawah dan hafalan</string>
     <string name="home_reading_title">Lanjutkan dari terakhir berhenti</string>
     <string name="home_last_page">%1$s • ayat %2$s</string>
     <string name="home_training_title">Latihan dan hafalan</string>
-    <string name="home_training_description">Ulangi hafalan dan uji penguasaan</string>
     <string name="home_listening_title">Mendengarkan</string>
-    <string name="home_listening_description">Dengarkan tilawah Al-Quran</string>
-    <string name="home_index_title">Indeks</string>
-    <string name="home_index_description">Jelajahi surah, juz, dan hizb</string>
     <string name="home_saved_places">Posisi tersimpan</string>
     <string name="home_settings">Pengaturan</string>
     <string name="hydration_retry">Coba lagi</string>
@@ -107,7 +102,6 @@
     <string name="audio_reciter">Qari</string>
     <string name="audio_surah">Surah</string>
     <string name="audio_download">Unduh audio</string>
-    <string name="audio_download_failed">Server tak tersedia.</string>
     <string name="audio_reciters_error">Qari gagal dimuat.</string>
     <string name="audio_retry">Coba lagi</string>
     <string name="audio_downloading">Mengunduh… (%1$s/%2$s)</string>
@@ -123,8 +117,6 @@
     <string name="word_share_image">Bagikan gambar</string>
     <string name="word_preparing">Menyiapkan…</string>
     <string name="word_share_video">Bagikan video</string>
-    <string name="word_video_reader">Qari video</string>
-    <string name="word_wait_video">Tunggu video dibuat.</string>
     <string name="tafsir_title_with_ref">Tafsir · %1$s · %2$s</string>
     <string name="tafsir_loading">Memuat tafsir…</string>
     <string name="tafsir_empty">Tafsir tak tersedia</string>
@@ -205,7 +197,6 @@
     <string name="settings_about_contact">Kontak: %1$s</string>
     <string name="reading_mode_mushaf">Mushaf</string>
     <string name="reading_mode_meanings">Makna</string>
-    <string name="translation_language">Bahasa terjemahan</string>
     <string name="translation_choose">Pilih bahasa terjemahan</string>
     <string name="translation_selector">Pilih terjemahan: %1$s</string>
     <string name="copied">Disalin</string>
@@ -248,8 +239,6 @@
     <string name="training_history_ended">Selesai: %1$s</string>
     <string name="training_history_active">Sedang berlangsung</string>
     <string name="index_search_all">Cari ayat, nomor, atau nama surah…</string>
-    <string name="memorization_plan_custom_name">Rencana hafalan</string>
-    <string name="memorization_plan_sequential_name">Hafalan berurutan</string>
     <string name="mushaf_hizb_full">Hizb</string>
     <string name="mushaf_hizb_quarter">Perempat</string>
     <string name="mushaf_hizb_half">Setengah</string>
@@ -266,7 +255,6 @@
     <string name="training_correct">Benar</string>
     <string name="training_possible_error">Kemungkinan salah</string>
     <string name="training_uncertain">Perlu ditinjau</string>
-    <string name="training_unread">Belum dinilai</string>
     <string name="training_retake">Ulangi setoran</string>
     <string name="training_review_errors">Tinjau kesalahan</string>
     <string name="training_range_invalid">Pilih rentang yang valid: ayat terakhir sama dengan ayat pertama atau sesudahnya</string>
@@ -281,7 +269,6 @@
     <string name="video_step_background">Latar</string>
     <string name="video_step_style">Gaya</string>
     <string name="video_step_share">Bagikan</string>
-    <string name="video_range_hint">Pilih awal dan akhir • hingga 10 ayat</string>
     <string name="video_from_ayah">Dari ayat</string>
     <string name="video_to_ayah">Sampai ayat</string>
     <string name="video_reciter">Qari</string>
@@ -290,7 +277,6 @@
     <string name="video_background_item">Latar %1$s</string>
     <string name="video_drag_hint">Seret bingkai emas untuk memindahkan ayat atau nama surah</string>
     <string name="video_tab_font">Huruf</string>
-    <string name="video_tab_colors">Warna</string>
     <string name="video_tab_title">Judul</string>
     <string name="video_tab_text">Teks</string>
     <string name="video_tab_tracking">Pelacakan</string>
@@ -304,9 +290,7 @@
     <string name="video_name_frame">Bingkai nama</string>
     <string name="video_frame_mushaf">Mushaf</string>
     <string name="video_frame_ornate">Hias</string>
-    <string name="video_frame_medal">Medali</string>
     <string name="video_backdrop">Panel gelap di belakang teks</string>
-    <string name="video_text_color">Warna teks</string>
     <string name="video_color_white">Putih</string>
     <string name="video_color_tajweed">Tajwid</string>
     <string name="video_verse_number">Nomor ayat</string>
@@ -335,9 +319,7 @@
     <string name="video_swatch_violet">Ungu</string>
     <string name="video_swatch_green">Hijau</string>
     <string name="video_swatch_red">Merah</string>
-    <string name="video_watermark">Al-Quran — tilawah dan mendengarkan</string>
     <string name="video_preview_restart">Putar ulang</string>
-    <string name="mushaf_page_of">Halaman %1$s dari %2$s</string>
     <string name="settings_scene_background">Latar masjid &amp; gerakan</string>
     <string name="settings_scene_background_hint">Latar bergambar dan gerakan gulir halus</string>
     <string name="home_greeting_morning">Selamat pagi</string>

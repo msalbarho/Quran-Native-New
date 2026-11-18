@@ -1,0 +1,2161 @@
+{
+  "saved_bytes": 1531937,
+  "removals": [
+    {
+      "path": "app/src/main/res/values/strings.xml",
+      "resource": "home_subtitle",
+      "bytes": -297
+    },
+    {
+      "path": "app/src/main/res/values-ar/strings.xml",
+      "resource": "home_subtitle",
+      "bytes": -295
+    },
+    {
+      "path": "app/src/main/res/values-b+zgh/strings.xml",
+      "resource": "home_subtitle",
+      "bytes": -219
+    },
+    {
+      "path": "app/src/main/res/values-bn/strings.xml",
+      "resource": "home_subtitle",
+      "bytes": -183
+    },
+    {
+      "path": "app/src/main/res/values-de/strings.xml",
+      "resource": "home_subtitle",
+      "bytes": -245
+    },
+    {
+      "path": "app/src/main/res/values-fa/strings.xml",
+      "resource": "home_subtitle",
+      "bytes": -247
+    },
+    {
+      "path": "app/src/main/res/values-fa-rAF/strings.xml",
+      "resource": "home_subtitle",
+      "bytes": -231
+    },
+    {
+      "path": "app/src/main/res/values-fr/strings.xml",
+      "resource": "home_subtitle",
+      "bytes": -239
+    },
+    {
+      "path": "app/src/main/res/values-ha/strings.xml",
+      "resource": "home_subtitle",
+      "bytes": -260
+    },
+    {
+      "path": "app/src/main/res/values-hi/strings.xml",
+      "resource": "home_subtitle",
+      "bytes": -199
+    },
+    {
+      "path": "app/src/main/res/values-in/strings.xml",
+      "resource": "home_subtitle",
+      "bytes": -265
+    },
+    {
+      "path": "app/src/main/res/values-ku/strings.xml",
+      "resource": "home_subtitle",
+      "bytes": -250
+    },
+    {
+      "path": "app/src/main/res/values-ms/strings.xml",
+      "resource": "home_subtitle",
+      "bytes": -265
+    },
+    {
+      "path": "app/src/main/res/values-nb/strings.xml",
+      "resource": "home_subtitle",
+      "bytes": -252
+    },
+    {
+      "path": "app/src/main/res/values-pa/strings.xml",
+      "resource": "home_subtitle",
+      "bytes": -198
+    },
+    {
+      "path": "app/src/main/res/values-ps/strings.xml",
+      "resource": "home_subtitle",
+      "bytes": -251
+    },
+    {
+      "path": "app/src/main/res/values-ru/strings.xml",
+      "resource": "home_subtitle",
+      "bytes": -226
+    },
+    {
+      "path": "app/src/main/res/values-so/strings.xml",
+      "resource": "home_subtitle",
+      "bytes": -262
+    },
+    {
+      "path": "app/src/main/res/values-sw/strings.xml",
+      "resource": "home_subtitle",
+      "bytes": -262
+    },
+    {
+      "path": "app/src/main/res/values-tr/strings.xml",
+      "resource": "home_subtitle",
+      "bytes": -259
+    },
+    {
+      "path": "app/src/main/res/values-ur/strings.xml",
+      "resource": "home_subtitle",
+      "bytes": -250
+    },
+    {
+      "path": "app/src/main/res/values-uz/strings.xml",
+      "resource": "home_subtitle",
+      "bytes": -265
+    },
+    {
+      "path": "app/src/main/res/values/strings.xml",
+      "resource": "home_training_description",
+      "bytes": 92
+    },
+    {
+      "path": "app/src/main/res/values-ar/strings.xml",
+      "resource": "home_training_description",
+      "bytes": 99
+    },
+    {
+      "path": "app/src/main/res/values-b+zgh/strings.xml",
+      "resource": "home_training_description",
+      "bytes": 108
+    },
+    {
+      "path": "app/src/main/res/values-bn/strings.xml",
+      "resource": "home_training_description",
+      "bytes": 136
+    },
+    {
+      "path": "app/src/main/res/values-de/strings.xml",
+      "resource": "home_training_description",
+      "bytes": 101
+    },
+    {
+      "path": "app/src/main/res/values-fa/strings.xml",
+      "resource": "home_training_description",
+      "bytes": 114
+    },
+    {
+      "path": "app/src/main/res/values-fa-rAF/strings.xml",
+      "resource": "home_training_description",
+      "bytes": 114
+    },
+    {
+      "path": "app/src/main/res/values-fr/strings.xml",
+      "resource": "home_training_description",
+      "bytes": 97
+    },
+    {
+      "path": "app/src/main/res/values-ha/strings.xml",
+      "resource": "home_training_description",
+      "bytes": 81
+    },
+    {
+      "path": "app/src/main/res/values-hi/strings.xml",
+      "resource": "home_training_description",
+      "bytes": 141
+    },
+    {
+      "path": "app/src/main/res/values-in/strings.xml",
+      "resource": "home_training_description",
+      "bytes": 89
+    },
+    {
+      "path": "app/src/main/res/values-ku/strings.xml",
+      "resource": "home_training_description",
+      "bytes": 92
+    },
+    {
+      "path": "app/src/main/res/values-ms/strings.xml",
+      "resource": "home_training_description",
+      "bytes": 88
+    },
+    {
+      "path": "app/src/main/res/values-nb/strings.xml",
+      "resource": "home_training_description",
+      "bytes": 87
+    },
+    {
+      "path": "app/src/main/res/values-pa/strings.xml",
+      "resource": "home_training_description",
+      "bytes": 135
+    },
+    {
+      "path": "app/src/main/res/values-ps/strings.xml",
+      "resource": "home_training_description",
+      "bytes": 105
+    },
+    {
+      "path": "app/src/main/res/values-ru/strings.xml",
+      "resource": "home_training_description",
+      "bytes": 124
+    },
+    {
+      "path": "app/src/main/res/values-so/strings.xml",
+      "resource": "home_training_description",
+      "bytes": 84
+    },
+    {
+      "path": "app/src/main/res/values-sw/strings.xml",
+      "resource": "home_training_description",
+      "bytes": 85
+    },
+    {
+      "path": "app/src/main/res/values-tr/strings.xml",
+      "resource": "home_training_description",
+      "bytes": 87
+    },
+    {
+      "path": "app/src/main/res/values-ur/strings.xml",
+      "resource": "home_training_description",
+      "bytes": 123
+    },
+    {
+      "path": "app/src/main/res/values-uz/strings.xml",
+      "resource": "home_training_description",
+      "bytes": 88
+    },
+    {
+      "path": "app/src/main/res/values/strings.xml",
+      "resource": "home_listening_description",
+      "bytes": 91
+    },
+    {
+      "path": "app/src/main/res/values-ar/strings.xml",
+      "resource": "home_listening_description",
+      "bytes": 113
+    },
+    {
+      "path": "app/src/main/res/values-b+zgh/strings.xml",
+      "resource": "home_listening_description",
+      "bytes": 121
+    },
+    {
+      "path": "app/src/main/res/values-bn/strings.xml",
+      "resource": "home_listening_description",
+      "bytes": 122
+    },
+    {
+      "path": "app/src/main/res/values-de/strings.xml",
+      "resource": "home_listening_description",
+      "bytes": 80
+    },
+    {
+      "path": "app/src/main/res/values-fa/strings.xml",
+      "resource": "home_listening_description",
+      "bytes": 103
+    },
+    {
+      "path": "app/src/main/res/values-fa-rAF/strings.xml",
+      "resource": "home_listening_description",
+      "bytes": 103
+    },
+    {
+      "path": "app/src/main/res/values-fr/strings.xml",
+      "resource": "home_listening_description",
+      "bytes": 91
+    },
+    {
+      "path": "app/src/main/res/values-ha/strings.xml",
+      "resource": "home_listening_description",
+      "bytes": 83
+    },
+    {
+      "path": "app/src/main/res/values-hi/strings.xml",
+      "resource": "home_listening_description",
+      "bytes": 117
+    },
+    {
+      "path": "app/src/main/res/values-in/strings.xml",
+      "resource": "home_listening_description",
+      "bytes": 83
+    },
+    {
+      "path": "app/src/main/res/values-ku/strings.xml",
+      "resource": "home_listening_description",
+      "bytes": 91
+    },
+    {
+      "path": "app/src/main/res/values-ms/strings.xml",
+      "resource": "home_listening_description",
+      "bytes": 79
+    },
+    {
+      "path": "app/src/main/res/values-nb/strings.xml",
+      "resource": "home_listening_description",
+      "bytes": 83
+    },
+    {
+      "path": "app/src/main/res/values-pa/strings.xml",
+      "resource": "home_listening_description",
+      "bytes": 123
+    },
+    {
+      "path": "app/src/main/res/values-ps/strings.xml",
+      "resource": "home_listening_description",
+      "bytes": 96
+    },
+    {
+      "path": "app/src/main/res/values-ru/strings.xml",
+      "resource": "home_listening_description",
+      "bytes": 99
+    },
+    {
+      "path": "app/src/main/res/values-so/strings.xml",
+      "resource": "home_listening_description",
+      "bytes": 83
+    },
+    {
+      "path": "app/src/main/res/values-sw/strings.xml",
+      "resource": "home_listening_description",
+      "bytes": 81
+    },
+    {
+      "path": "app/src/main/res/values-tr/strings.xml",
+      "resource": "home_listening_description",
+      "bytes": 84
+    },
+    {
+      "path": "app/src/main/res/values-ur/strings.xml",
+      "resource": "home_listening_description",
+      "bytes": 94
+    },
+    {
+      "path": "app/src/main/res/values-uz/strings.xml",
+      "resource": "home_listening_description",
+      "bytes": 87
+    },
+    {
+      "path": "app/src/main/res/values/strings.xml",
+      "resource": "home_index_title",
+      "bytes": 52
+    },
+    {
+      "path": "app/src/main/res/values-ar/strings.xml",
+      "resource": "home_index_title",
+      "bytes": 59
+    },
+    {
+      "path": "app/src/main/res/values-b+zgh/strings.xml",
+      "resource": "home_index_title",
+      "bytes": 68
+    },
+    {
+      "path": "app/src/main/res/values-bn/strings.xml",
+      "resource": "home_index_title",
+      "bytes": 59
+    },
+    {
+      "path": "app/src/main/res/values-de/strings.xml",
+      "resource": "home_index_title",
+      "bytes": 52
+    },
+    {
+      "path": "app/src/main/res/values-fa/strings.xml",
+      "resource": "home_index_title",
+      "bytes": 57
+    },
+    {
+      "path": "app/src/main/res/values-fa-rAF/strings.xml",
+      "resource": "home_index_title",
+      "bytes": 57
+    },
+    {
+      "path": "app/src/main/res/values-fr/strings.xml",
+      "resource": "home_index_title",
+      "bytes": 52
+    },
+    {
+      "path": "app/src/main/res/values-ha/strings.xml",
+      "resource": "home_index_title",
+      "bytes": 52
+    },
+    {
+      "path": "app/src/main/res/values-hi/strings.xml",
+      "resource": "home_index_title",
+      "bytes": 72
+    },
+    {
+      "path": "app/src/main/res/values-in/strings.xml",
+      "resource": "home_index_title",
+      "bytes": 53
+    },
+    {
+      "path": "app/src/main/res/values-ku/strings.xml",
+      "resource": "home_index_title",
+      "bytes": 54
+    },
+    {
+      "path": "app/src/main/res/values-ms/strings.xml",
+      "resource": "home_index_title",
+      "bytes": 53
+    },
+    {
+      "path": "app/src/main/res/values-nb/strings.xml",
+      "resource": "home_index_title",
+      "bytes": 53
+    },
+    {
+      "path": "app/src/main/res/values-pa/strings.xml",
+      "resource": "home_index_title",
+      "bytes": 59
+    },
+    {
+      "path": "app/src/main/res/values-ps/strings.xml",
+      "resource": "home_index_title",
+      "bytes": 57
+    },
+    {
+      "path": "app/src/main/res/values-ru/strings.xml",
+      "resource": "home_index_title",
+      "bytes": 59
+    },
+    {
+      "path": "app/src/main/res/values-so/strings.xml",
+      "resource": "home_index_title",
+      "bytes": 53
+    },
+    {
+      "path": "app/src/main/res/values-sw/strings.xml",
+      "resource": "home_index_title",
+      "bytes": 55
+    },
+    {
+      "path": "app/src/main/res/values-tr/strings.xml",
+      "resource": "home_index_title",
+      "bytes": 54
+    },
+    {
+      "path": "app/src/main/res/values-ur/strings.xml",
+      "resource": "home_index_title",
+      "bytes": 57
+    },
+    {
+      "path": "app/src/main/res/values-uz/strings.xml",
+      "resource": "home_index_title",
+      "bytes": 54
+    },
+    {
+      "path": "app/src/main/res/values/strings.xml",
+      "resource": "home_index_description",
+      "bytes": 84
+    },
+    {
+      "path": "app/src/main/res/values-ar/strings.xml",
+      "resource": "home_index_description",
+      "bytes": 108
+    },
+    {
+      "path": "app/src/main/res/values-b+zgh/strings.xml",
+      "resource": "home_index_description",
+      "bytes": 142
+    },
+    {
+      "path": "app/src/main/res/values-bn/strings.xml",
+      "resource": "home_index_description",
+      "bytes": 112
+    },
+    {
+      "path": "app/src/main/res/values-de/strings.xml",
+      "resource": "home_index_description",
+      "bytes": 83
+    },
+    {
+      "path": "app/src/main/res/values-fa/strings.xml",
+      "resource": "home_index_description",
+      "bytes": 116
+    },
+    {
+      "path": "app/src/main/res/values-fa-rAF/strings.xml",
+      "resource": "home_index_description",
+      "bytes": 116
+    },
+    {
+      "path": "app/src/main/res/values-fr/strings.xml",
+      "resource": "home_index_description",
+      "bytes": 84
+    },
+    {
+      "path": "app/src/main/res/values-ha/strings.xml",
+      "resource": "home_index_description",
+      "bytes": 83
+    },
+    {
+      "path": "app/src/main/res/values-hi/strings.xml",
+      "resource": "home_index_description",
+      "bytes": 121
+    },
+    {
+      "path": "app/src/main/res/values-in/strings.xml",
+      "resource": "home_index_description",
+      "bytes": 82
+    },
+    {
+      "path": "app/src/main/res/values-ku/strings.xml",
+      "resource": "home_index_description",
+      "bytes": 83
+    },
+    {
+      "path": "app/src/main/res/values-ms/strings.xml",
+      "resource": "home_index_description",
+      "bytes": 81
+    },
+    {
+      "path": "app/src/main/res/values-nb/strings.xml",
+      "resource": "home_index_description",
+      "bytes": 80
+    },
+    {
+      "path": "app/src/main/res/values-pa/strings.xml",
+      "resource": "home_index_description",
+      "bytes": 124
+    },
+    {
+      "path": "app/src/main/res/values-ps/strings.xml",
+      "resource": "home_index_description",
+      "bytes": 101
+    },
+    {
+      "path": "app/src/main/res/values-ru/strings.xml",
+      "resource": "home_index_description",
+      "bytes": 87
+    },
+    {
+      "path": "app/src/main/res/values-so/strings.xml",
+      "resource": "home_index_description",
+      "bytes": 92
+    },
+    {
+      "path": "app/src/main/res/values-sw/strings.xml",
+      "resource": "home_index_description",
+      "bytes": 80
+    },
+    {
+      "path": "app/src/main/res/values-tr/strings.xml",
+      "resource": "home_index_description",
+      "bytes": 83
+    },
+    {
+      "path": "app/src/main/res/values-ur/strings.xml",
+      "resource": "home_index_description",
+      "bytes": 103
+    },
+    {
+      "path": "app/src/main/res/values-uz/strings.xml",
+      "resource": "home_index_description",
+      "bytes": 90
+    },
+    {
+      "path": "app/src/main/res/values/strings.xml",
+      "resource": "audio_download_failed",
+      "bytes": 102
+    },
+    {
+      "path": "app/src/main/res/values-ar/strings.xml",
+      "resource": "audio_download_failed",
+      "bytes": 142
+    },
+    {
+      "path": "app/src/main/res/values-b+zgh/strings.xml",
+      "resource": "audio_download_failed",
+      "bytes": 175
+    },
+    {
+      "path": "app/src/main/res/values-bn/strings.xml",
+      "resource": "audio_download_failed",
+      "bytes": 191
+    },
+    {
+      "path": "app/src/main/res/values-de/strings.xml",
+      "resource": "audio_download_failed",
+      "bytes": 107
+    },
+    {
+      "path": "app/src/main/res/values-fa/strings.xml",
+      "resource": "audio_download_failed",
+      "bytes": 138
+    },
+    {
+      "path": "app/src/main/res/values-fa-rAF/strings.xml",
+      "resource": "audio_download_failed",
+      "bytes": 141
+    },
+    {
+      "path": "app/src/main/res/values-fr/strings.xml",
+      "resource": "audio_download_failed",
+      "bytes": 100
+    },
+    {
+      "path": "app/src/main/res/values-ha/strings.xml",
+      "resource": "audio_download_failed",
+      "bytes": 107
+    },
+    {
+      "path": "app/src/main/res/values-hi/strings.xml",
+      "resource": "audio_download_failed",
+      "bytes": 200
+    },
+    {
+      "path": "app/src/main/res/values-in/strings.xml",
+      "resource": "audio_download_failed",
+      "bytes": 72
+    },
+    {
+      "path": "app/src/main/res/values-ku/strings.xml",
+      "resource": "audio_download_failed",
+      "bytes": 115
+    },
+    {
+      "path": "app/src/main/res/values-ms/strings.xml",
+      "resource": "audio_download_failed",
+      "bytes": 65
+    },
+    {
+      "path": "app/src/main/res/values-nb/strings.xml",
+      "resource": "audio_download_failed",
+      "bytes": 103
+    },
+    {
+      "path": "app/src/main/res/values-pa/strings.xml",
+      "resource": "audio_download_failed",
+      "bytes": 226
+    },
+    {
+      "path": "app/src/main/res/values-ps/strings.xml",
+      "resource": "audio_download_failed",
+      "bytes": 148
+    },
+    {
+      "path": "app/src/main/res/values-ru/strings.xml",
+      "resource": "audio_download_failed",
+      "bytes": 86
+    },
+    {
+      "path": "app/src/main/res/values-so/strings.xml",
+      "resource": "audio_download_failed",
+      "bytes": 97
+    },
+    {
+      "path": "app/src/main/res/values-sw/strings.xml",
+      "resource": "audio_download_failed",
+      "bytes": 106
+    },
+    {
+      "path": "app/src/main/res/values-tr/strings.xml",
+      "resource": "audio_download_failed",
+      "bytes": 76
+    },
+    {
+      "path": "app/src/main/res/values-ur/strings.xml",
+      "resource": "audio_download_failed",
+      "bytes": 84
+    },
+    {
+      "path": "app/src/main/res/values-uz/strings.xml",
+      "resource": "audio_download_failed",
+      "bytes": 122
+    },
+    {
+      "path": "app/src/main/res/values/strings.xml",
+      "resource": "word_share_ayah_range",
+      "bytes": 69
+    },
+    {
+      "path": "app/src/main/res/values-ar/strings.xml",
+      "resource": "word_share_ayah_range",
+      "bytes": 85
+    },
+    {
+      "path": "app/src/main/res/values/strings.xml",
+      "resource": "word_share_range_image",
+      "bytes": 77
+    },
+    {
+      "path": "app/src/main/res/values-ar/strings.xml",
+      "resource": "word_share_range_image",
+      "bytes": 100
+    },
+    {
+      "path": "app/src/main/res/values/strings.xml",
+      "resource": "word_video_reader",
+      "bytes": 61
+    },
+    {
+      "path": "app/src/main/res/values-ar/strings.xml",
+      "resource": "word_video_reader",
+      "bytes": 71
+    },
+    {
+      "path": "app/src/main/res/values-b+zgh/strings.xml",
+      "resource": "word_video_reader",
+      "bytes": 83
+    },
+    {
+      "path": "app/src/main/res/values-bn/strings.xml",
+      "resource": "word_video_reader",
+      "bytes": 85
+    },
+    {
+      "path": "app/src/main/res/values-de/strings.xml",
+      "resource": "word_video_reader",
+      "bytes": 63
+    },
+    {
+      "path": "app/src/main/res/values-fa/strings.xml",
+      "resource": "word_video_reader",
+      "bytes": 67
+    },
+    {
+      "path": "app/src/main/res/values-fa-rAF/strings.xml",
+      "resource": "word_video_reader",
+      "bytes": 71
+    },
+    {
+      "path": "app/src/main/res/values-fr/strings.xml",
+      "resource": "word_video_reader",
+      "bytes": 66
+    },
+    {
+      "path": "app/src/main/res/values-ha/strings.xml",
+      "resource": "word_video_reader",
+      "bytes": 69
+    },
+    {
+      "path": "app/src/main/res/values-hi/strings.xml",
+      "resource": "word_video_reader",
+      "bytes": 82
+    },
+    {
+      "path": "app/src/main/res/values-in/strings.xml",
+      "resource": "word_video_reader",
+      "bytes": 58
+    },
+    {
+      "path": "app/src/main/res/values-ku/strings.xml",
+      "resource": "word_video_reader",
+      "bytes": 65
+    },
+    {
+      "path": "app/src/main/res/values-ms/strings.xml",
+      "resource": "word_video_reader",
+      "bytes": 58
+    },
+    {
+      "path": "app/src/main/res/values-nb/strings.xml",
+      "resource": "word_video_reader",
+      "bytes": 63
+    },
+    {
+      "path": "app/src/main/res/values-pa/strings.xml",
+      "resource": "word_video_reader",
+      "bytes": 76
+    },
+    {
+      "path": "app/src/main/res/values-ps/strings.xml",
+      "resource": "word_video_reader",
+      "bytes": 67
+    },
+    {
+      "path": "app/src/main/res/values-ru/strings.xml",
+      "resource": "word_video_reader",
+      "bytes": 67
+    },
+    {
+      "path": "app/src/main/res/values-so/strings.xml",
+      "resource": "word_video_reader",
+      "bytes": 66
+    },
+    {
+      "path": "app/src/main/res/values-sw/strings.xml",
+      "resource": "word_video_reader",
+      "bytes": 64
+    },
+    {
+      "path": "app/src/main/res/values-tr/strings.xml",
+      "resource": "word_video_reader",
+      "bytes": 61
+    },
+    {
+      "path": "app/src/main/res/values-ur/strings.xml",
+      "resource": "word_video_reader",
+      "bytes": 72
+    },
+    {
+      "path": "app/src/main/res/values-uz/strings.xml",
+      "resource": "word_video_reader",
+      "bytes": 58
+    },
+    {
+      "path": "app/src/main/res/values/strings.xml",
+      "resource": "word_wait_video",
+      "bytes": 114
+    },
+    {
+      "path": "app/src/main/res/values-ar/strings.xml",
+      "resource": "word_wait_video",
+      "bytes": 178
+    },
+    {
+      "path": "app/src/main/res/values-b+zgh/strings.xml",
+      "resource": "word_wait_video",
+      "bytes": 173
+    },
+    {
+      "path": "app/src/main/res/values-bn/strings.xml",
+      "resource": "word_wait_video",
+      "bytes": 224
+    },
+    {
+      "path": "app/src/main/res/values-de/strings.xml",
+      "resource": "word_wait_video",
+      "bytes": 93
+    },
+    {
+      "path": "app/src/main/res/values-fa/strings.xml",
+      "resource": "word_wait_video",
+      "bytes": 172
+    },
+    {
+      "path": "app/src/main/res/values-fa-rAF/strings.xml",
+      "resource": "word_wait_video",
+      "bytes": 161
+    },
+    {
+      "path": "app/src/main/res/values-fr/strings.xml",
+      "resource": "word_wait_video",
+      "bytes": 99
+    },
+    {
+      "path": "app/src/main/res/values-ha/strings.xml",
+      "resource": "word_wait_video",
+      "bytes": 117
+    },
+    {
+      "path": "app/src/main/res/values-hi/strings.xml",
+      "resource": "word_wait_video",
+      "bytes": 237
+    },
+    {
+      "path": "app/src/main/res/values-in/strings.xml",
+      "resource": "word_wait_video",
+      "bytes": 66
+    },
+    {
+      "path": "app/src/main/res/values-ku/strings.xml",
+      "resource": "word_wait_video",
+      "bytes": 134
+    },
+    {
+      "path": "app/src/main/res/values-ms/strings.xml",
+      "resource": "word_wait_video",
+      "bytes": 64
+    },
+    {
+      "path": "app/src/main/res/values-nb/strings.xml",
+      "resource": "word_wait_video",
+      "bytes": 112
+    },
+    {
+      "path": "app/src/main/res/values-pa/strings.xml",
+      "resource": "word_wait_video",
+      "bytes": 241
+    },
+    {
+      "path": "app/src/main/res/values-ps/strings.xml",
+      "resource": "word_wait_video",
+      "bytes": 148
+    },
+    {
+      "path": "app/src/main/res/values-ru/strings.xml",
+      "resource": "word_wait_video",
+      "bytes": 93
+    },
+    {
+      "path": "app/src/main/res/values-so/strings.xml",
+      "resource": "word_wait_video",
+      "bytes": 115
+    },
+    {
+      "path": "app/src/main/res/values-sw/strings.xml",
+      "resource": "word_wait_video",
+      "bytes": 113
+    },
+    {
+      "path": "app/src/main/res/values-tr/strings.xml",
+      "resource": "word_wait_video",
+      "bytes": 69
+    },
+    {
+      "path": "app/src/main/res/values-ur/strings.xml",
+      "resource": "word_wait_video",
+      "bytes": 103
+    },
+    {
+      "path": "app/src/main/res/values-uz/strings.xml",
+      "resource": "word_wait_video",
+      "bytes": 110
+    },
+    {
+      "path": "app/src/main/res/values/strings.xml",
+      "resource": "memorization_loading",
+      "bytes": 83
+    },
+    {
+      "path": "app/src/main/res/values-ar/strings.xml",
+      "resource": "memorization_loading",
+      "bytes": 93
+    },
+    {
+      "path": "app/src/main/res/values/strings.xml",
+      "resource": "memorization_progress_accessibility",
+      "bytes": 88
+    },
+    {
+      "path": "app/src/main/res/values-ar/strings.xml",
+      "resource": "memorization_progress_accessibility",
+      "bytes": 92
+    },
+    {
+      "path": "app/src/main/res/values/strings.xml",
+      "resource": "translation_language",
+      "bytes": 71
+    },
+    {
+      "path": "app/src/main/res/values-ar/strings.xml",
+      "resource": "translation_language",
+      "bytes": 72
+    },
+    {
+      "path": "app/src/main/res/values-b+zgh/strings.xml",
+      "resource": "translation_language",
+      "bytes": 95
+    },
+    {
+      "path": "app/src/main/res/values-bn/strings.xml",
+      "resource": "translation_language",
+      "bytes": 88
+    },
+    {
+      "path": "app/src/main/res/values-de/strings.xml",
+      "resource": "translation_language",
+      "bytes": 71
+    },
+    {
+      "path": "app/src/main/res/values-fa/strings.xml",
+      "resource": "translation_language",
+      "bytes": 70
+    },
+    {
+      "path": "app/src/main/res/values-fa-rAF/strings.xml",
+      "resource": "translation_language",
+      "bytes": 70
+    },
+    {
+      "path": "app/src/main/res/values-fr/strings.xml",
+      "resource": "translation_language",
+      "bytes": 71
+    },
+    {
+      "path": "app/src/main/res/values-ha/strings.xml",
+      "resource": "translation_language",
+      "bytes": 66
+    },
+    {
+      "path": "app/src/main/res/values-hi/strings.xml",
+      "resource": "translation_language",
+      "bytes": 82
+    },
+    {
+      "path": "app/src/main/res/values-in/strings.xml",
+      "resource": "translation_language",
+      "bytes": 68
+    },
+    {
+      "path": "app/src/main/res/values-ku/strings.xml",
+      "resource": "translation_language",
+      "bytes": 67
+    },
+    {
+      "path": "app/src/main/res/values-ms/strings.xml",
+      "resource": "translation_language",
+      "bytes": 68
+    },
+    {
+      "path": "app/src/main/res/values-nb/strings.xml",
+      "resource": "translation_language",
+      "bytes": 70
+    },
+    {
+      "path": "app/src/main/res/values-pa/strings.xml",
+      "resource": "translation_language",
+      "bytes": 85
+    },
+    {
+      "path": "app/src/main/res/values-ps/strings.xml",
+      "resource": "translation_language",
+      "bytes": 71
+    },
+    {
+      "path": "app/src/main/res/values-ru/strings.xml",
+      "resource": "translation_language",
+      "bytes": 76
+    },
+    {
+      "path": "app/src/main/res/values-so/strings.xml",
+      "resource": "translation_language",
+      "bytes": 69
+    },
+    {
+      "path": "app/src/main/res/values-sw/strings.xml",
+      "resource": "translation_language",
+      "bytes": 67
+    },
+    {
+      "path": "app/src/main/res/values-tr/strings.xml",
+      "resource": "translation_language",
+      "bytes": 60
+    },
+    {
+      "path": "app/src/main/res/values-ur/strings.xml",
+      "resource": "translation_language",
+      "bytes": 75
+    },
+    {
+      "path": "app/src/main/res/values-uz/strings.xml",
+      "resource": "translation_language",
+      "bytes": 63
+    },
+    {
+      "path": "app/src/main/res/values/strings.xml",
+      "resource": "memorization_plan_custom_name",
+      "bytes": 77
+    },
+    {
+      "path": "app/src/main/res/values-ar/strings.xml",
+      "resource": "memorization_plan_custom_name",
+      "bytes": 81
+    },
+    {
+      "path": "app/src/main/res/values-b+zgh/strings.xml",
+      "resource": "memorization_plan_custom_name",
+      "bytes": 95
+    },
+    {
+      "path": "app/src/main/res/values-bn/strings.xml",
+      "resource": "memorization_plan_custom_name",
+      "bytes": 106
+    },
+    {
+      "path": "app/src/main/res/values-de/strings.xml",
+      "resource": "memorization_plan_custom_name",
+      "bytes": 78
+    },
+    {
+      "path": "app/src/main/res/values-fa/strings.xml",
+      "resource": "memorization_plan_custom_name",
+      "bytes": 81
+    },
+    {
+      "path": "app/src/main/res/values-fa-rAF/strings.xml",
+      "resource": "memorization_plan_custom_name",
+      "bytes": 81
+    },
+    {
+      "path": "app/src/main/res/values-fr/strings.xml",
+      "resource": "memorization_plan_custom_name",
+      "bytes": 81
+    },
+    {
+      "path": "app/src/main/res/values-ha/strings.xml",
+      "resource": "memorization_plan_custom_name",
+      "bytes": 72
+    },
+    {
+      "path": "app/src/main/res/values-hi/strings.xml",
+      "resource": "memorization_plan_custom_name",
+      "bytes": 94
+    },
+    {
+      "path": "app/src/main/res/values-in/strings.xml",
+      "resource": "memorization_plan_custom_name",
+      "bytes": 75
+    },
+    {
+      "path": "app/src/main/res/values-ku/strings.xml",
+      "resource": "memorization_plan_custom_name",
+      "bytes": 78
+    },
+    {
+      "path": "app/src/main/res/values-ms/strings.xml",
+      "resource": "memorization_plan_custom_name",
+      "bytes": 73
+    },
+    {
+      "path": "app/src/main/res/values-nb/strings.xml",
+      "resource": "memorization_plan_custom_name",
+      "bytes": 75
+    },
+    {
+      "path": "app/src/main/res/values-pa/strings.xml",
+      "resource": "memorization_plan_custom_name",
+      "bytes": 94
+    },
+    {
+      "path": "app/src/main/res/values-ps/strings.xml",
+      "resource": "memorization_plan_custom_name",
+      "bytes": 78
+    },
+    {
+      "path": "app/src/main/res/values-ru/strings.xml",
+      "resource": "memorization_plan_custom_name",
+      "bytes": 89
+    },
+    {
+      "path": "app/src/main/res/values-so/strings.xml",
+      "resource": "memorization_plan_custom_name",
+      "bytes": 76
+    },
+    {
+      "path": "app/src/main/res/values-sw/strings.xml",
+      "resource": "memorization_plan_custom_name",
+      "bytes": 79
+    },
+    {
+      "path": "app/src/main/res/values-tr/strings.xml",
+      "resource": "memorization_plan_custom_name",
+      "bytes": 72
+    },
+    {
+      "path": "app/src/main/res/values-ur/strings.xml",
+      "resource": "memorization_plan_custom_name",
+      "bytes": 84
+    },
+    {
+      "path": "app/src/main/res/values-uz/strings.xml",
+      "resource": "memorization_plan_custom_name",
+      "bytes": 71
+    },
+    {
+      "path": "app/src/main/res/values/strings.xml",
+      "resource": "memorization_plan_sequential_name",
+      "bytes": 87
+    },
+    {
+      "path": "app/src/main/res/values-ar/strings.xml",
+      "resource": "memorization_plan_sequential_name",
+      "bytes": 91
+    },
+    {
+      "path": "app/src/main/res/values-b+zgh/strings.xml",
+      "resource": "memorization_plan_sequential_name",
+      "bytes": 99
+    },
+    {
+      "path": "app/src/main/res/values-bn/strings.xml",
+      "resource": "memorization_plan_sequential_name",
+      "bytes": 104
+    },
+    {
+      "path": "app/src/main/res/values-de/strings.xml",
+      "resource": "memorization_plan_sequential_name",
+      "bytes": 93
+    },
+    {
+      "path": "app/src/main/res/values-fa/strings.xml",
+      "resource": "memorization_plan_sequential_name",
+      "bytes": 83
+    },
+    {
+      "path": "app/src/main/res/values-fa-rAF/strings.xml",
+      "resource": "memorization_plan_sequential_name",
+      "bytes": 86
+    },
+    {
+      "path": "app/src/main/res/values-fr/strings.xml",
+      "resource": "memorization_plan_sequential_name",
+      "bytes": 91
+    },
+    {
+      "path": "app/src/main/res/values-ha/strings.xml",
+      "resource": "memorization_plan_sequential_name",
+      "bytes": 76
+    },
+    {
+      "path": "app/src/main/res/values-hi/strings.xml",
+      "resource": "memorization_plan_sequential_name",
+      "bytes": 101
+    },
+    {
+      "path": "app/src/main/res/values-in/strings.xml",
+      "resource": "memorization_plan_sequential_name",
+      "bytes": 81
+    },
+    {
+      "path": "app/src/main/res/values-ku/strings.xml",
+      "resource": "memorization_plan_sequential_name",
+      "bytes": 85
+    },
+    {
+      "path": "app/src/main/res/values-ms/strings.xml",
+      "resource": "memorization_plan_sequential_name",
+      "bytes": 81
+    },
+    {
+      "path": "app/src/main/res/values-nb/strings.xml",
+      "resource": "memorization_plan_sequential_name",
+      "bytes": 86
+    },
+    {
+      "path": "app/src/main/res/values-pa/strings.xml",
+      "resource": "memorization_plan_sequential_name",
+      "bytes": 107
+    },
+    {
+      "path": "app/src/main/res/values-ps/strings.xml",
+      "resource": "memorization_plan_sequential_name",
+      "bytes": 88
+    },
+    {
+      "path": "app/src/main/res/values-ru/strings.xml",
+      "resource": "memorization_plan_sequential_name",
+      "bytes": 117
+    },
+    {
+      "path": "app/src/main/res/values-so/strings.xml",
+      "resource": "memorization_plan_sequential_name",
+      "bytes": 79
+    },
+    {
+      "path": "app/src/main/res/values-sw/strings.xml",
+      "resource": "memorization_plan_sequential_name",
+      "bytes": 87
+    },
+    {
+      "path": "app/src/main/res/values-tr/strings.xml",
+      "resource": "memorization_plan_sequential_name",
+      "bytes": 78
+    },
+    {
+      "path": "app/src/main/res/values-ur/strings.xml",
+      "resource": "memorization_plan_sequential_name",
+      "bytes": 88
+    },
+    {
+      "path": "app/src/main/res/values-uz/strings.xml",
+      "resource": "memorization_plan_sequential_name",
+      "bytes": 78
+    },
+    {
+      "path": "app/src/main/res/values/strings.xml",
+      "resource": "training_unread",
+      "bytes": 56
+    },
+    {
+      "path": "app/src/main/res/values-ar/strings.xml",
+      "resource": "training_unread",
+      "bytes": 65
+    },
+    {
+      "path": "app/src/main/res/values-b+zgh/strings.xml",
+      "resource": "training_unread",
+      "bytes": 77
+    },
+    {
+      "path": "app/src/main/res/values-bn/strings.xml",
+      "resource": "training_unread",
+      "bytes": 89
+    },
+    {
+      "path": "app/src/main/res/values-de/strings.xml",
+      "resource": "training_unread",
+      "bytes": 60
+    },
+    {
+      "path": "app/src/main/res/values-fa/strings.xml",
+      "resource": "training_unread",
+      "bytes": 71
+    },
+    {
+      "path": "app/src/main/res/values-fr/strings.xml",
+      "resource": "training_unread",
+      "bytes": 58
+    },
+    {
+      "path": "app/src/main/res/values-ha/strings.xml",
+      "resource": "training_unread",
+      "bytes": 62
+    },
+    {
+      "path": "app/src/main/res/values-hi/strings.xml",
+      "resource": "training_unread",
+      "bytes": 81
+    },
+    {
+      "path": "app/src/main/res/values-in/strings.xml",
+      "resource": "training_unread",
+      "bytes": 59
+    },
+    {
+      "path": "app/src/main/res/values-ku/strings.xml",
+      "resource": "training_unread",
+      "bytes": 64
+    },
+    {
+      "path": "app/src/main/res/values-ms/strings.xml",
+      "resource": "training_unread",
+      "bytes": 59
+    },
+    {
+      "path": "app/src/main/res/values-nb/strings.xml",
+      "resource": "training_unread",
+      "bytes": 58
+    },
+    {
+      "path": "app/src/main/res/values-pa/strings.xml",
+      "resource": "training_unread",
+      "bytes": 93
+    },
+    {
+      "path": "app/src/main/res/values-ps/strings.xml",
+      "resource": "training_unread",
+      "bytes": 73
+    },
+    {
+      "path": "app/src/main/res/values-ru/strings.xml",
+      "resource": "training_unread",
+      "bytes": 65
+    },
+    {
+      "path": "app/src/main/res/values-so/strings.xml",
+      "resource": "training_unread",
+      "bytes": 58
+    },
+    {
+      "path": "app/src/main/res/values-sw/strings.xml",
+      "resource": "training_unread",
+      "bytes": 61
+    },
+    {
+      "path": "app/src/main/res/values-tr/strings.xml",
+      "resource": "training_unread",
+      "bytes": 64
+    },
+    {
+      "path": "app/src/main/res/values-ur/strings.xml",
+      "resource": "training_unread",
+      "bytes": 72
+    },
+    {
+      "path": "app/src/main/res/values-uz/strings.xml",
+      "resource": "training_unread",
+      "bytes": 58
+    },
+    {
+      "path": "app/src/main/res/values/strings.xml",
+      "resource": "video_range_hint",
+      "bytes": 95
+    },
+    {
+      "path": "app/src/main/res/values-ar/strings.xml",
+      "resource": "video_range_hint",
+      "bytes": 119
+    },
+    {
+      "path": "app/src/main/res/values-b+zgh/strings.xml",
+      "resource": "video_range_hint",
+      "bytes": 129
+    },
+    {
+      "path": "app/src/main/res/values-bn/strings.xml",
+      "resource": "video_range_hint",
+      "bytes": 148
+    },
+    {
+      "path": "app/src/main/res/values-de/strings.xml",
+      "resource": "video_range_hint",
+      "bytes": 90
+    },
+    {
+      "path": "app/src/main/res/values-fa/strings.xml",
+      "resource": "video_range_hint",
+      "bytes": 112
+    },
+    {
+      "path": "app/src/main/res/values-fa-rAF/strings.xml",
+      "resource": "video_range_hint",
+      "bytes": 112
+    },
+    {
+      "path": "app/src/main/res/values-fr/strings.xml",
+      "resource": "video_range_hint",
+      "bytes": 100
+    },
+    {
+      "path": "app/src/main/res/values-ha/strings.xml",
+      "resource": "video_range_hint",
+      "bytes": 86
+    },
+    {
+      "path": "app/src/main/res/values-hi/strings.xml",
+      "resource": "video_range_hint",
+      "bytes": 138
+    },
+    {
+      "path": "app/src/main/res/values-in/strings.xml",
+      "resource": "video_range_hint",
+      "bytes": 86
+    },
+    {
+      "path": "app/src/main/res/values-ku/strings.xml",
+      "resource": "video_range_hint",
+      "bytes": 101
+    },
+    {
+      "path": "app/src/main/res/values-ms/strings.xml",
+      "resource": "video_range_hint",
+      "bytes": 88
+    },
+    {
+      "path": "app/src/main/res/values-nb/strings.xml",
+      "resource": "video_range_hint",
+      "bytes": 85
+    },
+    {
+      "path": "app/src/main/res/values-pa/strings.xml",
+      "resource": "video_range_hint",
+      "bytes": 152
+    },
+    {
+      "path": "app/src/main/res/values-ps/strings.xml",
+      "resource": "video_range_hint",
+      "bytes": 103
+    },
+    {
+      "path": "app/src/main/res/values-ru/strings.xml",
+      "resource": "video_range_hint",
+      "bytes": 113
+    },
+    {
+      "path": "app/src/main/res/values-so/strings.xml",
+      "resource": "video_range_hint",
+      "bytes": 95
+    },
+    {
+      "path": "app/src/main/res/values-sw/strings.xml",
+      "resource": "video_range_hint",
+      "bytes": 86
+    },
+    {
+      "path": "app/src/main/res/values-tr/strings.xml",
+      "resource": "video_range_hint",
+      "bytes": 98
+    },
+    {
+      "path": "app/src/main/res/values-ur/strings.xml",
+      "resource": "video_range_hint",
+      "bytes": 138
+    },
+    {
+      "path": "app/src/main/res/values-uz/strings.xml",
+      "resource": "video_range_hint",
+      "bytes": 103
+    },
+    {
+      "path": "app/src/main/res/values/strings.xml",
+      "resource": "video_tab_colors",
+      "bytes": 53
+    },
+    {
+      "path": "app/src/main/res/values-ar/strings.xml",
+      "resource": "video_tab_colors",
+      "bytes": 61
+    },
+    {
+      "path": "app/src/main/res/values-b+zgh/strings.xml",
+      "resource": "video_tab_colors",
+      "bytes": 65
+    },
+    {
+      "path": "app/src/main/res/values-bn/strings.xml",
+      "resource": "video_tab_colors",
+      "bytes": 53
+    },
+    {
+      "path": "app/src/main/res/values-de/strings.xml",
+      "resource": "video_tab_colors",
+      "bytes": 53
+    },
+    {
+      "path": "app/src/main/res/values-fa/strings.xml",
+      "resource": "video_tab_colors",
+      "bytes": 60
+    },
+    {
+      "path": "app/src/main/res/values-fa-rAF/strings.xml",
+      "resource": "video_tab_colors",
+      "bytes": 60
+    },
+    {
+      "path": "app/src/main/res/values-fr/strings.xml",
+      "resource": "video_tab_colors",
+      "bytes": 55
+    },
+    {
+      "path": "app/src/main/res/values-ha/strings.xml",
+      "resource": "video_tab_colors",
+      "bytes": 54
+    },
+    {
+      "path": "app/src/main/res/values-hi/strings.xml",
+      "resource": "video_tab_colors",
+      "bytes": 56
+    },
+    {
+      "path": "app/src/main/res/values-in/strings.xml",
+      "resource": "video_tab_colors",
+      "bytes": 52
+    },
+    {
+      "path": "app/src/main/res/values-ku/strings.xml",
+      "resource": "video_tab_colors",
+      "bytes": 51
+    },
+    {
+      "path": "app/src/main/res/values-ms/strings.xml",
+      "resource": "video_tab_colors",
+      "bytes": 52
+    },
+    {
+      "path": "app/src/main/res/values-nb/strings.xml",
+      "resource": "video_tab_colors",
+      "bytes": 53
+    },
+    {
+      "path": "app/src/main/res/values-pa/strings.xml",
+      "resource": "video_tab_colors",
+      "bytes": 56
+    },
+    {
+      "path": "app/src/main/res/values-ps/strings.xml",
+      "resource": "video_tab_colors",
+      "bytes": 59
+    },
+    {
+      "path": "app/src/main/res/values-ru/strings.xml",
+      "resource": "video_tab_colors",
+      "bytes": 57
+    },
+    {
+      "path": "app/src/main/res/values-so/strings.xml",
+      "resource": "video_tab_colors",
+      "bytes": 55
+    },
+    {
+      "path": "app/src/main/res/values-sw/strings.xml",
+      "resource": "video_tab_colors",
+      "bytes": 52
+    },
+    {
+      "path": "app/src/main/res/values-tr/strings.xml",
+      "resource": "video_tab_colors",
+      "bytes": 54
+    },
+    {
+      "path": "app/src/main/res/values-ur/strings.xml",
+      "resource": "video_tab_colors",
+      "bytes": 53
+    },
+    {
+      "path": "app/src/main/res/values-uz/strings.xml",
+      "resource": "video_tab_colors",
+      "bytes": 54
+    },
+    {
+      "path": "app/src/main/res/values/strings.xml",
+      "resource": "video_frame_medal",
+      "bytes": 57
+    },
+    {
+      "path": "app/src/main/res/values-ar/strings.xml",
+      "resource": "video_frame_medal",
+      "bytes": 62
+    },
+    {
+      "path": "app/src/main/res/values-b+zgh/strings.xml",
+      "resource": "video_frame_medal",
+      "bytes": 69
+    },
+    {
+      "path": "app/src/main/res/values-bn/strings.xml",
+      "resource": "video_frame_medal",
+      "bytes": 57
+    },
+    {
+      "path": "app/src/main/res/values-de/strings.xml",
+      "resource": "video_frame_medal",
+      "bytes": 57
+    },
+    {
+      "path": "app/src/main/res/values-fa/strings.xml",
+      "resource": "video_frame_medal",
+      "bytes": 56
+    },
+    {
+      "path": "app/src/main/res/values-fa-rAF/strings.xml",
+      "resource": "video_frame_medal",
+      "bytes": 56
+    },
+    {
+      "path": "app/src/main/res/values-fr/strings.xml",
+      "resource": "video_frame_medal",
+      "bytes": 58
+    },
+    {
+      "path": "app/src/main/res/values-ha/strings.xml",
+      "resource": "video_frame_medal",
+      "bytes": 53
+    },
+    {
+      "path": "app/src/main/res/values-hi/strings.xml",
+      "resource": "video_frame_medal",
+      "bytes": 57
+    },
+    {
+      "path": "app/src/main/res/values-in/strings.xml",
+      "resource": "video_frame_medal",
+      "bytes": 54
+    },
+    {
+      "path": "app/src/main/res/values-ku/strings.xml",
+      "resource": "video_frame_medal",
+      "bytes": 56
+    },
+    {
+      "path": "app/src/main/res/values-ms/strings.xml",
+      "resource": "video_frame_medal",
+      "bytes": 54
+    },
+    {
+      "path": "app/src/main/res/values-nb/strings.xml",
+      "resource": "video_frame_medal",
+      "bytes": 57
+    },
+    {
+      "path": "app/src/main/res/values-pa/strings.xml",
+      "resource": "video_frame_medal",
+      "bytes": 60
+    },
+    {
+      "path": "app/src/main/res/values-ps/strings.xml",
+      "resource": "video_frame_medal",
+      "bytes": 56
+    },
+    {
+      "path": "app/src/main/res/values-ru/strings.xml",
+      "resource": "video_frame_medal",
+      "bytes": 64
+    },
+    {
+      "path": "app/src/main/res/values-so/strings.xml",
+      "resource": "video_frame_medal",
+      "bytes": 53
+    },
+    {
+      "path": "app/src/main/res/values-sw/strings.xml",
+      "resource": "video_frame_medal",
+      "bytes": 55
+    },
+    {
+      "path": "app/src/main/res/values-tr/strings.xml",
+      "resource": "video_frame_medal",
+      "bytes": 56
+    },
+    {
+      "path": "app/src/main/res/values-ur/strings.xml",
+      "resource": "video_frame_medal",
+      "bytes": 56
+    },
+    {
+      "path": "app/src/main/res/values-uz/strings.xml",
+      "resource": "video_frame_medal",
+      "bytes": 53
+    },
+    {
+      "path": "app/src/main/res/values/strings.xml",
+      "resource": "video_text_color",
+      "bytes": 57
+    },
+    {
+      "path": "app/src/main/res/values-ar/strings.xml",
+      "resource": "video_text_color",
+      "bytes": 62
+    },
+    {
+      "path": "app/src/main/res/values-b+zgh/strings.xml",
+      "resource": "video_text_color",
+      "bytes": 79
+    },
+    {
+      "path": "app/src/main/res/values-bn/strings.xml",
+      "resource": "video_text_color",
+      "bytes": 69
+    },
+    {
+      "path": "app/src/main/res/values-de/strings.xml",
+      "resource": "video_text_color",
+      "bytes": 56
+    },
+    {
+      "path": "app/src/main/res/values-fa/strings.xml",
+      "resource": "video_text_color",
+      "bytes": 60
+    },
+    {
+      "path": "app/src/main/res/values-fa-rAF/strings.xml",
+      "resource": "video_text_color",
+      "bytes": 60
+    },
+    {
+      "path": "app/src/main/res/values-fr/strings.xml",
+      "resource": "video_text_color",
+      "bytes": 63
+    },
+    {
+      "path": "app/src/main/res/values-ha/strings.xml",
+      "resource": "video_text_color",
+      "bytes": 59
+    },
+    {
+      "path": "app/src/main/res/values-hi/strings.xml",
+      "resource": "video_text_color",
+      "bytes": 73
+    },
+    {
+      "path": "app/src/main/res/values-in/strings.xml",
+      "resource": "video_text_color",
+      "bytes": 57
+    },
+    {
+      "path": "app/src/main/res/values-ku/strings.xml",
+      "resource": "video_text_color",
+      "bytes": 62
+    },
+    {
+      "path": "app/src/main/res/values-ms/strings.xml",
+      "resource": "video_text_color",
+      "bytes": 57
+    },
+    {
+      "path": "app/src/main/res/values-nb/strings.xml",
+      "resource": "video_text_color",
+      "bytes": 57
+    },
+    {
+      "path": "app/src/main/res/values-pa/strings.xml",
+      "resource": "video_text_color",
+      "bytes": 76
+    },
+    {
+      "path": "app/src/main/res/values-ps/strings.xml",
+      "resource": "video_text_color",
+      "bytes": 63
+    },
+    {
+      "path": "app/src/main/res/values-ru/strings.xml",
+      "resource": "video_text_color",
+      "bytes": 68
+    },
+    {
+      "path": "app/src/main/res/values-so/strings.xml",
+      "resource": "video_text_color",
+      "bytes": 63
+    },
+    {
+      "path": "app/src/main/res/values-sw/strings.xml",
+      "resource": "video_text_color",
+      "bytes": 65
+    },
+    {
+      "path": "app/src/main/res/values-tr/strings.xml",
+      "resource": "video_text_color",
+      "bytes": 58
+    },
+    {
+      "path": "app/src/main/res/values-ur/strings.xml",
+      "resource": "video_text_color",
+      "bytes": 65
+    },
+    {
+      "path": "app/src/main/res/values-uz/strings.xml",
+      "resource": "video_text_color",
+      "bytes": 57
+    },
+    {
+      "path": "app/src/main/res/values/strings.xml",
+      "resource": "video_watermark",
+      "bytes": 83
+    },
+    {
+      "path": "app/src/main/res/values-ar/strings.xml",
+      "resource": "video_watermark",
+      "bytes": 99
+    },
+    {
+      "path": "app/src/main/res/values-b+zgh/strings.xml",
+      "resource": "video_watermark",
+      "bytes": 104
+    },
+    {
+      "path": "app/src/main/res/values-bn/strings.xml",
+      "resource": "video_watermark",
+      "bytes": 113
+    },
+    {
+      "path": "app/src/main/res/values-de/strings.xml",
+      "resource": "video_watermark",
+      "bytes": 86
+    },
+    {
+      "path": "app/src/main/res/values-fa/strings.xml",
+      "resource": "video_watermark",
+      "bytes": 92
+    },
+    {
+      "path": "app/src/main/res/values-fa-rAF/strings.xml",
+      "resource": "video_watermark",
+      "bytes": 92
+    },
+    {
+      "path": "app/src/main/res/values-fr/strings.xml",
+      "resource": "video_watermark",
+      "bytes": 84
+    },
+    {
+      "path": "app/src/main/res/values-ha/strings.xml",
+      "resource": "video_watermark",
+      "bytes": 79
+    },
+    {
+      "path": "app/src/main/res/values-hi/strings.xml",
+      "resource": "video_watermark",
+      "bytes": 110
+    },
+    {
+      "path": "app/src/main/res/values-in/strings.xml",
+      "resource": "video_watermark",
+      "bytes": 83
+    },
+    {
+      "path": "app/src/main/res/values-ku/strings.xml",
+      "resource": "video_watermark",
+      "bytes": 83
+    },
+    {
+      "path": "app/src/main/res/values-ms/strings.xml",
+      "resource": "video_watermark",
+      "bytes": 81
+    },
+    {
+      "path": "app/src/main/res/values-nb/strings.xml",
+      "resource": "video_watermark",
+      "bytes": 91
+    },
+    {
+      "path": "app/src/main/res/values-pa/strings.xml",
+      "resource": "video_watermark",
+      "bytes": 110
+    },
+    {
+      "path": "app/src/main/res/values-ps/strings.xml",
+      "resource": "video_watermark",
+      "bytes": 96
+    },
+    {
+      "path": "app/src/main/res/values-ru/strings.xml",
+      "resource": "video_watermark",
+      "bytes": 112
+    },
+    {
+      "path": "app/src/main/res/values-so/strings.xml",
+      "resource": "video_watermark",
+      "bytes": 87
+    },
+    {
+      "path": "app/src/main/res/values-sw/strings.xml",
+      "resource": "video_watermark",
+      "bytes": 83
+    },
+    {
+      "path": "app/src/main/res/values-tr/strings.xml",
+      "resource": "video_watermark",
+      "bytes": 86
+    },
+    {
+      "path": "app/src/main/res/values-ur/strings.xml",
+      "resource": "video_watermark",
+      "bytes": 96
+    },
+    {
+      "path": "app/src/main/res/values-uz/strings.xml",
+      "resource": "video_watermark",
+      "bytes": 85
+    },
+    {
+      "path": "app/src/main/res/values/strings.xml",
+      "resource": "mushaf_page_of",
+      "bytes": 62
+    },
+    {
+      "path": "app/src/main/res/values-ar/strings.xml",
+      "resource": "mushaf_page_of",
+      "bytes": 68
+    },
+    {
+      "path": "app/src/main/res/values-b+zgh/strings.xml",
+      "resource": "mushaf_page_of",
+      "bytes": 77
+    },
+    {
+      "path": "app/src/main/res/values-bn/strings.xml",
+      "resource": "mushaf_page_of",
+      "bytes": 73
+    },
+    {
+      "path": "app/src/main/res/values-de/strings.xml",
+      "resource": "mushaf_page_of",
+      "bytes": 64
+    },
+    {
+      "path": "app/src/main/res/values-fa/strings.xml",
+      "resource": "mushaf_page_of",
+      "bytes": 68
+    },
+    {
+      "path": "app/src/main/res/values-fa-rAF/strings.xml",
+      "resource": "mushaf_page_of",
+      "bytes": 70
+    },
+    {
+      "path": "app/src/main/res/values-fr/strings.xml",
+      "resource": "mushaf_page_of",
+      "bytes": 63
+    },
+    {
+      "path": "app/src/main/res/values-ha/strings.xml",
+      "resource": "mushaf_page_of",
+      "bytes": 63
+    },
+    {
+      "path": "app/src/main/res/values-hi/strings.xml",
+      "resource": "mushaf_page_of",
+      "bytes": 72
+    },
+    {
+      "path": "app/src/main/res/values-in/strings.xml",
+      "resource": "mushaf_page_of",
+      "bytes": 67
+    },
+    {
+      "path": "app/src/main/res/values-ku/strings.xml",
+      "resource": "mushaf_page_of",
+      "bytes": 64
+    },
+    {
+      "path": "app/src/main/res/values-ms/strings.xml",
+      "resource": "mushaf_page_of",
+      "bytes": 67
+    },
+    {
+      "path": "app/src/main/res/values-nb/strings.xml",
+      "resource": "mushaf_page_of",
+      "bytes": 62
+    },
+    {
+      "path": "app/src/main/res/values-pa/strings.xml",
+      "resource": "mushaf_page_of",
+      "bytes": 86
+    },
+    {
+      "path": "app/src/main/res/values-ps/strings.xml",
+      "resource": "mushaf_page_of",
+      "bytes": 70
+    },
+    {
+      "path": "app/src/main/res/values-ru/strings.xml",
+      "resource": "mushaf_page_of",
+      "bytes": 76
+    },
+    {
+      "path": "app/src/main/res/values-so/strings.xml",
+      "resource": "mushaf_page_of",
+      "bytes": 70
+    },
+    {
+      "path": "app/src/main/res/values-sw/strings.xml",
+      "resource": "mushaf_page_of",
+      "bytes": 70
+    },
+    {
+      "path": "app/src/main/res/values-tr/strings.xml",
+      "resource": "mushaf_page_of",
+      "bytes": 62
+    },
+    {
+      "path": "app/src/main/res/values-ur/strings.xml",
+      "resource": "mushaf_page_of",
+      "bytes": 68
+    },
+    {
+      "path": "app/src/main/res/values-uz/strings.xml",
+      "resource": "mushaf_page_of",
+      "bytes": 65
+    },
+    {
+      "path": "app/src/main/res/values/strings_recitation.xml",
+      "resource": "recitation_whisper_failed",
+      "bytes": 63
+    },
+    {
+      "path": "app/src/main/res/values-ar/strings_recitation.xml",
+      "resource": "recitation_whisper_failed",
+      "bytes": 73
+    },
+    {
+      "path": "app/src/main/res/values-b+zgh/strings_recitation.xml",
+      "resource": "recitation_whisper_failed",
+      "bytes": 90
+    },
+    {
+      "path": "app/src/main/res/values-bn/strings_recitation.xml",
+      "resource": "recitation_whisper_failed",
+      "bytes": 102
+    },
+    {
+      "path": "app/src/main/res/values-de/strings_recitation.xml",
+      "resource": "recitation_whisper_failed",
+      "bytes": 85
+    },
+    {
+      "path": "app/src/main/res/values-fa/strings_recitation.xml",
+      "resource": "recitation_whisper_failed",
+      "bytes": 94
+    },
+    {
+      "path": "app/src/main/res/values-fr/strings_recitation.xml",
+      "resource": "recitation_whisper_failed",
+      "bytes": 89
+    },
+    {
+      "path": "app/src/main/res/values-ha/strings_recitation.xml",
+      "resource": "recitation_whisper_failed",
+      "bytes": 77
+    },
+    {
+      "path": "app/src/main/res/values-hi/strings_recitation.xml",
+      "resource": "recitation_whisper_failed",
+      "bytes": 96
+    },
+    {
+      "path": "app/src/main/res/values-in/strings_recitation.xml",
+      "resource": "recitation_whisper_failed",
+      "bytes": 75
+    },
+    {
+      "path": "app/src/main/res/values-ku/strings_recitation.xml",
+      "resource": "recitation_whisper_failed",
+      "bytes": 83
+    },
+    {
+      "path": "app/src/main/res/values-ms/strings_recitation.xml",
+      "resource": "recitation_whisper_failed",
+      "bytes": 78
+    },
+    {
+      "path": "app/src/main/res/values-nb/strings_recitation.xml",
+      "resource": "recitation_whisper_failed",
+      "bytes": 84
+    },
+    {
+      "path": "app/src/main/res/values-pa/strings_recitation.xml",
+      "resource": "recitation_whisper_failed",
+      "bytes": 96
+    },
+    {
+      "path": "app/src/main/res/values-ps/strings_recitation.xml",
+      "resource": "recitation_whisper_failed",
+      "bytes": 92
+    },
+    {
+      "path": "app/src/main/res/values-ru/strings_recitation.xml",
+      "resource": "recitation_whisper_failed",
+      "bytes": 91
+    },
+    {
+      "path": "app/src/main/res/values-so/strings_recitation.xml",
+      "resource": "recitation_whisper_failed",
+      "bytes": 92
+    },
+    {
+      "path": "app/src/main/res/values-sw/strings_recitation.xml",
+      "resource": "recitation_whisper_failed",
+      "bytes": 81
+    },
+    {
+      "path": "app/src/main/res/values-tr/strings_recitation.xml",
+      "resource": "recitation_whisper_failed",
+      "bytes": 83
+    },
+    {
+      "path": "app/src/main/res/values-ur/strings_recitation.xml",
+      "resource": "recitation_whisper_failed",
+      "bytes": 88
+    },
+    {
+      "path": "app/src/main/res/values-uz/strings_recitation.xml",
+      "resource": "recitation_whisper_failed",
+      "bytes": 90
+    },
+    {
+      "path": "app/src/main/res/values/strings_recitation.xml",
+      "resource": "training_session_active",
+      "bytes": 68
+    },
+    {
+      "path": "app/src/main/res/values-ar/strings_recitation.xml",
+      "resource": "training_session_active",
+      "bytes": 75
+    },
+    {
+      "path": "app/src/main/res/values/strings_recitation.xml",
+      "resource": "training_history_type",
+      "bytes": 68
+    },
+    {
+      "path": "app/src/main/res/values-ar/strings_recitation.xml",
+      "resource": "training_history_type",
+      "bytes": 71
+    },
+    {
+      "path": "app/src/main/res/drawable-nodpi/home_continue_reading.png",
+      "bytes": 617067
+    },
+    {
+      "path": "app/src/main/res/drawable-nodpi/home_index.png",
+      "bytes": 549139
+    },
+    {
+      "path": "app/src/main/res/drawable-nodpi/home_training.png",
+      "bytes": 327400
+    },
+    {
+      "path": "app/src/main/java/com/quransunah/app/ui/shell/ChromeFrameDecor.kt",
+      "bytes": 9562
+    }
+  ]
+}

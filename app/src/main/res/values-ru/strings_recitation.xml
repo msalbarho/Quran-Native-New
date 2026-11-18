@@ -12,7 +12,6 @@
     <string name="recitation_whisper_downloading">Загрузка… %1$d%%</string>
     <string name="recitation_whisper_ready">Модель готова</string>
     <string name="recitation_whisper_delete">Удалить модель</string>
-    <string name="recitation_whisper_failed">Ошибка загрузки: %1$s</string>
     <string name="recitation_license_model">Лицензия Zipformer Quran 3.1 (NPL-1.2)</string>
     <string name="recitation_license_sherpa">Лицензия sherpa-onnx (Apache-2.0)</string>
     <string name="recitation_zipformer_notice">Приложение слушает ваше чтение на устройстве без интернета и окрашивает каждое слово по мере произнесения, используя модель Zipformer Quran 3.1 от Quran Lab.</string>
