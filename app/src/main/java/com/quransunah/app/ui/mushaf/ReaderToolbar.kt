@@ -1,32 +1,20 @@
 package com.quransunah.app.ui.mushaf
 
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.draw.clip
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.shape.RoundedCornerShape
-import com.quransunah.app.ui.theme.luxCard
 import com.quransunah.app.ui.theme.luxHairline
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -34,23 +22,17 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.border
 import androidx.compose.foundation.background
-import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.Arrangement
 import com.quransunah.app.R
-import com.quransunah.app.core.ArabicRtl
-import com.quransunah.app.core.EasternArabic
 import com.quransunah.app.domain.model.MushafPage
-import com.quransunah.app.ui.index.SurahNames
 import com.quransunah.app.ui.theme.ModernMadinahTheme
 
 @Composable
@@ -77,16 +59,9 @@ internal fun ReaderToolbar(
     /** Height of the page's header slot (status bar excluded); the bar never grows past it onto line 1. */
     barHeight: androidx.compose.ui.unit.Dp = 56.dp,
 ) {
-    @Suppress("UNUSED_VARIABLE") val keepSignature = pageNumber to onOpenPage
+    @Suppress("UNUSED_VARIABLE")
+    val keepSignature = Triple(page, pageNumber, hizbLabel) to (surahNames to onOpenPage)
     var menuOpen by remember { mutableStateOf(false) }
-    val language = ArabicRtl.currentTag(LocalContext.current)
-    val surah = HeaderGlyphFit.firstSurahOnPage(page)
-    val name = surah?.let {
-        SurahNames.localized(language, it) ?: surahNames[it]
-    }.orEmpty()
-    val juz = page?.let {
-        stringResource(R.string.header_juz, EasternArabic.format(it.juzNumber))
-    }.orEmpty()
 
     ModernMadinahTheme {
         val colors = MaterialTheme.colorScheme
@@ -158,7 +133,6 @@ internal fun ReaderToolbar(
     }
 }
 
-
 /**
  * Always-visible meanings/translation switch. On: accent disc (meanings page). Off: muted.
  * Spoken as «معاني» or «مصحف» depending on the current mode.
@@ -182,29 +156,6 @@ private fun MeaningsToggleButton(selected: Boolean, onToggle: () -> Unit, button
         background = if (selected) colors.primary.copy(alpha = 0.14f) else androidx.compose.ui.graphics.Color.Transparent,
     ) {
         Icon(painterResource(R.drawable.ic_translate), null, Modifier.size(com.quransunah.app.ui.shell.TopBarIconSize), tint = ink)
-    }
-}
-
-/** Thin gold rule ending in a small diamond, either side of the surah title. */
-@Composable
-private fun TitleRule(mirror: Boolean, modifier: Modifier = Modifier) {
-    val gold = com.quransunah.app.ui.theme.LuxGold.Line
-    androidx.compose.foundation.Canvas(modifier.width(28.dp).height(8.dp)) {
-        val y = size.height / 2f
-        val d = size.height * 0.42f
-        val tipX = if (mirror) d else size.width - d
-        drawLine(
-            androidx.compose.ui.graphics.Brush.horizontalGradient(
-                if (mirror) listOf(gold, gold.copy(alpha = 0f)) else listOf(gold.copy(alpha = 0f), gold),
-            ),
-            start = androidx.compose.ui.geometry.Offset(0f, y),
-            end = androidx.compose.ui.geometry.Offset(size.width, y),
-            strokeWidth = 1.dp.toPx(),
-        )
-        val diamond = androidx.compose.ui.graphics.Path().apply {
-            moveTo(tipX, y - d); lineTo(tipX + d, y); lineTo(tipX, y + d); lineTo(tipX - d, y); close()
-        }
-        drawPath(diamond, gold)
     }
 }
 
