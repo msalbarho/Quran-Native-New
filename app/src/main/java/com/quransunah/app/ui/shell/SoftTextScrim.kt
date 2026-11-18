@@ -14,9 +14,9 @@ import androidx.compose.ui.graphics.luminance
  */
 fun Modifier.softTextScrim(textColor: Color, paper: Color = Color(0xFFFFF8EC), lightTextOverride: Boolean? = null): Modifier = drawBehind {
     val lightText = lightTextOverride ?: (textColor.luminance() > 0.18f)
-    val core = if (lightText) Color.Black.copy(alpha = 0.72f) else (if (paper.luminance() > 0.5f) paper else Color(0xFFFFF8EC)).copy(alpha = 0.86f)
-    val w = size.width * 1.35f
-    val h = size.height * 1.9f
+    val core = if (lightText) Color.Black.copy(alpha = 0.78f) else (if (paper.luminance() > 0.5f) paper else Color(0xFFFFF8EC)).copy(alpha = 0.86f)
+    val w = size.width * 1.8f
+    val h = size.height * 2.6f
     if (w <= 0f || h <= 0f) return@drawBehind
     val center = Offset(size.width / 2f, size.height / 2f)
     // Circular gradient squashed into an ellipse.
@@ -24,7 +24,7 @@ fun Modifier.softTextScrim(textColor: Color, paper: Color = Color(0xFFFFF8EC), l
         drawCircle(
             brush = Brush.radialGradient(
                 0f to core,
-                0.55f to core.copy(alpha = core.alpha * 0.55f),
+                0.72f to core.copy(alpha = core.alpha * 0.95f),
                 1f to Color.Transparent,
                 center = center,
                 radius = w / 2f,

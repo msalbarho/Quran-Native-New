@@ -357,7 +357,7 @@ private fun HomeCalligraphicTitle(night: Boolean) {
     val paper = com.quransunah.app.ui.theme.LocalPaperColors.current
     val ink = remember(accentDark, night, paper.pageBackground) {
         if (night) {
-            contrastingTint(accentDark, androidx.compose.ui.graphics.Color.White, paper.pageBackground, start = 0.45f)
+            contrastingTint(accentDark, androidx.compose.ui.graphics.Color.White, paper.pageBackground, start = 0.45f, minRatio = 7f)
         } else {
             contrastingTint(accentDark, androidx.compose.ui.graphics.Color.Black, paper.pageBackground, start = 0f)
         }
