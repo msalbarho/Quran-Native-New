@@ -9,6 +9,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalInspectionMode
@@ -39,7 +41,7 @@ fun SurahLigatureText(
             textAlign = TextAlign.Center,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = modifier
+            modifier = modifier.clearAndSetSemantics { contentDescription = fallback }
                 .fillMaxWidth()
                 .padding(vertical = 4.dp),
         )
@@ -63,7 +65,7 @@ fun SurahLigatureText(
         textAlign = TextAlign.Center,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
-        modifier = modifier
+        modifier = modifier.clearAndSetSemantics { contentDescription = fallback }
             .fillMaxWidth()
             .padding(vertical = 4.dp),
     )

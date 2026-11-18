@@ -193,7 +193,7 @@ fun ListeningScreenContent(
                 EasternArabic.format(progress.total),
             )
         }
-        downloadError -> progress?.errorMessage ?: stringResource(R.string.audio_download_failed)
+        downloadError -> com.quransunah.app.ui.shell.friendlyErrorMessage(LocalContext.current, progress?.errorMessage)
         allCached -> stringResource(R.string.audio_downloaded)
         pending > 1 -> stringResource(R.string.audio_download_count, EasternArabic.format(pending))
         else -> stringResource(R.string.audio_download)
@@ -238,7 +238,7 @@ fun ListeningScreenContent(
                         textAlign = TextAlign.Center,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clickable(onClick = onRetryReciters)
+                            .heightIn(min = 48.dp).clickable(onClick = onRetryReciters)
                             .padding(top = 14.dp),
                     )
                 }
@@ -599,7 +599,13 @@ private fun ListeningHeroPlayer(
                 style = MaterialTheme.typography.bodySmall,
             )
         }
-        snapshot.errorMessage?.let { Text(it, color = colors.error.copy(alpha = 0.9f)) }
+        snapshot.errorMessage?.let {
+            com.quransunah.app.ui.shell.OfflineErrorState(
+                message = com.quransunah.app.ui.shell.friendlyErrorMessage(LocalContext.current, it),
+                onRetry = onPrimary,
+                color = Color.White,
+            )
+        }
     }
     Column(
         modifier = Modifier

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_follow_system_theme">সিস্টেমের থিম অনুসরণ করুন</string>
+    <string name="settings_follow_system_theme_hint">দিন বা রাতের মোড ফোনকে অনুসরণ করে। নিজে বেছে নিলে এটি বন্ধ হয়।</string>
+    <string name="error_generic_retry">সমস্যা হয়েছে। আবার চেষ্টা করুন।</string>
+</resources>

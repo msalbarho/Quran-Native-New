@@ -119,7 +119,12 @@ private fun WhisperModelRow(state: ModelState, onDownload: () -> Unit, onDelete:
             SmallPill(stringResource(R.string.recitation_whisper_delete), Modifier.weight(1f), onDelete)
         }
         is ModelState.Failed -> Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(stringResource(R.string.recitation_whisper_failed, state.message), color = paper.textMuted, fontSize = 12.sp)
+            com.quransunah.app.ui.shell.OfflineErrorState(
+                message = com.quransunah.app.ui.shell.friendlyErrorMessage(
+                    androidx.compose.ui.platform.LocalContext.current, state.message,
+                ),
+                onRetry = onDownload,
+            )
             SmallPill(stringResource(R.string.recitation_whisper_download), Modifier.fillMaxWidth(), onDownload)
         }
         ModelState.NotDownloaded -> SmallPill(stringResource(R.string.recitation_whisper_download), Modifier.fillMaxWidth(), onDownload)

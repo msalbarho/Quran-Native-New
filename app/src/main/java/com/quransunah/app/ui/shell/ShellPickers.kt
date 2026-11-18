@@ -6,6 +6,8 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
@@ -34,6 +36,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
@@ -190,6 +194,7 @@ internal fun IndexModal(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val paper = LocalPaperColors.current
+    val closeLabel = stringResource(R.string.close)
     val modern = LocalMadinahPicker.current
     val shape = if (modern) RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp, bottomStart = 0.dp, bottomEnd = 0.dp) else IndexModalShape
     Box(Modifier.fillMaxSize()) {
@@ -197,6 +202,7 @@ internal fun IndexModal(
             modifier = Modifier
                 .fillMaxSize()
                 .background(PickerBackdrop)
+                .semantics { contentDescription = closeLabel }
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,
@@ -226,11 +232,7 @@ internal fun IndexModal(
                         ),
                     )
                     .border(if (modern) com.quransunah.app.ui.theme.luxHairline() else androidx.compose.foundation.BorderStroke(1.dp, ChromeTokens.Gold), shape)
-                    .clickable(
-                        interactionSource = remember { MutableInteractionSource() },
-                        indication = null,
-                        onClick = {},
-                    ),
+                    .pointerInput(Unit) { detectTapGestures(onTap = {}) },
             ) {
                 if (modern) com.quransunah.app.ui.theme.MosqueSceneBackground(Modifier.matchParentSize(), scrim = com.quransunah.app.ui.theme.SceneScrim.Sheet, anchorY = 0.10f, fallbackMosque = false)
                 if (!modern) TiledOrnamentBackground(Modifier.matchParentSize())
@@ -262,6 +264,7 @@ private fun CenteredPickerCard(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val paper = LocalPaperColors.current
+    val closeLabel = stringResource(R.string.close)
     val modern = LocalMadinahPicker.current
     val shape = if (modern) RoundedCornerShape(28.dp) else SidePanelShape
     Box(Modifier.fillMaxSize()) {
@@ -269,6 +272,7 @@ private fun CenteredPickerCard(
             modifier = Modifier
                 .fillMaxSize()
                 .background(PickerBackdrop)
+                .semantics { contentDescription = closeLabel }
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,
@@ -293,11 +297,7 @@ private fun CenteredPickerCard(
                 .clip(shape)
                 .background(if (modern) paper.tone100 else paper.pageBody)
                 .border(if (modern) com.quransunah.app.ui.theme.luxHairline() else androidx.compose.foundation.BorderStroke(1.dp, ChromeTokens.Gold), shape)
-                .clickable(
-                    interactionSource = remember { MutableInteractionSource() },
-                    indication = null,
-                    onClick = {},
-                ),
+                .pointerInput(Unit) { detectTapGestures(onTap = {}) },
         ) {
             if (title != null) {
                 PickerHeader(title = title, onClose = onClose)
@@ -313,6 +313,7 @@ private fun SettingsSideSheet(
     onOpenUserGuide: () -> Unit,
 ) {
     val paper = LocalPaperColors.current
+    val closeLabel = stringResource(R.string.close)
     var open by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { open = true }
     Box(Modifier.fillMaxSize()) {
@@ -320,6 +321,7 @@ private fun SettingsSideSheet(
             modifier = Modifier
                 .fillMaxSize()
                 .background(PickerBackdrop)
+                .semantics { contentDescription = closeLabel }
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,
@@ -349,11 +351,7 @@ private fun SettingsSideSheet(
                         .clip(SettingsSheetShape)
                         .background(paper.pageBackground)
                         .border(com.quransunah.app.ui.theme.luxHairline(), SettingsSheetShape)
-                        .clickable(
-                            interactionSource = remember { MutableInteractionSource() },
-                            indication = null,
-                            onClick = {},
-                        ),
+                        .pointerInput(Unit) { detectTapGestures(onTap = {}) },
                 ) {
                     com.quransunah.app.ui.theme.MosqueSceneBackground(Modifier.matchParentSize(), scrim = com.quransunah.app.ui.theme.SceneScrim.Sheet, anchorY = 0.10f)
                     Column(Modifier.fillMaxSize()) {
@@ -463,7 +461,7 @@ private fun PickerHeader(title: String, onClose: () -> Unit) {
             modifier = Modifier
                 .clip(RoundedCornerShape(50))
                 .background(paper.tone400.copy(alpha = 0.7f))
-                .clickable(onClick = onClose)
+                .heightIn(min = 48.dp).clickable(onClick = onClose)
                 .padding(horizontal = 14.dp, vertical = 8.dp),
         )
     }

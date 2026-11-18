@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_follow_system_theme">ⴹⴼⵕ ⴰⵙⴽⴽⵉⵏ ⵏ ⵓⵏⴰⴳⵔⴰⵡ</string>
+    <string name="settings_follow_system_theme_hint">ⴰⵙⴽⴽⵉⵏ ⵏ ⵡⴰⵙⵙ ⵏⵖ ⵢⵉⴹ ⵉⴹⴼⴼⵕ ⴰⵜⵉⵍⵉⴼⵓⵏ.</string>
+    <string name="error_generic_retry">ⵉⵍⵍⴰ ⵓⴳⵓⵔ. ⵄⴰⵡⴷ ⴰⵔⴰⵎ.</string>
+</resources>

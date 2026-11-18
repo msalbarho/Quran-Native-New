@@ -357,7 +357,7 @@ private fun LanguageSettingRow(selected: String?, onSelect: (String?) -> Unit) {
             .clip(rowShape)
             .background(rowFill)
             .border(1.dp, paper.tone500, rowShape)
-            .heightIn(min = 36.dp)
+            .heightIn(min = 48.dp)
             .clickable(role = Role.Button) { dialogOpen = true }
             .padding(horizontal = 10.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -698,7 +698,7 @@ private fun SegmentedOption(
         modifier = modifier
             .clip(shape)
             .background(if (selected) MaterialTheme.colorScheme.primary else Color.Transparent)
-            .heightIn(min = 44.dp)
+            .heightIn(min = 48.dp)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = if (compact) 8.dp else 10.dp, vertical = if (compact) 6.dp else 8.dp)
             .wrapContentHeight(align = Alignment.CenterVertically),

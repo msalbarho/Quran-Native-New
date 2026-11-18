@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_follow_system_theme">Fuata mandhari ya mfumo</string>
+    <string name="settings_follow_system_theme_hint">Hali ya mchana au usiku inafuata simu. Uchaguzi wa mwenyewe huzima hili.</string>
+    <string name="error_generic_retry">Hitilafu imetokea. Tafadhali jaribu tena.</string>
+</resources>
