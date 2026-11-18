@@ -915,7 +915,7 @@ private fun RepeatModeButton(
     val shape = RoundedCornerShape(12.dp)
     Row(
         modifier = modifier
-            .heightIn(min = 40.dp)
+            .heightIn(min = 48.dp)
             .clip(shape)
             .background(if (selected) Color.White.copy(alpha = 0.92f) else Color.Transparent)
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)

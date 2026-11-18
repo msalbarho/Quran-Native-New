@@ -173,3 +173,10 @@ Legend: `[ ]` not yet verified · `[x]` verified on Galaxy A72 after redesign ·
 - [x] Phase 4: saved SURAH/AYAH playback resume, existing sleep timer UI (15/30/60/end-of-surah/off), opt-in inexact daily reminder, search word IDs, RemoteViews last-page widget, local reading visits/streak/page turns. Existing blue playing-ayah highlight retained.
 - [x] Phase 5 source: deterministic daily ayah from packaged words, refreshed by local date; long-press ayah marker saves through BookmarkRepository while words retain their sheet; versionCode notes auto-once and Settings. Store screenshots pending final capture.
 - [ ] Cleanup/build/lint and final phone restoration.
+
+### Final device audit fixes
+- [x] t262: Index title no longer exposes Settings; it remains on Home/Mushaf/Listening.
+- [x] Index list is clipped to its viewport, separate from 48dp tabs; surah rows expose human names instead of private ligature characters.
+- [x] Training header reserves 48dp for its Settings action; repeat selectors in Listening are at least 48dp.
+- [x] Home's added activity cards use two-line compact labels; small paddings/quick-action artwork preserve the measured book anchor and all actions.
+- [x] 37 selected JVM regression tests passed, including share layout/video timing and new date/search/stat logic.

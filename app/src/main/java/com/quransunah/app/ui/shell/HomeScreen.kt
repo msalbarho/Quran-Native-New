@@ -291,7 +291,7 @@ private fun ContinueReadingCard(position: String?, page: Int, onOpenReading: () 
     val colors = MaterialTheme.colorScheme
     LuxCard(Modifier.fillMaxWidth(), onClick = onOpenReading, elevation = 8.dp, ornament = true) {
         Row(
-            Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 14.dp),
+            Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             LuxIconTile(R.drawable.ic_nav_quran, size = 46.dp, iconSize = 23.dp)
@@ -329,12 +329,12 @@ private fun QuickAction(f: HomeFeature, modifier: Modifier = Modifier) {
         modifier
             .clip(RoundedCornerShape(16.dp))
             .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = f.action)
-            .heightIn(min = 84.dp)
-            .padding(horizontal = 2.dp, vertical = 8.dp),
+            .heightIn(min = 76.dp)
+            .padding(horizontal = 2.dp, vertical = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically),
+        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
     ) {
-        LuxIconTile(f.icon, size = 42.dp, iconSize = 21.dp)
+        LuxIconTile(f.icon, size = 36.dp, iconSize = 20.dp)
         Text(
             stringResource(f.title),
             style = MaterialTheme.typography.labelMedium,

@@ -45,10 +45,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -198,13 +203,6 @@ fun QuranIndexPickerContent(
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
                 )
-                com.quransunah.app.ui.shell.LocalOpenSettings.current?.let { openSettings ->
-                    com.quransunah.app.ui.shell.SettingsGearButton(
-                        onClick = { onClose(); openSettings() },
-                        tint = paper.textStrong,
-                        modifier = Modifier.padding(end = 6.dp),
-                    )
-                }
                 Text(
                     text = stringResource(R.string.close),
                     color = paper.textStrong,
@@ -212,7 +210,7 @@ fun QuranIndexPickerContent(
                     fontSize = 14.sp,
                     textAlign = TextAlign.Center,
                     modifier = Modifier
-                        .defaultMinSize(minWidth = 48.dp, minHeight = 40.dp)
+                        .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
                         .clip(RoundedCornerShape(50))
                         .background(paper.tone400.copy(alpha = 0.7f))
                         .clickable(role = Role.Button, onClick = onClose)
@@ -276,7 +274,7 @@ fun QuranIndexPickerContent(
         }
 
         Box(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.weight(1f).fillMaxWidth().clipToBounds(),
         ) {
             val languageTag = surahListLanguageTag()
             val visibleSurahs = remember(ui.surahs, query, languageTag) {
@@ -463,23 +461,20 @@ private fun IndexTabRow(
                         QuranIndexTab.Sajdah -> R.string.index_tab_sajdah_short
                     },
                 )
-                Text(
-                    text = label,
-                    color = if (active && modern) colors.onPrimary else if (active) paper.pageBackground else paper.textStrong,
-                    fontWeight = if (active) FontWeight.Bold else FontWeight.SemiBold,
-                    fontSize = 13.sp,
-                    textAlign = TextAlign.Center,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier
-                        .weight(1f)
+                Box(
+                    modifier = Modifier.weight(1f)
                         .clip(if (modern) RoundedCornerShape(50) else ChipShape)
                         .background(if (active && modern) colors.primary else if (active) paper.accent else Color.Transparent)
                         .heightIn(min = 48.dp)
-                        .selectable(selected = active, role = Role.Tab) { onTab(tab) }
-                        .wrapContentHeight(Alignment.CenterVertically)
-                        .padding(horizontal = 4.dp, vertical = 8.dp),
-                )
+                        .selectable(selected = active, role = Role.Tab) { onTab(tab) },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(text = label,
+                        color = if (active && modern) colors.onPrimary else if (active) paper.pageBackground else paper.textStrong,
+                        fontWeight = if (active) FontWeight.Bold else FontWeight.SemiBold,
+                        fontSize = 13.sp, textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp))
+                }
             }
         }
     }
@@ -685,7 +680,12 @@ private fun SurahIndexCard(
             .heightIn(min = 66.dp)
             .clip(if (LocalMadinahPicker.current) RoundedCornerShape(18.dp) else CardShape)
             .goldCard(paper, active)
-            .clickable(onClick = onClick),
+            .clickable(onClick = onClick)
+            .clearAndSetSemantics {
+                contentDescription = EasternArabic.format(surah.number) + " · " + (localizedName ?: fallbackName)
+                role = Role.Button
+                onClick { onClick(); true }
+            },
     ) {
         RevelationPlaceArt(
             place = place,

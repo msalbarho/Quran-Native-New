@@ -1,7 +1,22 @@
 [Console]::OutputEncoding=[Text.Encoding]::UTF8
 $D="C:\Users\msalb\redesign-shots\themes"; New-Item -ItemType Directory -Force $D | Out-Null
 cd C:\Users\msalb\redesign-shots
-function Snap($n){ Start-Sleep 3; cmd /c "adb -s R58R52QMR7Z exec-out screencap -p > $D\$n.png"; adb -s R58R52QMR7Z shell uiautomator dump /sdcard/ui.xml | Out-Null; adb -s R58R52QMR7Z pull /sdcard/ui.xml "$D\$n.xml" | Out-Null }
+function Snap($n){
+  Start-Sleep 3
+  $ok=$false
+  for($retry=0;$retry -lt 3;$retry++){
+    adb -s R58R52QMR7Z shell uiautomator dump /sdcard/ui.xml | Out-Null
+    adb -s R58R52QMR7Z pull /sdcard/ui.xml "$D\$n.xml" | Out-Null
+    try { [xml]$xml=Get-Content -Encoding UTF8 "$D\$n.xml"; $ok=$null -ne $xml.hierarchy } catch { $ok=$false }
+    if($ok){break}
+    Start-Sleep 1
+  }
+  if(!$ok){throw "Invalid UI dump for $n"}
+  $expected=if($n.StartsWith('h')){'القرآن الكريم'}else{'الاستماع إلى القرآن'}
+  $labels=@($xml.SelectNodes('//node') | ForEach-Object {$_.text; $_.'content-desc'})
+  if($expected -notin $labels){throw "Wrong screen for $n ($expected missing)"}
+  cmd /c "adb -s R58R52QMR7Z exec-out screencap -p > $D\$n.png"
+}
 $pal=@('أبيض','مخطوط','سماوي','زيتوني','ليلكي','وردي هادئ','فيروزي','عنبر')
 $i=0
 foreach($p in $pal){

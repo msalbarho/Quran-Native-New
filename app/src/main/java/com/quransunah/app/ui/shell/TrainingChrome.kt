@@ -71,7 +71,7 @@ import com.quransunah.app.ui.training.parseTrainingNumber
 internal fun trainingPageTopInset(): Dp = TrainingTopBarHeight + 6.dp
 
 /** One title line (title · soft description) over one row of actions. */
-private val TrainingTopBarHeight = 100.dp
+private val TrainingTopBarHeight = 108.dp
 
 internal fun trainingPageBottomInset(
     phase: TrainingPhase,
@@ -472,7 +472,7 @@ internal fun TrainingSelectionDialog(
                 digitsOnly = true,
                 maxLength = totalPages.toString().length,
                 isError = pageInput.isNotEmpty() && !pageValid,
-                placeholder = "1â€“totalPages".let { "1â€“$totalPages" },
+                placeholder = "1–$totalPages",
                 onDone = { if (pageValid) onNavigatePage(pageValue!!) },
             )
             TrainingGoButton(

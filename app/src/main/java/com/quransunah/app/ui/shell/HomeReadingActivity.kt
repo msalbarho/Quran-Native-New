@@ -24,16 +24,16 @@ internal fun HomeReadingActivity(progress: PlaybackProgress, stats: ReadingStats
         if (progress.domain == PlaybackDomain.SURAH || progress.domain == PlaybackDomain.AYAH) {
             LuxCard(Modifier.weight(1f).clickable(role = Role.Button, onClick = onListen)) {
                 Text(stringResource(R.string.continue_listening, EasternArabic.format(progress.surah)),
-                    modifier = Modifier.heightIn(min = 48.dp).padding(10.dp), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurface)
+                    modifier = Modifier.heightIn(min = 48.dp).padding(10.dp), style = MaterialTheme.typography.labelMedium, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, color = MaterialTheme.colorScheme.onSurface)
             }
         }
         if (daily != null) LuxCard(Modifier.weight(1f).clickable(role = Role.Button) { dailyOpen = true }) {
             Text(stringResource(R.string.daily_ayah), modifier = Modifier.heightIn(min = 48.dp).padding(10.dp),
-                style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurface)
+                style = MaterialTheme.typography.labelMedium, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, color = MaterialTheme.colorScheme.onSurface)
         }
         LuxCard(Modifier.weight(1f).clickable(role = Role.Button) { statsOpen = true }) {
             Text(stringResource(R.string.reading_stats) + " · " + EasternArabic.format(stats.currentStreak(today)),
-                modifier = Modifier.heightIn(min = 48.dp).padding(10.dp), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurface)
+                modifier = Modifier.heightIn(min = 48.dp).padding(10.dp), style = MaterialTheme.typography.labelMedium, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, color = MaterialTheme.colorScheme.onSurface)
         }
     }
     if (dailyOpen && daily != null) AlertDialog(onDismissRequest = { dailyOpen = false },
