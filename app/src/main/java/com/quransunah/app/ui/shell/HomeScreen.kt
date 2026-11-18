@@ -13,16 +13,20 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import android.os.Build
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.ui.draw.BlurredEdgeTreatment
+import androidx.compose.ui.draw.blur
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -243,8 +247,11 @@ private fun HomeHeader(onSearch: () -> Unit, onSettings: () -> Unit, night: Bool
     // Greeting and subtitle sit on the scene: push them to >= 4.5:1 for every palette (t249u).
     val paperBg = com.quransunah.app.ui.theme.LocalPaperColors.current.pageBackground
     val softText = remember(colors.onSurfaceVariant, night, paperBg) {
-        contrastingTint(colors.onSurfaceVariant, if (night) androidx.compose.ui.graphics.Color.White else androidx.compose.ui.graphics.Color.Black, paperBg, start = 0.25f, minRatio = 6f)
+        if (night) androidx.compose.ui.graphics.Color.White
+        else contrastingTint(colors.onSurfaceVariant, androidx.compose.ui.graphics.Color.Black, paperBg, start = 0.25f, minRatio = 6f)
     }
+    val nightGlow = 0.70f
+    val headerShadow = glyphShadow(textIsLight = night, alpha = if (night) nightGlow else 0.60f)
     Column(modifier.fillMaxWidth().padding(top = 10.dp)) {
         // Shared top-bar order (RTL, t248u): search, day/night … flexible (greeting) … settings.
         Row(
@@ -261,7 +268,7 @@ private fun HomeHeader(onSearch: () -> Unit, onSettings: () -> Unit, night: Bool
                 border = buttonBorder,
             )
             Row(
-                Modifier.weight(1f).softTextScrim(softText, paperBg).padding(horizontal = 8.dp),
+                Modifier.weight(1f).padding(horizontal = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
@@ -269,7 +276,7 @@ private fun HomeHeader(onSearch: () -> Unit, onSettings: () -> Unit, night: Bool
                 Text(
                     stringResource(if (morning) R.string.home_greeting_morning else R.string.home_greeting_evening),
                     color = softText,
-                    style = MaterialTheme.typography.labelLarge,
+                    style = MaterialTheme.typography.labelLarge.copy(shadow = headerShadow),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -279,9 +286,8 @@ private fun HomeHeader(onSearch: () -> Unit, onSettings: () -> Unit, night: Bool
         HomeCalligraphicTitle(night)
         Text(
             stringResource(R.string.madinah_home_subtitle),
-            modifier = Modifier.softTextScrim(softText, paperBg),
             color = softText,
-            style = MaterialTheme.typography.bodyMedium,
+            style = MaterialTheme.typography.bodyMedium.copy(shadow = headerShadow),
         )
     }
 }
@@ -356,18 +362,17 @@ private fun HomeCalligraphicTitle(night: Boolean) {
     // pushed until it clears large-text contrast (>= 4:1, above WCAG's 3:1) against the paper.
     val paper = com.quransunah.app.ui.theme.LocalPaperColors.current
     val ink = remember(accentDark, night, paper.pageBackground) {
-        if (night) {
-            contrastingTint(accentDark, androidx.compose.ui.graphics.Color.White, paper.pageBackground, start = 0.45f, minRatio = 7f)
-        } else {
-            contrastingTint(accentDark, androidx.compose.ui.graphics.Color.Black, paper.pageBackground, start = 0f)
-        }
+        if (night) androidx.compose.ui.graphics.Color.White
+        else contrastingTint(accentDark, androidx.compose.ui.graphics.Color.Black, paper.pageBackground, start = 0f)
     }
     CalligraphyTitle(
         tint = ink,
+        glow = true,
+        textIsLight = night,
+        glowAlpha = if (night) 0.70f else 0.60f,
         modifier = Modifier
             // ~55 % of the former size (t257u) so Home fits on one screen; splash keeps its own size.
             .padding(vertical = 2.dp)
-            .softTextScrim(ink, paper.surface, lightTextOverride = night)
             .fillMaxWidth(0.51f)
             .widthIn(max = 165.dp),
     )
@@ -384,18 +389,56 @@ internal const val CalligraphyTitleAspect = 1965f / 654f
 internal fun CalligraphyTitle(
     tint: androidx.compose.ui.graphics.Color,
     modifier: Modifier = Modifier,
+    glow: Boolean = false,
+    textIsLight: Boolean = false,
+    glowAlpha: Float = 0.60f,
 ) {
     val label = stringResource(R.string.home_title)
     val painter = androidx.compose.ui.res.painterResource(R.drawable.title_quran_kareem)
     val intrinsic = painter.intrinsicSize
     val aspect = if (intrinsic.width > 0f && intrinsic.height > 0f) intrinsic.width / intrinsic.height else CalligraphyTitleAspect
-    androidx.compose.foundation.Image(
-        painter = painter,
-        contentDescription = label,
-        colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(tint),
-        contentScale = androidx.compose.ui.layout.ContentScale.Fit,
-        modifier = modifier.then(Modifier.aspectRatio(aspect)),
-    )
+    val sharp: @Composable (Modifier, String?) -> Unit = { mod, desc ->
+        androidx.compose.foundation.Image(
+            painter = painter,
+            contentDescription = desc,
+            colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(tint),
+            contentScale = androidx.compose.ui.layout.ContentScale.Fit,
+            modifier = mod,
+        )
+    }
+    if (!glow) {
+        sharp(modifier.then(Modifier.aspectRatio(aspect)), label)
+        return
+    }
+    val glowColor = glyphGlowColor(textIsLight, glowAlpha)
+    Box(modifier.then(Modifier.aspectRatio(aspect))) {
+        if (Build.VERSION.SDK_INT >= 31) {
+            androidx.compose.foundation.Image(
+                painter = painter,
+                contentDescription = null,
+                colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(glowColor),
+                contentScale = androidx.compose.ui.layout.ContentScale.Fit,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .blur(10.dp, edgeTreatment = BlurredEdgeTreatment.Unbounded),
+            )
+        } else {
+            val offsets = listOf(
+                -3 to 0, 3 to 0, 0 to -3, 0 to 3,
+                -2 to -2, 2 to -2, -2 to 2, 2 to 2,
+            )
+            offsets.forEach { (dx, dy) ->
+                androidx.compose.foundation.Image(
+                    painter = painter,
+                    contentDescription = null,
+                    colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(glowColor.copy(alpha = glowColor.alpha * 0.45f)),
+                    contentScale = androidx.compose.ui.layout.ContentScale.Fit,
+                    modifier = Modifier.fillMaxSize().offset(dx.dp, dy.dp),
+                )
+            }
+        }
+        sharp(Modifier.fillMaxSize(), label)
+    }
 }
 
 /** Mixes [base] toward [target] from [start] until it reaches [minRatio] contrast with [background]. */

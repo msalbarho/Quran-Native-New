@@ -70,9 +70,9 @@ internal fun sceneImageRect(w: Float, h: Float, anchorY: Float): androidx.compos
 /** Free sky between the two main minarets and above the dome, as fractions of the picture. */
 internal data class SceneTitleSlot(val centerX: Float, val centerY: Float, val maxWidth: Float, val maxHeight: Float)
 
-/** One shared sky anchor: switching day/night changes colour, never title geometry. */
+/** Vertical sky slot above the dome. Horizontal placement is the screen centre, not centerX. */
 internal fun sceneTitleSlot(@Suppress("UNUSED_PARAMETER") kind: SceneKind): SceneTitleSlot =
-    SceneTitleSlot(centerX = 0.42f, centerY = 0.54f, maxWidth = 0.32f, maxHeight = 0.060f)
+    SceneTitleSlot(centerX = 0.50f, centerY = 0.54f, maxWidth = 0.32f, maxHeight = 0.060f)
 
 /**
  * Full-bleed mosque scene. One grey WebP per scene is gradient-mapped at runtime with the active
@@ -143,16 +143,17 @@ internal fun MosqueSceneBackground(
                     SceneScrim.Immersive -> null
                     SceneScrim.Home -> if (night) {
                         Brush.verticalGradient(
-                            0f to Color.Black.copy(alpha = 0.30f),
-                            0.30f to Color.Black.copy(alpha = 0.15f),
+                            0f to Color.Black.copy(alpha = 0.32f),
+                            0.22f to Color.Transparent,
+                            0.50f to Color.Transparent,
                             0.62f to pageBg.copy(alpha = 0.82f),
                             1f to pageBg,
                         )
                     } else {
                         Brush.verticalGradient(
-                            0f to paper.copy(alpha = 0.15f),
-                            0.14f to paper.copy(alpha = 0f),
-                            0.30f to paper.copy(alpha = 0f),
+                            0f to paper.copy(alpha = 0.30f),
+                            0.22f to Color.Transparent,
+                            0.30f to Color.Transparent,
                             0.42f to paper.copy(alpha = 0.75f),
                             0.60f to paper.copy(alpha = 0.92f),
                             1f to paper,
@@ -170,12 +171,12 @@ internal fun MosqueSceneBackground(
                 }
                 // Night: dark top/bottom for white glyphs. Day: soft paper veil so dark ink stays legible.
                 val immersiveTop = if (darkScene) Brush.verticalGradient(
-                    0f to Color.Black.copy(alpha = 0.45f),
+                    0f to Color.Black.copy(alpha = 0.32f),
                     0.28f to Color.Transparent,
                     endY = h,
                 ) else Brush.verticalGradient(
-                    0f to paper.copy(alpha = 0.55f),
-                    0.22f to Color.Transparent,
+                    0f to paper.copy(alpha = 0.30f),
+                    0.24f to Color.Transparent,
                     endY = h,
                 )
                 val immersiveBottom = if (darkScene) Brush.verticalGradient(

@@ -98,7 +98,7 @@ import com.quransunah.app.ui.theme.luxHero
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.LinearProgressIndicator
 import com.quransunah.app.ui.theme.LocalPaperColors
-import com.quransunah.app.ui.shell.softTextScrim
+import com.quransunah.app.ui.shell.glyphShadow
 import com.quransunah.app.ui.theme.PaperColors
 
 private val PickerShape = RoundedCornerShape(16.dp)
@@ -399,11 +399,8 @@ private fun SceneAnchoredTitle(fallbackTopGap: androidx.compose.ui.unit.Dp, cont
     val scroll = LocalListeningScroll.current
     var origin by remember { mutableStateOf<androidx.compose.ui.geometry.Offset?>(null) }
     val gapPx = with(androidx.compose.ui.platform.LocalDensity.current) { fallbackTopGap.roundToPx() }
-    val scrimInk = LocalGlass.current.ink
-    val lightTitle = LocalNightMode.current
     androidx.compose.ui.layout.Layout(
-        // Soft feathered glow behind the surah name keeps it readable on every palette (t259u).
-        content = { Box(Modifier.softTextScrim(scrimInk, LocalPaperColors.current.surface, lightTextOverride = lightTitle)) { content() } },
+        content = content,
         modifier = Modifier
             .fillMaxWidth()
             .onGloballyPositioned { coordinates ->
@@ -430,7 +427,8 @@ private fun SceneAnchoredTitle(fallbackTopGap: androidx.compose.ui.unit.Dp, cont
             val rect = com.quransunah.app.ui.theme.sceneImageRect(spec.widthPx, spec.heightPx, spec.anchorY)
             val slot = com.quransunah.app.ui.theme.sceneTitleSlot(spec.kind)
             val scale = minOf(1f, slot.maxWidth * rect.width / pw, slot.maxHeight * rect.height / ph, width / pw)
-            val cx = rect.left + slot.centerX * rect.width - o.x
+            // Horizontal centre of this full-width row equals the screen centre (equal side padding).
+            val cx = width / 2f
             val half = ph * scale / 2f
             val cy = (rect.top + slot.centerY * rect.height - o.y).coerceAtLeast(half)
             val height = maxOf((cy + half).roundToInt(), classicHeight)
@@ -575,6 +573,7 @@ private fun ListeningHeroPlayer(
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         // Calligraphic surah name crossfades (with a soft rise) when the surah changes.
+        val titleShadow = glyphShadow(nightMode)
         SceneAnchoredTitle(fallbackTopGap = titleGap) {
         androidx.compose.animation.AnimatedContent(
             targetState = surahNumber to surahTitle,
@@ -592,6 +591,7 @@ private fun ListeningHeroPlayer(
                 color = Glass.Ink,
                 fallback = title,
                 fontSize = 46.sp,
+                shadow = titleShadow,
             )
         }
         }

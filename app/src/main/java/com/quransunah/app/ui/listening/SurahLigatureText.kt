@@ -13,7 +13,9 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -30,8 +32,10 @@ fun SurahLigatureText(
     modifier: Modifier = Modifier,
     fontSize: TextUnit = 28.sp,
     fallback: String,
+    shadow: Shadow? = null,
 ) {
     val inspection = LocalInspectionMode.current
+    val textStyle = TextStyle(shadow = shadow)
     if (inspection || fontManager == null) {
         Text(
             text = fallback,
@@ -39,6 +43,7 @@ fun SurahLigatureText(
             fontSize = fontSize,
             fontFamily = FontFamily.Serif,
             textAlign = TextAlign.Center,
+            style = textStyle,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = modifier.clearAndSetSemantics { contentDescription = fallback }
@@ -63,6 +68,7 @@ fun SurahLigatureText(
         fontSize = fontSize,
         fontFamily = if (canDraw) family else FontFamily.Serif,
         textAlign = TextAlign.Center,
+        style = textStyle,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         modifier = modifier.clearAndSetSemantics { contentDescription = fallback }
