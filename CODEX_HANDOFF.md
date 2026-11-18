@@ -98,3 +98,5 @@
 - Theme reset bug not reproduced (night toggle is atomic now; settings StateFlow starts at defaults before DataStore loads).
 - Old share video (`renderSlide`) has no UI entry point; only build-verified.
 - Madinah-font share markers use native page colours; the marker-colour option affects «عثماني»/«نسخ» only.
+## PRIORITY 0 (user t261, do before everything else)
+Listening screen: the surah name (e.g. «البقرة») changes position when switching day/night. It must sit at ONE fixed position (between the minarets above the dome) identical in day and night, anchored by the same image fractions for both scene_day and scene_dusk (if the two images differ in framing, use a single shared anchor so the text never moves). Only colours may change between modes. Then apply the t259 soft feathered scrim behind it at that fixed position. Verify on the A72 by toggling day/night and comparing screenshots: the text bounds must be identical.
