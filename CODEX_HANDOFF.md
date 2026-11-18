@@ -103,3 +103,9 @@ Listening screen: the surah name (e.g. «البقرة») changes position when s
 
 ## PRIORITY 0b (user t262)
 Index screen (الفهرس: surahs / juz' / hizb tabs): remove the Settings (gear) icon/option from its top bar. The index is only an index; Settings stays reachable from Home, Mushaf and Listening top bars. Keep the remaining index icons aligned.
+
+## PRIORITY 0c (user t263) - REPLACES the t259 scrim approach
+User finds the current blob scrims behind the Home greeting/title/subtitle unprofessional (they look like dirty grey smudges / a smeared streak behind «مساء الخير»). Remove ALL blob/oval scrims (Home greeting, title, subtitle, and Listening surah name). Replace with:
+1. A full-width vertical gradient over the top of the scene image (from the status bar down, fading to fully transparent well before the dome/text-free area), with no visible edges or shape; dark in light-text modes, light in dark-text modes, low alpha (~25-35% at top).
+2. A tight text glow/shadow hugging the glyphs only (e.g. Compose Shadow with small offset 0 and blurRadius ~6-10dp, contrasting colour, alpha ~0.5-0.7; for the vector title draw a blurred copy behind it). No rectangular or oval area may be visible.
+Apply the same to the Listening surah name (at its fixed position, see 0). Verify on the A72 in day+night and at least 3 palettes; zoom screenshots to confirm no visible patch.
