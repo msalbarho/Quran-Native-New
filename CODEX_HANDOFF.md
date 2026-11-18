@@ -100,3 +100,6 @@
 - Madinah-font share markers use native page colours; the marker-colour option affects «عثماني»/«نسخ» only.
 ## PRIORITY 0 (user t261, do before everything else)
 Listening screen: the surah name (e.g. «البقرة») changes position when switching day/night. It must sit at ONE fixed position (between the minarets above the dome) identical in day and night, anchored by the same image fractions for both scene_day and scene_dusk (if the two images differ in framing, use a single shared anchor so the text never moves). Only colours may change between modes. Then apply the t259 soft feathered scrim behind it at that fixed position. Verify on the A72 by toggling day/night and comparing screenshots: the text bounds must be identical.
+
+## PRIORITY 0b (user t262)
+Index screen (الفهرس: surahs / juz' / hizb tabs): remove the Settings (gear) icon/option from its top bar. The index is only an index; Settings stays reachable from Home, Mushaf and Listening top bars. Keep the remaining index icons aligned.
