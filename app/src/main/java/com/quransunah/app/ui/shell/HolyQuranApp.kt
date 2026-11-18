@@ -1,5 +1,7 @@
 package com.quransunah.app.ui.shell
 
+import androidx.compose.ui.semantics.clearAndSetSemantics
+
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.ui.layout.onSizeChanged
@@ -153,6 +155,9 @@ private const val ListeningSceneAnchorY = 0.27f
 fun HolyQuranApp(viewModel: HolyQuranViewModel) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val hydration by viewModel.hydration.collectAsStateWithLifecycle()
+    // Feeds "follow system theme" (only used when that setting is on).
+    val systemDark = androidx.compose.foundation.isSystemInDarkTheme()
+    LaunchedEffect(systemDark) { viewModel.onSystemDarkChanged(systemDark) }
     var splashMinElapsed by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) {
         delay(SplashMinVisibleMs)
@@ -381,7 +386,8 @@ private fun ReadyShell(viewModel: HolyQuranViewModel) {
     val chrome by viewModel.chromeVisible.collectAsStateWithLifecycle()
     var mushafFirstLineTopPx by remember { mutableStateOf(0) }
     val headerQuarters by viewModel.headerQuarters.collectAsStateWithLifecycle()
-    var tajweedEnabled by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(true) }
+    // Persistent tajweed colours (DataStore), shared by the bar toggle and the pages.
+    val tajweedEnabled = settings.tajweedColors
     var tajweedGuideOpen by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     val surahsByNumber by viewModel.surahsByNumber.collectAsStateWithLifecycle()
     val pageNumber by viewModel.currentPage.collectAsStateWithLifecycle()
@@ -735,7 +741,9 @@ val restoreBar = tab == AppTab.Reading || tab == AppTab.Training
                                 surahNames = surahsByNumber.mapValues { it.value.nameArabic },
                                 onSearch = {}, onThemeToggle = {},
                                 onOpenSurahIndex = {}, onOpenJuzIndex = {}, onOpenBookmarks = {},
-                                modifier = Modifier.align(Alignment.TopCenter),
+                                // Covered by the toolbar while it shows: keep it out of TalkBack then.
+                                modifier = Modifier.align(Alignment.TopCenter)
+                                    .then(if (chrome) Modifier.clearAndSetSemantics { } else Modifier),
                             )
                         }
                         Box(
@@ -931,7 +939,7 @@ val restoreBar = tab == AppTab.Reading || tab == AppTab.Training
                 hizbLabel = com.quransunah.app.ui.mushaf.localizedHeaderHizb(page, headerQuarters),
                 night = settings.nightMode,
                 tajweedEnabled = tajweedEnabled,
-                onToggleTajweed = { tajweedEnabled = !tajweedEnabled },
+                onToggleTajweed = viewModel::toggleTajweedColors,
                 onTajweedGuide = { tajweedGuideOpen = true },
                 onSearch = viewModel::openSearch,
                 onThemeToggle = viewModel::toggleNightMode,

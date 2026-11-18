@@ -470,16 +470,17 @@ private fun rememberGlass(nightFraction: Float): GlassColors {
     ).first
     val night = LocalGlass.current.let {
         GlassColors(
-            Color.White, Color.White.copy(alpha = 0.70f), Color.White.copy(alpha = 0.10f), Color.White.copy(alpha = 0.16f),
+            Color.White, Color.White.copy(alpha = 0.86f), Color.White.copy(alpha = 0.10f), Color.White.copy(alpha = 0.16f),
             Color.White.copy(alpha = 0.12f), Color.White.copy(alpha = 0.40f), Color.Black.copy(alpha = 0.24f),
             Color.White.copy(alpha = 0.92f), Color.White, Color.Black.copy(alpha = 0.20f), Color.White.copy(alpha = 0.20f),
             progress = Color(0xFFF3D58E),
         )
     }
-    val ink = androidx.compose.ui.graphics.lerp(accentDark, Color.Black, 0.35f)
+    // Deeper ink and a near-opaque muted tone keep times/labels >= 4.5:1 over the bright scene (t249u).
+    val ink = androidx.compose.ui.graphics.lerp(accentDark, Color.Black, 0.5f)
     val day = GlassColors(
         ink = ink,
-        muted = ink.copy(alpha = 0.72f),
+        muted = ink.copy(alpha = 0.90f),
         fill = Color.White.copy(alpha = 0.62f),
         border = accentDark.copy(alpha = 0.22f),
         divider = accentDark.copy(alpha = 0.14f),

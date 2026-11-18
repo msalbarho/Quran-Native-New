@@ -142,6 +142,7 @@ fun SettingsScreen(
         onWhisperDelete = viewModel::deleteWhisper,
         onNightMode = viewModel::setNightMode,
         onSceneBackground = viewModel::setSceneBackground,
+        onFollowSystemTheme = viewModel::setFollowSystemTheme,
         onPalette = viewModel::setPalette,
         onMedinaMode = viewModel::setMedinaMode,
         onMushafFontSize = viewModel::setMushafFontSize,
@@ -162,6 +163,7 @@ fun SettingsScreenContent(
     modifier: Modifier = Modifier,
     onNightMode: (Boolean) -> Unit = {},
     onSceneBackground: (Boolean) -> Unit = {},
+    onFollowSystemTheme: (Boolean) -> Unit = {},
     onPalette: (PaperPaletteId) -> Unit = {},
     onMedinaMode: (Boolean) -> Unit = {},
     onMushafFontSize: (Float) -> Unit = {},
@@ -187,10 +189,17 @@ fun SettingsScreenContent(
             SegmentedTwoOptions(
                 firstLabel = stringResource(R.string.settings_theme_light),
                 secondLabel = stringResource(R.string.settings_theme_dark),
-                firstSelected = !settings.nightMode,
+                // Shows what is on screen (also while following the system theme).
+                firstSelected = !LocalNightMode.current,
                 onFirst = { onNightMode(false) },
                 onSecond = { onNightMode(true) },
                 compact = true,
+            )
+            SettingSwitchRow(
+                title = stringResource(R.string.settings_follow_system_theme),
+                hint = stringResource(R.string.settings_follow_system_theme_hint),
+                enabled = settings.followSystemTheme,
+                onChange = onFollowSystemTheme,
             )
             SceneBackgroundRow(enabled = settings.sceneBackground, onChange = onSceneBackground)
         }
@@ -276,6 +285,17 @@ fun SettingsScreenContent(
 
 @Composable
 private fun SceneBackgroundRow(enabled: Boolean, onChange: (Boolean) -> Unit) {
+    SettingSwitchRow(
+        title = stringResource(R.string.settings_scene_background),
+        hint = stringResource(R.string.settings_scene_background_hint),
+        enabled = enabled,
+        onChange = onChange,
+    )
+}
+
+/** Title + hint + switch; the whole row is one 48dp+ toggle with a spoken state. */
+@Composable
+internal fun SettingSwitchRow(title: String, hint: String, enabled: Boolean, onChange: (Boolean) -> Unit) {
     val paper = LocalPaperColors.current
     Row(
         modifier = Modifier
@@ -283,19 +303,20 @@ private fun SceneBackgroundRow(enabled: Boolean, onChange: (Boolean) -> Unit) {
             .padding(top = 8.dp)
             .clip(RoundedCornerShape(16.dp))
             .toggleable(value = enabled, role = Role.Switch, onValueChange = onChange)
+            .heightIn(min = 48.dp)
             .padding(horizontal = 4.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Column(Modifier.weight(1f)) {
             Text(
-                text = stringResource(R.string.settings_scene_background),
+                text = title,
                 color = paper.textStrong,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Bold,
             )
             Text(
-                text = stringResource(R.string.settings_scene_background_hint),
+                text = hint,
                 color = paper.textMuted,
                 fontSize = 12.sp,
                 lineHeight = 16.sp,
@@ -1026,7 +1047,11 @@ class SettingsViewModel @Inject constructor(
     )
 
     fun setNightMode(night: Boolean) {
-        viewModelScope.launch { preferences.setNightMode(night) }
+        viewModelScope.launch { preferences.setNightModeExplicit(night) }
+    }
+
+    fun setFollowSystemTheme(follow: Boolean) {
+        viewModelScope.launch { preferences.setFollowSystemTheme(follow) }
     }
 
     fun setSceneBackground(enabled: Boolean) {

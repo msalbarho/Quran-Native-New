@@ -53,6 +53,7 @@ fun TafsirSheet(
     bodySizeSp: Float = 17f,
     ayahText: String = "",
     fontManager: QcfFontManager? = null,
+    onRetry: (() -> Unit)? = null,
 ) {
     val inspection = LocalInspectionMode.current
     if (inspection) {
@@ -66,6 +67,7 @@ fun TafsirSheet(
             bodySizeSp = bodySizeSp,
             ayahText = ayahText,
             fontManager = fontManager,
+            onRetry = onRetry,
         )
         return
     }
@@ -83,6 +85,7 @@ fun TafsirSheet(
             bodySizeSp = bodySizeSp,
             ayahText = ayahText,
             fontManager = fontManager,
+            onRetry = onRetry,
         )
     }
 }
@@ -98,6 +101,7 @@ fun TafsirSheetContent(
     bodySizeSp: Float = 17f,
     ayahText: String = "",
     fontManager: QcfFontManager? = null,
+    onRetry: (() -> Unit)? = null,
 ) {
     ModernMadinahTheme {
         val colors = MaterialTheme.colorScheme
@@ -163,11 +167,9 @@ fun TafsirSheetContent(
                         )
                     }
                     !error.isNullOrBlank() && text.isNullOrBlank() -> {
-                        Text(
-                            text = error,
-                            color = colors.primary,
-                            modifier = Modifier.padding(12.dp),
-                            textAlign = TextAlign.Center,
+                        com.quransunah.app.ui.shell.OfflineErrorState(
+                            message = com.quransunah.app.ui.shell.friendlyErrorMessage(androidx.compose.ui.platform.LocalContext.current, error),
+                            onRetry = onRetry,
                         )
                     }
                     text.isNullOrBlank() -> {

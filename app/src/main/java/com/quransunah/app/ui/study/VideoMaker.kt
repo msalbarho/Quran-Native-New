@@ -143,8 +143,9 @@ private fun VideoMakerContent(viewModel: StudyViewModel, ui: StudyUiState, onClo
             if (wasPlaying) runCatching { viewModel.audioPlayer.resume() }
         }
     }
-    LaunchedEffect(ui.videoFromAyah, ui.videoToAyah) {
-        try { content = viewModel.makerContent() } catch (e: Exception) { error = e.message }
+    var contentReload by remember { mutableStateOf(0) }
+    LaunchedEffect(ui.videoFromAyah, ui.videoToAyah, contentReload) {
+        try { content = viewModel.makerContent(); if (contentReload > 0) error = null } catch (e: Exception) { error = e.message }
         saved = false
     }
     LaunchedEffect(options) { saved = false }
@@ -627,7 +628,14 @@ private fun VideoMakerContent(viewModel: StudyViewModel, ui: StudyUiState, onClo
                             .padding(bottom = 15.dp),
                     ) {
                         if (busy) { LinearProgressIndicator(Modifier.fillMaxWidth(), color = MakerGold); Text(stringResource(R.string.video_please_wait), color = MakerGold) }
-                        error?.let { Text(it, color = Color(0xFFB3261E)) }
+                        error?.let {
+                            // Retry only reloads the selection; saving/sharing is never repeated automatically.
+                            com.quransunah.app.ui.shell.OfflineErrorState(
+                                message = com.quransunah.app.ui.shell.friendlyErrorMessage(context, it),
+                                onRetry = if (content == null) ({ error = null; contentReload++ }) else null,
+                                color = Color(0xFFB3261E),
+                            )
+                        }
                         if (step < 3) {
                             MakerButton(stringResource(listOf(R.string.video_next_background, R.string.video_next_style, R.string.video_next_share)[step]), !busy) { step++ }
                         } else {

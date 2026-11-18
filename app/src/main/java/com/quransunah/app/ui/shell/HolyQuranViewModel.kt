@@ -114,7 +114,13 @@ class HolyQuranViewModel @Inject constructor(
 
     val hydration: StateFlow<HydrationState> = hydrationGate.state
     val playback: StateFlow<PlaybackSnapshot> = audioPlayer.snapshot
-    val settings: StateFlow<UserSettings> = preferences.settings.stateIn(
+    /** System dark theme, reported by the UI; used only when "follow system" is on. */
+    private val systemDark = MutableStateFlow(false)
+    fun onSystemDarkChanged(dark: Boolean) { systemDark.value = dark }
+
+    val settings: StateFlow<UserSettings> = combine(preferences.settings, systemDark) { stored, dark ->
+        if (stored.followSystemTheme) stored.copy(nightMode = dark) else stored
+    }.stateIn(
         viewModelScope,
         SharingStarted.WhileSubscribed(5_000),
         UserSettings(),
@@ -740,11 +746,23 @@ class HolyQuranViewModel @Inject constructor(
     }
 
     fun toggleNightMode() {
-        viewModelScope.launch { preferences.toggleNightMode() }
+        viewModelScope.launch {
+            // While following the system, flip what is shown and switch to an explicit choice.
+            if (settings.value.followSystemTheme) preferences.setNightModeExplicit(!settings.value.nightMode)
+            else preferences.toggleNightMode()
+        }
     }
 
     fun setNightMode(night: Boolean) {
-        viewModelScope.launch { preferences.setNightMode(night) }
+        viewModelScope.launch { preferences.setNightModeExplicit(night) }
+    }
+
+    fun setFollowSystemTheme(follow: Boolean) {
+        viewModelScope.launch { preferences.setFollowSystemTheme(follow) }
+    }
+
+    fun toggleTajweedColors() {
+        viewModelScope.launch { preferences.toggleTajweedColors() }
     }
 
     fun setMedinaMode(medina: Boolean) {

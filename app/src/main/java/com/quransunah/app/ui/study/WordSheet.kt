@@ -262,6 +262,7 @@ fun WordSheet(
             ayahText = ui.ayahText,
             fontManager = viewModel.fontManager,
             onDismiss = viewModel::closeTafsir,
+            onRetry = viewModel::openTafsir,
         )
     }
 }
@@ -562,7 +563,7 @@ fun WordSheetContent(
                 val error = when (rawError) {
                     SHARE_ERROR_NO_RECITER -> stringResource(R.string.word_choose_reader)
                     SHARE_ERROR_VIDEO_FAILED -> stringResource(R.string.word_share_video_failed)
-                    else -> rawError
+                    else -> com.quransunah.app.ui.shell.friendlyErrorMessage(LocalContext.current, rawError)
                 }
                 Text(
                     error,

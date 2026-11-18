@@ -155,3 +155,14 @@ Legend: `[ ]` not yet verified · `[x]` verified on Galaxy A72 after redesign ·
 - [x] intri11 ornaments lighter everywhere (day 6.5 %, night 8.5 %, busy lists 4 %), scene backgrounds use the same constants
 - [x] Word/ayah sheet: one continuous intri11 layer from the top edge (drag handle inside the tiled area), opaque plain cards, no second tile layer
 - [x] Top bars share one order (RTL): Home · day/night · tajweed … flexible … search · settings · ⋮ (last); Home = day/night … greeting … search · settings; Listening = day/night … title … settings; 48dp circular targets, 22dp icons, 4dp in-group spacing
+
+## 14. Loose ends + theme audit (2026-11-18, Galaxy A72, debug)
+- [x] Mushaf bar: guaranteed 48dp touch slots (visual 32–44dp); order Home, Search, Tajweed, Day/Night … Settings, ⋮ (t248u); same relative order on Home and Listening
+- [x] Tajweed toggle persists (DataStore `tajweed_colors`)
+- [x] Covered page header hidden from TalkBack while the bar shows
+- [x] Training header separator (thin spaces + gold dot)
+- [x] Page folio and Index tabs: 48dp touch targets; tabs are Role.Tab with selected state
+- [x] Follow system theme (Settings → Appearance); explicit day/night turns it off
+- [x] Offline/error states with retry: Tafsir, Video maker (reload only), word-sheet share error
+- [x] Theme audit: palette-following calligraphy title (accent by day, light tint at night, ≥ 4:1), greeting/subtitle ≥ 6:1, Listening ink/muted deeper; Home title ~55 % size
+- Remaining work: see CODEX_HANDOFF.md

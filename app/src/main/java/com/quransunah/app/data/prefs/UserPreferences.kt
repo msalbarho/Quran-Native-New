@@ -59,6 +59,10 @@ data class UserSettings(
     val zipformerNoticeSeen: Boolean = false,
     /** Last real recitation summary. Null until the user saves one. */
     val lastRecitationSummary: String? = null,
+    /** Tajweed colours on the Madinah pages (the bar toggle); persists across launches. */
+    val tajweedColors: Boolean = true,
+    /** Day/night follows the system dark theme; an explicit toggle turns this off. */
+    val followSystemTheme: Boolean = false,
 )
 
 @Singleton
@@ -98,6 +102,8 @@ class UserPreferences @Inject constructor(
             recitationEngine = RecitationEngineId.fromId(prefs[Keys.RECITATION_ENGINE]),
             zipformerNoticeSeen = prefs[Keys.ZIPFORMER_NOTICE] ?: false,
             lastRecitationSummary = prefs[Keys.LAST_RECITATION_SUMMARY],
+            tajweedColors = prefs[Keys.TAJWEED_COLORS] ?: true,
+            followSystemTheme = prefs[Keys.FOLLOW_SYSTEM_THEME] ?: false,
         )
     }.distinctUntilChanged()
 
@@ -187,6 +193,23 @@ class UserPreferences @Inject constructor(
     /** Flip day/night from the stored value (never from a UI snapshot that may still be the default). */
     suspend fun toggleNightMode() {
         dataStore.edit { it[Keys.NIGHT] = !(it[Keys.NIGHT] ?: false) }
+    }
+
+    /** Flip tajweed colours from the stored value (atomic, never from a UI snapshot). */
+    suspend fun toggleTajweedColors() {
+        dataStore.edit { it[Keys.TAJWEED_COLORS] = !(it[Keys.TAJWEED_COLORS] ?: true) }
+    }
+
+    suspend fun setFollowSystemTheme(follow: Boolean) {
+        dataStore.edit { it[Keys.FOLLOW_SYSTEM_THEME] = follow }
+    }
+
+    /** Explicit day/night choice: stores it and stops following the system theme. */
+    suspend fun setNightModeExplicit(night: Boolean) {
+        dataStore.edit {
+            it[Keys.NIGHT] = night
+            it[Keys.FOLLOW_SYSTEM_THEME] = false
+        }
     }
 
     suspend fun setMedinaMode(medina: Boolean) {
@@ -362,6 +385,8 @@ class UserPreferences @Inject constructor(
         val WIRD_DAYS = intPreferencesKey("wird_days")
         val WIRD_COMPLETED = intPreferencesKey("wird_completed")
         val WIRD_START_DAY = longPreferencesKey("wird_start_epoch_day")
+        val TAJWEED_COLORS = booleanPreferencesKey("tajweed_colors")
+        val FOLLOW_SYSTEM_THEME = booleanPreferencesKey("follow_system_theme")
     }
 
     private companion object {

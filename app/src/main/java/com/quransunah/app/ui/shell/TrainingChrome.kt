@@ -178,7 +178,12 @@ internal fun TrainingTopBar(
                                 fontSize = 10.5.sp,
                             ),
                         ) {
-                            append("  ·  ")
+                            // Thin non-breaking spaces around a soft gold dot.
+                            append("\u2009")
+                            withStyle(androidx.compose.ui.text.SpanStyle(color = com.quransunah.app.ui.theme.LuxGold.Line, fontWeight = FontWeight.Bold)) {
+                                append("\u00A0·\u00A0")
+                            }
+                            append("\u2009")
                             append(description)
                         }
                     },

@@ -1,0 +1,83 @@
+# CODEX_HANDOFF — Quran-Native redesign (2026-11-18)
+
+## Branch / state
+- Repo `D:\Quran-Native-New`, branch `codex/modern-madinah-phase4`. Nothing pushed.
+- Phase 1, Phase 2 done. Recent commits: `2bbc83f` share backgrounds, `4affb06` Phase 1, `bb0f87c` title/splash,
+  `91e0aa2` Phase 2 (604 share fonts + random share background), `ab222a7` lighter intri11 + clean word sheet,
+  `5cf963f` top-bar sizing, then the "loose ends + theme audit" commit that adds this file.
+- Feature inventory / no-loss checklist: `REDESIGN_FEATURE_CHECKLIST.md` (keep it updated every phase).
+- Debug APK ~180 MB (`app\build\outputs\apk\debug\app-debug.apk`), build: `.\gradlew.bat :app:assembleDebug`.
+- adb helper scripts: `C:\Users\msalb\redesign-shots\` (`shot.ps1 <name>`, `list.ps1`, `tap.ps1 "<text|desc>" [idx]`
+  (checks the foreground app), `tapxy.ps1 x y`, `gopage.ps1 N`, `sheet.py out.png a b c`, `a11y.ps1 <name>`
+  (unlabelled / <48dp clickables), `contrast.py` (WCAG ratios from screenshot + uiautomator dump), `themes.ps1`).
+
+## Mahmoud's rules (all mandatory)
+- No backups. No push, no merge, no force-push. `git add` specific paths only. Commit per phase.
+- Test ONLY on the Galaxy A72 (`adb -s R58R52QMR7Z ...`). NEVER touch the S24 Ultra.
+- Debug builds only. `adb install -r` only — never uninstall. Never run `connectedDebugAndroidTest`.
+- Never share or post from the phone (previews only). Don't operate `com.albarho.fm`.
+- Check the foreground app before every tap. Reset any `wm size/density` overrides; `font_scale` stays 1.1.
+- No keys/secrets in code. Don't break Android Auto (`media/PlaybackService`, `media/auto/*`). Don't change the launcher icon.
+- Layouts generic and responsive (BoxWithConstraints / insets / measured sizes), never device-specific.
+- No function may be lost (update `REDESIGN_FEATURE_CHECKLIST.md`).
+- Share-video rules: 15dp gap above the nav bar, halved top gap, preview audio without notification,
+  default range 1..min(10, surah length), fixed watermark.
+- Respect reduce-motion and the background/motion toggle (`sceneBackground`).
+- Don't remove the «عثماني» font option (it renders KFGQPC Hafs Unicode + drawn gold marker).
+- Never delete the project-root ModernMadinah / audit folders without asking.
+- At the very end restore the phone: theme = day, palette = عنبر (amber), reading position p498 (Ad-Dukhan 40), tajweed on.
+- Final report file: write `REDESIGN_FINAL_REPORT.md` (commits, done/skipped per item, cleanup list with bytes saved,
+  final APK size, key screenshot paths under `C:\Users\msalb\redesign-shots\final2\`, risks).
+
+## Done in the last commit (verify on device once)
+- Mushaf top bar: every action is a guaranteed 48dp touch slot (`TopBarSlot`, `requiredSize`) while the visual is 32–44dp;
+  pill no longer clips. Order (t248u, right→left): Home, Search, Tajweed, Day/Night … Settings, ⋮.
+  Home: Search, Day/Night … greeting … Settings. Listening: Day/Night … title … Settings.
+- Tajweed toggle persists (`UserPreferences.tajweedColors`, atomic toggle).
+- Covered page header (surah/juz/hizb) hidden from TalkBack while the bar shows.
+- Training header separator: thin spaces + gold dot.
+- Page-number folio: 48dp touch height (layout slot unchanged). Index tabs: 48dp, Role.Tab + selected.
+- Phase 3 partial: "Follow system theme" setting (Settings → Appearance; explicit day/night turns it off; VM combines
+  `isSystemInDarkTheme()`); shared `ui/shell/OfflineErrorState.kt` (`friendlyErrorMessage`, retry 48dp) used in Tafsir
+  (retry), Video maker (retry reloads the selection only, never re-shares) and the word-sheet share error.
+- Theme audit (t249u, t256u, t257u): title follows the palette (deep accent by day, lighter tint at night,
+  `contrastingTint` ≥ 4:1); greeting/subtitle ≥ 6:1 vs paper; Listening day ink deeper, muted 0.90 / night muted 0.86;
+  Home title ~55 % size (cap 165dp), less padding. Splash title unchanged (brown).
+- New strings: `res/values{,-ar,-nb}/strings_redesign.xml` (other locales fall back to English — translate them).
+
+## Remaining work, in this order
+1. **Home fits ONE screen, no scrolling (t255u, FIRST).** `ui/shell/HomeScreen.kt`: wrap in `BoxWithConstraints`,
+   compute available height (minus status bar + `BottomNavBarHeight`), tighten spacing, move cards up, scale the scene/
+   header height, title and greeting on short screens; keep `verticalScroll` only as a fallback (tiny screen / big font).
+   Verify on the A72 at font_scale 1.1, day + night.
+2. **Re-check theme audit** after any Home change: run `themes.ps1` (8 palettes × day/night, Home + Listening),
+   `python contrast.py`, contact sheets `final2\themes_home.png` / `themes_listening.png`. Known weak spots before the
+   last fixes: greeting/subtitle on أبيض/ليلكي, title on سماوي-night/ليلكي, Listening times «٠:٠٠» and «إيقاف»
+   (≈2.2–3.7). Quick-action labels behind the nav blur were measured low (scrolling artefact; goes away with item 1).
+3. **Phase 3 rest:** TalkBack labels + 48dp audit on all screens with `a11y.ps1` (remaining: unlabelled scrim views in
+   Index/Settings sheets); offline states for any other network path (`data/audio/SurahAudioStore.kt`,
+   `AyatTimingStore.kt`, `share/QulWordTimings.kt`, `recitation/engine/WhisperModelManager.kt`);
+   on-demand downloads for zipformer (assets/zipformer ≈ 70 MB) and translations (≈ 30 MB): NOT safe to ship without a
+   host/Play Asset Delivery — write a plan only (PAD on-demand packs, keep bundled fallback, checksum + resume).
+4. **Phase 4:** continue-listening card on Home (`UserPreferences.playbackProgress`, `HomeScreen.kt`); playing-ayah
+   highlight already exists (blue) — just note it; sleep timer in Listening (`ui/listening/*`, pause via
+   `media/AudioController`); daily wird reminder (opt-in, request POST_NOTIFICATIONS — already in the manifest — at the
+   moment of opt-in, AlarmManager inexact daily + receiver, channel "Daily wird"); search-hit highlight
+   (`ui/search/SearchScreen.kt` → page highlight in `HolyQuranApp.kt` `highlight.wordId`); home-screen widget
+   (AppWidgetProvider + RemoteViews, opens last page; no new deps); reading streaks/stats (record epoch day + page turns
+   in `UserPreferences.setLastPage`, card on Home).
+5. **Phase 5:** Ayah of the day on Home (deterministic by date from local DB); long-press an ayah to bookmark
+   (gesture in `ui/mushaf/MedinaCanvasPage.kt`, bookmarks repo used by `ui/bookmarks/BookmarksScreen.kt`; keep tap →
+   word sheet); "What's new" screen (once per versionCode, also from Settings); Play Store screenshots day + night →
+   `C:\Users\msalb\redesign-shots\play\` (and copy to `/workspace/redesign-shots/play/` if possible).
+6. **Cleanup (t230u)** — verify each with `git grep` + build, then `.\gradlew.bat :app:lintDebug` (UnusedResources):
+   candidates: old `UthmaniTitle`, the classic (non-modern) look paths if fully replaced (`LocalMadinahPicker` false
+   branches), `IslamicSceneBackground` / `ChromeFrameDecor` if unused, `assets/floral_ornament.xml` (0.8 MB) and
+   `floral_ornament` drawables, old splash assets incl. `public/splash.png`, unused strings in ALL locales (incl.
+   `strings_redesign.xml`), unused fonts, unused dependencies (`libs.versions.toml`). Record bytes saved.
+7. Restore the phone (see rules), write `REDESIGN_FINAL_REPORT.md`, commit.
+
+## Known risks
+- Theme reset bug not reproduced (night toggle is atomic now; settings StateFlow starts at defaults before DataStore loads).
+- Old share video (`renderSlide`) has no UI entry point; only build-verified.
+- Madinah-font share markers use native page colours; the marker-colour option affects «عثماني»/«نسخ» only.

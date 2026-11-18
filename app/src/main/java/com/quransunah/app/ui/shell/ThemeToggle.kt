@@ -11,6 +11,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -133,6 +134,60 @@ private fun DrawScope.drawMoon(moon: Path, pad: Float, alpha: Float, ink: Color)
 }
 
 /**
+ * Shared top-bar conventions (Home, Mushaf, Listening). RTL reading order:
+ * start = Home/navigation, then the reading toggles (day/night, tajweed), flexible space,
+ * end = search, settings, ⋮ (always last). Missing icons are omitted; the order never changes.
+ */
+val TopBarIconSize = 22.dp
+val TopBarButtonSize = 48.dp
+val TopBarGroupSpacing = 4.dp
+/** Guaranteed touch target for every top-bar action, whatever its visual size. */
+val TopBarTouchTarget = 48.dp
+
+/**
+ * One top-bar slot: the touch/semantics node is always at least [TopBarTouchTarget] square
+ * (requiredSize, so a slim bar cannot shrink it); the visible disc is [visualSize].
+ */
+@Composable
+fun TopBarSlot(
+    visualSize: Dp,
+    interaction: Modifier,
+    modifier: Modifier = Modifier,
+    background: Color = Color.Transparent,
+    border: Color = Color.Transparent,
+    content: @Composable androidx.compose.foundation.layout.BoxScope.() -> Unit,
+) {
+    val touch = if (visualSize > TopBarTouchTarget) visualSize else TopBarTouchTarget
+    Box(
+        modifier = modifier.requiredSize(touch).then(interaction),
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(
+            Modifier
+                .size(visualSize)
+                .clip(androidx.compose.foundation.shape.CircleShape)
+                .background(background)
+                .then(if (border != Color.Transparent) Modifier.border(1.dp, border, androidx.compose.foundation.shape.CircleShape) else Modifier),
+            contentAlignment = Alignment.Center,
+            content = content,
+        )
+    }
+}
+
+/** Clickable for a [TopBarSlot]: unbounded ripple the size of the visible disc. */
+@Composable
+fun topBarClick(visualSize: Dp, label: String, role: Role, onClick: () -> Unit): Modifier =
+    Modifier
+        .clickable(
+            interactionSource = remember { MutableInteractionSource() },
+            indication = androidx.compose.material3.ripple(bounded = false, radius = visualSize / 2),
+            role = role,
+            onClickLabel = label,
+            onClick = onClick,
+        )
+        .semantics { contentDescription = label }
+
+/**
  * Always-visible day/night switch with a 48dp touch target and a spoken label
  * («التبديل إلى الوضع النهاري/الليلي»). Used in the Mushaf bar, Home, Listening and the guide.
  */
@@ -144,18 +199,10 @@ fun ThemeToggleButton(
     tint: Color? = null,
     background: Color = Color.Transparent,
     border: Color = Color.Transparent,
+    size: Dp = TopBarButtonSize,
 ) {
     val label = stringResource(if (night) R.string.theme_to_light else R.string.theme_to_dark)
-    Box(
-        modifier = modifier
-            .size(48.dp)
-            .clip(androidx.compose.foundation.shape.CircleShape)
-            .background(background)
-            .then(if (border != Color.Transparent) Modifier.border(1.dp, border, androidx.compose.foundation.shape.CircleShape) else Modifier)
-            .clickable(role = Role.Switch, onClickLabel = label, onClick = onToggle)
-            .semantics { contentDescription = label },
-        contentAlignment = Alignment.Center,
-    ) {
+    TopBarSlot(size, topBarClick(size, label, Role.Switch, onToggle), modifier, background, border) {
         val paper = com.quransunah.app.ui.theme.LocalPaperColors.current
         androidx.compose.runtime.CompositionLocalProvider(
             com.quransunah.app.ui.theme.LocalPaperColors provides if (tint != null) paper.copy(textStrong = tint) else paper,
@@ -165,16 +212,7 @@ fun ThemeToggleButton(
     }
 }
 
-/**
- * Shared top-bar conventions (Home, Mushaf, Listening). RTL reading order:
- * start = Home/navigation, then the reading toggles (day/night, tajweed), flexible space,
- * end = search, settings, ⋮ (always last). Missing icons are omitted; the order never changes.
- */
-val TopBarIconSize = 22.dp
-val TopBarButtonSize = 48.dp
-val TopBarGroupSpacing = 4.dp
-
-/** Circular 48dp top-bar action with a spoken label; same icon size everywhere. */
+/** Circular top-bar action with a spoken label; same icon size everywhere, 48dp touch target. */
 @Composable
 fun TopBarIconButton(
     icon: Int,
@@ -184,18 +222,9 @@ fun TopBarIconButton(
     tint: Color? = null,
     background: Color = Color.Transparent,
     border: Color = Color.Transparent,
-    size: androidx.compose.ui.unit.Dp = TopBarButtonSize,
+    size: Dp = TopBarButtonSize,
 ) {
-    Box(
-        modifier = modifier
-            .size(size)
-            .clip(androidx.compose.foundation.shape.CircleShape)
-            .background(background)
-            .then(if (border != Color.Transparent) Modifier.border(1.dp, border, androidx.compose.foundation.shape.CircleShape) else Modifier)
-            .clickable(role = Role.Button, onClickLabel = label, onClick = onClick)
-            .semantics { contentDescription = label },
-        contentAlignment = Alignment.Center,
-    ) {
+    TopBarSlot(size, topBarClick(size, label, Role.Button, onClick), modifier, background, border) {
         androidx.compose.material3.Icon(
             androidx.compose.ui.res.painterResource(icon),
             contentDescription = null,
@@ -208,7 +237,7 @@ fun TopBarIconButton(
 /** Opens the Settings sheet from any screen header (Settings left the bottom nav). Null = not available. */
 val LocalOpenSettings = androidx.compose.runtime.staticCompositionLocalOf<(() -> Unit)?> { null }
 
-/** Gear with a spoken «الإعدادات» label; 48dp unless a smaller slot is given (Compose still expands touch to 48dp). */
+/** Gear with a spoken «الإعدادات» label; the visual may be smaller, the touch target is always 48dp. */
 @Composable
 fun SettingsGearButton(
     onClick: () -> Unit,

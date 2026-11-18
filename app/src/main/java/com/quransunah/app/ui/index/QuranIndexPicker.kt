@@ -5,6 +5,8 @@ import com.quransunah.app.ui.shell.GoldCornerFrameShape
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -473,8 +475,9 @@ private fun IndexTabRow(
                         .weight(1f)
                         .clip(if (modern) RoundedCornerShape(50) else ChipShape)
                         .background(if (active && modern) colors.primary else if (active) paper.accent else Color.Transparent)
-                        .clickable(role = Role.Button) { onTab(tab) }
-                        .heightIn(min = if (modern) 48.dp else 40.dp)
+                        .heightIn(min = 48.dp)
+                        .selectable(selected = active, role = Role.Tab) { onTab(tab) }
+                        .wrapContentHeight(Alignment.CenterVertically)
                         .padding(horizontal = 4.dp, vertical = 8.dp),
                 )
             }

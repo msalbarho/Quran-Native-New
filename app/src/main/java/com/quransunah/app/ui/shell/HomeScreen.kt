@@ -1,5 +1,7 @@
 package com.quransunah.app.ui.shell
 
+import androidx.compose.ui.graphics.luminance
+
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.foundation.Image
@@ -205,13 +207,19 @@ private fun HomeHeader(onSearch: () -> Unit, onSettings: () -> Unit, night: Bool
         hour in 4..11
     }
     val buttonBorder = com.quransunah.app.ui.theme.LuxGold.Line.copy(alpha = if (night) 0.26f else 0.40f)
+    // Greeting and subtitle sit on the scene: push them to >= 4.5:1 for every palette (t249u).
+    val paperBg = com.quransunah.app.ui.theme.LocalPaperColors.current.pageBackground
+    val softText = remember(colors.onSurfaceVariant, night, paperBg) {
+        contrastingTint(colors.onSurfaceVariant, if (night) androidx.compose.ui.graphics.Color.White else androidx.compose.ui.graphics.Color.Black, paperBg, start = 0.25f, minRatio = 6f)
+    }
     Column(modifier.fillMaxWidth().padding(top = 10.dp)) {
-        // Shared top-bar order (RTL): day/night … flexible (greeting) … search, settings.
+        // Shared top-bar order (RTL, t248u): search, day/night … flexible (greeting) … settings.
         Row(
             Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(TopBarGroupSpacing),
         ) {
+            TopBarIconButton(R.drawable.ic_search, stringResource(R.string.search_title), onSearch, tint = colors.primary, background = colors.surface, border = buttonBorder)
             ThemeToggleButton(
                 night = night,
                 onToggle = onThemeToggle,
@@ -227,19 +235,18 @@ private fun HomeHeader(onSearch: () -> Unit, onSettings: () -> Unit, night: Bool
                 Box(Modifier.size(6.dp).clip(CircleShape).background(com.quransunah.app.ui.theme.LuxGold.Line))
                 Text(
                     stringResource(if (morning) R.string.home_greeting_morning else R.string.home_greeting_evening),
-                    color = colors.onSurfaceVariant,
+                    color = softText,
                     style = MaterialTheme.typography.labelLarge,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
-            TopBarIconButton(R.drawable.ic_search, stringResource(R.string.search_title), onSearch, tint = colors.primary, background = colors.surface, border = buttonBorder)
             SettingsGearButton(onSettings, tint = colors.primary, background = colors.surface, border = buttonBorder)
         }
         HomeCalligraphicTitle(night)
         Text(
             stringResource(R.string.madinah_home_subtitle),
-            color = colors.onSurfaceVariant,
+            color = softText,
             style = MaterialTheme.typography.bodyMedium,
         )
     }
@@ -311,14 +318,23 @@ private fun HomeCalligraphicTitle(night: Boolean) {
     val accentDark = com.quransunah.app.ui.theme.PaperPalettes.swatchGradient(
         com.quransunah.app.ui.theme.LocalPaperPaletteId.current,
     ).first
-    // Deep brown/gold by day (palette accent), warm gold at night.
-    val ink = if (night) com.quransunah.app.ui.theme.LuxGold.Line else accentDark
+    // Follows the palette: its deep accent by day, a lighter tint of the same accent at night,
+    // pushed until it clears large-text contrast (>= 4:1, above WCAG's 3:1) against the paper.
+    val paper = com.quransunah.app.ui.theme.LocalPaperColors.current
+    val ink = remember(accentDark, night, paper.pageBackground) {
+        if (night) {
+            contrastingTint(accentDark, androidx.compose.ui.graphics.Color.White, paper.pageBackground, start = 0.45f)
+        } else {
+            contrastingTint(accentDark, androidx.compose.ui.graphics.Color.Black, paper.pageBackground, start = 0f)
+        }
+    }
     CalligraphyTitle(
         tint = ink,
         modifier = Modifier
-            .padding(vertical = 6.dp)
-            .fillMaxWidth(0.92f)
-            .widthIn(max = 300.dp),
+            // ~55 % of the former size (t257u) so Home fits on one screen; splash keeps its own size.
+            .padding(vertical = 2.dp)
+            .fillMaxWidth(0.51f)
+            .widthIn(max = 165.dp),
     )
 }
 
@@ -345,4 +361,26 @@ internal fun CalligraphyTitle(
         contentScale = androidx.compose.ui.layout.ContentScale.Fit,
         modifier = modifier.then(Modifier.aspectRatio(aspect)),
     )
+}
+
+/** Mixes [base] toward [target] from [start] until it reaches [minRatio] contrast with [background]. */
+internal fun contrastingTint(
+    base: androidx.compose.ui.graphics.Color,
+    target: androidx.compose.ui.graphics.Color,
+    background: androidx.compose.ui.graphics.Color,
+    start: Float,
+    minRatio: Float = 4f,
+): androidx.compose.ui.graphics.Color {
+    fun ratio(a: androidx.compose.ui.graphics.Color, b: androidx.compose.ui.graphics.Color): Float {
+        val la = a.luminance() + 0.05f
+        val lb = b.luminance() + 0.05f
+        return if (la > lb) la / lb else lb / la
+    }
+    var t = start
+    var c = androidx.compose.ui.graphics.lerp(base, target, t)
+    while (ratio(c, background) < minRatio && t < 0.95f) {
+        t += 0.05f
+        c = androidx.compose.ui.graphics.lerp(base, target, t)
+    }
+    return c
 }

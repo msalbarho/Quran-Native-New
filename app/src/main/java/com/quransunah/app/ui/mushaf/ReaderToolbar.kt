@@ -101,22 +101,22 @@ internal fun ReaderToolbar(
                     .widthIn(max = 720.dp)
                     .fillMaxWidth()
                     .height(rowHeight)
-                    .clip(RoundedCornerShape(rowHeight / 2))
-                    .background(colors.surface)
+                    // No clip: the 48dp touch slots may extend past the slim pill.
+                    .background(colors.surface, RoundedCornerShape(rowHeight / 2))
                     .border(0.8.dp, com.quransunah.app.ui.theme.LuxGold.Line.copy(alpha = if (night) 0.30f else 0.45f), RoundedCornerShape(rowHeight / 2))
                     .padding(horizontal = 2.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(com.quransunah.app.ui.shell.TopBarGroupSpacing),
+                // 48dp slots side by side (visual discs keep their own gap).
             ) {
-                // Right to left: Home, day/night, tajweed … search, settings, ⋮ (surah/juz index live in ⋮).
+                // Right to left (Mahmoud t248u): Home, search, tajweed, day/night … settings, ⋮.
                 ReaderAction(R.drawable.ic_home, R.string.tab_home, onGoHome, actionSize)
+                ReaderAction(R.drawable.ic_search, R.string.search_title, onSearch, actionSize)
+                TajweedToggleButton(enabled = tajweedEnabled, onToggle = onToggleTajweed, buttonSize = actionSize)
                 // Day/night is always one tap away (never hidden in the menu).
                 com.quransunah.app.ui.shell.ThemeToggleButton(
-                    night = night, onToggle = onThemeToggle, tint = colors.primary, modifier = Modifier.size(actionSize),
+                    night = night, onToggle = onThemeToggle, tint = colors.primary, size = actionSize,
                 )
-                TajweedToggleButton(enabled = tajweedEnabled, onToggle = onToggleTajweed, buttonSize = actionSize)
                 Spacer(Modifier.weight(1f))
-                ReaderAction(R.drawable.ic_search, R.string.search_title, onSearch, actionSize)
                 com.quransunah.app.ui.shell.LocalOpenSettings.current?.let { openSettings ->
                     com.quransunah.app.ui.shell.SettingsGearButton(openSettings, tint = colors.primary, size = actionSize)
                 }
@@ -184,9 +184,7 @@ private fun TitleRule(mirror: Boolean, modifier: Modifier = Modifier) {
 
 @Composable
 private fun ReaderAction(icon: Int, label: Int, onClick: () -> Unit, size: androidx.compose.ui.unit.Dp = 48.dp) {
-    IconButton(onClick = onClick, modifier = Modifier.size(size)) {
-        Icon(painterResource(icon), stringResource(label), Modifier.size(com.quransunah.app.ui.shell.TopBarIconSize), tint = MaterialTheme.colorScheme.primary)
-    }
+    com.quransunah.app.ui.shell.TopBarIconButton(icon, stringResource(label), onClick, tint = MaterialTheme.colorScheme.primary, size = size)
 }
 
 /**
@@ -198,16 +196,20 @@ private fun TajweedToggleButton(enabled: Boolean, onToggle: () -> Unit, buttonSi
     val colors = MaterialTheme.colorScheme
     val label = stringResource(if (enabled) R.string.madinah_tajweed_off else R.string.madinah_tajweed_on)
     val ink = if (enabled) colors.primary else colors.onSurfaceVariant.copy(alpha = 0.75f)
-    Box(
-        Modifier
-            .size(buttonSize)
-            .clip(androidx.compose.foundation.shape.CircleShape)
-            .background(if (enabled) colors.primary.copy(alpha = 0.14f) else androidx.compose.ui.graphics.Color.Transparent)
-            .toggleable(value = enabled, role = androidx.compose.ui.semantics.Role.Switch, onValueChange = { onToggle() })
+    com.quransunah.app.ui.shell.TopBarSlot(
+        visualSize = buttonSize,
+        interaction = Modifier
+            .toggleable(
+                value = enabled,
+                interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
+                indication = androidx.compose.material3.ripple(bounded = false, radius = buttonSize / 2),
+                role = androidx.compose.ui.semantics.Role.Switch,
+                onValueChange = { onToggle() },
+            )
             .semantics { contentDescription = label },
-        contentAlignment = Alignment.Center,
+        background = if (enabled) colors.primary.copy(alpha = 0.14f) else androidx.compose.ui.graphics.Color.Transparent,
     ) {
-        Icon(painterResource(R.drawable.ic_tajweed), null, Modifier.size(21.dp), tint = ink)
+        Icon(painterResource(R.drawable.ic_tajweed), null, Modifier.size(com.quransunah.app.ui.shell.TopBarIconSize), tint = ink)
         if (!enabled) {
             val slashBg = colors.surface
             androidx.compose.foundation.Canvas(Modifier.size(22.dp)) {

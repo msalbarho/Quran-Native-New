@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.requiredHeight
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -66,8 +67,9 @@ import com.quransunah.app.ui.theme.MadinahPickerTheme
 import com.quransunah.app.ui.theme.luxCard
 
 private val PageNumberHeight = 24.dp
-/** 40dp tall tap area (plus side padding) around the 24dp folio. */
-private val PageNumberTouchHeight = 40.dp
+/** Layout slot stays 40dp (folio position unchanged); the tap area is a full 48dp centred on it. */
+private val PageNumberSlotHeight = 40.dp
+private val PageNumberTouchHeight = 48.dp
 private val ErrorRed = Color(0xFFB42318)
 
 @Composable
@@ -87,11 +89,11 @@ fun PageNumberBadge(
     @Suppress("UNUSED_VARIABLE") val keepSignature = chromeVisible
     // One page number only: the quiet folio between thin gold rules (the «صفحة N من ٦٠٤» pill is gone).
     // It opens page jump; the touch area is 48dp tall while the folio stays small.
-    Box(modifier, contentAlignment = Alignment.Center) {
+    Box(modifier.height(PageNumberSlotHeight), contentAlignment = Alignment.Center) {
         run {
             Row(
                 modifier = Modifier
-                    .height(PageNumberTouchHeight)
+                    .requiredHeight(PageNumberTouchHeight)
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,
