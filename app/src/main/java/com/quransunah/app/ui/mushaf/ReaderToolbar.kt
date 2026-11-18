@@ -108,10 +108,11 @@ internal fun ReaderToolbar(
                 verticalAlignment = Alignment.CenterVertically,
                 // 48dp slots side by side (visual discs keep their own gap).
             ) {
-                // Right to left (Mahmoud t248u): Home, search, tajweed, day/night … settings, ⋮.
+                // Right to left (t268u): Home, search, tajweed, meanings, day/night … settings, ⋮.
                 ReaderAction(R.drawable.ic_home, R.string.tab_home, onGoHome, actionSize)
                 ReaderAction(R.drawable.ic_search, R.string.search_title, onSearch, actionSize)
                 TajweedToggleButton(enabled = tajweedEnabled, onToggle = onToggleTajweed, buttonSize = actionSize)
+                MeaningsToggleButton(selected = meaningsSelected, onToggle = { onSelectMeanings(!meaningsSelected) }, buttonSize = actionSize)
                 // Day/night is always one tap away (never hidden in the menu).
                 com.quransunah.app.ui.shell.ThemeToggleButton(
                     night = night, onToggle = onThemeToggle, tint = colors.primary, size = actionSize,
@@ -130,14 +131,12 @@ internal fun ReaderToolbar(
                         border = luxHairline(),
                         shadowElevation = 10.dp,
                     ) {
+                        // Settings and day/night stay in the bar only, never in this menu.
                         val items = listOf(
                             Triple(R.string.bookmarks_save_current, R.drawable.ic_bookmark, onSavePage),
                             Triple(R.string.home_saved_places, R.drawable.ic_bookmark_border, onOpenBookmarks),
                             Triple(R.string.index_tab_surah, R.drawable.ic_tab_surahs, onOpenSurahs),
                             Triple(R.string.index_tab_juz, R.drawable.ic_format_list_bulleted, onOpenJuz),
-                            Triple(if (meaningsSelected) R.string.reading_mode_mushaf else R.string.reading_mode_meanings, R.drawable.ic_nav_quran) {
-                                onSelectMeanings(!meaningsSelected)
-                            },
                             Triple(R.string.tajweed_guide, R.drawable.ic_info_outline, onTajweedGuide),
                         )
                         items.forEach { (label, icon, action) ->
@@ -156,6 +155,33 @@ internal fun ReaderToolbar(
                 }
             }
         }
+    }
+}
+
+
+/**
+ * Always-visible meanings/translation switch. On: accent disc (meanings page). Off: muted.
+ * Spoken as «معاني» or «مصحف» depending on the current mode.
+ */
+@Composable
+private fun MeaningsToggleButton(selected: Boolean, onToggle: () -> Unit, buttonSize: androidx.compose.ui.unit.Dp) {
+    val colors = MaterialTheme.colorScheme
+    val label = stringResource(if (selected) R.string.reading_mode_mushaf else R.string.reading_mode_meanings)
+    val ink = if (selected) colors.primary else colors.onSurfaceVariant.copy(alpha = 0.75f)
+    com.quransunah.app.ui.shell.TopBarSlot(
+        visualSize = buttonSize,
+        interaction = Modifier
+            .toggleable(
+                value = selected,
+                interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
+                indication = androidx.compose.material3.ripple(bounded = false, radius = buttonSize / 2),
+                role = androidx.compose.ui.semantics.Role.Switch,
+                onValueChange = { onToggle() },
+            )
+            .semantics { contentDescription = label },
+        background = if (selected) colors.primary.copy(alpha = 0.14f) else androidx.compose.ui.graphics.Color.Transparent,
+    ) {
+        Icon(painterResource(R.drawable.ic_translate), null, Modifier.size(com.quransunah.app.ui.shell.TopBarIconSize), tint = ink)
     }
 }
 
