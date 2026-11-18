@@ -50,6 +50,11 @@
    compute available height (minus status bar + `BottomNavBarHeight`), tighten spacing, move cards up, scale the scene/
    header height, title and greeting on short screens; keep `verticalScroll` only as a fallback (tiny screen / big font).
    Verify on the A72 at font_scale 1.1, day + night.
+   **t258u (combine with this):** the top of the first card must sit at about the vertical middle of the open book on
+   the rehal in the Home scene image (around the stand base). Measure that point once as a fraction of the scene
+   image's height (`fBook`), then at runtime: `cardTopY = imageTop + fBook × drawnImageHeight`, using the image's
+   real drawn rect (ContentScale/crop offset from the scene composable in `ui/theme/SceneBackground.kt` / `HomeScreen.kt`),
+   so it works on any screen. Title is already ~55 % (t257u). Show a Home screenshot.
 2. **Re-check theme audit** after any Home change: run `themes.ps1` (8 palettes × day/night, Home + Listening),
    `python contrast.py`, contact sheets `final2\themes_home.png` / `themes_listening.png`. Known weak spots before the
    last fixes: greeting/subtitle on أبيض/ليلكي, title on سماوي-night/ليلكي, Listening times «٠:٠٠» and «إيقاف»
