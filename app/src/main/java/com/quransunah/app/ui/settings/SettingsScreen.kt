@@ -177,6 +177,7 @@ fun SettingsScreenContent(
 ) {
     val paper = LocalPaperColors.current
     var aboutOpen by remember { mutableStateOf(false) }
+    var whatsNewOpen by remember { mutableStateOf(false) }
     CompositionLocalProvider(LocalLayoutDirection provides uiLayoutDirection()) {
     Column(
         modifier = modifier
@@ -258,6 +259,7 @@ fun SettingsScreenContent(
             )
         }
         DailyWirdSetting()
+        CompactSettingsLink(stringResource(R.string.whats_new), { whatsNewOpen = true }, modifier = Modifier.fillMaxWidth())
         HorizontalDivider(
             modifier = Modifier.padding(top = 12.dp, bottom = 8.dp),
             color = paper.tone500.copy(alpha = 0.72f),
@@ -279,6 +281,7 @@ fun SettingsScreenContent(
         }
     }
     }
+    if (whatsNewOpen) com.quransunah.app.ui.shell.WhatsNewDialog { whatsNewOpen = false }
     if (aboutOpen) {
         AboutAppDialog(onClose = { aboutOpen = false })
     }

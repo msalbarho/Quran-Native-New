@@ -171,5 +171,5 @@ Legend: `[ ]` not yet verified · `[x]` verified on Galaxy A72 after redesign ·
 - [ ] t256/t259/t249 Eight palettes × day/night after scrim and measured Home.
 - [x] Phase 3: labelled dismissal backdrops, passive gesture blockers removed from TalkBack, 48dp settings controls, readable surah-name semantics, friendly download/playback/Whisper failures, redesign strings in every configured locale; PAD plan only. Device audit continuing.
 - [x] Phase 4: saved SURAH/AYAH playback resume, existing sleep timer UI (15/30/60/end-of-surah/off), opt-in inexact daily reminder, search word IDs, RemoteViews last-page widget, local reading visits/streak/page turns. Existing blue playing-ayah highlight retained.
-- [ ] Phase 5 local daily ayah, long-press bookmark, version notes and store screenshots.
+- [x] Phase 5 source: deterministic daily ayah from packaged words, refreshed by local date; long-press ayah marker saves through BookmarkRepository while words retain their sheet; versionCode notes auto-once and Settings. Store screenshots pending final capture.
 - [ ] Cleanup/build/lint and final phone restoration.

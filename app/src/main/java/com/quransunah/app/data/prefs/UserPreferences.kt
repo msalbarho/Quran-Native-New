@@ -163,6 +163,9 @@ class UserPreferences @Inject constructor(
         }
     }
 
+    val lastSeenVersion = dataStore.data.map { it[Keys.LAST_SEEN_VERSION] ?: 0 }.distinctUntilChanged()
+    suspend fun markVersionSeen(version: Int) { dataStore.edit { it[Keys.LAST_SEEN_VERSION] = version } }
+
     val readingStats = dataStore.data.map { stats(it) }.distinctUntilChanged()
 
     private fun stats(p: Preferences) = com.quransunah.app.core.ReadingStats(
@@ -367,6 +370,7 @@ class UserPreferences @Inject constructor(
     }
 
     private object Keys {
+        val LAST_SEEN_VERSION = intPreferencesKey("last_seen_version")
         val READING_DAY = longPreferencesKey("reading_epoch_day")
         val READING_STREAK = intPreferencesKey("reading_streak")
         val READING_DAYS = intPreferencesKey("reading_total_days")

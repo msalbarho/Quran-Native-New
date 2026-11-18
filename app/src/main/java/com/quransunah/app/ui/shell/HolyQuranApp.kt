@@ -615,6 +615,14 @@ val restoreBar = tab == AppTab.Reading || tab == AppTab.Training
     var manualGuide by remember { mutableStateOf(false) }
     var autoGuideDismissed by remember { mutableStateOf(false) }
     val showGuide = manualGuide || (onboardingDone == false && !autoGuideDismissed)
+    val seenVersion by viewModel.lastSeenVersion.collectAsStateWithLifecycle()
+    val noticeContext = LocalContext.current
+    LaunchedEffect(viewModel, noticeContext) {
+        viewModel.bookmarkEvents.collect { android.widget.Toast.makeText(noticeContext, noticeContext.getString(it), android.widget.Toast.LENGTH_SHORT).show() }
+    }
+    if (!showGuide && onboardingDone == true && seenVersion != null && seenVersion!! < com.quransunah.app.BuildConfig.VERSION_CODE) {
+        WhatsNewDialog(viewModel::markVersionSeen)
+    }
 
     val pagerState = rememberPagerState(
         initialPage = pageNumber - 1,
@@ -665,6 +673,8 @@ val restoreBar = tab == AppTab.Reading || tab == AppTab.Training
                     savedPlayback = viewModel.savedPlayback.collectAsStateWithLifecycle().value,
                     readingStats = viewModel.readingStats.collectAsStateWithLifecycle().value,
                     onContinueListening = viewModel::continueListening,
+                    dailyAyah = viewModel.dailyAyah.collectAsStateWithLifecycle().value,
+                    onDailyAyah = { viewModel.dailyAyah.value?.let { viewModel.jumpToAyah(it.ref.surah, it.ref.ayah, it.page) } },
                     onOpenReading = { viewModel.selectTab(AppTab.Reading) },
                     onOpenTraining = { viewModel.selectTab(AppTab.Training) },
                     onOpenListening = { viewModel.selectTab(AppTab.Listening) },

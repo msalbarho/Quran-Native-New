@@ -107,6 +107,8 @@ fun HomeScreen(
     savedPlayback: com.quransunah.app.domain.model.PlaybackProgress = com.quransunah.app.domain.model.PlaybackProgress(),
     readingStats: com.quransunah.app.core.ReadingStats = com.quransunah.app.core.ReadingStats(),
     onContinueListening: () -> Unit = onOpenListening,
+    dailyAyah: com.quransunah.app.core.DailyAyah? = null,
+    onDailyAyah: () -> Unit = {},
 ) {
     var wirdSetupOpen by rememberSaveable { mutableStateOf(false) }
     val openWird = {
@@ -182,7 +184,7 @@ fun HomeScreen(
                         verticalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
                     Box(Modifier.luxEntrance(1)) { ContinueReadingCard(position, currentPage, onOpenReading) }
-                    HomeReadingActivity(savedPlayback, readingStats, todayEpochDay, onContinueListening)
+                    HomeReadingActivity(savedPlayback, readingStats, todayEpochDay, onContinueListening, dailyAyah, onDailyAyah)
                     Box(Modifier.luxEntrance(2)) {
                     WirdCard(
                         state = wirdPlan,

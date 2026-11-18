@@ -36,6 +36,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -107,6 +108,7 @@ class HolyQuranViewModel @Inject constructor(
     private val translationRepository: TranslationRepository,
     val audioPlayer: AudioPlayerRepository,
     val fontManager: QcfFontManager,
+    private val bookmarks: com.quransunah.app.domain.repository.BookmarkRepository,
 ) : ViewModel() {
 
     private val _headerQuarter = MutableStateFlow<List<com.quransunah.app.domain.model.DivisionInfo>>(emptyList())
@@ -147,6 +149,29 @@ class HolyQuranViewModel @Inject constructor(
         SharingStarted.WhileSubscribed(5_000),
         AppConstants.TEXT_MUSHAF_DEFAULT_SP,
     )
+
+    val lastSeenVersion = preferences.lastSeenVersion.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+    fun markVersionSeen() { viewModelScope.launch { preferences.markVersionSeen(com.quransunah.app.BuildConfig.VERSION_CODE) } }
+    val dailyAyah = kotlinx.coroutines.flow.flow<com.quransunah.app.core.DailyAyah?> {
+        var previous: Long? = null
+        while (kotlinx.coroutines.currentCoroutineContext().isActive) {
+            val day = com.quransunah.app.core.localEpochDay()
+            if (day != previous) {
+                hydration.first { it is HydrationState.Ready }
+                val value = runCatching { withContext(Dispatchers.IO) {
+                    val ref = com.quransunah.app.core.dailyAyahRef(day)
+                    val text = mushafRepository.getAyahWords(ref.surah, ref.ayah).filterNot { it.isAyahMarker }
+                        .sortedBy { it.wordIndex }.joinToString(" ") { it.textHafs }
+                    com.quransunah.app.core.DailyAyah(ref, text, mushafRepository.getPageForAyah(ref.surah, ref.ayah), day)
+                } }.getOrNull()
+                emit(value)
+                if (value != null) previous = day
+            }
+            delay(60_000)
+        }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+    private val _bookmarkEvents = kotlinx.coroutines.flow.MutableSharedFlow<Int>(extraBufferCapacity = 1)
+    val bookmarkEvents = _bookmarkEvents.asSharedFlow()
 
     val savedPlayback = preferences.playbackProgress.stateIn(viewModelScope, SharingStarted.Eagerly, com.quransunah.app.domain.model.PlaybackProgress())
     val readingStats = preferences.readingStats.stateIn(viewModelScope, SharingStarted.Eagerly, com.quransunah.app.core.ReadingStats())
@@ -593,6 +618,21 @@ class HolyQuranViewModel @Inject constructor(
     }
 
     fun onWordLongPress(word: WordRecord) {
+        if (word.isAyahMarker) {
+            viewModelScope.launch {
+                val saved = runCatching {
+                    withContext(Dispatchers.IO) {
+                        val words = mushafRepository.getAyahWords(word.surah, word.ayah).filterNot { it.isAyahMarker }.sortedBy { it.wordIndex }
+                        val first = words.firstOrNull() ?: error("No ayah words")
+                        bookmarks.save(ReadingBookmark(ReadingBookmark.idFor(word.surah, word.ayah), word.surah, word.ayah,
+                            mushafRepository.getPageForAyah(word.surah, word.ayah), first.id, first.wordIndex,
+                            words.joinToString(" ") { it.textHafs }, System.currentTimeMillis()))
+                    }
+                }
+                _bookmarkEvents.emit(if (saved.isSuccess) com.quransunah.app.R.string.bookmark_saved_hint else com.quransunah.app.R.string.bookmark_save_failed)
+            }
+            return
+        }
         closePicker()
         _selectedWord.value = word
         _overlay.value = StudyOverlay.WordSheet
