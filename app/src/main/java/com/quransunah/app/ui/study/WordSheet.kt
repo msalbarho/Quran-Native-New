@@ -1,6 +1,5 @@
 package com.quransunah.app.ui.study
 
-import com.quransunah.app.ui.shell.ornamentTiles
 
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.fillMaxHeight

@@ -37,8 +37,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -68,10 +66,8 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
@@ -89,7 +85,6 @@ import com.quransunah.app.core.ArabicRtl
 import com.quransunah.app.core.SurahAyahCounts
 import com.quransunah.app.core.uiLayoutDirection
 import com.quransunah.app.data.catalog.TranslationRegistry
-import com.quransunah.app.core.EasternArabic
 import com.quransunah.app.data.catalog.ReciterNames
 import com.quransunah.app.domain.model.LineType
 import com.quransunah.app.domain.model.AyahRef

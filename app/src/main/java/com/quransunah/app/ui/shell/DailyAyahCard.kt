@@ -253,7 +253,7 @@ private fun QcfAyahScript(
     val face = if (usePage) pageFace else uthmanicFace
     val words = if (usePage) glyphWords else ayah?.text?.split(" ")?.filter { it.isNotBlank() }.orEmpty()
     if (words.isEmpty() || face == null) {
-        BoxWithConstraints(modifier, contentAlignment = Alignment.Center) { }
+        androidx.compose.foundation.layout.Box(modifier)
         return
     }
     QcfAyahCanvas(

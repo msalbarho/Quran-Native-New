@@ -39,7 +39,6 @@ import com.quransunah.app.data.audio.AudioUrls
 import com.quransunah.app.data.catalog.AyahReciter
 import com.quransunah.app.data.catalog.ReciterCatalog
 import com.quransunah.app.fonts.QcfFontManager
-import com.quransunah.app.ui.mushaf.ayahBackgroundGlyph
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.File
 import java.net.HttpURLConnection

@@ -4,8 +4,6 @@ import kotlin.math.roundToInt
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
-import com.quransunah.app.ui.shell.GoldCornerFrame
-import com.quransunah.app.ui.shell.GoldCornerFrameShape
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -88,20 +86,13 @@ import com.quransunah.app.fonts.QcfFontManager
 import com.quransunah.app.ui.preview.ArabicPreviews
 import com.quransunah.app.ui.preview.PreviewFixtures
 import com.quransunah.app.ui.preview.PreviewTheme
-import com.quransunah.app.ui.shell.ChromeTokens
-import com.quransunah.app.ui.shell.TiledOrnamentBackground
-import com.quransunah.app.ui.shell.ThemeToggle
 import com.quransunah.app.ui.theme.LocalAppFontFamily
-import com.quransunah.app.ui.theme.LocalDisplayFontFamily
 import com.quransunah.app.ui.theme.LocalNightMode
 import com.quransunah.app.ui.theme.MadinahPickerTheme
-import com.quransunah.app.ui.theme.luxCard
-import com.quransunah.app.ui.theme.luxHero
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.LinearProgressIndicator
 import com.quransunah.app.ui.theme.LocalPaperColors
 import com.quransunah.app.ui.shell.glyphShadow
-import com.quransunah.app.ui.theme.PaperColors
 
 private val PickerShape = RoundedCornerShape(16.dp)
 private val PlayShape = RoundedCornerShape(16.dp)

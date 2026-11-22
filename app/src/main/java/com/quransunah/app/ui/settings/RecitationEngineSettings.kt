@@ -8,8 +8,6 @@ import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.lerp
 import com.quransunah.app.ui.theme.LocalNightMode
-import com.quransunah.app.ui.shell.GoldCornerFrame
-import com.quransunah.app.ui.shell.GoldCornerFrameShape
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -33,7 +31,6 @@ import androidx.compose.ui.unit.sp
 import com.quransunah.app.R
 import com.quransunah.app.recitation.RecitationEngineId
 import com.quransunah.app.recitation.engine.ModelState
-import com.quransunah.app.ui.shell.ChromeTokens
 import com.quransunah.app.ui.theme.LocalPaperColors
 
 /** What the engine rows need to know about the device (kept out of the composable for previews). */
