@@ -1006,27 +1006,40 @@ private data class PreviewClip(
             FlowRow(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterHorizontally),
-                verticalArrangement = Arrangement.spacedBy(7.dp),
+                // QCF faces carry very tall ascent/descent; a tight em-based line box keeps the
+                // preview lines close together on every screen size (t290: about a fifth of the old gap).
+                verticalArrangement = Arrangement.spacedBy(0.dp),
             ) {
                 tokens.forEach { (page, word) ->
                     val face = faces[page]
                     val useQcf = face != null && word.qcf.isNotBlank()
                     val shown = if (useQcf) word.qcf else word.uthmanic
                     if (shown.isEmpty()) return@forEach
+                    val fontSize = (if (word.isMarker) markerBase else base) * scale
+                    // Fixed em-based row height; the glyphs may overflow it vertically, which is intended.
                     Text(
+                        modifier = Modifier
+                            .height(with(density) { (base * scale * MakerVerseLineHeight).toDp() })
+                            .wrapContentHeight(Alignment.CenterVertically, unbounded = true),
                         text = shown,
                         color = Color(0xFF1A140F),
-                        fontSize = (if (word.isMarker) markerBase else base) * scale,
+                        fontSize = fontSize,
                         fontFamily = if (useQcf) FontFamily(face!!) else FontFamily.SansSerif,
                         maxLines = 1,
                         softWrap = false,
-                        style = TextStyle(textDirection = if (useQcf) TextDirection.Ltr else TextDirection.Content),
+                        style = TextStyle(
+                            textDirection = if (useQcf) TextDirection.Ltr else TextDirection.Content,
+                            platformStyle = PlatformTextStyle(includeFontPadding = false),
+                        ),
                     )
                 }
             }
         }
     }
 }
+
+/** Line pitch of the Ayat-step preview, in ems of the verse size. */
+private const val MakerVerseLineHeight = 1.8f
 
 @Composable private fun MakerPanel(content: @Composable ColumnScope.() -> Unit) {
     val paper = LocalPaperColors.current
