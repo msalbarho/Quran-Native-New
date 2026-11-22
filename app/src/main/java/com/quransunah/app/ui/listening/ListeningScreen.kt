@@ -770,6 +770,9 @@ private fun ReciterAvatar(reciterId: Int?, name: String) {
     }
 }
 
+/** t284: smaller than the former 78dp, still clearly larger than the 52dp side controls. */
+private val ListeningPlaySize = 66.dp
+
 @Composable
 private fun ListeningTransport(
     playing: Boolean,
@@ -810,7 +813,7 @@ private fun ListeningTransport(
             )
             Box(
                 Modifier
-                    .size(78.dp)
+                    .size(ListeningPlaySize)
                     .graphicsLayer {
                         val sc = 1f + 0.32f * pulse
                         scaleX = sc
@@ -823,7 +826,7 @@ private fun ListeningTransport(
         HeroCircleButton(
             onClick = onPrimary,
             enabled = primaryEnabled,
-            size = 78.dp,
+            size = ListeningPlaySize,
             background = Color.White,
             border = Color.Transparent,
             modifier = Modifier.shadow(14.dp, CircleShape, clip = false, ambientColor = Color.Black.copy(alpha = 0.5f), spotColor = Color.Black.copy(alpha = 0.5f)),
@@ -841,12 +844,12 @@ private fun ListeningTransport(
                 label = "playMorph",
             ) { state ->
                 when (state) {
-                    2 -> CircularProgressIndicator(modifier = Modifier.size(28.dp), color = accentDark, strokeWidth = 2.6.dp)
+                    2 -> CircularProgressIndicator(modifier = Modifier.size(24.dp), color = accentDark, strokeWidth = 2.4.dp)
                     else -> Icon(
                         painter = painterResource(if (state == 1) R.drawable.ic_pause else R.drawable.ic_play_arrow),
                         contentDescription = stringResource(if (state == 1) R.string.audio_pause else R.string.audio_play),
                         tint = accentDark,
-                        modifier = Modifier.size(36.dp),
+                        modifier = Modifier.size(31.dp),
                     )
                 }
             }
