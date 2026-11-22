@@ -33,4 +33,13 @@
     <string name="training_legend_correct">Betul</string>
     <string name="training_legend_wrong">Salah</string>
     <string name="training_legend_missing">Tertinggal</string>
+    <string name="training_choose_mode">Pilih mod latihan</string>
+    <string name="training_engine_available">Tersedia pada peranti ini</string>
+    <string name="training_engine_picker_hint">Pilih enjin pengecaman. Enjin yang tidak tersedia tidak boleh dipilih.</string>
+    <string name="training_scope_open_desc">Baca secara berterusan dari ayat yang dipilih.</string>
+    <string name="training_scope_page_desc">Baca ayat-ayat pada halaman semasa.</string>
+    <string name="training_scope_range_desc">Tetapkan ayat mula dan ayat akhir.</string>
+    <string name="training_screen_description">Pilih berapa banyak yang hendak dibaca, kemudian ikuti maklum balas setiap perkataan.</string>
+    <string name="training_screen_title">Latihan &amp; bacaan</string>
+    <string name="training_session_starting">Memulakan bacaan…</string>
 </resources>

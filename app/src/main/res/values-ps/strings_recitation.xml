@@ -33,4 +33,13 @@
     <string name="training_legend_correct">سم</string>
     <string name="training_legend_wrong">غلط</string>
     <string name="training_legend_missing">پاتې</string>
+    <string name="training_choose_mode">د تمرین حالت وټاکئ</string>
+    <string name="training_engine_available">په دې وسیله کې شته</string>
+    <string name="training_engine_picker_hint">د پېژندنې انجن وټاکئ. هغه انجنونه چې شتون نه لري نه شي ټاکل کېدای.</string>
+    <string name="training_scope_open_desc">له ټاکل شوي آیت څخه پرله پسې تلاوت وکړئ.</string>
+    <string name="training_scope_page_desc">د اوسنۍ پاڼې آیتونه تلاوت کړئ.</string>
+    <string name="training_scope_range_desc">د پیل او پای آیت وټاکئ.</string>
+    <string name="training_screen_description">وټاکئ چې څومره تلاوت کوئ، بیا د هرې کلمې غبرګون تعقیب کړئ.</string>
+    <string name="training_screen_title">تمرین او تلاوت</string>
+    <string name="training_session_starting">تلاوت پیلېږي…</string>
 </resources>

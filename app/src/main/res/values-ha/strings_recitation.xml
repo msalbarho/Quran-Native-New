@@ -33,4 +33,13 @@
     <string name="training_legend_correct">Daidai</string>
     <string name="training_legend_wrong">Kuskure</string>
     <string name="training_legend_missing">Ya ɓace</string>
+    <string name="training_choose_mode">Zaɓi yanayin horo</string>
+    <string name="training_engine_available">Akwai a wannan na’ura</string>
+    <string name="training_engine_picker_hint">Zaɓi injin ganewa. Ba za a iya zaɓar injunan da babu su ba.</string>
+    <string name="training_scope_open_desc">Karanta a jere daga ayar da aka zaɓa.</string>
+    <string name="training_scope_page_desc">Karanta ayoyin da ke shafin yanzu.</string>
+    <string name="training_scope_range_desc">Saita ayar farko da ta ƙarshe.</string>
+    <string name="training_screen_description">Zaɓi yawan abin da za ka karanta, sannan ka bi bayanin kowace kalma.</string>
+    <string name="training_screen_title">Horo &amp; karatu</string>
+    <string name="training_session_starting">Ana fara karatu…</string>
 </resources>

@@ -33,4 +33,13 @@
     <string name="training_legend_correct">सही</string>
     <string name="training_legend_wrong">गलत</string>
     <string name="training_legend_missing">छूटा हुआ</string>
+    <string name="training_choose_mode">अभ्यास मोड चुनें</string>
+    <string name="training_engine_available">इस डिवाइस पर उपलब्ध</string>
+    <string name="training_engine_picker_hint">पहचान इंजन चुनें। अनुपलब्ध इंजन चुने नहीं जा सकते।</string>
+    <string name="training_scope_open_desc">चुनी गई आयत से लगातार तिलावत करें।</string>
+    <string name="training_scope_page_desc">मौजूदा पृष्ठ की आयतों की तिलावत करें।</string>
+    <string name="training_scope_range_desc">शुरुआती और आख़िरी आयत तय करें।</string>
+    <string name="training_screen_description">चुनें कि कितना पढ़ना है, फिर हर शब्द की प्रतिक्रिया देखें।</string>
+    <string name="training_screen_title">अभ्यास और तिलावत</string>
+    <string name="training_session_starting">तिलावत शुरू हो रही है…</string>
 </resources>

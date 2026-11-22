@@ -33,4 +33,13 @@
     <string name="training_legend_correct">Doğru</string>
     <string name="training_legend_wrong">Yanlış</string>
     <string name="training_legend_missing">Eksik</string>
+    <string name="training_choose_mode">Bir alıştırma modu seçin</string>
+    <string name="training_engine_available">Bu cihazda kullanılabilir</string>
+    <string name="training_engine_picker_hint">Bir tanıma motoru seçin. Kullanılamayan motorlar seçilemez.</string>
+    <string name="training_scope_open_desc">Seçilen ayetten itibaren kesintisiz okuyun.</string>
+    <string name="training_scope_page_desc">Geçerli sayfadaki ayetleri okuyun.</string>
+    <string name="training_scope_range_desc">Başlangıç ve bitiş ayetini belirleyin.</string>
+    <string name="training_screen_description">Ne kadar okuyacağınızı seçin, ardından kelime geri bildirimini takip edin.</string>
+    <string name="training_screen_title">Alıştırma ve kıraat</string>
+    <string name="training_session_starting">Kıraat başlatılıyor…</string>
 </resources>

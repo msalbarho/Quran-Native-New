@@ -33,4 +33,13 @@
     <string name="training_legend_correct">Correct</string>
     <string name="training_legend_wrong">Erroné</string>
     <string name="training_legend_missing">Manquant</string>
+    <string name="training_choose_mode">Choisir un mode d’entraînement</string>
+    <string name="training_engine_available">Disponible sur cet appareil</string>
+    <string name="training_engine_picker_hint">Choisissez un moteur de reconnaissance. Les moteurs indisponibles ne peuvent pas être sélectionnés.</string>
+    <string name="training_scope_open_desc">Récitez en continu à partir du verset choisi.</string>
+    <string name="training_scope_page_desc">Récitez les versets de la page actuelle.</string>
+    <string name="training_scope_range_desc">Définissez un verset de début et de fin.</string>
+    <string name="training_screen_description">Choisissez la quantité à réciter, puis suivez le retour sur chaque mot.</string>
+    <string name="training_screen_title">Entraînement &amp; récitation</string>
+    <string name="training_session_starting">Démarrage de la récitation…</string>
 </resources>

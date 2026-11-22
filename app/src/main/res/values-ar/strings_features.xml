@@ -25,6 +25,4 @@
     <string name="glass_widget_opacity">كثافة اللون</string>
     <string name="glass_widget_done">تم</string>
     <string name="glass_widget_months">أسماء الأشهر الميلادية</string>
-    <string name="glass_widget_months_levantine">كانون الثاني، شباط…</string>
-    <string name="glass_widget_months_international">يناير، فبراير…</string>
 </resources>

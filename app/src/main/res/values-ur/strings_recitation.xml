@@ -33,4 +33,13 @@
     <string name="training_legend_correct">درست</string>
     <string name="training_legend_wrong">غلط</string>
     <string name="training_legend_missing">چھوٹا ہوا</string>
+    <string name="training_choose_mode">مشق کا موڈ منتخب کریں</string>
+    <string name="training_engine_available">اس ڈیوائس پر دستیاب</string>
+    <string name="training_engine_picker_hint">شناخت کا انجن منتخب کریں۔ غیر دستیاب انجن منتخب نہیں کیے جا سکتے۔</string>
+    <string name="training_scope_open_desc">منتخب آیت سے مسلسل تلاوت کریں۔</string>
+    <string name="training_scope_page_desc">موجودہ صفحے کی آیات کی تلاوت کریں۔</string>
+    <string name="training_scope_range_desc">ابتدائی اور آخری آیت مقرر کریں۔</string>
+    <string name="training_screen_description">منتخب کریں کہ کتنی تلاوت کرنی ہے، پھر ہر لفظ کی رائے پر عمل کریں۔</string>
+    <string name="training_screen_title">مشق اور تلاوت</string>
+    <string name="training_session_starting">تلاوت شروع ہو رہی ہے…</string>
 </resources>

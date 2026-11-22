@@ -33,4 +33,13 @@
     <string name="training_legend_correct">Toʻgʻri</string>
     <string name="training_legend_wrong">Xato</string>
     <string name="training_legend_missing">Tushib qolgan</string>
+    <string name="training_choose_mode">Mashq rejimini tanlang</string>
+    <string name="training_engine_available">Ushbu qurilmada mavjud</string>
+    <string name="training_engine_picker_hint">Aniqlash dvigatelini tanlang. Mavjud boʻlmagan dvigatellarni tanlab boʻlmaydi.</string>
+    <string name="training_scope_open_desc">Tanlangan oyatdan boshlab uzluksiz oʻqing.</string>
+    <string name="training_scope_page_desc">Joriy sahifadagi oyatlarni oʻqing.</string>
+    <string name="training_scope_range_desc">Boshlanish va tugash oyatini belgilang.</string>
+    <string name="training_screen_description">Qancha oʻqishni tanlang, soʻng har bir soʻz boʻyicha izohga amal qiling.</string>
+    <string name="training_screen_title">Mashq va qiroat</string>
+    <string name="training_session_starting">Qiroat boshlanmoqda…</string>
 </resources>

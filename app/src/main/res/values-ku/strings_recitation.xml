@@ -33,4 +33,13 @@
     <string name="training_legend_correct">Rast</string>
     <string name="training_legend_wrong">Şaş</string>
     <string name="training_legend_missing">Kêm</string>
+    <string name="training_choose_mode">Moda perwerdeyê hilbijêre</string>
+    <string name="training_engine_available">Li ser vê amûrê berdest e</string>
+    <string name="training_engine_picker_hint">Motoreke naskirinê hilbijêre. Motorên ne berdest nayên hilbijartin.</string>
+    <string name="training_scope_open_desc">Ji ayeta hilbijartî bi berdewamî bixwîne.</string>
+    <string name="training_scope_page_desc">Ayetên rûpela niha bixwîne.</string>
+    <string name="training_scope_range_desc">Ayeta destpêk û dawiyê diyar bike.</string>
+    <string name="training_screen_description">Hilbijêre ka tu çiqas bixwînî, paşê li bersiva her peyvê binêre.</string>
+    <string name="training_screen_title">Perwerde &amp; xwendin</string>
+    <string name="training_session_starting">Xwendin dest pê dike…</string>
 </resources>

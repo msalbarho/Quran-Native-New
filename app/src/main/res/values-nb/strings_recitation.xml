@@ -33,4 +33,13 @@
     <string name="training_legend_correct">Riktig</string>
     <string name="training_legend_wrong">Feil</string>
     <string name="training_legend_missing">Mangler</string>
+    <string name="training_choose_mode">Velg en øvingsmodus</string>
+    <string name="training_engine_available">Tilgjengelig på denne enheten</string>
+    <string name="training_engine_picker_hint">Velg en gjenkjenningsmotor. Motorer som ikke er tilgjengelige, kan ikke velges.</string>
+    <string name="training_scope_open_desc">Resiter sammenhengende fra det valgte verset.</string>
+    <string name="training_scope_page_desc">Resiter versene på gjeldende side.</string>
+    <string name="training_scope_range_desc">Velg et start- og sluttvers.</string>
+    <string name="training_screen_description">Velg hvor mye du vil resitere, og følg deretter tilbakemeldingen for hvert ord.</string>
+    <string name="training_screen_title">Øving og resitasjon</string>
+    <string name="training_session_starting">Starter resitasjon…</string>
 </resources>

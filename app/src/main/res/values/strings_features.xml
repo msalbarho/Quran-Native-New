@@ -25,6 +25,6 @@
     <string name="glass_widget_opacity">Colour strength</string>
     <string name="glass_widget_done">Done</string>
     <string name="glass_widget_months">Gregorian month names</string>
-    <string name="glass_widget_months_levantine">كانون الثاني، شباط…</string>
-    <string name="glass_widget_months_international">يناير، فبراير…</string>
+    <string name="glass_widget_months_levantine" translatable="false">كانون الثاني، شباط…</string>
+    <string name="glass_widget_months_international" translatable="false">يناير، فبراير…</string>
 </resources>

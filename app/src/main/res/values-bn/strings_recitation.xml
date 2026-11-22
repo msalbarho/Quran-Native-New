@@ -33,4 +33,13 @@
     <string name="training_legend_correct">সঠিক</string>
     <string name="training_legend_wrong">ভুল</string>
     <string name="training_legend_missing">বাদ পড়েছে</string>
+    <string name="training_choose_mode">অনুশীলনের মোড বেছে নিন</string>
+    <string name="training_engine_available">এই ডিভাইসে উপলব্ধ</string>
+    <string name="training_engine_picker_hint">একটি শনাক্তকরণ ইঞ্জিন বেছে নিন। অনুপলব্ধ ইঞ্জিন বেছে নেওয়া যাবে না।</string>
+    <string name="training_scope_open_desc">বেছে নেওয়া আয়াত থেকে একটানা তিলাওয়াত করুন।</string>
+    <string name="training_scope_page_desc">বর্তমান পৃষ্ঠার আয়াতগুলো তিলাওয়াত করুন।</string>
+    <string name="training_scope_range_desc">শুরু ও শেষের আয়াত ঠিক করুন।</string>
+    <string name="training_screen_description">কতটুকু তিলাওয়াত করবেন বেছে নিন, তারপর প্রতিটি শব্দের প্রতিক্রিয়া অনুসরণ করুন।</string>
+    <string name="training_screen_title">অনুশীলন ও তিলাওয়াত</string>
+    <string name="training_session_starting">তিলাওয়াত শুরু হচ্ছে…</string>
 </resources>

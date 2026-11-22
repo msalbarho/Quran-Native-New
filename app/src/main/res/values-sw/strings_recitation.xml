@@ -33,4 +33,13 @@
     <string name="training_legend_correct">Sahihi</string>
     <string name="training_legend_wrong">Kosa</string>
     <string name="training_legend_missing">Limekosekana</string>
+    <string name="training_choose_mode">Chagua hali ya mazoezi</string>
+    <string name="training_engine_available">Inapatikana kwenye kifaa hiki</string>
+    <string name="training_engine_picker_hint">Chagua injini ya utambuzi. Injini zisizopatikana haziwezi kuchaguliwa.</string>
+    <string name="training_scope_open_desc">Soma mfululizo kuanzia aya uliyochagua.</string>
+    <string name="training_scope_page_desc">Soma aya za ukurasa huu.</string>
+    <string name="training_scope_range_desc">Weka aya ya mwanzo na ya mwisho.</string>
+    <string name="training_screen_description">Chagua kiasi cha kusoma, kisha fuata maoni ya kila neno.</string>
+    <string name="training_screen_title">Mazoezi na usomaji</string>
+    <string name="training_session_starting">Inaanza kusoma…</string>
 </resources>

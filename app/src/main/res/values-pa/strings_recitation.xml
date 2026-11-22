@@ -33,4 +33,13 @@
     <string name="training_legend_correct">ਸਹੀ</string>
     <string name="training_legend_wrong">ਗਲਤ</string>
     <string name="training_legend_missing">ਛੁੱਟਿਆ</string>
+    <string name="training_choose_mode">ਅਭਿਆਸ ਮੋਡ ਚੁਣੋ</string>
+    <string name="training_engine_available">ਇਸ ਡਿਵਾਈਸ ਉੱਤੇ ਉਪਲਬਧ</string>
+    <string name="training_engine_picker_hint">ਪਛਾਣ ਇੰਜਣ ਚੁਣੋ। ਅਣਉਪਲਬਧ ਇੰਜਣ ਚੁਣੇ ਨਹੀਂ ਜਾ ਸਕਦੇ।</string>
+    <string name="training_scope_open_desc">ਚੁਣੀ ਹੋਈ ਆਯਤ ਤੋਂ ਲਗਾਤਾਰ ਤਿਲਾਵਤ ਕਰੋ।</string>
+    <string name="training_scope_page_desc">ਮੌਜੂਦਾ ਪੰਨੇ ਦੀਆਂ ਆਯਤਾਂ ਦੀ ਤਿਲਾਵਤ ਕਰੋ।</string>
+    <string name="training_scope_range_desc">ਸ਼ੁਰੂਆਤੀ ਅਤੇ ਆਖ਼ਰੀ ਆਯਤ ਤੈਅ ਕਰੋ।</string>
+    <string name="training_screen_description">ਚੁਣੋ ਕਿ ਕਿੰਨਾ ਪੜ੍ਹਨਾ ਹੈ, ਫਿਰ ਹਰ ਸ਼ਬਦ ਦੀ ਪ੍ਰਤੀਕਿਰਿਆ ਵੇਖੋ।</string>
+    <string name="training_screen_title">ਅਭਿਆਸ ਅਤੇ ਤਿਲਾਵਤ</string>
+    <string name="training_session_starting">ਤਿਲਾਵਤ ਸ਼ੁਰੂ ਹੋ ਰਹੀ ਹੈ…</string>
 </resources>
