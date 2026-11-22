@@ -338,7 +338,10 @@ fun WordSheetContent(
             ) {
                 MetaChip(
                     label = stringResource(R.string.word_meta_surah),
-                    value = EasternArabic.format(word.surah),
+                    // t284: the surah name («سورة الأنعام»), not its number.
+                    value = com.quransunah.app.ui.index.SurahNames.localized(languageTag, word.surah)
+                        ?: wordSheetSurahName(ui.surahName)
+                        ?: EasternArabic.format(word.surah),
                 )
                 MetaChip(
                     label = stringResource(R.string.word_meta_ayah),
@@ -617,6 +620,17 @@ private fun SheetSection(
     }
 }
 
+private val MetaChipHeight = 22.dp
+
+/** «سُورَةُ الأَنْعَامِ» -> «الأَنْعَامِ»: the chip label already says «سورة». */
+private fun wordSheetSurahName(name: String): String? {
+    val trimmed = name.trim()
+    if (trimmed.isEmpty()) return null
+    val first = trimmed.substringBefore(' ')
+    val bare = first.filter { it in '\u0621'..'\u064A' }
+    return if (bare == "\u0633\u0648\u0631\u0629" && trimmed.contains(' ')) trimmed.substringAfter(' ').trim() else trimmed
+}
+
 @Composable
 private fun MetaChip(
     label: String,
@@ -624,20 +638,32 @@ private fun MetaChip(
     highlight: Boolean = false,
 ) {
     val colors = MaterialTheme.colorScheme
+    // t284: 70% of the former chip height (5dp padding + 14sp line -> one tight 22dp line).
+    val tight = androidx.compose.ui.text.TextStyle(
+        lineHeight = 15.sp,
+        lineHeightStyle = androidx.compose.ui.text.style.LineHeightStyle(
+            alignment = androidx.compose.ui.text.style.LineHeightStyle.Alignment.Center,
+            trim = androidx.compose.ui.text.style.LineHeightStyle.Trim.Both,
+        ),
+        platformStyle = androidx.compose.ui.text.PlatformTextStyle(includeFontPadding = false),
+    )
     Row(
         modifier = Modifier
+            .heightIn(min = MetaChipHeight)
             .clip(RoundedCornerShape(50))
             .background(if (highlight) colors.primary.copy(alpha = 0.12f) else colors.secondaryContainer.copy(alpha = 0.65f))
-            .padding(horizontal = 12.dp, vertical = 5.dp),
+            .padding(horizontal = 11.dp, vertical = 1.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Text(label, color = colors.onSurfaceVariant, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+        Text(label, color = colors.onSurfaceVariant, fontWeight = FontWeight.SemiBold, fontSize = 12.sp, style = tight, maxLines = 1)
         Text(
             text = value,
             color = if (highlight) colors.primary else colors.onSurface,
             fontWeight = FontWeight.Bold,
-            fontSize = 14.sp,
+            fontSize = 13.sp,
+            style = tight,
+            maxLines = 1,
         )
     }
 }
