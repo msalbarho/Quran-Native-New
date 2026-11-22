@@ -1,5 +1,10 @@
 package com.quransunah.app.ui.index
 
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.text.input.VisualTransformation
 import com.quransunah.app.ui.shell.GoldCornerFrame
 import com.quransunah.app.ui.shell.GoldCornerFrameShape
 import androidx.compose.foundation.background
@@ -143,6 +148,7 @@ fun QuranIndexPicker(
     )
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun QuranIndexPickerContent(
     ui: QuranIndexUiState,
@@ -218,7 +224,20 @@ fun QuranIndexPickerContent(
                 )
             }
             }
-            OutlinedTextField(
+            val searchInteraction = remember { MutableInteractionSource() }
+            val madinahField = LocalMadinahPicker.current
+            val searchColors = OutlinedTextFieldDefaults.colors(
+                focusedTextColor = paper.textStrong,
+                unfocusedTextColor = paper.textPrimary,
+                focusedBorderColor = paper.accent.copy(alpha = 0.7f),
+                unfocusedBorderColor = paper.accent.copy(alpha = if (night) 0.34f else 0.2f),
+                cursorColor = paper.accent,
+                focusedContainerColor = if (madinahField) luxCardColor() else fieldFill,
+                unfocusedContainerColor = if (madinahField) luxCardColor() else fieldFill,
+            )
+            val searchShape = if (madinahField) RoundedCornerShape(50) else RoundedCornerShape(16.dp)
+            // t284: 70% of the former 56dp Material field height.
+            BasicTextField(
                 value = query,
                 onValueChange = { next ->
                     query = next
@@ -227,7 +246,43 @@ fun QuranIndexPickerContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 4.dp)
-                    .heightIn(min = 52.dp),
+                    .height(IndexSearchFieldHeight),
+                singleLine = true,
+                interactionSource = searchInteraction,
+                cursorBrush = SolidColor(paper.accent),
+                textStyle = TextStyle(
+                    color = paper.textStrong,
+                    fontSize = 15.sp,
+                    textAlign = TextAlign.Start,
+                    textDirection = TextDirection.Rtl,
+                ),
+                keyboardOptions = KeyboardOptions(
+                    keyboardType = KeyboardType.Text,
+                    imeAction = ImeAction.Go,
+                ),
+                keyboardActions = KeyboardActions(onGo = { onSubmitQuery() }),
+                decorationBox = { inner ->
+                    OutlinedTextFieldDefaults.DecorationBox(
+                        value = query,
+                        innerTextField = inner,
+                        enabled = true,
+                        singleLine = true,
+                        visualTransformation = VisualTransformation.None,
+                        interactionSource = searchInteraction,
+                        colors = searchColors,
+                        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 0.dp),
+                        leadingIcon = if (madinahField) ({
+                            Icon(painterResource(R.drawable.ic_search), null, Modifier.size(18.dp), tint = paper.accent)
+                        }) else null,
+                        container = {
+                            OutlinedTextFieldDefaults.Container(
+                                enabled = true,
+                                isError = false,
+                                interactionSource = searchInteraction,
+                                colors = searchColors,
+                                shape = searchShape,
+                            )
+                        },
                 placeholder = {
                     Text(
                         text = stringResource(R.string.index_search_all),
@@ -238,31 +293,8 @@ fun QuranIndexPickerContent(
                         overflow = TextOverflow.Ellipsis,
                     )
                 },
-                singleLine = true,
-                textStyle = TextStyle(
-                    color = paper.textStrong,
-                    fontSize = 16.sp,
-                    textAlign = TextAlign.Start,
-                    textDirection = TextDirection.Rtl,
-                ),
-                keyboardOptions = KeyboardOptions(
-                    keyboardType = KeyboardType.Text,
-                    imeAction = ImeAction.Go,
-                ),
-                keyboardActions = KeyboardActions(onGo = { onSubmitQuery() }),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedTextColor = paper.textStrong,
-                    unfocusedTextColor = paper.textPrimary,
-                    focusedBorderColor = paper.accent.copy(alpha = 0.7f),
-                    unfocusedBorderColor = paper.accent.copy(alpha = if (night) 0.34f else 0.2f),
-                    cursorColor = paper.accent,
-                    focusedContainerColor = if (LocalMadinahPicker.current) luxCardColor() else fieldFill,
-                    unfocusedContainerColor = if (LocalMadinahPicker.current) luxCardColor() else fieldFill,
-                ),
-                leadingIcon = if (LocalMadinahPicker.current) ({
-                    Icon(painterResource(R.drawable.ic_search), null, Modifier.size(20.dp), tint = paper.accent)
-                }) else null,
-                shape = if (LocalMadinahPicker.current) RoundedCornerShape(50) else RoundedCornerShape(16.dp),
+                    )
+                },
             )
             CompositionLocalProvider(LocalLayoutDirection provides uiLayoutDirection()) {
                 IndexTabRow(
@@ -427,6 +459,10 @@ fun QuranIndexPickerContent(
     }
 }
 
+// t284: search field and tab row are 70% of their former heights (56dp -> 39dp).
+private val IndexSearchFieldHeight = 40.dp
+private val IndexTabChipHeight = 33.dp
+
 @Composable
 private fun IndexTabRow(
     selected: QuranIndexTab,
@@ -448,7 +484,7 @@ private fun IndexTabRow(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(4.dp),
+                .padding(3.dp),
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             QuranIndexTab.entries.forEach { tab ->
@@ -465,7 +501,7 @@ private fun IndexTabRow(
                     modifier = Modifier.weight(1f)
                         .clip(if (modern) RoundedCornerShape(50) else ChipShape)
                         .background(if (active && modern) colors.primary else if (active) paper.accent else Color.Transparent)
-                        .heightIn(min = 48.dp)
+                        .height(IndexTabChipHeight)
                         .selectable(selected = active, role = Role.Tab) { onTab(tab) },
                     contentAlignment = Alignment.Center,
                 ) {
@@ -473,7 +509,7 @@ private fun IndexTabRow(
                         color = if (active && modern) colors.onPrimary else if (active) paper.pageBackground else paper.textStrong,
                         fontWeight = if (active) FontWeight.Bold else FontWeight.SemiBold,
                         fontSize = 13.sp, textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp))
+                        modifier = Modifier.padding(horizontal = 4.dp))
                 }
             }
         }
