@@ -1039,7 +1039,7 @@ private data class PreviewClip(
 }
 
 /** Line pitch of the Ayat-step preview, in ems of the verse size. */
-private const val MakerVerseLineHeight = 1.8f
+private const val MakerVerseLineHeight = 2.0f
 
 @Composable private fun MakerPanel(content: @Composable ColumnScope.() -> Unit) {
     val paper = LocalPaperColors.current
