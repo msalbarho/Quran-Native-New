@@ -166,23 +166,15 @@ class UserPreferences @Inject constructor(
     val lastSeenVersion = dataStore.data.map { it[Keys.LAST_SEEN_VERSION] ?: 0 }.distinctUntilChanged()
     suspend fun markVersionSeen(version: Int) { dataStore.edit { it[Keys.LAST_SEEN_VERSION] = version } }
 
-    val readingStats = dataStore.data.map { stats(it) }.distinctUntilChanged()
-
-    private fun stats(p: Preferences) = com.quransunah.app.core.ReadingStats(
-        p[Keys.READING_DAY] ?: Long.MIN_VALUE, p[Keys.READING_STREAK] ?: 0,
-        p[Keys.READING_DAYS] ?: 0, p[Keys.READING_TURNS] ?: 0,
-    )
-
     suspend fun setLastPage(page: Int) {
         val nextPage = page.coerceIn(1, AppConstants.TOTAL_PAGES)
         dataStore.edit {
-            val next = stats(it).visit(com.quransunah.app.core.localEpochDay(),
-                it[Keys.LAST_PAGE]?.let { old -> old != nextPage } ?: false)
             it[Keys.LAST_PAGE] = nextPage
-            it[Keys.READING_DAY] = next.lastDay
-            it[Keys.READING_STREAK] = next.streak
-            it[Keys.READING_DAYS] = next.totalDays
-            it[Keys.READING_TURNS] = next.pageTurns
+            // t284: the reading-activity row is gone; drop its stale counters.
+            it.remove(Keys.READING_DAY)
+            it.remove(Keys.READING_STREAK)
+            it.remove(Keys.READING_DAYS)
+            it.remove(Keys.READING_TURNS)
         }
         runCatching { com.quransunah.app.widget.ReadingWidget.refresh(context, nextPage) }
     }

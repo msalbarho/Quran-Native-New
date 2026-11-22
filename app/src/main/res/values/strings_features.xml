@@ -1,9 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="continue_listening">Continue listening · %1$s</string>
-    <string name="reading_stats">Reading activity</string>
-    <string name="reading_stats_summary">%1$s day streak · %2$s reading days · %3$s page turns</string>
-    <string name="reading_stats_hint">Local visits and page changes; no reading time is measured.</string>
     <string name="sleep_timer">Sleep timer</string>
     <string name="sleep_off">Off</string>
     <string name="sleep_15">15 minutes</string>

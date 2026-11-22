@@ -1,9 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="continue_listening">تابع الاستماع · %1$s</string>
-    <string name="reading_stats">نشاط القراءة</string>
-    <string name="reading_stats_summary">%1$s أيام متتالية · %2$s أيام قراءة · %3$s انتقالات صفحات</string>
-    <string name="reading_stats_hint">زيارات وانتقالات محفوظة على جهازك؛ لا نقيس مدة القراءة.</string>
     <string name="sleep_timer">مؤقت النوم</string>
     <string name="sleep_off">بدون مؤقت</string>
     <string name="sleep_15">١٥ دقيقة</string>

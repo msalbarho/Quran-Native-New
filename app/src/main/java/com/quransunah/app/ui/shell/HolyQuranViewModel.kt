@@ -171,7 +171,6 @@ class HolyQuranViewModel @Inject constructor(
     val bookmarkEvents = _bookmarkEvents.asSharedFlow()
 
     val savedPlayback = preferences.playbackProgress.stateIn(viewModelScope, SharingStarted.Eagerly, com.quransunah.app.domain.model.PlaybackProgress())
-    val readingStats = preferences.readingStats.stateIn(viewModelScope, SharingStarted.Eagerly, com.quransunah.app.core.ReadingStats())
     private val _searchWordId = MutableStateFlow<Int?>(null)
     private var searchHighlightJob: Job? = null
 

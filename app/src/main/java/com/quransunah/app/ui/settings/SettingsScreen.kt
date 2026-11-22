@@ -86,7 +86,6 @@ import com.quransunah.app.core.AppConstants
 import com.quransunah.app.core.ArabicRtl
 import com.quransunah.app.fonts.QcfFontManager
 import com.quransunah.app.core.EasternArabic
-import com.quransunah.app.core.ReadingStats
 import com.quransunah.app.core.LanguageRegistry
 import com.quransunah.app.data.prefs.UserPreferences
 import com.quransunah.app.data.prefs.UserSettings
@@ -130,10 +129,8 @@ fun SettingsScreen(
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val whisperState by viewModel.whisperState.collectAsStateWithLifecycle()
-    val readingStats by viewModel.readingStats.collectAsStateWithLifecycle()
     SettingsScreenContent(
         settings = settings,
-        readingStats = readingStats,
         recitation = RecitationSettingsState(
             whisperModel = whisperState,
             zipformerAvailable = viewModel.zipformerAvailable,
@@ -174,14 +171,12 @@ fun SettingsScreenContent(
     onLanguage: (String?) -> Unit = {},
     onOpenUserGuide: () -> Unit = {},
     recitation: RecitationSettingsState = RecitationSettingsState(),
-    readingStats: ReadingStats = ReadingStats(),
     onRecitationEngine: (RecitationEngineId) -> Unit = {},
     onWhisperDownload: () -> Unit = {},
     onWhisperDelete: () -> Unit = {},
 ) {
     val paper = LocalPaperColors.current
     var aboutOpen by remember { mutableStateOf(false) }
-    var whatsNewOpen by remember { mutableStateOf(false) }
     CompositionLocalProvider(LocalLayoutDirection provides uiLayoutDirection()) {
     Column(
         modifier = modifier
@@ -190,6 +185,10 @@ fun SettingsScreenContent(
             .padding(start = 14.dp, end = 14.dp, top = 4.dp, bottom = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
+        // t284: app language comes first.
+        SettingsSection(title = stringResource(R.string.settings_language), icon = R.drawable.ic_record_voice_over) {
+            LanguageSettingRow(selected = settings.appLanguage, onSelect = onLanguage)
+        }
         SettingsSection(title = stringResource(R.string.settings_appearance), icon = SectionIconMoon) {
             SegmentedTwoOptions(
                 firstLabel = stringResource(R.string.settings_theme_light),
@@ -207,9 +206,6 @@ fun SettingsScreenContent(
                 onChange = onFollowSystemTheme,
             )
             SceneBackgroundRow(enabled = settings.sceneBackground, onChange = onSceneBackground)
-        }
-        SettingsSection(title = stringResource(R.string.settings_language), icon = R.drawable.ic_record_voice_over) {
-            LanguageSettingRow(selected = settings.appLanguage, onSelect = onLanguage)
         }
         SettingsSection(title = stringResource(R.string.settings_app_color), icon = SectionIconStar) {
             PaletteChoiceGrid(
@@ -263,8 +259,6 @@ fun SettingsScreenContent(
             )
         }
         DailyWirdSetting()
-        ReadingStatsSetting(readingStats)
-        CompactSettingsLink(stringResource(R.string.whats_new), { whatsNewOpen = true }, modifier = Modifier.fillMaxWidth())
         HorizontalDivider(
             modifier = Modifier.padding(top = 12.dp, bottom = 8.dp),
             color = paper.tone500.copy(alpha = 0.72f),
@@ -286,7 +280,6 @@ fun SettingsScreenContent(
         }
     }
     }
-    if (whatsNewOpen) com.quransunah.app.ui.shell.WhatsNewDialog { whatsNewOpen = false }
     if (aboutOpen) {
         AboutAppDialog(onClose = { aboutOpen = false })
     }
@@ -1048,12 +1041,6 @@ class SettingsViewModel @Inject constructor(
     fun deleteWhisper() {
         engines.whisperModels.delete()
     }
-
-    val readingStats = preferences.readingStats.stateIn(
-        viewModelScope,
-        SharingStarted.WhileSubscribed(5_000),
-        ReadingStats(),
-    )
 
     val settings: StateFlow<UserSettings> = preferences.settings.stateIn(
         viewModelScope,

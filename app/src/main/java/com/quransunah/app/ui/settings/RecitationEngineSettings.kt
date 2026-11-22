@@ -1,5 +1,13 @@
 package com.quransunah.app.ui.settings
 
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.RadioButtonDefaults
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.lerp
+import com.quransunah.app.ui.theme.LocalNightMode
 import com.quransunah.app.ui.shell.GoldCornerFrame
 import com.quransunah.app.ui.shell.GoldCornerFrameShape
 import androidx.compose.foundation.background
@@ -80,27 +88,39 @@ internal fun RecitationEngineSettings(
     }
 }
 
+/** t284: same rounded row as the language picker (soft fill, thin border); selection = accent ring + radio. */
 @Composable
 private fun EngineRow(title: String, desc: String, selected: Boolean, available: Boolean, onClick: () -> Unit) {
     val paper = LocalPaperColors.current
-    val shape = GoldCornerFrameShape(12.dp)
-    Column(
+    val night = LocalNightMode.current
+    val primary = MaterialTheme.colorScheme.primary
+    val shape = RoundedCornerShape(16.dp)
+    val baseFill = if (night) paper.tone400 else lerp(paper.surface, paper.chromeFill, 0.28f)
+    Row(
         modifier = Modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(if (selected) paper.accent else paper.tone300)
-            .border(ChromeTokens.GoldStroke, ChromeTokens.Gold, shape)
-            .clickable(role = Role.RadioButton, onClick = onClick)
-            .padding(vertical = 7.dp, horizontal = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(2.dp),
+            .background(if (selected) lerp(baseFill, primary, if (night) 0.22f else 0.10f) else baseFill)
+            .border(if (selected) 1.5.dp else 1.dp, if (selected) primary else paper.tone500, shape)
+            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
+            .heightIn(min = 48.dp)
+            .padding(start = 12.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        val fg = if (selected) paper.pageBackground else paper.textStrong
-        Text(title, color = fg, fontSize = 14.sp, fontWeight = FontWeight.Bold)
-        Text(
-            text = if (available) desc else stringResource(R.string.recitation_engine_unavailable),
-            color = if (selected) paper.pageBackground.copy(alpha = 0.85f) else paper.textMuted,
-            fontSize = 12.sp,
-            lineHeight = 16.sp,
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(title, color = paper.textStrong, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+            Text(
+                text = if (available) desc else stringResource(R.string.recitation_engine_unavailable),
+                color = paper.textMuted,
+                fontSize = 12.sp,
+                lineHeight = 16.sp,
+            )
+        }
+        RadioButton(
+            selected = selected,
+            onClick = null,
+            colors = RadioButtonDefaults.colors(selectedColor = primary, unselectedColor = paper.tone500),
+            modifier = Modifier.padding(horizontal = 8.dp),
         )
     }
 }
@@ -135,7 +155,8 @@ private fun WhisperModelRow(state: ModelState, onDownload: () -> Unit, onDelete:
 @Composable
 private fun SmallPill(label: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val paper = LocalPaperColors.current
-    val shape = GoldCornerFrameShape(12.dp)
+    val shape = RoundedCornerShape(16.dp)
+    val fill = if (LocalNightMode.current) paper.tone400 else lerp(paper.surface, paper.chromeFill, 0.28f)
     Text(
         text = label,
         color = paper.textStrong,
@@ -144,8 +165,8 @@ private fun SmallPill(label: String, modifier: Modifier = Modifier, onClick: () 
         textAlign = TextAlign.Center,
         modifier = modifier
             .clip(shape)
-            .background(paper.tone300)
-            .border(ChromeTokens.GoldStroke, ChromeTokens.Gold, shape)
+            .background(fill)
+            .border(1.dp, paper.tone500, shape)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(vertical = 6.dp, horizontal = 10.dp),
     )
