@@ -493,9 +493,12 @@ private fun VideoMakerContent(viewModel: StudyViewModel, ui: StudyUiState, onClo
                                 MakerPanel { MakerMushafLines(lines, viewModel.fontManager) }
                             }
                         }
-                        1 -> Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            MakerPreviewOrLoading(preview, previewStamp, options, geometry, step, busy, Modifier.fillMaxWidth().weight(1f)) { options = it }
-                            PreviewTransport(previewPlaying, { previewPlaying = !previewPlaying }, { previewRestart += 1 })
+                        1 -> BoxWithConstraints(Modifier.weight(1f)) {
+                          val previewHeight = makerSidePreviewHeight(maxHeight)
+                          Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            MakerPreviewWithSideTransport(previewHeight, previewPlaying, { previewPlaying = !previewPlaying }, { previewRestart += 1 }) {
+                                MakerPreviewOrLoading(preview, previewStamp, options, geometry, step, busy, Modifier.fillMaxSize()) { options = it }
+                            }
                             Text(stringResource(R.string.video_backgrounds_count, options.backgrounds.size), color = MakerGold, fontWeight = FontWeight.Bold)
                             Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 ShareBackgrounds.FILES.chunked(3).forEach { row ->
@@ -522,13 +525,19 @@ private fun VideoMakerContent(viewModel: StudyViewModel, ui: StudyUiState, onClo
                                                 )
                                             }
                                         }
+                                        // Keep the last (partial) row's thumbnails the same size as the rest.
+                                        repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
                                     }
                                 }
                             }
+                          }
                         }
-                        2 -> Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            MakerPreviewOrLoading(preview, previewStamp, options, geometry, step, busy, Modifier.fillMaxWidth().weight(1f)) { options = it }
-                            PreviewTransport(previewPlaying, { previewPlaying = !previewPlaying }, { previewRestart += 1 })
+                        2 -> BoxWithConstraints(Modifier.weight(1f)) {
+                          val previewHeight = makerSidePreviewHeight(maxHeight)
+                          Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            MakerPreviewWithSideTransport(previewHeight, previewPlaying, { previewPlaying = !previewPlaying }, { previewRestart += 1 }) {
+                                MakerPreviewOrLoading(preview, previewStamp, options, geometry, step, busy, Modifier.fillMaxSize()) { options = it }
+                            }
                             Text(stringResource(R.string.video_drag_hint), color=MakerGold, fontSize = 14.sp, lineHeight = 20.sp)
                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                                 listOf(
@@ -620,6 +629,7 @@ private fun VideoMakerContent(viewModel: StudyViewModel, ui: StudyUiState, onClo
                                 }
                             }
                             }
+                          }
                         }
                         else -> Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             MakerPreviewOrLoading(preview, previewStamp, options, geometry, step, busy, Modifier.fillMaxWidth().weight(1f)) { options = it }
@@ -696,6 +706,58 @@ private fun VideoMakerContent(viewModel: StudyViewModel, ui: StudyUiState, onClo
     )
     return ShareMushafLayout.HIGHLIGHT_COLOURS.mapIndexed { index, (_, color) ->
         stringResource(labels[index]) to color
+    }
+}
+
+/**
+ * t284: one preview size for the background and format steps (same share of the same
+ * available height on any screen), slightly larger than before because the transport
+ * moved beside the preview instead of under it.
+ */
+private fun makerSidePreviewHeight(available: Dp): Dp = (available * 0.46f).coerceAtLeast(120.dp)
+
+@Composable private fun MakerPreviewWithSideTransport(
+    previewHeight: Dp,
+    playing: Boolean,
+    onToggle: () -> Unit,
+    onRestart: () -> Unit,
+    preview: @Composable () -> Unit,
+) {
+    val MakerGold = LocalPaperColors.current.accent
+    Row(
+        Modifier.fillMaxWidth().height(previewHeight),
+        horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        // Invisible twin of the transport column keeps the preview centred on the screen.
+        Spacer(Modifier.width(48.dp))
+        Box(Modifier.fillMaxHeight().aspectRatio(9f / 16f), contentAlignment = Alignment.Center) { preview() }
+        Column(
+            Modifier.width(48.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterVertically),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            MakerSideButton(
+                if (playing) R.drawable.ic_pause else R.drawable.ic_play_arrow,
+                stringResource(if (playing) R.string.audio_pause else R.string.audio_play),
+                MakerGold,
+                onToggle,
+            )
+            MakerSideButton(R.drawable.ic_repeat, stringResource(R.string.video_preview_restart), MakerGold, onRestart)
+        }
+    }
+}
+
+@Composable private fun MakerSideButton(icon: Int, description: String, tint: Color, onClick: () -> Unit) {
+    IconButton(
+        onClick = onClick,
+        modifier = Modifier
+            .size(48.dp)
+            .clip(androidx.compose.foundation.shape.CircleShape)
+            .background(tint.copy(alpha = 0.10f))
+            .border(1.dp, tint.copy(alpha = 0.35f), androidx.compose.foundation.shape.CircleShape),
+    ) {
+        Icon(painterResource(icon), contentDescription = description, tint = tint)
     }
 }
 
