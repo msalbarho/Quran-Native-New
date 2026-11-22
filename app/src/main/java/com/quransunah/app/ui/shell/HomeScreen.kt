@@ -4,6 +4,7 @@ import androidx.compose.ui.graphics.luminance
 
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -14,11 +15,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import android.os.Build
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -29,63 +30,59 @@ import androidx.compose.ui.draw.BlurredEdgeTreatment
 import androidx.compose.ui.draw.blur
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
+import androidx.core.content.res.ResourcesCompat
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.navigationBars
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.quransunah.app.R
 import com.quransunah.app.core.ArabicRtl
 import com.quransunah.app.core.EasternArabic
 import com.quransunah.app.core.WirdPlan
+import com.quransunah.app.domain.model.PlaybackDomain
+import com.quransunah.app.domain.model.PlaybackProgress
+import com.quransunah.app.fonts.QcfFontManager
 import com.quransunah.app.ui.index.SurahNames
 import com.quransunah.app.ui.theme.luxEntrance
 import com.quransunah.app.ui.theme.rememberMotionEnabled
 import com.quransunah.app.ui.theme.MosqueSceneBackground
 import com.quransunah.app.ui.theme.SceneScrim
-import com.quransunah.app.ui.theme.LocalNightMode
 import com.quransunah.app.ui.theme.LuxCard
 import com.quransunah.app.ui.theme.LuxChevron
 import com.quransunah.app.ui.theme.LuxIconTile
-import com.quransunah.app.ui.theme.LuxRoundIconButton
-import com.quransunah.app.ui.theme.LuxSectionLabel
-import com.quransunah.app.ui.theme.LuxShape
 import com.quransunah.app.ui.theme.ModernMadinahTheme
-import com.quransunah.app.ui.theme.luxCardColor
+import com.quransunah.app.widget.calendar.AndroidGlyphMap
+import kotlinx.coroutines.delay
 
-private data class HomeFeature(
-    val title: Int,
-    val description: Int?,
-    val icon: Int,
-    val art: Int?,
-    val action: () -> Unit,
-)
+private val HomeNavGap = 12.dp
+private val HomeCardSpacing = 10.dp
+private val HomeMinCardsHeight = 260.dp
 
 @Composable
 fun HomeScreen(
@@ -108,16 +105,15 @@ fun HomeScreen(
     modifier: Modifier = Modifier,
     night: Boolean = false,
     onThemeToggle: () -> Unit = {},
-    savedPlayback: com.quransunah.app.domain.model.PlaybackProgress = com.quransunah.app.domain.model.PlaybackProgress(),
-    readingStats: com.quransunah.app.core.ReadingStats = com.quransunah.app.core.ReadingStats(),
+    savedPlayback: PlaybackProgress = PlaybackProgress(),
+    listeningReciterName: String? = null,
     onContinueListening: () -> Unit = onOpenListening,
     dailyAyah: com.quransunah.app.core.DailyAyah? = null,
     onDailyAyah: () -> Unit = {},
+    fontManager: QcfFontManager? = null,
+    surahNames: Map<Int, String> = emptyMap(),
 ) {
     var wirdSetupOpen by rememberSaveable { mutableStateOf(false) }
-    val openWird = {
-        if (wirdPlan?.current != null) onStartWird() else wirdSetupOpen = true
-    }
     val position = if (currentSurahNumber != null && currentAyah != null) {
         val surahLabel = SurahNames.displayName(
             ArabicRtl.currentTag(LocalContext.current),
@@ -128,14 +124,18 @@ fun HomeScreen(
     } else {
         null
     }
-    // Quick actions: everything that left the long Home list stays one tap away (الفهرس lives in the nav,
-    // the wird is the card above).
-    val quick = listOf(
-        HomeFeature(R.string.home_listening_title, null, R.drawable.ic_headset, null, onOpenListening),
-        HomeFeature(R.string.home_training_title, null, R.drawable.ic_training_brain, null, onOpenTraining),
-        HomeFeature(R.string.home_saved_places, null, R.drawable.ic_bookmark, null, onOpenSavedPlaces),
-        HomeFeature(R.string.search_title, null, R.drawable.ic_search, null, onOpenSearch),
-    )
+    val listeningSurah = savedPlayback.takeIf {
+        it.domain == PlaybackDomain.SURAH || it.domain == PlaybackDomain.AYAH
+    }?.let {
+        val arabic = surahNames[it.surah].orEmpty().ifEmpty {
+            stringResource(R.string.surah_fallback, EasternArabic.format(it.surah))
+        }
+        SurahNames.displayName(
+            ArabicRtl.currentTag(LocalContext.current),
+            it.surah,
+            arabic,
+        )
+    }
 
     ModernMadinahTheme {
         val scroll = rememberScrollState()
@@ -143,7 +143,6 @@ fun HomeScreen(
         BoxWithConstraints(modifier) {
             val density = LocalDensity.current
             var headerHeight by remember { mutableStateOf(0) }
-            var cardsHeight by remember { mutableStateOf(0) }
             val statusInset = WindowInsets.statusBars.getTop(density)
             val navigationInset = WindowInsets.navigationBars.getBottom(density)
             val sceneRect = com.quransunah.app.ui.theme.sceneImageRect(
@@ -152,11 +151,15 @@ fun HomeScreen(
             // The book's fold/stand is at 84% of the source scene height.
             val bookY = sceneRect.top + sceneRect.height * 0.84f
             val contentBottom = constraints.maxHeight - navigationInset -
-                with(density) { (BottomNavBarHeight + 20.dp).toPx() }
-            val desiredGap = bookY - statusInset - headerHeight
-            val fittingGap = contentBottom - statusInset - headerHeight - cardsHeight
+                with(density) { (BottomNavBarHeight + HomeNavGap).toPx() }
+            val columnHeight = with(density) { contentBottom.toDp() }
+            val availableBelowHeader = (contentBottom - statusInset - headerHeight).coerceAtLeast(0f)
+            val desiredGap = (bookY - statusInset - headerHeight).coerceAtLeast(0f)
+            val minCards = with(density) { HomeMinCardsHeight.toPx() }
+            val canFit = availableBelowHeader >= minCards
             val sceneGap = with(density) {
-                minOf(desiredGap, fittingGap).coerceAtLeast(0f).toDp()
+                if (!canFit) 0.dp
+                else desiredGap.coerceAtMost((availableBelowHeader - minCards).coerceAtLeast(0f)).toDp()
             }
             MosqueSceneBackground(
                 Modifier.matchParentSize(),
@@ -166,44 +169,60 @@ fun HomeScreen(
             )
             Column(
                 modifier = Modifier
-                    .fillMaxSize()
-                    .verticalScroll(scroll)
+                    .fillMaxWidth()
+                    .height(columnHeight)
                     .statusBarsPadding()
-                    .navigationBarsPadding()
-                    .padding(bottom = BottomNavBarHeight + 20.dp),
+                    .then(if (!canFit) Modifier.verticalScroll(scroll) else Modifier),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Column(
                     Modifier
                         .widthIn(max = 640.dp)
                         .fillMaxWidth()
+                        .then(if (canFit) Modifier.fillMaxHeight() else Modifier)
                         .padding(horizontal = 16.dp),
-                    verticalArrangement = Arrangement.spacedBy(0.dp),
                 ) {
-                    HomeHeader(onOpenSearch, onOpenSettings, night, onThemeToggle, Modifier.onGloballyPositioned { headerHeight = it.size.height }.luxEntrance(0))
-                    // The scene owns the top third; content starts below the mosque.
+                    HomeHeader(
+                        onOpenSearch,
+                        onOpenSavedPlaces,
+                        onOpenSettings,
+                        night,
+                        onThemeToggle,
+                        Modifier.onGloballyPositioned { headerHeight = it.size.height }.luxEntrance(0),
+                    )
                     Spacer(Modifier.height(sceneGap))
                     Column(
-                        Modifier.onGloballyPositioned { cardsHeight = it.size.height },
-                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                        modifier = if (canFit) Modifier.weight(1f) else Modifier.fillMaxWidth(),
+                        verticalArrangement = if (canFit) Arrangement.SpaceBetween else Arrangement.spacedBy(HomeCardSpacing),
                     ) {
-                    Box(Modifier.luxEntrance(1)) { ContinueReadingCard(position, currentPage, onOpenReading) }
-                    HomeReadingActivity(savedPlayback, readingStats, todayEpochDay, onContinueListening, dailyAyah, onDailyAyah)
-                    Box(Modifier.luxEntrance(2)) {
-                    WirdCard(
-                        state = wirdPlan,
-                        compact = true,
-                        todayEpochDay = todayEpochDay,
-                        onStartReading = onStartWird,
-                        onOpenSetup = { wirdSetupOpen = true },
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                    }
-                    LuxCard(Modifier.fillMaxWidth().luxEntrance(3), elevation = 4.dp, ornament = true) {
-                        Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 6.dp)) {
-                            quick.forEach { QuickAction(it, Modifier.weight(1f)) }
+                        Box(Modifier.luxEntrance(1)) {
+                            ContinueReadingCard(
+                                position = position,
+                                page = currentPage,
+                                listeningSurah = listeningSurah,
+                                listeningReciter = listeningReciterName,
+                                onOpenReading = onOpenReading,
+                                onContinueListening = onContinueListening,
+                            )
                         }
-                    }
+                        Box(Modifier.luxEntrance(2)) {
+                            WirdCard(
+                                state = wirdPlan,
+                                compact = true,
+                                todayEpochDay = todayEpochDay,
+                                onStartReading = onStartWird,
+                                onOpenSetup = { wirdSetupOpen = true },
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        }
+                        Box(Modifier.fillMaxWidth().luxEntrance(3)) {
+                            DailyAyahCard(
+                                ayah = dailyAyah,
+                                fontManager = fontManager,
+                                onOpenInMushaf = onDailyAyah,
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        }
                     }
                 }
             }
@@ -236,13 +255,16 @@ fun HomeScreen(
 }
 
 @Composable
-private fun HomeHeader(onSearch: () -> Unit, onSettings: () -> Unit, night: Boolean, onThemeToggle: () -> Unit, modifier: Modifier = Modifier) {
+private fun HomeHeader(onSearch: () -> Unit, onOpenSavedPlaces: () -> Unit, onSettings: () -> Unit, night: Boolean, onThemeToggle: () -> Unit, modifier: Modifier = Modifier) {
     val colors = MaterialTheme.colorScheme
     // Time-of-day greeting from the device clock only (no new data).
-    val morning = remember {
-        val hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
-        hour in 4..11
+    val hour by produceState(java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)) {
+        while (true) {
+            value = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
+            delay(60_000L)
+        }
     }
+    val morning = hour in 4..11
     val buttonBorder = com.quransunah.app.ui.theme.LuxGold.Line.copy(alpha = if (night) 0.26f else 0.40f)
     // Greeting and subtitle sit on the scene: push them to >= 4.5:1 for every palette (t249u).
     val paperBg = com.quransunah.app.ui.theme.LocalPaperColors.current.pageBackground
@@ -253,35 +275,44 @@ private fun HomeHeader(onSearch: () -> Unit, onSettings: () -> Unit, night: Bool
     val nightGlow = 0.70f
     val headerShadow = glyphShadow(textIsLight = night, alpha = if (night) nightGlow else 0.60f)
     Column(modifier.fillMaxWidth().padding(top = 10.dp)) {
-        // Shared top-bar order (RTL, t248u): search, day/night … flexible (greeting) … settings.
-        Row(
-            Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(TopBarGroupSpacing),
-        ) {
-            TopBarIconButton(R.drawable.ic_search, stringResource(R.string.search_title), onSearch, tint = colors.primary, background = colors.surface, border = buttonBorder)
-            ThemeToggleButton(
-                night = night,
-                onToggle = onThemeToggle,
-                tint = colors.primary,
-                background = colors.surface,
-                border = buttonBorder,
-            )
+        // Shared top-bar order (RTL): search, day/night … flexible (greeting) … saved places, settings.
+        Box(Modifier.fillMaxWidth().height(56.dp)) {
             Row(
-                Modifier.weight(1f).padding(horizontal = 8.dp),
+                Modifier.fillMaxSize(),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                horizontalArrangement = Arrangement.spacedBy(TopBarGroupSpacing),
             ) {
-                Box(Modifier.size(6.dp).clip(CircleShape).background(com.quransunah.app.ui.theme.LuxGold.Line))
-                Text(
-                    stringResource(if (morning) R.string.home_greeting_morning else R.string.home_greeting_evening),
+                TopBarIconButton(R.drawable.ic_search, stringResource(R.string.search_title), onSearch, tint = colors.primary, background = colors.surface, border = buttonBorder)
+                ThemeToggleButton(
+                    night = night,
+                    onToggle = onThemeToggle,
+                    tint = colors.primary,
+                    background = colors.surface,
+                    border = buttonBorder,
+                )
+                Spacer(Modifier.weight(1f))
+                TopBarIconButton(
+                    R.drawable.ic_bookmark,
+                    stringResource(R.string.home_saved_places),
+                    onOpenSavedPlaces,
+                    tint = colors.primary,
+                    background = colors.surface,
+                    border = buttonBorder,
+                    size = 48.dp,
+                )
+                SettingsGearButton(onSettings, tint = colors.primary, background = colors.surface, border = buttonBorder)
+            }
+            Box(
+                Modifier.align(Alignment.Center).fillMaxWidth().padding(horizontal = 104.dp).height(48.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                DecorativeGreetingGlyph(
+                    if (morning) AndroidGlyphMap.GoodMorning else AndroidGlyphMap.GoodEvening,
                     color = softText,
-                    style = MaterialTheme.typography.labelLarge.copy(shadow = headerShadow),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    shadow = headerShadow,
+                    modifier = Modifier.fillMaxSize(),
                 )
             }
-            SettingsGearButton(onSettings, tint = colors.primary, background = colors.surface, border = buttonBorder)
         }
         HomeCalligraphicTitle(night)
         Text(
@@ -293,63 +324,143 @@ private fun HomeHeader(onSearch: () -> Unit, onSettings: () -> Unit, night: Bool
 }
 
 @Composable
-private fun ContinueReadingCard(position: String?, page: Int, onOpenReading: () -> Unit) {
-    val colors = MaterialTheme.colorScheme
-    LuxCard(Modifier.fillMaxWidth(), onClick = onOpenReading, elevation = 8.dp, ornament = true) {
-        Row(
-            Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            LuxIconTile(R.drawable.ic_nav_quran, size = 46.dp, iconSize = 23.dp)
-            Spacer(Modifier.size(12.dp))
-            Column(Modifier.weight(1f)) {
-                Text(
-                    stringResource(R.string.madinah_last_read),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = colors.onSurfaceVariant,
-                )
-                Text(stringResource(R.string.home_reading_title), style = MaterialTheme.typography.titleLarge, color = colors.onSurface)
-                Text(
-                    listOfNotNull(position, stringResource(R.string.madinah_current_page, EasternArabic.format(page))).joinToString(" · "),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = colors.onSurfaceVariant,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-            Spacer(Modifier.size(8.dp))
-            Box(
-                Modifier.size(46.dp).clip(CircleShape).background(colors.primary),
-                contentAlignment = Alignment.Center,
-            ) {
-                LuxChevron(color = colors.onPrimary, size = 22.dp)
-            }
+private fun DecorativeGreetingGlyph(
+    text: String,
+    color: Color,
+    shadow: androidx.compose.ui.graphics.Shadow,
+    modifier: Modifier = Modifier,
+) {
+    val context = LocalContext.current
+    val typeface = remember(context) {
+        ResourcesCompat.getFont(context, R.font.quran_calendar_elgharib)
+    }
+
+    Canvas(modifier) {
+        val face = typeface ?: return@Canvas
+        val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+            isSubpixelText = true
+            this.typeface = face
+            textSize = 1000f
         }
+        val bounds = android.graphics.Rect()
+        paint.getTextBounds(text, 0, text.length, bounds)
+        val advance = paint.measureText(text)
+        if (bounds.height() <= 0 || advance <= 0f || size.width <= 0f || size.height <= 0f) {
+            return@Canvas
+        }
+
+        // Scale from the glyph's tight visible bounds, not its font metrics. The
+        // 36dp target is 75% of the circular header-button diameter; width is the real
+        // space between the two fixed button groups after the existing padding.
+        val targetHeight = minOf(36.dp.toPx(), size.height)
+        val scale = minOf(targetHeight / bounds.height().toFloat(), size.width / advance)
+        val centerX = size.width / 2f
+        val centerY = size.height / 2f
+        val nativeCanvas = drawContext.canvas.nativeCanvas
+        nativeCanvas.save()
+        nativeCanvas.scale(scale, scale, centerX, centerY)
+        paint.color = color.toArgb()
+        paint.setShadowLayer(
+            shadow.blurRadius / scale,
+            shadow.offset.x / scale,
+            shadow.offset.y / scale,
+            shadow.color.toArgb(),
+        )
+        val x = centerX - advance / 2f
+        val baseline = centerY - (bounds.top + bounds.bottom) / 2f
+        nativeCanvas.drawText(text, x, baseline, paint)
+        nativeCanvas.restore()
     }
 }
 
 @Composable
-private fun QuickAction(f: HomeFeature, modifier: Modifier = Modifier) {
+private fun ContinueReadingCard(
+    position: String?,
+    page: Int,
+    listeningSurah: String?,
+    listeningReciter: String?,
+    onOpenReading: () -> Unit,
+    onContinueListening: () -> Unit,
+) {
     val colors = MaterialTheme.colorScheme
-    Column(
-        modifier
-            .clip(RoundedCornerShape(16.dp))
-            .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = f.action)
-            .heightIn(min = 76.dp)
-            .padding(horizontal = 2.dp, vertical = 6.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
-    ) {
-        LuxIconTile(f.icon, size = 36.dp, iconSize = 20.dp)
-        Text(
-            stringResource(f.title),
-            style = MaterialTheme.typography.labelMedium,
-            fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
-            color = colors.onSurface,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-        )
+    LuxCard(Modifier.fillMaxWidth(), onClick = onOpenReading, elevation = 8.dp, ornament = true) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp)) {
+            Row(
+                Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                LuxIconTile(R.drawable.ic_nav_quran, size = 46.dp, iconSize = 23.dp)
+                Spacer(Modifier.size(12.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        stringResource(R.string.madinah_last_read),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = colors.onSurfaceVariant,
+                    )
+                    Text(stringResource(R.string.home_reading_title), style = MaterialTheme.typography.titleLarge, color = colors.onSurface)
+                    Text(
+                        listOfNotNull(position, stringResource(R.string.madinah_current_page, EasternArabic.format(page))).joinToString(" · "),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = colors.onSurfaceVariant,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                Box(
+                    Modifier.size(46.dp).clip(CircleShape).background(colors.primary),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    LuxChevron(color = colors.onPrimary, size = 22.dp)
+                }
+            }
+            if (listeningSurah != null) {
+                val listenLabel = stringResource(R.string.continue_listening, listeningSurah)
+                val detail = listOfNotNull(listeningSurah, listeningReciter?.takeIf { it.isNotBlank() })
+                    .joinToString(" · ")
+                Spacer(Modifier.height(8.dp))
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(CircleShape)
+                        .clickable(role = Role.Button, onClick = onContinueListening)
+                        .padding(vertical = 2.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    LuxIconTile(R.drawable.ic_headset, size = 36.dp, iconSize = 18.dp)
+                    Spacer(Modifier.size(10.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            stringResource(R.string.home_continue_listening),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = colors.onSurfaceVariant,
+                        )
+                        Text(
+                            detail,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = colors.onSurface,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                    Box(
+                        Modifier
+                            .size(40.dp)
+                            .clip(CircleShape)
+                            .background(colors.primary)
+                            .clickable(role = Role.Button, onClick = onContinueListening)
+                            .semantics { contentDescription = listenLabel },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            painterResource(R.drawable.ic_play_arrow),
+                            contentDescription = null,
+                            tint = colors.onPrimary,
+                            modifier = Modifier.size(22.dp),
+                        )
+                    }
+                }
+            }
+        }
     }
 }
 

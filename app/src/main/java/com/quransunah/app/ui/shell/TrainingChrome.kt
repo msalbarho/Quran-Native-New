@@ -79,7 +79,7 @@ internal fun trainingPageBottomInset(
     singleAyahOpen: Boolean,
 ): Dp = when {
     phase == TrainingPhase.During -> 60.dp
-    resultsOpen -> 160.dp
+    resultsOpen -> 224.dp
     singleAyahOpen -> 104.dp
     else -> 60.dp
 }
@@ -143,6 +143,9 @@ internal fun TrainingTopBar(
 ) {
     TrainingTopSurface(modifier) {
         val paper = LocalPaperColors.current
+        val nextWordIcon = if (
+            androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
+        ) R.drawable.ic_skip_previous else R.drawable.ic_skip_next
         Column(
             modifier = Modifier.fillMaxSize().padding(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 4.dp),
             verticalArrangement = Arrangement.spacedBy(2.dp),
@@ -200,7 +203,7 @@ internal fun TrainingTopBar(
                 horizontalArrangement = Arrangement.spacedBy(1.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                TrainingAction(R.drawable.ic_skip_next, stringResource(R.string.training_next_word), true, onNextWord, Modifier.weight(1.1f))
+                TrainingAction(nextWordIcon, stringResource(R.string.training_next_word), true, onNextWord, Modifier.weight(1.1f))
                 TrainingAction(R.drawable.ic_guide_touch, stringResource(R.string.training_hint), true, onHint, Modifier.weight(0.9f))
                 TrainingAction(R.drawable.ic_visibility, stringResource(R.string.training_show_all), true, onRevealAll, Modifier.weight(1f))
                 TrainingAction(R.drawable.ic_visibility_off_eye, stringResource(R.string.training_hide_all), true, onHideAll, Modifier.weight(1f))
@@ -326,7 +329,6 @@ internal fun TrainingResultsPanel(
                 .navigationBarsPadding()
                 .padding(horizontal = 10.dp, vertical = 4.dp)
                 .fillMaxWidth()
-                .heightIn(max = 154.dp)
                 .luxCard(TrainingSurfaceShape, elevation = 8.dp, opaque = true)
                 .clip(TrainingSurfaceShape)
                 .padding(horizontal = 8.dp, vertical = 6.dp),

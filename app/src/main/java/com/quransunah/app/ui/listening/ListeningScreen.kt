@@ -3,6 +3,7 @@ package com.quransunah.app.ui.listening
 import kotlin.math.roundToInt
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onSizeChanged
 import com.quransunah.app.ui.shell.GoldCornerFrame
 import com.quransunah.app.ui.shell.GoldCornerFrameShape
 import androidx.compose.foundation.Image
@@ -15,6 +16,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -211,16 +213,30 @@ fun ListeningScreenContent(
         label = "glassNight",
     )
     val glass = rememberGlass(nightFraction)
-    Box(modifier.fillMaxSize()) {
+    var rangeOpen by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    val sheetExpanded = rangeOpen || downloading || downloadError ||
+        picker == ListeningPicker.DownloadFrom || picker == ListeningPicker.DownloadTo
+    BoxWithConstraints(modifier.fillMaxSize()) {
         CompositionLocalProvider(LocalLayoutDirection provides uiLayoutDirection(), LocalGlass provides glass) {
         val listeningScroll = rememberScrollState()
+        var topH by remember { mutableStateOf(0) }
+        var sheetH by remember { mutableStateOf(0) }
+        val available = constraints.maxHeight
+        val overflows = topH > 0 && sheetH > 0 && (topH + sheetH) > available + 2
+        val allowScroll = sheetExpanded || overflows
         CompositionLocalProvider(LocalListeningScroll provides listeningScroll) {
         Column(
             modifier = Modifier
-                .fillMaxSize()
-                .verticalScroll(listeningScroll),
+                .fillMaxWidth()
+                .then(if (allowScroll) Modifier.verticalScroll(listeningScroll) else Modifier.fillMaxHeight()),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .onSizeChanged { topH = it.height },
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
             // Tablets / landscape: keep the player a comfortable column width.
             Column(Modifier.widthIn(max = 640.dp).fillMaxWidth()) {
             if (ui.reciters.isEmpty()) {
@@ -273,7 +289,19 @@ fun ListeningScreenContent(
                     onSelectRepeat = onSelectRepeat,
                 )
                 SleepTimerControl(sleepTimer, onSleepTimer)
+            }
+            }
+            }
+            if (!allowScroll) {
+                Spacer(Modifier.weight(1f))
+            } else {
+                Spacer(Modifier.height(8.dp))
+            }
+            Column(Modifier.widthIn(max = 640.dp).fillMaxWidth().onSizeChanged { sheetH = it.height }) {
                 ListeningControlSheet(
+                    modifier = Modifier.fillMaxWidth(),
+                    rangeOpen = rangeOpen,
+                    onRangeOpenChange = { rangeOpen = it },
                     surahName = surahName,
                     reciterName = reciterName,
                     fromName = fromName,
@@ -367,7 +395,6 @@ fun ListeningScreenContent(
             null -> Unit
         }
     }
-}
 
 @Composable
 private fun listeningSurahName(
@@ -390,7 +417,8 @@ private val LocalListeningScroll = androidx.compose.runtime.staticCompositionLoc
 /**
  * Places the calligraphic surah name in the sky between the two minarets, above the dome, using
  * fractions of the drawn scene image (works for any screen size or aspect). The name shrinks to fit
- * that slot. The block keeps at least the classic height so the controls below never move up.
+ * that slot. The block's height ends just under the name so the player below can sit higher
+ * and the collapsed screen can fit above the navigation bar.
  */
 @Composable
 private fun SceneAnchoredTitle(fallbackTopGap: androidx.compose.ui.unit.Dp, content: @Composable () -> Unit) {
@@ -431,7 +459,9 @@ private fun SceneAnchoredTitle(fallbackTopGap: androidx.compose.ui.unit.Dp, cont
             val cx = width / 2f
             val half = ph * scale / 2f
             val cy = (rect.top + slot.centerY * rect.height - o.y).coerceAtLeast(half)
-            val height = maxOf((cy + half).roundToInt(), classicHeight)
+            // Height ends just below the title so the controls can sit higher; do not reserve the old
+            // "classic" gap under the name. Day and night use the same slot, so the name stays put.
+            val height = (cy + half).roundToInt().coerceAtLeast((ph * scale).roundToInt())
             layout(width, height) {
                 placeable.placeWithLayer((cx - pw / 2f).roundToInt(), (cy - ph / 2f).roundToInt()) {
                     scaleX = scale
@@ -565,12 +595,12 @@ private fun ListeningHeroPlayer(
     }
     val screenH = LocalConfiguration.current.screenHeightDp
     AudioScreenHeader(nightMode, onThemeToggle)
-    // Without the scene the title keeps the old gap (≈ top quarter of the screen).
-    val titleGap = (screenH * 0.16f).dp.coerceIn(24.dp, 220.dp)
+    // Without the scene, a modest gap keeps the title off the header.
+    val titleGap = (screenH * 0.08f).dp.coerceIn(16.dp, 96.dp)
     Column(
         Modifier.fillMaxWidth().padding(horizontal = 20.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         // Calligraphic surah name crossfades (with a soft rise) when the surah changes.
         val titleShadow = glyphShadow(nightMode)
@@ -619,7 +649,7 @@ private fun ListeningHeroPlayer(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = 18.dp, end = 18.dp, top = 14.dp),
+            .padding(start = 18.dp, end = 18.dp, top = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Slider(
@@ -673,7 +703,7 @@ private fun ListeningHeroPlayer(
             onNext = onNext,
             onStop = onStop,
         )
-        Spacer(Modifier.height(18.dp))
+        Spacer(Modifier.height(8.dp))
         ListeningRepeatModes(
             selected = repeatMode,
             onSelect = onSelectRepeat,
@@ -946,6 +976,9 @@ private fun RepeatModeButton(
 /** One glass card: السورة / القارئ rows and the download-range row (expands in place). */
 @Composable
 private fun ListeningControlSheet(
+    modifier: Modifier = Modifier,
+    rangeOpen: Boolean,
+    onRangeOpenChange: (Boolean) -> Unit,
     surahName: String,
     reciterName: String?,
     fromName: String,
@@ -969,7 +1002,6 @@ private fun ListeningControlSheet(
     onTo: () -> Unit,
     onDownload: () -> Unit,
 ) {
-    var rangeOpen by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     val expanded = rangeOpen || downloading || downloadError ||
         picker == ListeningPicker.DownloadFrom || picker == ListeningPicker.DownloadTo
     val errorRed = MaterialTheme.colorScheme.error
@@ -987,9 +1019,9 @@ private fun ListeningControlSheet(
         else -> accentDark
     }
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
-            .padding(start = 16.dp, end = 16.dp, top = 18.dp, bottom = 12.dp)
+            .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 0.dp)
             .clip(SheetShape)
             .background(Glass.Fill)
             .border(1.dp, Glass.Border, SheetShape),
@@ -1021,7 +1053,7 @@ private fun ListeningControlSheet(
             open = expanded,
             playing = false,
             enabled = true,
-            onClick = { rangeOpen = !rangeOpen },
+            onClick = { onRangeOpenChange(!rangeOpen) },
             chevronDown = expanded,
         )
         androidx.compose.animation.AnimatedVisibility(visible = expanded) {
@@ -1084,7 +1116,7 @@ private fun AudioScreenHeader(nightMode: Boolean, onThemeToggle: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = 16.dp, end = 14.dp, top = 12.dp, bottom = 8.dp),
+            .padding(start = 16.dp, end = 14.dp, top = 8.dp, bottom = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(com.quransunah.app.ui.shell.TopBarGroupSpacing),
     ) {

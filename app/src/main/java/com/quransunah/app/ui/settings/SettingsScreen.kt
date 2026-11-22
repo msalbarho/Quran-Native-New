@@ -86,6 +86,7 @@ import com.quransunah.app.core.AppConstants
 import com.quransunah.app.core.ArabicRtl
 import com.quransunah.app.fonts.QcfFontManager
 import com.quransunah.app.core.EasternArabic
+import com.quransunah.app.core.ReadingStats
 import com.quransunah.app.core.LanguageRegistry
 import com.quransunah.app.data.prefs.UserPreferences
 import com.quransunah.app.data.prefs.UserSettings
@@ -129,8 +130,10 @@ fun SettingsScreen(
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val whisperState by viewModel.whisperState.collectAsStateWithLifecycle()
+    val readingStats by viewModel.readingStats.collectAsStateWithLifecycle()
     SettingsScreenContent(
         settings = settings,
+        readingStats = readingStats,
         recitation = RecitationSettingsState(
             whisperModel = whisperState,
             zipformerAvailable = viewModel.zipformerAvailable,
@@ -171,6 +174,7 @@ fun SettingsScreenContent(
     onLanguage: (String?) -> Unit = {},
     onOpenUserGuide: () -> Unit = {},
     recitation: RecitationSettingsState = RecitationSettingsState(),
+    readingStats: ReadingStats = ReadingStats(),
     onRecitationEngine: (RecitationEngineId) -> Unit = {},
     onWhisperDownload: () -> Unit = {},
     onWhisperDelete: () -> Unit = {},
@@ -259,6 +263,7 @@ fun SettingsScreenContent(
             )
         }
         DailyWirdSetting()
+        ReadingStatsSetting(readingStats)
         CompactSettingsLink(stringResource(R.string.whats_new), { whatsNewOpen = true }, modifier = Modifier.fillMaxWidth())
         HorizontalDivider(
             modifier = Modifier.padding(top = 12.dp, bottom = 8.dp),
@@ -980,7 +985,7 @@ private fun AboutTextLink(label: String, direction: TextDirection, onClick: () -
 
 /** Low-emphasis row for the guide / about entries at the end of Settings. */
 @Composable
-private fun CompactSettingsLink(
+internal fun CompactSettingsLink(
     label: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -1043,6 +1048,12 @@ class SettingsViewModel @Inject constructor(
     fun deleteWhisper() {
         engines.whisperModels.delete()
     }
+
+    val readingStats = preferences.readingStats.stateIn(
+        viewModelScope,
+        SharingStarted.WhileSubscribed(5_000),
+        ReadingStats(),
+    )
 
     val settings: StateFlow<UserSettings> = preferences.settings.stateIn(
         viewModelScope,

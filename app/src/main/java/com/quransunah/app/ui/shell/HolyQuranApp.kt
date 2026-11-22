@@ -665,16 +665,25 @@ val restoreBar = tab == AppTab.Reading || tab == AppTab.Training
                 } else {
                     null
                 }
+                val homePlayback = viewModel.savedPlayback.collectAsStateWithLifecycle().value
+                val homeReciters = listeningViewModel.uiState.collectAsStateWithLifecycle().value.reciters
+                val homeReciterName = homePlayback.reciterId?.let { reciterId ->
+                    val languageTag = ArabicRtl.currentTag(LocalContext.current)
+                    homeReciters.firstOrNull { it.id.toString() == reciterId }
+                        ?.let { ReciterNames.display(languageTag, it.id, it.name) }
+                }
                 HomeScreen(
                     currentSurah = readingPosition?.let { surahsByNumber[it.surah]?.nameArabic }.orEmpty(),
                     currentSurahNumber = readingPosition?.surah,
                     currentAyah = readingPosition?.ayah,
                     currentPage = pageNumber,
-                    savedPlayback = viewModel.savedPlayback.collectAsStateWithLifecycle().value,
-                    readingStats = viewModel.readingStats.collectAsStateWithLifecycle().value,
+                    savedPlayback = homePlayback,
+                    listeningReciterName = homeReciterName,
                     onContinueListening = viewModel::continueListening,
                     dailyAyah = viewModel.dailyAyah.collectAsStateWithLifecycle().value,
                     onDailyAyah = { viewModel.dailyAyah.value?.let { viewModel.jumpToAyah(it.ref.surah, it.ref.ayah, it.page) } },
+                    fontManager = viewModel.fontManager,
+                    surahNames = remember(surahsByNumber) { surahsByNumber.mapValues { it.value.nameArabic } },
                     onOpenReading = { viewModel.selectTab(AppTab.Reading) },
                     onOpenTraining = { viewModel.selectTab(AppTab.Training) },
                     onOpenListening = { viewModel.selectTab(AppTab.Listening) },
@@ -924,7 +933,7 @@ val restoreBar = tab == AppTab.Reading || tab == AppTab.Training
                         .fillMaxSize()
                         .statusBarsPadding()
                         .navigationBarsPadding()
-                        .padding(bottom = BottomNavBarHeight + 8.dp),
+                        .padding(bottom = BottomNavBarHeight + 12.dp),
                 )
                 }
                 }

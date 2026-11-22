@@ -13,6 +13,10 @@ import com.quransunah.app.ui.shell.trimFloralOrnament
 import com.quransunah.app.ui.shell.warmupFloralOrnament
 import dagger.hilt.android.HiltAndroidApp
 import javax.inject.Inject
+import com.quransunah.app.data.prefs.UserPreferences
+import com.quransunah.app.widget.calendar.CalendarWidget
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -20,6 +24,7 @@ import kotlinx.coroutines.launch
 
 @HiltAndroidApp
 class QuranApplication : Application() {
+    @Inject lateinit var widgetPreferences: UserPreferences
     @Inject lateinit var fontManager: QcfFontManager
     @Inject lateinit var ayatTimingStore: AyatTimingStore
 
@@ -32,6 +37,11 @@ class QuranApplication : Application() {
         super.onCreate()
         CrashFileLogger.install(this)
         silenceMedia3Logs()
+        appScope.launch {
+            widgetPreferences.settings.map { it.palette to it.nightMode }.distinctUntilChanged().collect {
+                CalendarWidget.refresh(this@QuranApplication)
+            }
+        }
         appScope.launch { runCatching { SplashFrameCache.warmup(this@QuranApplication) } }
         appScope.launch { runCatching { warmupFloralOrnament(this@QuranApplication) } }
         if (::fontManager.isInitialized) {

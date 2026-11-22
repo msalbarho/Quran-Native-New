@@ -16,8 +16,10 @@
     <string name="notification_permission_denied">Allow notifications in system settings to enable the reminder.</string>
     <string name="widget_reading">Continue reading</string>
     <string name="widget_page">Page %1$d</string>
+    <string name="home_continue_listening">Continue listening</string>
     <string name="daily_ayah">Ayah of the day</string>
-    <string name="daily_ayah_open">Read in Mushaf</string>
+    <string name="daily_ayah_meta">%1$s • ayah %2$s</string>
+    <string name="daily_ayah_open">Go to the page</string>
     <string name="whats_new">What’s new</string>
     <string name="whats_new_body">Continue listening from Home, sleep timer, optional daily reminder, reading activity and a reading widget. Discover the daily ayah and bookmark an ayah by holding its number.</string>
     <string name="bookmark_saved_hint">Ayah saved to bookmarks</string>

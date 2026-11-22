@@ -159,10 +159,7 @@ class HolyQuranViewModel @Inject constructor(
             if (day != previous) {
                 hydration.first { it is HydrationState.Ready }
                 val value = runCatching { withContext(Dispatchers.IO) {
-                    val ref = com.quransunah.app.core.dailyAyahRef(day)
-                    val text = mushafRepository.getAyahWords(ref.surah, ref.ayah).filterNot { it.isAyahMarker }
-                        .sortedBy { it.wordIndex }.joinToString(" ") { it.textHafs }
-                    com.quransunah.app.core.DailyAyah(ref, text, mushafRepository.getPageForAyah(ref.surah, ref.ayah), day)
+                    loadHomeDailyAyah(day)
                 } }.getOrNull()
                 emit(value)
                 if (value != null) previous = day
@@ -177,6 +174,23 @@ class HolyQuranViewModel @Inject constructor(
     val readingStats = preferences.readingStats.stateIn(viewModelScope, SharingStarted.Eagerly, com.quransunah.app.core.ReadingStats())
     private val _searchWordId = MutableStateFlow<Int?>(null)
     private var searchHighlightJob: Job? = null
+
+    private suspend fun loadHomeDailyAyah(day: Long): com.quransunah.app.core.DailyAyah {
+        val ref = com.quransunah.app.core.dailyAyahRef(day)
+        val words = mushafRepository.getAyahWords(ref.surah, ref.ayah).sortedBy { it.wordIndex }
+        val bodyText = words.filterNot { it.isAyahMarker }.joinToString(" ") { it.textHafs }
+        val glyphWords = words.map { it.textLigature }.filter { it.isNotBlank() }
+        val surahName = mushafRepository.getSurahs().firstOrNull { it.number == ref.surah }?.nameArabic.orEmpty()
+        return com.quransunah.app.core.DailyAyah(
+            ref,
+            bodyText,
+            glyphWords.joinToString(""),
+            glyphWords,
+            surahName,
+            mushafRepository.getPageForAyah(ref.surah, ref.ayah),
+            day,
+        )
+    }
 
     fun openLastReading() {
         viewModelScope.launch { jumpToPageNumber(preferences.settings.first().lastPage) }
