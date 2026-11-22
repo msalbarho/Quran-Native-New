@@ -326,4 +326,7 @@
     <string name="home_greeting_evening">Добрый вечер</string>
     <string name="tab_home">Главная</string>
     <string name="tab_reading_short">Коран</string>
+    <string name="video_frame_star">Звезда</string>
+    <string name="video_frame_arch">Арка</string>
+    <string name="video_marker_multicolor">Цветной</string>
 </resources>

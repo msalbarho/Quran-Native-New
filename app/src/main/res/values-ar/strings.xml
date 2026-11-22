@@ -365,4 +365,7 @@
     <string name="home_greeting_evening">مساء الخير</string>
     <string name="tab_home">الرئيسية</string>
     <string name="tab_reading_short">المصحف</string>
+    <string name="video_frame_star">نجمي</string>
+    <string name="video_frame_arch">محراب</string>
+    <string name="video_marker_multicolor">ملوّن</string>
 </resources>

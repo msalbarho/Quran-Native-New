@@ -326,4 +326,7 @@
     <string name="home_greeting_evening">İyi akşamlar</string>
     <string name="tab_home">Ana sayfa</string>
     <string name="tab_reading_short">Mushaf</string>
+    <string name="video_frame_star">Yıldız</string>
+    <string name="video_frame_arch">Kemer</string>
+    <string name="video_marker_multicolor">Renkli</string>
 </resources>

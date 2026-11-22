@@ -326,4 +326,7 @@
     <string name="home_greeting_evening">Habari za jioni</string>
     <string name="tab_home">Nyumbani</string>
     <string name="tab_reading_short">Msahafu</string>
+    <string name="video_frame_star">Nyota</string>
+    <string name="video_frame_arch">Tao</string>
+    <string name="video_marker_multicolor">Rangi nyingi</string>
 </resources>

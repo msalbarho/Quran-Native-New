@@ -326,4 +326,7 @@
     <string name="home_greeting_evening">ਸ਼ੁਭ ਸ਼ਾਮ</string>
     <string name="tab_home">ਹੋਮ</string>
     <string name="tab_reading_short">ਕੁਰਆਨ</string>
+    <string name="video_frame_star">ਤਾਰਾ</string>
+    <string name="video_frame_arch">ਮਹਿਰਾਬ</string>
+    <string name="video_marker_multicolor">ਬਹੁਰੰਗੀ</string>
 </resources>

@@ -787,7 +787,7 @@ class AyahShareExporter @Inject constructor(
                     }
                     override fun updateMeasureState(tp: TextPaint) { tp.typeface = itemFace }
                 }, begin, text.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-                if (options.marker) HafsAyahMarker.appendInline(text, hafs, item.ayah, options.markerColor, itemWords.last(), itemFace)
+                if (options.marker) HafsAyahMarker.appendInline(text, hafs, item.ayah, ShareMushafLayout.markerTint(options.markerColor), itemWords.last(), itemFace)
                 if (index < displayVerses.lastIndex) text.append(if (imageRange) "\n" else " ")
             }
             if (activeWord != null && tracking == ShareMushafLayout.TRACKING_CUMULATIVE) {
@@ -1167,7 +1167,7 @@ class AyahShareExporter @Inject constructor(
             } else if (item.isMarker) {
                 HafsAyahMarker.draw(
                     canvas, item.face, item.word.ayah,
-                    item.x + item.width / 2f, item.baseline - textSize * .25f, textSize * .90f, options.markerColor,
+                    item.x + item.width / 2f, item.baseline - textSize * .25f, textSize * .90f, ShareMushafLayout.markerTint(options.markerColor),
                 )
             } else {
                 paint.typeface = item.face
@@ -1347,6 +1347,56 @@ class AyahShareExporter @Inject constructor(
                 gold.strokeWidth = width * .0022f
                 canvas.drawOval(android.graphics.RectF(left + width * .01f, top + width * .01f, right - width * .01f, bottom - width * .01f), gold)
             }
+            ShareMushafLayout.TITLE_FRAME_STAR -> {
+                // Plaque body with an eight-point star at each end and dotted inner rule.
+                val h = bottom - top
+                val starR = h * 0.36f
+                // Stars sit outside the text box so they never touch the surah name.
+                val outerL = left - starR * 1.6f
+                val outerR = right + starR * 1.6f
+                val bodyL = outerL + starR * 0.9f
+                val bodyR = outerR - starR * 0.9f
+                val path = plaquePath(bodyL, top, bodyR, bottom)
+                canvas.drawPath(path, fill)
+                canvas.drawPath(path, gold)
+                val inner = Paint(gold).apply {
+                    strokeWidth = width * .0022f
+                    strokeCap = Paint.Cap.ROUND
+                    pathEffect = android.graphics.DashPathEffect(floatArrayOf(0f, width * .009f), 0f)
+                    strokeWidth = width * .004f
+                }
+                canvas.drawPath(plaquePath(bodyL + width * .011f, top + width * .011f, bodyR - width * .011f, bottom - width * .011f), inner)
+                val cy = (top + bottom) / 2f
+                val starFill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xCC000000.toInt() }
+                listOf(outerL + starR, outerR - starR).forEach { cx ->
+                    val star = eightPointStar(cx, cy, starR)
+                    canvas.drawPath(star, starFill)
+                    canvas.drawPath(star, Paint(gold).apply { strokeWidth = width * .0035f })
+                    canvas.drawCircle(cx, cy, starR * 0.28f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = AYAH_MARKER_ACCENT })
+                }
+                // Small diamonds crowning the centre of the top and bottom edges.
+                val d = h * 0.11f
+                val diamond = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = AYAH_MARKER_ACCENT }
+                listOf(top, bottom).forEach { y ->
+                    canvas.drawPath(android.graphics.Path().apply {
+                        moveTo(centerX, y - d); lineTo(centerX + d, y); lineTo(centerX, y + d); lineTo(centerX - d, y); close()
+                    }, diamond)
+                }
+            }
+            ShareMushafLayout.TITLE_FRAME_ARCH -> {
+                // Scalloped cartouche: lobed ends, double gold rule, corner rosettes.
+                val path = scallopPath(left, top, right, bottom)
+                canvas.drawPath(path, fill)
+                canvas.drawPath(path, gold)
+                gold.strokeWidth = width * .0022f
+                val inset = width * .012f
+                canvas.drawPath(scallopPath(left + inset, top + inset, right - inset, bottom - inset), gold)
+                val dot = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = AYAH_MARKER_ACCENT }
+                val lobe = (bottom - top) / 3f
+                listOf(left + lobe * 1.15f, right - lobe * 1.15f).forEach { x ->
+                    listOf(top + inset * 1.9f, bottom - inset * 1.9f).forEach { y -> canvas.drawCircle(x, y, width * .0045f, dot) }
+                }
+            }
             else -> {
                 val path = plaquePath(left, top, right, bottom)
                 canvas.drawPath(path, fill)
@@ -1356,6 +1406,41 @@ class AyahShareExporter @Inject constructor(
             }
         }
         canvas.drawText(title, centerX, centerY - (bounds.top + bounds.bottom) / 2f, paint)
+    }
+
+    private fun eightPointStar(cx: Float, cy: Float, r: Float): android.graphics.Path {
+        val path = android.graphics.Path()
+        val inner = r * 0.62f
+        for (i in 0 until 16) {
+            val radius = if (i % 2 == 0) r else inner
+            val a = Math.PI / 8.0 * i - Math.PI / 2.0
+            val x = cx + (radius * kotlin.math.cos(a)).toFloat()
+            val y = cy + (radius * kotlin.math.sin(a)).toFloat()
+            if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
+        }
+        path.close()
+        return path
+    }
+
+    /** Rectangle whose short sides are three outward lobes (a classic cartouche). */
+    private fun scallopPath(left: Float, top: Float, right: Float, bottom: Float): android.graphics.Path {
+        val h = (bottom - top).coerceAtLeast(1f)
+        val lobe = h / 3f
+        val bulge = lobe * 0.55f
+        return android.graphics.Path().apply {
+            moveTo(left + bulge, top)
+            lineTo(right - bulge, top)
+            for (i in 0 until 3) {
+                val y0 = top + lobe * i
+                quadTo(right + bulge * 0.4f, y0 + lobe / 2f, right - bulge, y0 + lobe)
+            }
+            lineTo(left + bulge, bottom)
+            for (i in 0 until 3) {
+                val y0 = bottom - lobe * i
+                quadTo(left - bulge * 0.4f, y0 - lobe / 2f, left + bulge, y0 - lobe)
+            }
+            close()
+        }
     }
 
     private fun plaquePath(left: Float, top: Float, right: Float, bottom: Float): android.graphics.Path {
@@ -1480,6 +1565,9 @@ class AyahShareExporter @Inject constructor(
 
     /** Page-font face for an ayah-number marker (Madinah font only); null = draw the Hafs marker. */
     private suspend fun pageMarkerFace(word: ShareMushafWord, page: Int, options: VideoMakerOptions): Typeface? {
+        // t284: only «ملوّن» keeps the page-font marker; gold/white/sky use the tinted Hafs marker,
+        // otherwise the colour choice silently did nothing with the Madinah font.
+        if (options.markerColor != ShareMushafLayout.MARKER_MULTICOLOUR) return null
         if (options.font != 0 || word.qcf.isBlank()) return null
         return fontManager.loadPageTypeface(page, night = false)?.takeIf { it != Typeface.DEFAULT }
     }

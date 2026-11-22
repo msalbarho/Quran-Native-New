@@ -326,4 +326,7 @@
     <string name="home_greeting_evening">God kveld</string>
     <string name="tab_home">Hjem</string>
     <string name="tab_reading_short">Koranen</string>
+    <string name="video_frame_star">Stjerne</string>
+    <string name="video_frame_arch">Bue</string>
+    <string name="video_marker_multicolor">Flerfarget</string>
 </resources>

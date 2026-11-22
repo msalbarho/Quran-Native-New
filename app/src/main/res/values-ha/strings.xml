@@ -326,4 +326,7 @@
     <string name="home_greeting_evening">Barka da yamma</string>
     <string name="tab_home">Gida</string>
     <string name="tab_reading_short">Alƙur\'ani</string>
+    <string name="video_frame_star">Tauraro</string>
+    <string name="video_frame_arch">Mihrabi</string>
+    <string name="video_marker_multicolor">Launuka da yawa</string>
 </resources>

@@ -326,4 +326,7 @@
     <string name="home_greeting_evening">Xayrli kech</string>
     <string name="tab_home">Bosh sahifa</string>
     <string name="tab_reading_short">Mushaf</string>
+    <string name="video_frame_star">Yulduz</string>
+    <string name="video_frame_arch">Ravoq</string>
+    <string name="video_marker_multicolor">Rang-barang</string>
 </resources>

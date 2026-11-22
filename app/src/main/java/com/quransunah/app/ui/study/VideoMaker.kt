@@ -102,6 +102,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import java.io.File
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.nativeCanvas
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -571,36 +573,26 @@ private fun VideoMakerContent(viewModel: StudyViewModel, ui: StudyUiState, onClo
                                                 }
                                             }
                                         }
-                                        Text(stringResource(R.string.video_highlight_color), fontSize = 14.sp, color = MakerGold)
-                                        val swatches = videoSwatches()
-                                        swatches.take(4).let { row ->
-                                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                                row.forEach { (name, value) ->
-                                                    PaletteOption(label=name, start=Color(value), end=Color(value), active=options.highlightColor==value,
-                                                        onClick={ options=options.copy(highlightColor=value) }, modifier=Modifier.weight(1f))
-                                                }
-                                            }
-                                        }
-                                        swatches.drop(4).let { row ->
-                                            if (row.isNotEmpty()) {
-                                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                                    row.forEach { (name, value) ->
-                                                        PaletteOption(label=name, start=Color(value), end=Color(value), active=options.highlightColor==value,
-                                                            onClick={ options=options.copy(highlightColor=value) }, modifier=Modifier.weight(1f))
-                                                    }
-                                                    repeat(4 - row.size) { Spacer(Modifier.weight(1f)) }
-                                                }
-                                            }
-                                        }
+                                        // t284: one row; the swatch opens a list of colours (swatch + name).
+                                        MakerHighlightColorRow(
+                                            label = stringResource(R.string.video_highlight_color),
+                                            swatches = videoSwatches(),
+                                            selected = options.highlightColor,
+                                        ) { options = options.copy(highlightColor = it) }
                                     }
                                     3 -> Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                         MakerToggle(stringResource(R.string.video_surah_name), options.showTitle) { options = options.copy(showTitle = it) }
                                         if (options.showTitle) {
                                             Text(stringResource(R.string.video_name_frame), fontSize = 14.sp, color = MakerGold)
                                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                                                listOf(R.string.video_frame_mushaf, R.string.video_frame_ornate).forEachIndexed { i, label ->
-                                                    MakerChoice(stringResource(label), options.titleFrame == i, Modifier.weight(1f)) {
-                                                        options = options.copy(titleFrame = i)
+                                                listOf(
+                                                    0 to R.string.video_frame_mushaf,
+                                                    1 to R.string.video_frame_ornate,
+                                                    ShareMushafLayout.TITLE_FRAME_STAR to R.string.video_frame_star,
+                                                    ShareMushafLayout.TITLE_FRAME_ARCH to R.string.video_frame_arch,
+                                                ).forEach { (frame, label) ->
+                                                    MakerChoice(stringResource(label), options.titleFrame == frame, Modifier.weight(1f)) {
+                                                        options = options.copy(titleFrame = frame)
                                                     }
                                                 }
                                             }
@@ -614,12 +606,16 @@ private fun VideoMakerContent(viewModel: StudyViewModel, ui: StudyUiState, onClo
                                         }
                                         MakerToggle(stringResource(R.string.video_verse_number), options.marker) { options = options.copy(marker = it) }
                                         if (options.marker) {
+                                            // t284: each choice = name + a marker sample in that colour; «ملوّن» = Madinah marker.
+                                            val markerFace by produceState<Typeface?>(null, viewModel.fontManager) {
+                                                value = runCatching { viewModel.fontManager.loadUthmanicTypeface() }.getOrNull()
+                                            }
                                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                                                listOf(R.string.video_swatch_gold, R.string.video_color_white, R.string.video_swatch_sky)
-                                                    .zip(ShareMushafLayout.MARKER_COLOURS)
-                                                    .forEach { (label, colour) ->
-                                                        val value = colour.second
-                                                        MakerChoice(stringResource(label), options.markerColor == value, Modifier.weight(1f)) {
+                                                (listOf(R.string.video_swatch_gold, R.string.video_color_white, R.string.video_swatch_sky)
+                                                    .zip(ShareMushafLayout.MARKER_COLOURS.map { it.second }) +
+                                                    (R.string.video_marker_multicolor to ShareMushafLayout.MARKER_MULTICOLOUR))
+                                                    .forEach { (label, value) ->
+                                                        MakerMarkerChoice(stringResource(label), value, markerFace, options.markerColor == value, Modifier.weight(1f)) {
                                                             options = options.copy(markerColor = value)
                                                         }
                                                     }
@@ -691,6 +687,123 @@ private fun VideoMakerContent(viewModel: StudyViewModel, ui: StudyUiState, onClo
                 }
             }
         }
+    }
+}
+
+@Composable private fun MakerHighlightColorRow(
+    label: String,
+    swatches: List<Pair<String, Int>>,
+    selected: Int,
+    onSelect: (Int) -> Unit,
+) {
+    val paper = LocalPaperColors.current
+    var open by remember { mutableStateOf(false) }
+    val current = swatches.firstOrNull { it.second == selected } ?: swatches.first()
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text(label, fontSize = 14.sp, color = paper.accent, modifier = Modifier.weight(1f))
+        Box {
+            Row(
+                Modifier
+                    .heightIn(min = 44.dp)
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.45f))
+                    .border(1.dp, paper.accent.copy(alpha = 0.5f), RoundedCornerShape(14.dp))
+                    .clickable { open = true }
+                    .padding(horizontal = 10.dp, vertical = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                ColorDot(Color(current.second))
+                Text(current.first, color = paper.accent, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                Text("▾", color = paper.accent, fontSize = 14.sp)
+            }
+            DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+                swatches.forEach { (name, value) ->
+                    DropdownMenuItem(
+                        leadingIcon = { ColorDot(Color(value)) },
+                        text = { Text(name, fontWeight = if (value == selected) FontWeight.Bold else FontWeight.Normal) },
+                        trailingIcon = if (value == selected) ({ Text("✓", color = paper.accent) }) else null,
+                        onClick = { onSelect(value); open = false },
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable private fun ColorDot(color: Color) {
+    Box(
+        Modifier
+            .size(22.dp)
+            .clip(androidx.compose.foundation.shape.CircleShape)
+            .background(color)
+            .border(1.dp, Color.Black.copy(alpha = 0.18f), androidx.compose.foundation.shape.CircleShape),
+    )
+}
+
+/** Name + small ayah-number marker sample drawn in the option's colour. */
+@Composable private fun MakerMarkerChoice(
+    label: String,
+    value: Int,
+    face: Typeface?,
+    selected: Boolean,
+    modifier: Modifier,
+    click: () -> Unit,
+) {
+    val paper = LocalPaperColors.current
+    val shape = RoundedCornerShape(14.dp)
+    Column(
+        modifier
+            .heightIn(min = 48.dp)
+            .clip(shape)
+            .background(if (selected) paper.accent else MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.6f), shape)
+            .border(1.dp, if (selected) paper.accent else com.quransunah.app.ui.theme.LuxGold.Line.copy(alpha = 0.3f), shape)
+            .clickable(onClick = click)
+            .padding(horizontal = 4.dp, vertical = 6.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(3.dp),
+    ) {
+        Box(
+            Modifier
+                .size(30.dp)
+                .clip(androidx.compose.foundation.shape.CircleShape)
+                .background(Color(0xFF1B1F27)),
+            contentAlignment = Alignment.Center,
+        ) {
+            if (face != null) {
+                androidx.compose.foundation.Canvas(Modifier.size(26.dp)) {
+                    val multi = value == ShareMushafLayout.MARKER_MULTICOLOUR
+                    drawIntoCanvas { c ->
+                        if (multi) {
+                            // Madinah-style multicolour sample: gold frame, teal/rose rosette gradient.
+                            val layer = android.graphics.Paint()
+                            c.nativeCanvas.saveLayer(0f, 0f, size.width, size.height, layer)
+                            HafsAyahMarker.draw(c.nativeCanvas, face, 5, size.width / 2f, size.height / 2f, size.height * 0.92f, 0xFFFFFFFF.toInt())
+                            val shader = android.graphics.Paint().apply {
+                                xfermode = android.graphics.PorterDuffXfermode(android.graphics.PorterDuff.Mode.SRC_IN)
+                                this.shader = android.graphics.SweepGradient(
+                                    size.width / 2f, size.height / 2f,
+                                    intArrayOf(0xFFD4B06A.toInt(), 0xFF4FB3A9.toInt(), 0xFFE17872.toInt(), 0xFF6C8EE0.toInt(), 0xFFD4B06A.toInt()),
+                                    null,
+                                )
+                            }
+                            c.nativeCanvas.drawRect(0f, 0f, size.width, size.height, shader)
+                            c.nativeCanvas.restore()
+                        } else {
+                            HafsAyahMarker.draw(c.nativeCanvas, face, 5, size.width / 2f, size.height / 2f, size.height * 0.92f, value)
+                        }
+                    }
+                }
+            }
+        }
+        Text(
+            label,
+            color = if (selected) paper.pageBackground else paper.accent,
+            fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
+            fontSize = 13.sp,
+            maxLines = 1,
+            textAlign = TextAlign.Center,
+        )
     }
 }
 

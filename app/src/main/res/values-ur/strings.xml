@@ -326,4 +326,7 @@
     <string name="home_greeting_evening">شام بخیر</string>
     <string name="tab_home">ہوم</string>
     <string name="tab_reading_short">مصحف</string>
+    <string name="video_frame_star">ستارہ</string>
+    <string name="video_frame_arch">محراب</string>
+    <string name="video_marker_multicolor">رنگین</string>
 </resources>

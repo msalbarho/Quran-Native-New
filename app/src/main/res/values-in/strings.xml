@@ -326,4 +326,7 @@
     <string name="home_greeting_evening">Selamat malam</string>
     <string name="tab_home">Beranda</string>
     <string name="tab_reading_short">Mushaf</string>
+    <string name="video_frame_star">Bintang</string>
+    <string name="video_frame_arch">Lengkung</string>
+    <string name="video_marker_multicolor">Warna-warni</string>
 </resources>

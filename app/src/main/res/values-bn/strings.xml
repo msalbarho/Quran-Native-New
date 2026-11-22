@@ -326,4 +326,7 @@
     <string name="home_greeting_evening">শুভ সন্ধ্যা</string>
     <string name="tab_home">হোম</string>
     <string name="tab_reading_short">কুরআন</string>
+    <string name="video_frame_star">তারকা</string>
+    <string name="video_frame_arch">মিহরাব</string>
+    <string name="video_marker_multicolor">বহুরঙা</string>
 </resources>

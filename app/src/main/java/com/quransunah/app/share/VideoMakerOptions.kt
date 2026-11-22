@@ -5,7 +5,7 @@ data class VideoMakerOptions(
     val background: String = ShareBackgrounds.FILES.first(),
     val backgrounds: List<String> = listOf(background),
     val trackingMode: Int = 0, // 0 gold progress band, 1 cumulative colour, 2 cumulative underline
-    val markerColor: Int = 0xFFD4B06A.toInt(),
+    val markerColor: Int = ShareMushafLayout.MARKER_MULTICOLOUR, // t284: default keeps the Madinah multicolour marker
     val font: Int = 0,
     val highlightColor: Int = 0xFFD4B06A.toInt(),
     val glow: Boolean = false,
@@ -14,7 +14,7 @@ data class VideoMakerOptions(
     val motion: Boolean = false, // Ken Burns on the background
     val textBackdrop: Boolean = false,
     val showTitle: Boolean = true,
-    val titleFrame: Int = 0, // 0 Madinah header, 1 slim ornate frame
+    val titleFrame: Int = 0, // 0 Madinah header, 1 slim ornate frame, 3 star ornament, 4 scalloped arch
     val translation: Boolean = false,
     val marker: Boolean = true,
     val tajweedText: Boolean = false,

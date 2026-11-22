@@ -326,4 +326,7 @@
     <string name="home_greeting_evening">Guten Abend</string>
     <string name="tab_home">Startseite</string>
     <string name="tab_reading_short">Koran</string>
+    <string name="video_frame_star">Stern</string>
+    <string name="video_frame_arch">Bogen</string>
+    <string name="video_marker_multicolor">Mehrfarbig</string>
 </resources>
