@@ -98,6 +98,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.conflate
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -398,16 +399,22 @@ private fun VideoMakerContent(viewModel: StudyViewModel, ui: StudyUiState, onClo
                         .padding(top = extraTop + 2.dp),
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                    // t284: compact title row (no 48dp TextButton slot) so the step tabs sit higher.
+                    Row(Modifier.fillMaxWidth().heightIn(min = 36.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                         Text(stringResource(R.string.video_new), Modifier.weight(1f), style = MaterialTheme.typography.titleLarge, color = paper.textStrong)
-                        TextButton(onClick = { if (!busy) onClose() }, enabled = !busy, contentPadding = PaddingValues(0.dp)) { Text(stringResource(R.string.video_cancel), color = MakerGold) }
+                        Text(
+                            stringResource(R.string.video_cancel),
+                            color = MakerGold.copy(alpha = if (busy) 0.4f else 1f),
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(50))
+                                .clickable(enabled = !busy, role = androidx.compose.ui.semantics.Role.Button) { onClose() }
+                                .padding(horizontal = 10.dp, vertical = 8.dp),
+                        )
                     }
+                    // t284: step tabs float on the page; no translucent frame/background behind them.
                     Row(
-                        Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(50))
-                            .background(MakerGold.copy(alpha = 0.07f))
-                            .padding(3.dp),
+                        Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceEvenly,
                     ) {
                         listOf(
@@ -623,8 +630,10 @@ private fun VideoMakerContent(viewModel: StudyViewModel, ui: StudyUiState, onClo
                     Column(
                         Modifier
                             .fillMaxWidth()
+                            // t284: one bottom inset (max of the dialog's own navigationBars and the host
+                            // window's navigation bar; union = per-side max, never a sum) + the fixed 15dp gap.
+                            // Same rule for 3-button and gesture navigation on any screen size.
                             .windowInsetsPadding(contentInsets.only(WindowInsetsSides.Bottom))
-                            .navigationBarsPadding()
                             .padding(bottom = 15.dp),
                     ) {
                         if (busy) { LinearProgressIndicator(Modifier.fillMaxWidth(), color = MakerGold); Text(stringResource(R.string.video_please_wait), color = MakerGold) }
@@ -914,6 +923,8 @@ private data class PreviewClip(
 @Composable private fun MakerToggle(label: String, checked: Boolean, change: (Boolean) -> Unit) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) { Text(label); Switch(checked, change) }
 }
+private val MakerMenuItemHeight = 48.dp
+
 @Composable private fun MakerNumber(label: String, value: Int, range: IntRange, modifier: Modifier, change: (Int) -> Unit) {
     val MakerGold = LocalPaperColors.current.accent
     var open by remember { mutableStateOf(false) }
@@ -965,7 +976,16 @@ private data class PreviewClip(
                     style = labelStyle,
                 )
             }
-            DropdownMenu(expanded = open, onDismissRequest = { open = false }, modifier = Modifier.heightIn(max = 300.dp)) {
+            // t284: open scrolled so the list starts one ayah before the current value (e.g. 94 for 95).
+            val menuScroll = rememberScrollState()
+            val itemPx = with(LocalDensity.current) { MakerMenuItemHeight.roundToPx() }
+            LaunchedEffect(open, value, range) {
+                if (!open) return@LaunchedEffect
+                val anchorIndex = ((value - 1) - range.first).coerceAtLeast(0)
+                snapshotFlow { menuScroll.maxValue }.first { it > 0 && it != Int.MAX_VALUE }
+                menuScroll.scrollTo(anchorIndex * itemPx)
+            }
+            DropdownMenu(expanded = open, onDismissRequest = { open = false }, modifier = Modifier.heightIn(max = 300.dp), scrollState = menuScroll) {
                 range.forEach { n ->
                     DropdownMenuItem(
                         text = {
@@ -975,6 +995,7 @@ private data class PreviewClip(
                             )
                         },
                         onClick = { change(n); open = false },
+                        modifier = Modifier.height(MakerMenuItemHeight),
                     )
                 }
             }
@@ -993,30 +1014,47 @@ private fun Context.findActivity(): Activity? {
 }
 
 private fun readHostSystemInsets(context: Context, fallbackView: View): WindowInsets {
+    // t284: only bars + cutout. mandatorySystemGestures made the gesture-nav gap ~30dp too tall.
     val typesCompat = WindowInsetsCompat.Type.systemBars() or
-        WindowInsetsCompat.Type.displayCutout() or
-        WindowInsetsCompat.Type.mandatorySystemGestures()
+        WindowInsetsCompat.Type.displayCutout()
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
         val wm = context.getSystemService(WindowManager::class.java)
             ?: context.findActivity()?.windowManager
         val metrics = wm?.currentWindowMetrics?.windowInsets
         if (metrics != null) {
             val types = android.view.WindowInsets.Type.systemBars() or
-                android.view.WindowInsets.Type.displayCutout() or
-                android.view.WindowInsets.Type.mandatorySystemGestures()
+                android.view.WindowInsets.Type.displayCutout()
             val sys = metrics.getInsets(types)
             if (sys.bottom > 0 || sys.top > 0) {
-                return WindowInsets(sys.left, sys.top, sys.right, sys.bottom)
+                // Physical screen edge (the dialog's own currentWindowMetrics may stop above the bar).
+                val screenBottom = wm.maximumWindowMetrics.bounds.bottom
+                return WindowInsets(sys.left, sys.top, sys.right, bottomOverlap(fallbackView, screenBottom, sys.bottom))
             }
         }
     }
     val root = context.findActivity()?.window?.decorView ?: fallbackView.rootView
     val sys = ViewCompat.getRootWindowInsets(root)?.getInsets(typesCompat)
     return if (sys != null) {
-        WindowInsets(sys.left, sys.top, sys.right, sys.bottom)
+        val loc = IntArray(2).also { root.getLocationOnScreen(it) }
+        WindowInsets(sys.left, sys.top, sys.right, bottomOverlap(fallbackView, loc[1] + root.height, sys.bottom))
     } else {
         WindowInsets(0, 0, 0, 0)
     }
+}
+
+/**
+ * t284: how much of the host's bottom bar the dialog window actually covers.
+ * Some devices lay the dialog window out above the navigation bar (inset already
+ * applied by the window), others draw it behind the bar. Measuring the dialog
+ * window's real bottom edge on screen avoids both a doubled gap and a clipped button.
+ */
+private fun bottomOverlap(dialogView: View, screenBottom: Int, barBottom: Int): Int {
+    if (barBottom <= 0) return 0
+    val dialogRoot = dialogView.rootView
+    if (dialogRoot.height <= 0) return barBottom
+    val loc = IntArray(2).also { dialogRoot.getLocationOnScreen(it) }
+    val windowBottom = loc[1] + dialogRoot.height
+    return (windowBottom - (screenBottom - barBottom)).coerceIn(0, barBottom)
 }
 
 /**
@@ -1033,12 +1071,23 @@ private fun rememberDialogSafeInsets(): WindowInsets {
     DisposableEffect(context, view, configuration) {
         val root = context.findActivity()?.window?.decorView ?: view.rootView
         fun read() {
-            host = readHostSystemInsets(context, view)
+            val next = readHostSystemInsets(context, view)
+            val d = androidx.compose.ui.unit.Density(context)
+            val same = next.getBottom(d) == host.getBottom(d) && next.getTop(d) == host.getTop(d) &&
+                next.getLeft(d, LayoutDirection.Ltr) == host.getLeft(d, LayoutDirection.Ltr) &&
+                next.getRight(d, LayoutDirection.Ltr) == host.getRight(d, LayoutDirection.Ltr)
+            if (!same) host = next
         }
         read()
         val listener = ViewTreeObserver.OnGlobalLayoutListener { read() }
+        // Listen to the dialog's own window too: its real bottom edge is known only after it lays out.
+        val dialogRoot = view.rootView
         root.viewTreeObserver.addOnGlobalLayoutListener(listener)
-        onDispose { root.viewTreeObserver.removeOnGlobalLayoutListener(listener) }
+        if (dialogRoot !== root) dialogRoot.viewTreeObserver.addOnGlobalLayoutListener(listener)
+        onDispose {
+            root.viewTreeObserver.removeOnGlobalLayoutListener(listener)
+            if (dialogRoot !== root) dialogRoot.viewTreeObserver.removeOnGlobalLayoutListener(listener)
+        }
     }
     return WindowInsets.safeDrawing.union(host)
 }
