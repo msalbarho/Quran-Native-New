@@ -40,7 +40,7 @@ data class WidgetSize(val width: Int, val height: Int) {
 }
 
 /** Glass colours: a translucent tint of the current app palette, white ink with a soft shadow. */
-internal data class GlassColors(val tint: Int, val ink: Int, val soft: Int, val border: Int, val shadow: Int) {
+internal data class GlassColors(val tint: Int, val ink: Int, val soft: Int, val shadow: Int) {
     companion object {
         fun resolve(id: PaperPaletteId, night: Boolean): GlassColors {
             val (deep, bright) = PaperPalettes.swatchGradient(id)
@@ -49,7 +49,6 @@ internal data class GlassColors(val tint: Int, val ink: Int, val soft: Int, val 
                 tint = base or 0xFF000000.toInt(),
                 ink = 0xFFFFFFFF.toInt(),
                 soft = 0xE0FFFFFF.toInt(),
-                border = 0x80FFFFFF.toInt(),
                 shadow = 0x8C000000.toInt(),
             )
         }
@@ -164,8 +163,7 @@ internal object GlassArt {
         private val uiBold = Typeface.create("sans-serif-medium", Typeface.BOLD)
 
         fun glass(alpha: Float) {
-            val inset = .75f * dp
-            val box = RectF(inset, inset, w - inset, h - inset)
+            val box = RectF(0f, 0f, w, h)
             val radius = min(22f * dp, min(w, h) / 2f)
             paint.style = Paint.Style.FILL
             paint.color = ColorUtils.setAlphaComponent(colors.tint, (alpha.coerceIn(0f, 1f) * 255).roundToInt())
@@ -174,11 +172,7 @@ internal object GlassArt {
             paint.shader = LinearGradient(0f, 0f, 0f, h * .6f, 0x24FFFFFF, 0x00FFFFFF, Shader.TileMode.CLAMP)
             canvas.drawRoundRect(box, radius, radius, paint)
             paint.shader = null
-            paint.style = Paint.Style.STROKE
-            paint.strokeWidth = (dp * 1f).coerceAtLeast(1f)
-            paint.color = colors.border
-            canvas.drawRoundRect(box, radius, radius, paint)
-            paint.style = Paint.Style.FILL
+            // No frame: the tinted glass and rounded corners alone define the edge.
         }
 
         fun hairline(left: Float, right: Float, y: Float) {
