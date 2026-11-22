@@ -683,6 +683,8 @@ val restoreBar = tab == AppTab.Reading || tab == AppTab.Training
                     onContinueListening = viewModel::continueListening,
                     dailyAyah = viewModel.dailyAyah.collectAsStateWithLifecycle().value,
                     onDailyAyah = { viewModel.dailyAyah.value?.let { viewModel.jumpToAyah(it.ref.surah, it.ref.ayah, it.page) } },
+                    openDailyAyahDialog = viewModel.dailyAyahDialogRequest.collectAsStateWithLifecycle().value,
+                    onDailyAyahDialogOpened = viewModel::consumeDailyAyahDialogRequest,
                     fontManager = viewModel.fontManager,
                     surahNames = remember(surahsByNumber) { surahsByNumber.mapValues { it.value.nameArabic } },
                     onOpenReading = { viewModel.selectTab(AppTab.Reading) },

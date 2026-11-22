@@ -1,6 +1,7 @@
 package com.quransunah.app.core
 
 import com.quransunah.app.domain.model.AyahRef
+import com.quransunah.app.domain.repository.MushafRepository
 
 /** Upper bound so the Home card can show the ayah in QCF script on about three lines. */
 internal const val DAILY_AYAH_MAX_WORDS = 14
@@ -45,3 +46,21 @@ data class DailyAyah(
     val page: Int,
     val epochDay: Long,
 )
+
+/** Today's ayah for [epochDay]; shared by the Home card and the home-screen widgets. */
+suspend fun MushafRepository.loadDailyAyah(epochDay: Long): DailyAyah {
+    val ref = dailyAyahRef(epochDay)
+    val words = getAyahWords(ref.surah, ref.ayah).sortedBy { it.wordIndex }
+    val bodyText = words.filterNot { it.isAyahMarker }.joinToString(" ") { it.textHafs }
+    val glyphWords = words.map { it.textLigature }.filter { it.isNotBlank() }
+    val surahName = getSurahs().firstOrNull { it.number == ref.surah }?.nameArabic.orEmpty()
+    return DailyAyah(
+        ref,
+        bodyText,
+        glyphWords.joinToString(""),
+        glyphWords,
+        surahName,
+        getPageForAyah(ref.surah, ref.ayah),
+        epochDay,
+    )
+}

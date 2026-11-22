@@ -1,5 +1,6 @@
 package com.quransunah.app
 
+import com.quransunah.app.widget.calendar.GlassWidgets
 import android.app.UiModeManager
 import android.content.res.Configuration
 import android.os.Bundle
@@ -62,7 +63,15 @@ class MainActivity : ComponentActivity() {
             }
         }
         if (intent.getBooleanExtra("open_last_reading", false)) viewModel.openLastReading()
+        handleDailyAyahIntent(intent)
         maybeYieldToCarDisplay()
+    }
+
+    /** The widget's ayah opens the same daily-ayah dialog as the Home card. */
+    private fun handleDailyAyahIntent(intent: android.content.Intent?) {
+        if (intent?.getBooleanExtra(GlassWidgets.EXTRA_OPEN_DAILY_AYAH, false) != true) return
+        intent.removeExtra(GlassWidgets.EXTRA_OPEN_DAILY_AYAH)
+        viewModel.requestDailyAyahDialog()
     }
 
     /**
@@ -112,6 +121,7 @@ class MainActivity : ComponentActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         if (intent.getBooleanExtra("open_last_reading", false)) viewModel.openLastReading()
+        handleDailyAyahIntent(intent)
         maybeYieldToCarDisplay()
     }
 

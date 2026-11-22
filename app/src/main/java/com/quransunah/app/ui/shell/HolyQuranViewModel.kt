@@ -32,6 +32,7 @@ import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import com.quransunah.app.core.loadDailyAyah
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -174,21 +175,20 @@ class HolyQuranViewModel @Inject constructor(
     private val _searchWordId = MutableStateFlow<Int?>(null)
     private var searchHighlightJob: Job? = null
 
-    private suspend fun loadHomeDailyAyah(day: Long): com.quransunah.app.core.DailyAyah {
-        val ref = com.quransunah.app.core.dailyAyahRef(day)
-        val words = mushafRepository.getAyahWords(ref.surah, ref.ayah).sortedBy { it.wordIndex }
-        val bodyText = words.filterNot { it.isAyahMarker }.joinToString(" ") { it.textHafs }
-        val glyphWords = words.map { it.textLigature }.filter { it.isNotBlank() }
-        val surahName = mushafRepository.getSurahs().firstOrNull { it.number == ref.surah }?.nameArabic.orEmpty()
-        return com.quransunah.app.core.DailyAyah(
-            ref,
-            bodyText,
-            glyphWords.joinToString(""),
-            glyphWords,
-            surahName,
-            mushafRepository.getPageForAyah(ref.surah, ref.ayah),
-            day,
-        )
+    private suspend fun loadHomeDailyAyah(day: Long): com.quransunah.app.core.DailyAyah =
+        mushafRepository.loadDailyAyah(day)
+
+    private val _dailyAyahDialogRequest = MutableStateFlow(false)
+    /** Set when the widget's ayah is tapped; Home opens the daily-ayah dialog once and clears it. */
+    val dailyAyahDialogRequest = _dailyAyahDialogRequest.asStateFlow()
+
+    fun requestDailyAyahDialog() {
+        selectTab(AppTab.Home)
+        _dailyAyahDialogRequest.value = true
+    }
+
+    fun consumeDailyAyahDialogRequest() {
+        _dailyAyahDialogRequest.value = false
     }
 
     fun openLastReading() {

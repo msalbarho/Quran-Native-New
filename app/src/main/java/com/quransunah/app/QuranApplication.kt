@@ -14,7 +14,7 @@ import com.quransunah.app.ui.shell.warmupFloralOrnament
 import dagger.hilt.android.HiltAndroidApp
 import javax.inject.Inject
 import com.quransunah.app.data.prefs.UserPreferences
-import com.quransunah.app.widget.calendar.CalendarWidget
+import com.quransunah.app.widget.calendar.GlassWidgets
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.CoroutineScope
@@ -39,7 +39,7 @@ class QuranApplication : Application() {
         silenceMedia3Logs()
         appScope.launch {
             widgetPreferences.settings.map { it.palette to it.nightMode }.distinctUntilChanged().collect {
-                CalendarWidget.refresh(this@QuranApplication)
+                runCatching { GlassWidgets.refresh(this@QuranApplication) }
             }
         }
         appScope.launch { runCatching { SplashFrameCache.warmup(this@QuranApplication) } }

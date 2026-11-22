@@ -110,6 +110,8 @@ fun HomeScreen(
     onContinueListening: () -> Unit = onOpenListening,
     dailyAyah: com.quransunah.app.core.DailyAyah? = null,
     onDailyAyah: () -> Unit = {},
+    openDailyAyahDialog: Boolean = false,
+    onDailyAyahDialogOpened: () -> Unit = {},
     fontManager: QcfFontManager? = null,
     surahNames: Map<Int, String> = emptyMap(),
 ) {
@@ -220,6 +222,8 @@ fun HomeScreen(
                                 ayah = dailyAyah,
                                 fontManager = fontManager,
                                 onOpenInMushaf = onDailyAyah,
+                                openDialogRequest = openDailyAyahDialog,
+                                onDialogRequestHandled = onDailyAyahDialogOpened,
                                 modifier = Modifier.fillMaxWidth(),
                             )
                         }

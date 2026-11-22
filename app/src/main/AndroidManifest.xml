@@ -129,6 +129,37 @@
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/quran_calendar_widget" />
         </receiver>
 
+        <receiver
+            android:name=".widget.calendar.GlassClockWidget"
+            android:exported="false"
+            android:label="@string/glass_widget_clock_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/glass_clock_widget" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.calendar.GlassAyahWidget"
+            android:exported="false"
+            android:label="@string/glass_widget_ayah_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/glass_ayah_widget" />
+        </receiver>
+
+        <activity
+            android:name=".widget.calendar.GlassWidgetConfigureActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.HolyQuran">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
         <receiver android:name=".widget.ReadingWidget" android:exported="false" android:label="@string/widget_reading">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/reading_widget_info" />

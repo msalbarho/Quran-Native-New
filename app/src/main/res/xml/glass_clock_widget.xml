@@ -1,0 +1,11 @@
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="110dp" android:minHeight="110dp"
+    android:minResizeWidth="100dp" android:minResizeHeight="90dp"
+    android:targetCellWidth="2" android:targetCellHeight="2"
+    android:initialLayout="@layout/glass_widget_clock"
+    android:previewLayout="@layout/glass_widget_preview_clock"
+    android:description="@string/glass_widget_clock_description"
+    android:configure="com.quransunah.app.widget.calendar.GlassWidgetConfigureActivity"
+    android:widgetFeatures="reconfigurable"
+    android:updatePeriodMillis="1800000" android:resizeMode="horizontal|vertical"
+    android:widgetCategory="home_screen"/>

@@ -21,4 +21,10 @@
     <string name="whats_new_body">متابعة الاستماع من الرئيسية، ومؤقت النوم، وتذكير يومي اختياري، ونشاط القراءة وودجت للقراءة. اكتشف آية اليوم واحفظ الآية بالضغط المطول على رقمها.</string>
     <string name="bookmark_saved_hint">حُفظت الآية في المواضع المحفوظة</string>
     <string name="bookmark_save_failed">تعذر حفظ الآية. حاول مرة أخرى.</string>
+    <string name="glass_widget_config_title">مظهر الودجت</string>
+    <string name="glass_widget_opacity">كثافة اللون</string>
+    <string name="glass_widget_done">تم</string>
+    <string name="glass_widget_months">أسماء الأشهر الميلادية</string>
+    <string name="glass_widget_months_levantine">كانون الثاني، شباط…</string>
+    <string name="glass_widget_months_international">يناير، فبراير…</string>
 </resources>

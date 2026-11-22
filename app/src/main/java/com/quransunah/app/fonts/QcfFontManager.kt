@@ -205,6 +205,12 @@ class QcfFontManager @Inject constructor(
         }
     }
 
+    /** The QCF4 page face itself, or null when it is not available (no Hafs fallback). */
+    suspend fun loadExactPageTypeface(pageNumber: Int, night: Boolean = nightPalette): Typeface? {
+        loadPageTypeface(pageNumber, night)
+        return peekPageTypeface(pageNumber, night)
+    }
+
     suspend fun loadBasmalahTypeface(pageNumber: Int): Typeface =
         loadSurahTitleTypeface() ?: loadPageTypeface(pageNumber)
 

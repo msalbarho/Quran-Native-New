@@ -21,4 +21,10 @@
     <string name="whats_new_body">Continue listening from Home, sleep timer, optional daily reminder, reading activity and a reading widget. Discover the daily ayah and bookmark an ayah by holding its number.</string>
     <string name="bookmark_saved_hint">Ayah saved to bookmarks</string>
     <string name="bookmark_save_failed">Could not save the ayah. Please try again.</string>
+    <string name="glass_widget_config_title">Widget look</string>
+    <string name="glass_widget_opacity">Colour strength</string>
+    <string name="glass_widget_done">Done</string>
+    <string name="glass_widget_months">Gregorian month names</string>
+    <string name="glass_widget_months_levantine">كانون الثاني، شباط…</string>
+    <string name="glass_widget_months_international">يناير، فبراير…</string>
 </resources>

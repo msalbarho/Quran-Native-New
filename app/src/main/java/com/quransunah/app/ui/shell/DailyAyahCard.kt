@@ -67,10 +67,19 @@ internal fun DailyAyahCard(
     fontManager: QcfFontManager?,
     onOpenInMushaf: () -> Unit,
     modifier: Modifier = Modifier,
+    openDialogRequest: Boolean = false,
+    onDialogRequestHandled: () -> Unit = {},
 ) {
     val colors = MaterialTheme.colorScheme
     val context = LocalContext.current
     var dialogOpen by remember { mutableStateOf(false) }
+    // A tap on the widget's ayah asks for the dialog; wait until today's ayah has loaded.
+    LaunchedEffect(openDialogRequest, ayah != null) {
+        if (openDialogRequest && ayah != null) {
+            dialogOpen = true
+            onDialogRequestHandled()
+        }
+    }
     val label = stringResource(R.string.daily_ayah)
     val surahName = ayah?.let {
         val arabic = it.surahName.ifBlank {
