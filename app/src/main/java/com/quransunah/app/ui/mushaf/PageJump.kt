@@ -1,5 +1,6 @@
 package com.quransunah.app.ui.mushaf
 
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -66,7 +67,8 @@ import com.quransunah.app.ui.theme.LocalPaperColors
 import com.quransunah.app.ui.theme.MadinahPickerTheme
 import com.quransunah.app.ui.theme.luxCard
 
-private val PageNumberHeight = 24.dp
+private val PageNumberHeight = 26.dp
+private val PageNumberPlaqueWidth = 132.dp
 /** Layout slot stays 40dp (folio position unchanged); the tap area is a full 48dp centred on it. */
 private val PageNumberSlotHeight = 40.dp
 private val PageNumberTouchHeight = 48.dp
@@ -87,33 +89,35 @@ fun PageNumberBadge(
     )
     ModernMadinahTheme {
     @Suppress("UNUSED_VARIABLE") val keepSignature = chromeVisible
-    // One page number only: the quiet folio between thin gold rules (the «صفحة N من ٦٠٤» pill is gone).
-    // It opens page jump; the touch area is 48dp tall while the folio stays small.
+    // t284: the folio sits in a small copy of the page-header / surah-banner plaque
+    // (same SurahFrameBackground layer: chrome fill, edge pattern, mosque ends, gold double rule).
+    // It opens page jump; the touch area is 48dp tall while the plaque stays small.
     Box(modifier.height(PageNumberSlotHeight), contentAlignment = Alignment.Center) {
-        run {
-            Row(
-                modifier = Modifier
-                    .requiredHeight(PageNumberTouchHeight)
-                    .clickable(
-                        interactionSource = remember { MutableInteractionSource() },
-                        indication = null,
-                        onClick = onClick,
-                    )
-                    .semantics { contentDescription = label }
-                    .padding(horizontal = 14.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+        Box(
+            modifier = Modifier
+                .requiredHeight(PageNumberTouchHeight)
+                .clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null,
+                    onClick = onClick,
+                )
+                .semantics { contentDescription = label },
+            contentAlignment = Alignment.Center,
+        ) {
+            Box(
+                modifier = Modifier.size(width = PageNumberPlaqueWidth, height = PageNumberHeight),
+                contentAlignment = Alignment.Center,
             ) {
-                GoldRule(reverse = false)
+                SurahFrameBackground(Modifier.fillMaxSize())
                 Text(
                     text = UiNumbers.format(pageNumber, locale),
                     color = paper.darkAccent,
                     fontFamily = FontFamily.Serif,
                     fontWeight = FontWeight.Bold,
                     fontSize = 13.sp,
+                    lineHeight = 13.sp,
                     textAlign = TextAlign.Center,
                 )
-                GoldRule(reverse = true)
             }
         }
     }

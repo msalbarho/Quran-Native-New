@@ -1,5 +1,6 @@
 package com.quransunah.app.ui.shell
 
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.clearAndSetSemantics
 
 import androidx.compose.foundation.layout.statusBars
@@ -1084,20 +1085,22 @@ val restoreBar = tab == AppTab.Reading || tab == AppTab.Training
                 modifier = Modifier.align(Alignment.TopCenter),
             )
         } else if (tab == AppTab.Reading) {
-            // Single page number: always the quiet folio; it rises above the nav while chrome shows.
-            val badgeBottom by androidx.compose.animation.core.animateDpAsState(
-                if (chrome) BottomNavBarHeight - 6.dp else 0.dp,
-                tween(200, easing = FastOutSlowInEasing),
-                label = "pageBadgeBottom",
+            // t284: the folio is fixed at the bottom of every page (never follows the last line).
+            // While the bottom nav is up it occupies that strip, so the folio fades out instead of
+            // rising over the Quran text.
+            val badgeAlpha by androidx.compose.animation.core.animateFloatAsState(
+                if (chrome) 0f else 1f,
+                tween(160, easing = FastOutSlowInEasing),
+                label = "pageBadgeAlpha",
             )
-            PageNumberBadge(
+            if (badgeAlpha > 0.01f) PageNumberBadge(
                 pageNumber = pageNumber,
                 onClick = { pagePickerOpen = true },
                 chromeVisible = chrome,
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .navigationBarsPadding()
-                    .padding(bottom = badgeBottom),
+                    .graphicsLayer { alpha = badgeAlpha },
             )
         }
 
