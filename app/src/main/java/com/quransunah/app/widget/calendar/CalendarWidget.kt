@@ -10,11 +10,9 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Typeface
-import android.os.Build
 import android.os.Bundle
 import android.text.format.DateFormat
 import android.util.TypedValue
-import android.view.View
 import android.widget.RemoteViews
 import com.quransunah.app.MainActivity
 import com.quransunah.app.R
@@ -37,12 +35,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import java.time.ZonedDateTime
-import java.time.temporal.ChronoUnit
 import kotlin.math.min
 import kotlin.math.roundToInt
-
-internal fun Context.hasMinuteAlarms(): Boolean =
-    Build.VERSION.SDK_INT < 31 || getSystemService(AlarmManager::class.java).canScheduleExactAlarms()
 
 @EntryPoint
 @InstallIn(SingletonComponent::class)
@@ -114,16 +108,15 @@ abstract class GlassWidgetProvider : AppWidgetProvider() {
 
     override fun onDisabled(context: Context) {
         if (GlassWidgets.placed(context).isEmpty()) {
-            context.getSystemService(AlarmManager::class.java).cancel(GlassWidgets.tick(context))
+            GlassWidgets.cancelAlarms(context)
         }
     }
 
     override fun onReceive(context: Context, intent: Intent) {
         super.onReceive(context, intent)
         when (intent.action) {
-            GlassWidgets.TICK, Intent.ACTION_BOOT_COMPLETED, Intent.ACTION_MY_PACKAGE_REPLACED, Intent.ACTION_DATE_CHANGED,
-            Intent.ACTION_TIMEZONE_CHANGED, Intent.ACTION_TIME_CHANGED,
-            AlarmManager.ACTION_SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED -> refreshFromReceiver(context)
+            GlassWidgets.REFRESH, GlassWidgets.LEGACY_TICK, Intent.ACTION_BOOT_COMPLETED, Intent.ACTION_MY_PACKAGE_REPLACED,
+            Intent.ACTION_DATE_CHANGED, Intent.ACTION_TIMEZONE_CHANGED, Intent.ACTION_TIME_CHANGED -> refreshFromReceiver(context)
         }
     }
 
@@ -137,7 +130,10 @@ abstract class GlassWidgetProvider : AppWidgetProvider() {
 }
 
 internal object GlassWidgets {
-    const val TICK = "com.quransunah.app.widget.calendar.CLOCK_TICK"
+    /** Inexact refresh for the greeting (morning/evening) and the date; the minutes come from TextClock. */
+    const val REFRESH = "com.quransunah.app.widget.calendar.REFRESH"
+    /** Old per-minute exact alarm, only cancelled now. */
+    const val LEGACY_TICK = "com.quransunah.app.widget.calendar.CLOCK_TICK"
     const val EXTRA_OPEN_DAILY_AYAH = "open_daily_ayah"
 
     private val refreshMutex = Mutex()
@@ -174,7 +170,7 @@ internal object GlassWidgets {
             if (onlyId != null && id != onlyId) continue
             runCatching { manager.updateAppWidget(id, views(context, manager, id, kind, frame)) }
         }
-        schedule(context, frame.now, frame.exact)
+        schedule(context, frame.now)
     }
 
     /** Bitmap of one widget as it looks now, for the configure preview. */
@@ -194,7 +190,7 @@ internal object GlassWidgets {
     }
 
     private class Frame(val now: ZonedDateTime, val snapshot: CalendarSnapshot, val colors: GlassColors,
-                        val ayah: WidgetDailyAyah?, val ayahLabel: String, val exact: Boolean, val twentyFour: Boolean)
+                        val ayah: WidgetDailyAyah?, val ayahLabel: String, val twentyFour: Boolean)
 
     private suspend fun frame(context: Context, needsAyah: Boolean): Frame {
         val entry = entry(context)
@@ -207,7 +203,6 @@ internal object GlassWidgets {
             colors = GlassColors.resolve(settings.palette, settings.nightMode),
             ayah = if (needsAyah) runCatching { dailyAyah(context, entry) }.getOrNull() else null,
             ayahLabel = localized.getString(R.string.daily_ayah),
-            exact = context.hasMinuteAlarms(),
             twentyFour = DateFormat.is24HourFormat(context),
         )
     }
@@ -262,26 +257,17 @@ internal object GlassWidgets {
         val views = RemoteViews(context.packageName, kind.layout)
         views.setImageViewBitmap(R.id.glass_art, art(context, kind, size, dp, GlassPrefs.alpha(context, id), GlassPrefs.levantine(context, id), frame))
         val ayahText = frame.ayah?.let { "${frame.ayahLabel}: ${it.text} — ${it.caption}" }
+        val levantine = GlassPrefs.levantine(context, id)
         val description = when (kind) {
-            GlassKind.DAY -> listOfNotNull(GlassArt.description(frame.snapshot), ayahText).joinToString("، ")
-            GlassKind.CLOCK -> GlassArt.description(frame.snapshot)
+            GlassKind.DAY -> listOfNotNull(GlassArt.description(frame.snapshot, levantine), ayahText).joinToString("، ")
+            GlassKind.CLOCK -> GlassArt.description(frame.snapshot, levantine)
             GlassKind.AYAH -> ayahText ?: frame.ayahLabel
         }
         views.setContentDescription(R.id.glass_art, description)
         clockSlot(kind, wDp, hDp)?.let { slot ->
-            if (frame.exact) {
-                views.setViewVisibility(R.id.glass_textclock, View.GONE)
-                views.setViewVisibility(R.id.glass_clock, View.VISIBLE)
-                views.setImageViewBitmap(R.id.glass_clock, GlassArt.time(context, (slot.width() * dp).roundToInt(),
-                    (slot.height() * dp).roundToInt(), dp, frame.colors, frame.now, frame.twentyFour))
-                views.setContentDescription(R.id.glass_clock, GlassArt.timeText(frame.now, frame.twentyFour))
-            } else {
-                // Without exact alarms the platform TextClock keeps the minutes current.
-                views.setViewVisibility(R.id.glass_clock, View.GONE)
-                views.setViewVisibility(R.id.glass_textclock, View.VISIBLE)
-                views.setTextViewTextSize(R.id.glass_textclock, TypedValue.COMPLEX_UNIT_DIP,
-                    min(slot.height() * .62f, slot.width() * .86f / 2.8f).coerceAtLeast(12f))
-            }
+            // The platform TextClock keeps the minutes current with the phone's own digits; no alarms needed.
+            views.setTextViewTextSize(R.id.glass_textclock, TypedValue.COMPLEX_UNIT_DIP,
+                min(slot.height() * .70f, slot.width() * .88f / 2.8f).coerceAtLeast(12f))
         }
         views.setOnClickPendingIntent(R.id.glass_root, openApp(context))
         if (kind != GlassKind.CLOCK) views.setOnClickPendingIntent(R.id.glass_ayah_hit, openDailyAyah(context))
@@ -297,23 +283,25 @@ internal object GlassWidgets {
             .putExtra(EXTRA_OPEN_DAILY_AYAH, true),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
 
-    fun tick(context: Context): PendingIntent = PendingIntent.getBroadcast(context, 1,
-        Intent(context, CalendarWidget::class.java).setAction(TICK), PendingIntent.FLAG_IMMUTABLE)
+    private fun refreshAlarm(context: Context): PendingIntent = PendingIntent.getBroadcast(context, 2,
+        Intent(context, CalendarWidget::class.java).setAction(REFRESH), PendingIntent.FLAG_IMMUTABLE)
 
-    private fun schedule(context: Context, now: ZonedDateTime, exact: Boolean) {
+    private fun legacyTick(context: Context): PendingIntent = PendingIntent.getBroadcast(context, 1,
+        Intent(context, CalendarWidget::class.java).setAction(LEGACY_TICK), PendingIntent.FLAG_IMMUTABLE)
+
+    fun cancelAlarms(context: Context) {
         val alarms = context.getSystemService(AlarmManager::class.java)
-        if (exact) {
-            try {
-                val next = now.plusMinutes(1).truncatedTo(ChronoUnit.MINUTES).toInstant().toEpochMilli()
-                alarms.setExact(AlarmManager.RTC, next, tick(context))
-                return
-            } catch (_: SecurityException) {
-                // Permission can change after this update has started.
-            }
-        }
+        alarms.cancel(legacyTick(context))
+        alarms.cancel(refreshAlarm(context))
+    }
+
+    /** Next greeting change or midnight, inexact (no exact-alarm permission). Also drops the old per-minute tick. */
+    private fun schedule(context: Context, now: ZonedDateTime) {
+        val alarms = context.getSystemService(AlarmManager::class.java)
+        alarms.cancel(legacyTick(context))
         val next = listOf(Greeting.MORNING_START, Greeting.EVENING_START).firstOrNull { it > now.hour }?.let {
             now.toLocalDate().atTime(it, 0).atZone(now.zone)
         } ?: now.toLocalDate().plusDays(1).atStartOfDay(now.zone)
-        alarms.set(AlarmManager.RTC, next.toInstant().toEpochMilli(), tick(context))
+        alarms.set(AlarmManager.RTC, next.toInstant().toEpochMilli(), refreshAlarm(context))
     }
 }

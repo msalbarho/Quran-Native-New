@@ -1,14 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Clock slot of the glass widgets: the platform TextClock ticks on its own and uses the phone's locale digits. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="0dp"
     android:layout_height="match_parent"
     android:layout_weight="1">
-    <ImageView
-        android:id="@+id/glass_clock"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:scaleType="fitXY"
-        android:visibility="gone" />
     <TextClock
         android:id="@+id/glass_textclock"
         android:layout_width="match_parent"
@@ -20,8 +15,8 @@
         android:includeFontPadding="false"
         android:maxLines="1"
         android:shadowColor="#8C000000"
-        android:shadowDy="1"
-        android:shadowRadius="4"
+        android:shadowDy="2"
+        android:shadowRadius="6"
         android:textColor="#FFFFFFFF"
         android:textSize="34sp"
         android:textStyle="bold" />

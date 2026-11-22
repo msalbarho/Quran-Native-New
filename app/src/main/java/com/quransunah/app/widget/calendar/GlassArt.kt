@@ -65,20 +65,24 @@ internal object GlassLayout {
 }
 
 internal object GlassArt {
-    private val time24 = DateTimeFormatter.ofPattern("HH:mm", Locale.ROOT)
-    private val time12 = DateTimeFormatter.ofPattern("h:mm", Locale.ROOT)
-
-    fun timeText(time: ZonedDateTime, twentyFour: Boolean) =
-        (if (twentyFour) time24 else time12).format(time).arabicDigits()
+    /** Same pattern and digits as the widget's TextClock (the phone's locale). */
+    fun timeText(time: ZonedDateTime, twentyFour: Boolean): String {
+        val locale = Locale.getDefault()
+        return DateTimeFormatter.ofPattern(if (twentyFour) "HH:mm" else "h:mm", locale)
+            .withDecimalStyle(java.time.format.DecimalStyle.of(locale)).format(time)
+    }
 
     fun hijriLine(day: CalendarSnapshot) =
         "${day.hijri.day} ${WidgetText.hijriNames[day.hijri.month - 1]} ${day.hijri.year}".arabicDigits()
 
-    fun gregorianLine(day: CalendarSnapshot) =
-        "${day.date.dayOfMonth} ${WidgetText.levantine[day.date.monthValue - 1]} ${day.date.year}".arabicDigits()
+    fun gregorianLine(day: CalendarSnapshot, levantine: Boolean): String {
+        val names = if (levantine) WidgetText.levantine else WidgetText.international
+        return "${day.date.dayOfMonth} ${names[day.date.monthValue - 1]} ${day.date.year}".arabicDigits()
+    }
 
-    fun description(day: CalendarSnapshot): String =
-        listOf(day.greeting.label, WidgetText.weekdays[day.weekdayIndex], hijriLine(day), gregorianLine(day)).joinToString("، ")
+    /** Screen-reader text; month names follow the widget's Levantine / يناير choice like the drawn glyphs. */
+    fun description(day: CalendarSnapshot, levantine: Boolean): String =
+        listOf(day.greeting.label, WidgetText.weekdays[day.weekdayIndex], hijriLine(day), gregorianLine(day, levantine)).joinToString("، ")
 
     /** Unified design: greeting, day, clock slot, dates, hairline and the daily ayah. */
     fun day(context: Context, size: WidgetSize, dp: Float, alpha: Float, colors: GlassColors,
@@ -123,14 +127,14 @@ internal object GlassArt {
         return bitmap
     }
 
-    /** Clock text for the clock slot, used when exact minute alarms are allowed. */
+    /** Clock text for the configure preview; the placed widget uses TextClock with the same pattern. */
     fun time(context: Context, width: Int, height: Int, dp: Float, colors: GlassColors,
              time: ZonedDateTime, twentyFour: Boolean): Bitmap {
         val bitmap = Bitmap.createBitmap(width.coerceAtLeast(1), height.coerceAtLeast(1), Bitmap.Config.ARGB_8888)
         val art = Painter(context, Canvas(bitmap), dp, colors)
         val w = width.toFloat()
         val h = height.toFloat()
-        val text = timeText(time, twentyFour) + if (twentyFour) "" else if (time.hour < 12) " ص" else " م"
+        val text = timeText(time, twentyFour)
         art.line(text, RectF(w * .04f, h * .08f, w * .96f, h * .92f), h * .78f, colors.ink, bold = true)
         return bitmap
     }
@@ -437,6 +441,8 @@ internal object WidgetText {
     val weekdays = listOf("الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت")
     val levantine = listOf("كانون الثاني", "شباط", "آذار", "نيسان", "أيار", "حزيران", "تموز", "آب", "أيلول",
         "تشرين الأول", "تشرين الثاني", "كانون الأول")
+    val international = listOf("يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر",
+        "أكتوبر", "نوفمبر", "ديسمبر")
     val hijriNames = listOf("محرم", "صفر", "ربيع الأول", "ربيع الآخر", "جمادى الأولى", "جمادى الآخرة", "رجب", "شعبان",
         "رمضان", "شوال", "ذو القعدة", "ذو الحجة")
 }
