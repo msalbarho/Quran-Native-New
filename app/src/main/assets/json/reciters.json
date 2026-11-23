@@ -228,6 +228,7 @@
     {
       "id": "112",
       "name": "محمد صديق المنشاوي",
+      "image": "reciter_minshawi",
       "letter": "م",
       "supportsSurahPlayback": true,
       "supportsAyahPlayback": true,
@@ -250,6 +251,7 @@
     {
       "id": "121",
       "name": "محمود علي البنا",
+      "image": "reciter_banna",
       "letter": "م",
       "supportsSurahPlayback": true,
       "supportsAyahPlayback": true,
@@ -272,6 +274,7 @@
     {
       "id": "106",
       "name": "محمد الطبلاوي",
+      "image": "reciter_tablawi",
       "letter": "م",
       "supportsSurahPlayback": true,
       "supportsAyahPlayback": true,
@@ -294,6 +297,7 @@
     {
       "id": "89",
       "name": "هاني الرفاعي",
+      "image": "reciter_rifai",
       "letter": "ه",
       "supportsSurahPlayback": true,
       "supportsAyahPlayback": true,
@@ -316,6 +320,7 @@
     {
       "id": "74",
       "name": "علي الحذيفي",
+      "image": "reciter_hudhaifi",
       "letter": "ع",
       "supportsSurahPlayback": true,
       "supportsAyahPlayback": true,
@@ -338,6 +343,7 @@
     {
       "id": "76",
       "name": "علي جابر",
+      "image": "reciter_jaber",
       "letter": "ع",
       "supportsSurahPlayback": true,
       "supportsAyahPlayback": true,
@@ -363,6 +369,7 @@
     {
       "id": "109",
       "name": "محمد أيوب",
+      "image": "reciter_ayyub",
       "letter": "م",
       "supportsSurahPlayback": true,
       "supportsAyahPlayback": true,
@@ -384,6 +391,7 @@
     {
       "id": "111",
       "name": "محمد جبريل",
+      "image": "reciter_jibreel",
       "letter": "م",
       "supportsSurahPlayback": true,
       "supportsAyahPlayback": true,
@@ -406,6 +414,7 @@
     {
       "id": "30",
       "name": "سعد الغامدي",
+      "image": "reciter_ghamdi",
       "letter": "س",
       "supportsSurahPlayback": true,
       "supportsAyahPlayback": true,
@@ -428,6 +437,7 @@
     {
       "id": "4",
       "name": "أبو بكر الشاطري",
+      "image": "reciter_shatri",
       "letter": "أ",
       "supportsSurahPlayback": true,
       "supportsAyahPlayback": true,
@@ -450,6 +460,7 @@
     {
       "id": "43",
       "name": "صلاح البدير",
+      "image": "reciter_budair",
       "letter": "ص",
       "supportsSurahPlayback": true,
       "supportsAyahPlayback": true,
@@ -475,6 +486,7 @@
     {
       "id": "86",
       "name": "ناصر القطامي",
+      "image": "reciter_qatami",
       "letter": "ن",
       "supportsSurahPlayback": true,
       "supportsAyahPlayback": true,
@@ -500,6 +512,7 @@
     {
       "id": "81",
       "name": "فارس عباد",
+      "image": "reciter_abbad",
       "letter": "ف",
       "supportsSurahPlayback": true,
       "supportsAyahPlayback": true,
@@ -525,6 +538,7 @@
     {
       "id": "217",
       "name": "بندر بليلة",
+      "image": "reciter_baleelah",
       "letter": "ب",
       "supportsSurahPlayback": true,
       "supportsAyahPlayback": true,
@@ -546,6 +560,7 @@
     {
       "id": "67",
       "name": "عبد المحسن القاسم",
+      "image": "reciter_qasim",
       "letter": "ع",
       "supportsSurahPlayback": true,
       "supportsAyahPlayback": true,

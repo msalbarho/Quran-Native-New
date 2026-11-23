@@ -36,6 +36,22 @@ object AudioArtwork {
         54 to R.drawable.reciter_sudais,
         31 to R.drawable.reciter_alshuraim,
         51 to R.drawable.reciter_basit,
+        // Placeholder copies of reciter_basit; replace each file with the reciter's photo, same name.
+        112 to R.drawable.reciter_minshawi,
+        121 to R.drawable.reciter_banna,
+        106 to R.drawable.reciter_tablawi,
+        89 to R.drawable.reciter_rifai,
+        74 to R.drawable.reciter_hudhaifi,
+        76 to R.drawable.reciter_jaber,
+        109 to R.drawable.reciter_ayyub,
+        111 to R.drawable.reciter_jibreel,
+        30 to R.drawable.reciter_ghamdi,
+        4 to R.drawable.reciter_shatri,
+        43 to R.drawable.reciter_budair,
+        86 to R.drawable.reciter_qatami,
+        81 to R.drawable.reciter_abbad,
+        217 to R.drawable.reciter_baleelah,
+        67 to R.drawable.reciter_qasim,
     )
 
     @DrawableRes
