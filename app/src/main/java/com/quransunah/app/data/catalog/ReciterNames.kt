@@ -20,6 +20,21 @@ object ReciterNames {
         "54" to "Abdul Rahman Al-Sudais",
         "31" to "Saud Al-Shuraim",
         "51" to "Abdul Basit Abdus Samad",
+        "112" to "Muhammad Siddiq Al-Minshawi",
+        "121" to "Mahmoud Ali Al-Banna",
+        "106" to "Muhammad Al-Tablawi",
+        "89" to "Hani Al-Rifai",
+        "74" to "Ali Al-Hudhaify",
+        "76" to "Ali Jaber",
+        "109" to "Muhammad Ayyub",
+        "111" to "Muhammad Jibreel",
+        "30" to "Saad Al-Ghamdi",
+        "4" to "Abu Bakr Al-Shatri",
+        "43" to "Salah Al-Budair",
+        "86" to "Nasser Al-Qatami",
+        "81" to "Fares Abbad",
+        "217" to "Bandar Baleelah",
+        "67" to "Abdulmohsen Al-Qasim",
     )
 
     fun usesArabicScript(languageTag: String?): Boolean {

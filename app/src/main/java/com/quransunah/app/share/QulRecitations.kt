@@ -11,6 +11,8 @@ object QulRecitations {
         val recitationId: Int,
         /** Tarteel ayah-mp3 folder; null for surah-level recitations. */
         val ayahFolder: String? = null,
+        /** Ayah MP3 base URL for QUL resources hosted outside Tarteel's CDN. */
+        val ayahBaseUrl: String? = null,
         /** Quran.com CDN reciter id when the QUL resource is surah-by-surah. */
         val qurancdnReciterId: Int? = null,
         /**
@@ -42,6 +44,14 @@ object QulRecitations {
         "54" to Spec(16, ayahFolder = "abdulrahmanAlSudais"),
         "31" to Spec(25, ayahFolder = "saudAlShuraim"),
         "62" to Spec(162, qurancdnReciterId = 162),
+        "112" to Spec(24, ayahFolder = "minshawyMurattal"),
+        "106" to Spec(
+            recitationId = 11,
+            ayahBaseUrl = "https://mirrors.quranicaudio.com/everyayah/Mohammad_al_Tablaway_128kbps",
+        ),
+        "89" to Spec(5, ayahBaseUrl = "https://audio.qurancdn.com/Rifai/mp3"),
+        "30" to Spec(19, ayahFolder = "ghamadi"),
+        "4" to Spec(17, ayahFolder = "abuBakrAlShatri"),
     )
 
     fun spec(reciterId: String): Spec? = byReciterId[reciterId]
@@ -54,13 +64,16 @@ object QulRecitations {
     /** Ayah-level QUL catalogs or bundled KFC Maher word clocks. */
     fun hasWordTimingCatalog(reciterId: String): Boolean {
         val s = spec(reciterId) ?: return false
-        return s.ayahFolder != null || s.kfcTimingAssetDir != null
+        return s.ayahFolder != null || s.ayahBaseUrl != null || s.kfcTimingAssetDir != null
     }
 
     fun ayahAudioUrl(reciterId: String, surah: Int, ayah: Int): String? {
-        val folder = spec(reciterId)?.ayahFolder ?: return null
+        val spec = spec(reciterId) ?: return null
+        val baseUrl = spec.ayahBaseUrl
+            ?: spec.ayahFolder?.let { "https://audio-cdn.tarteel.ai/quran/$it" }
+            ?: return null
         val name = "${SurahAyahCounts.pad3(surah)}${SurahAyahCounts.pad3(ayah)}.mp3"
-        return "https://audio-cdn.tarteel.ai/quran/$folder/$name"
+        return "$baseUrl/$name"
     }
 
     fun kfcSurahAudioUrl(reciterId: String, surah: Int): String? {
