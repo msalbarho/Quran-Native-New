@@ -51,6 +51,9 @@ enum class AyahAudioType {
     @SerialName("islamic-network")
     ISLAMIC_NETWORK,
 
+    @SerialName("ayah-file")
+    AYAH_FILE,
+
     @SerialName("mp3quran-timing")
     MP3QURAN_TIMING,
 }
@@ -91,6 +94,7 @@ data class AyahReciter(
     val supportsAyahPlayback: Boolean = true,
     val timingReciterId: Int? = null,
     val timingMoshafId: Int? = null,
+    val timingSurahServer: String? = null,
 )
 
 data class UnifiedReciter(

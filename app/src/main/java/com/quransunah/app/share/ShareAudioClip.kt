@@ -48,10 +48,10 @@ internal object ShareAudioClip {
      */
     fun prepareMaker(source: File, dest: File, fromMs: Long = 0, toMs: Long? = null,
                      fadeIn: Boolean, fadeOut: Boolean): ShareTimedClip {
-        val pcm = decodePcm16(source)
-        val first = (fromMs * pcm.sampleRate / 1000).toInt().coerceIn(0, pcm.frameCount - 1)
-        val last = (toMs?.let { it * pcm.sampleRate / 1000 } ?: pcm.frameCount.toLong()).toInt()
-            .coerceIn(first + 1, pcm.frameCount)
+        val pcm = if (toMs != null) decodePcm16(source, fromMs * 1000, toMs * 1000) else decodePcm16(source)
+        val first = if (toMs != null) 0 else
+            (fromMs * pcm.sampleRate / 1000).toInt().coerceIn(0, pcm.frameCount - 1)
+        val last = pcm.frameCount
         val outputRate = 44100
         val outputFrames = ((last - first).toLong() * outputRate / pcm.sampleRate).toInt().coerceAtLeast(1)
         val samples = ShortArray(outputFrames * 2)
@@ -207,13 +207,17 @@ internal object ShareAudioClip {
         val frameCount: Int get() = if (channelCount <= 0) 0 else samples.size / channelCount
     }
 
-    private fun decodePcm16(file: File): Pcm16 {
+    private fun decodePcm16(file: File, fromUs: Long = 0, toUs: Long? = null): Pcm16 {
         val extractor = MediaExtractor()
         var codec: MediaCodec? = null
         try {
             extractor.setDataSource(file.absolutePath)
             val track = audioTrackIndex(extractor) ?: error("no audio track")
             extractor.selectTrack(track)
+            if (fromUs > 0) {
+                val prerollUs = (fromUs - 100_000L).coerceAtLeast(0L)
+                extractor.seekTo(prerollUs, MediaExtractor.SEEK_TO_PREVIOUS_SYNC)
+            }
             val inputFormat = extractor.getTrackFormat(track)
             val mime = inputFormat.getString(MediaFormat.KEY_MIME) ?: error("no mime")
             codec = MediaCodec.createDecoderByType(mime).also { decoder ->
@@ -275,15 +279,25 @@ internal object ShareAudioClip {
                             info.size > 0 &&
                             info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG == 0
                         ) {
-                            output.position(info.offset)
-                            output.limit(info.offset + info.size)
-                            if (pcmFloat) {
-                                appendFloatAsPcm16(output, pcm)
-                            } else {
-                                val chunk = ByteArray(info.size)
-                                output.get(chunk)
-                                pcm.write(chunk)
+                            val bytesPerFrame = channelCount * if (pcmFloat) 4 else 2
+                            val frameCount = info.size / bytesPerFrame
+                            fun frameAt(timeUs: Long): Int =
+                                ((timeUs - info.presentationTimeUs) * sampleRate / 1_000_000)
+                                    .coerceIn(0L, frameCount.toLong()).toInt()
+                            val first = frameAt(fromUs)
+                            val last = toUs?.let(::frameAt) ?: frameCount
+                            if (last > first) {
+                                output.position(info.offset + first * bytesPerFrame)
+                                output.limit(info.offset + last * bytesPerFrame)
+                                if (pcmFloat) {
+                                    appendFloatAsPcm16(output, pcm)
+                                } else {
+                                    val chunk = ByteArray(output.remaining())
+                                    output.get(chunk)
+                                    pcm.write(chunk)
+                                }
                             }
+                            if (last < frameCount) sawOutputEos = true
                         }
                         codec.releaseOutputBuffer(outIndex, false)
                         idle = 0

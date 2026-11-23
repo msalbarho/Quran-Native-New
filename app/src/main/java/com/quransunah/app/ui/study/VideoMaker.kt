@@ -176,8 +176,7 @@ private fun VideoMakerContent(viewModel: StudyViewModel, ui: StudyUiState, onClo
             val store = QulWordTimings(context)
             val built = withContext(Dispatchers.IO) {
                 data.verses.mapNotNull { verse ->
-                    val timing = runCatching { store.loadForReciter(ui.videoReciterId, data.surah, verse.ayah) }
-                        .getOrDefault(QulAyahTiming())
+                    val timing = store.loadForVideo(reciter, data.surah, verse.ayah)
                     val qulUrl = QulRecitations.ayahAudioUrl(ui.videoReciterId, data.surah, verse.ayah)
                     val url = when {
                         QulRecitations.hasWordTimingCatalog(ui.videoReciterId) ->
@@ -206,7 +205,7 @@ private fun VideoMakerContent(viewModel: StudyViewModel, ui: StudyUiState, onClo
                 var offset = 0L
                 data.verses.forEach { verse ->
                     val timing = withContext(Dispatchers.IO) {
-                        runCatching { store.loadForReciter(ui.videoReciterId, data.surah, verse.ayah) }.getOrDefault(QulAyahTiming())
+                        store.loadForVideo(reciter, data.surah, verse.ayah)
                     }
                     val duration = (timing.segments.maxOfOrNull { it.endMs } ?: 1L) + 200
                     combined += timing.segments.map { it.copy(startMs = it.startMs + offset, endMs = it.endMs + offset) }

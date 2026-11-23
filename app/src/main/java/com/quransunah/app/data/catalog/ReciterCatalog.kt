@@ -122,7 +122,7 @@ class ReciterCatalog @Inject constructor(
     }
 
     private fun loadSurahRecitersFromUnified(): List<SurahReciter> {
-        return canonicalUnifiedReciters().mapIndexed { index, reciter ->
+        return unifiedReciters().filter { it.supportsSurahPlayback }.mapIndexed { index, reciter ->
             val surahAudio = reciter.surahAudio ?: return@mapIndexed null
             SurahReciter(
                 id = reciter.id.toIntOrNull() ?: (index + 100),
@@ -144,30 +144,26 @@ class ReciterCatalog @Inject constructor(
     }
 
     private fun loadAyahRecitersFromUnified(): List<AyahReciter> {
-        return canonicalUnifiedReciters().map { reciter ->
+        return unifiedReciters().filter { it.supportsAyahPlayback }.map { reciter ->
             val ayahAudio = reciter.ayahAudio
             if (ayahAudio == null && !reciter.supportsAyahTiming) return@map null
             AyahReciter(
                 id = reciter.id,
                 name = reciter.name,
-                type = if (reciter.supportsAyahTiming) {
-                    AyahAudioType.MP3QURAN_TIMING
-                } else {
-                    ayahAudio!!.type
+                type = when {
+                    ayahAudio?.type == AyahAudioType.AYAH_FILE -> AyahAudioType.AYAH_FILE
+                    reciter.supportsAyahTiming -> AyahAudioType.MP3QURAN_TIMING
+                    else -> ayahAudio!!.type
                 },
                 baseUrl = ayahAudio?.baseUrl.orEmpty(),
                 supportsSurahPlayback = reciter.supportsSurahPlayback,
                 supportsAyahPlayback = true,
                 timingReciterId = reciter.timingReciterId,
                 timingMoshafId = reciter.timingMoshafId,
+                timingSurahServer = reciter.surahAudio?.moshafs
+                    ?.firstOrNull { it.id == reciter.timingMoshafId }?.server,
             )
         }.filterNotNull().ifEmpty { listOf(FALLBACK_AYAH_RECITER) }
-    }
-
-    private fun canonicalUnifiedReciters(): List<UnifiedReciter> {
-        return loadUnifiedReciters().filter {
-            it.supportsSurahPlayback && it.supportsAyahPlayback && it.surahAudio != null
-        }
     }
 
     private fun parseSurahList(raw: String): Set<Int> {

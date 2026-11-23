@@ -46,7 +46,9 @@ data class SurahVerseTimings(
         return verses[found].ayah
     }
 
-    fun startOf(ayah: Int): Long? = verses.firstOrNull { it.ayah == ayah }?.startMs
+    fun verse(ayah: Int): VerseTiming? = verses.firstOrNull { it.ayah == ayah }
+
+    fun startOf(ayah: Int): Long? = verse(ayah)?.startMs
 }
 
 @Serializable

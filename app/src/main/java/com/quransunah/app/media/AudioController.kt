@@ -658,16 +658,38 @@ class AudioController @Inject constructor(
             surahName = name,
             ayah = ayah,
         )
-        return PlaybackMediaIds.mediaItem(
+        val ayahUrl = QulRecitations.ayahAudioUrl(reciter.id, surah, ayah)
+        val timing = if (ayahUrl == null && reciter.type == AyahAudioType.MP3QURAN_TIMING) {
+            val moshafId = reciter.timingMoshafId
+                ?: error(context.getString(R.string.error_reciter_missing))
+            ayatTimingStore.load(moshafId, surah)?.verse(ayah)
+                ?.takeIf { it.endMs > it.startMs }
+                ?: error(context.getString(R.string.error_missing_file))
+        } else null
+        val uri = when {
+            ayahUrl != null -> Uri.parse(ayahUrl)
+            timing != null -> {
+                val moshaf = reciter.timingMoshafId?.let(reciterCatalog::moshaf)
+                    ?: error(context.getString(R.string.error_reciter_missing))
+                AudioUrls.surahStreamUri(moshaf, surah)
+            }
+            else -> AudioUrls.ayahStreamUri(reciter, surah, ayah, audioQuality)
+        }
+        val item = PlaybackMediaIds.mediaItem(
             mediaId = PlaybackMediaIds.ayah(reciter.id, surah, ayah),
-            uri = QulRecitations.ayahAudioUrl(reciter.id, surah, ayah)?.let { Uri.parse(it) }
-                ?: AudioUrls.ayahStreamUri(reciter, surah, ayah, audioQuality),
+            uri = uri,
             title = title,
             artist = reciter.name,
             subtitle = name,
             extras = extras,
             artwork = artworkUri,
         )
+        if (timing == null) return item
+        val clipping = MediaItem.ClippingConfiguration.Builder()
+            .setStartPositionMs(timing.startMs)
+            .setEndPositionMs(timing.endMs)
+            .build()
+        return item.buildUpon().setClippingConfiguration(clipping).build()
     }
 
     private suspend fun surahName(surah: Int): String {

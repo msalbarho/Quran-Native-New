@@ -36,6 +36,7 @@ import com.quransunah.app.core.AppPermissions
 import com.quransunah.app.core.EasternArabic
 import com.quransunah.app.core.SurahAyahCounts
 import com.quransunah.app.data.audio.AudioUrls
+import com.quransunah.app.data.catalog.AyahAudioType
 import com.quransunah.app.data.catalog.AyahReciter
 import com.quransunah.app.data.catalog.ReciterCatalog
 import com.quransunah.app.fonts.QcfFontManager
@@ -146,6 +147,7 @@ class AyahShareExporter @Inject constructor(
 
         val slides = ArrayList<File>()
         val rawAudio = ArrayList<File>()
+        val timingStore = QulWordTimings(context)
         var previousBackground: String? = null
         val firstVerse = verses.first()
 
@@ -164,7 +166,7 @@ class AyahShareExporter @Inject constructor(
             val basmalah = renderSlide(content, firstVerse, SharePaintMode.BASMALAH, basmalahBg, SHARE_VIDEO_WIDTH, SHARE_VIDEO_HEIGHT)
             slides += writeJpeg(basmalah, "slide-basmalah-${content.surah}.jpg")
             basmalah.recycle()
-            rawAudio += downloadAyahAudio(reciter, 1, 1).first()
+            rawAudio += downloadSlideAudio(reciter, 1, 1, timingStore)
         }
 
         verses.forEach { verse ->
@@ -173,7 +175,7 @@ class AyahShareExporter @Inject constructor(
             val frame = renderSlide(content, verse, SharePaintMode.AYAH, background, SHARE_VIDEO_WIDTH, SHARE_VIDEO_HEIGHT)
             slides += writeJpeg(frame, "slide-${content.surah}-${verse.ayah}.jpg")
             frame.recycle()
-            rawAudio += downloadAyahAudio(reciter, content.surah, verse.ayah).first()
+            rawAudio += downloadSlideAudio(reciter, content.surah, verse.ayah, timingStore)
         }
 
         val preparedAudio = rawAudio.mapIndexed { index, source ->
@@ -424,8 +426,7 @@ class AyahShareExporter @Inject constructor(
         val prepared = ArrayList<PreparedVerse>()
         val timingStore = QulWordTimings(context)
         content.verses.forEachIndexed { verseIndex, verse ->
-            val timing = runCatching { timingStore.loadForReciter(reciter.id, content.surah, verse.ayah) }
-                .getOrDefault(QulAyahTiming())
+            val timing = timingStore.loadForVideo(reciter, content.surah, verse.ayah)
             val source = resolveAyahAudio(reciter, content.surah, verse.ayah, timing)
             val originalSegments = timing.segments
             // Word timestamps are highlight anchors, NOT safe audio crop boundaries.
@@ -2115,22 +2116,30 @@ class AyahShareExporter @Inject constructor(
     }
 
 
-    private fun downloadAyahAudio(
+    private suspend fun downloadSlideAudio(
         reciter: AyahReciter,
         surah: Int,
-        fromAyah: Int,
-        toAyah: Int = fromAyah,
-    ): List<File> {
-        val dir = File(shareDir(), "audio")
-        if (!dir.exists()) dir.mkdirs()
-        return SurahAyahCounts.range(surah, fromAyah, surah, toAyah).map { (s, a) ->
-            val file = File(dir, "${reciter.id}-$s-$a.mp3")
-            if (!file.exists() || file.length() < 1024) {
-                val uri = AudioUrls.ayahStreamUri(reciter, s, a)
-                downloadTo(uri.toString(), file)
-            }
-            file
+        ayah: Int,
+        timingStore: QulWordTimings,
+    ): File {
+        if (reciter.type == AyahAudioType.MP3QURAN_TIMING && QulRecitations.spec(reciter.id) == null) {
+            val timing = timingStore.loadForVideo(reciter, surah, ayah)
+            val source = resolveAyahAudio(reciter, surah, ayah, timing)
+            return ShareAudioClip.prepareMaker(
+                source,
+                File(shareDir(), "slide-audio-$surah-$ayah.wav"),
+                fromMs = checkNotNull(timing.cropStartMs),
+                toMs = checkNotNull(timing.cropEndMs),
+                fadeIn = false,
+                fadeOut = false,
+            ).file
         }
+        val dir = File(shareDir(), "audio").apply { mkdirs() }
+        val file = File(dir, "${reciter.id}-$surah-$ayah.mp3")
+        if (!file.exists() || file.length() < 1024) {
+            downloadTo(AudioUrls.ayahStreamUri(reciter, surah, ayah).toString(), file)
+        }
+        return file
     }
 
     private fun downloadTo(url: String, file: File) {

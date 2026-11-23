@@ -23,7 +23,7 @@ object AudioUrls {
         val path = when (reciter.type) {
             AyahAudioType.ISLAMIC_NETWORK ->
                 "${SurahAyahCounts.globalAyahIndex(surah, ayah)}.mp3"
-            AyahAudioType.EQURAN ->
+            AyahAudioType.EQURAN, AyahAudioType.AYAH_FILE ->
                 "${SurahAyahCounts.pad3(surah)}${SurahAyahCounts.pad3(ayah)}.mp3"
             AyahAudioType.MP3QURAN_TIMING ->
                 error("MP3Quran timing reciters use full-surah playback")

@@ -48,6 +48,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 private const val ALJUHANI_RECITER_ID = "62"
+private val existingVideoReciterIds = listOf("92", "123", "102", "husary", "54", "31", "51", "5", "62")
 
 data class StudyUiState(
     val word: WordRecord? = null,
@@ -93,8 +94,11 @@ class StudyViewModel @Inject constructor(
 
     private fun videoMakerReciters(): List<AyahReciter> {
         val all = reciterCatalog.getAyahCapableReciters()
-        return all.filter { QulRecitations.hasWordTimingCatalog(it.id) } +
-            all.filterNot { QulRecitations.hasWordTimingCatalog(it.id) }
+        val byId = all.associateBy { it.id }
+        return existingVideoReciterIds.mapNotNull(byId::get) + all.filter {
+            it.id !in existingVideoReciterIds &&
+                (QulRecitations.hasWordTimingCatalog(it.id) || it.timingSurahServer != null)
+        }
     }
 
     val playback: StateFlow<PlaybackSnapshot> = audioPlayer.snapshot
@@ -167,8 +171,10 @@ class StudyViewModel @Inject constructor(
             val surahReciters = reciterCatalog.surahReciters()
             val ayahReciter = reciters.firstOrNull { it.id == settings.lastAyahReciterId }?.id
                 ?: reciterCatalog.defaultAyahReciter().id
-            val videoReciter = reciters.firstOrNull { it.id == settings.lastVideoReciterId }?.id
-                ?: ayahReciter
+            val videoReciters = videoMakerReciters()
+            val videoReciter = videoReciters.firstOrNull { it.id == settings.lastVideoReciterId }?.id
+                ?: videoReciters.firstOrNull { it.id == ayahReciter }?.id
+                ?: AppConstants.DEFAULT_AYAH_RECITER_ID
             val surahReciter = surahReciters.firstOrNull { it.id == settings.lastReciterId }?.id
                 ?: reciterCatalog.defaultSurahReciter()?.id
                 ?: AppConstants.DEFAULT_SURAH_RECITER_ID
@@ -192,7 +198,7 @@ class StudyViewModel @Inject constructor(
                     bookmarked = bookmarked,
                     trackedForMemorization = trackedForMemorization,
                     reciters = reciters,
-                    videoReciters = videoMakerReciters(),
+                    videoReciters = videoReciters,
                     surahReciters = surahReciters,
                     selectedReciterId = ayahReciter,
                     videoReciterId = videoReciter,

@@ -2,6 +2,8 @@ package com.quransunah.app.share
 
 import android.content.Context
 import com.quransunah.app.core.SurahAyahCounts
+import com.quransunah.app.data.audio.AyatTimingStore
+import com.quransunah.app.data.catalog.AyahReciter
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -10,8 +12,25 @@ import java.net.URL
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/** QUL / Quran.com / KFGQPC word clocks. Separate cache; never writes playback/session state. */
+/** Share-video audio and timings. Never writes playback or session state. */
 class QulWordTimings(private val context: Context) {
+    private val ayatTimingStore by lazy { AyatTimingStore(context) }
+
+    suspend fun loadForVideo(reciter: AyahReciter?, surah: Int, ayah: Int): QulAyahTiming {
+        reciter ?: return QulAyahTiming()
+        if (QulRecitations.spec(reciter.id) != null) return loadForReciter(reciter.id, surah, ayah)
+        val server = reciter.timingSurahServer ?: return QulAyahTiming()
+        val moshafId = reciter.timingMoshafId ?: return QulAyahTiming()
+        val verse = ayatTimingStore.load(moshafId, surah)?.verse(ayah)
+            ?.takeIf { it.startMs >= 0 && it.endMs > it.startMs }
+            ?: error("No ayah timing for $surah:$ayah")
+        return QulAyahTiming(
+            surahAudioUrl = "$server/${SurahAyahCounts.pad3(surah)}.mp3",
+            cropStartMs = verse.startMs,
+            cropEndMs = verse.endMs,
+        )
+    }
+
     suspend fun load(surah: Int, ayah: Int, recitationId: Int = 18): List<WordSegment> =
         loadAyah(surah, ayah, recitationId).segments
 
