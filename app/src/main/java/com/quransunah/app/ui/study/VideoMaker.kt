@@ -631,7 +631,7 @@ private fun VideoMakerContent(viewModel: StudyViewModel, ui: StudyUiState, onClo
                             // window's navigation bar; union = per-side max, never a sum) + the fixed 15dp gap.
                             // Same rule for 3-button and gesture navigation on any screen size.
                             .windowInsetsPadding(contentInsets.only(WindowInsetsSides.Bottom))
-                            .padding(bottom = 15.dp),
+                            .padding(bottom = 21.dp), // t305: ~6dp above the old 15dp gap
                     ) {
                         if (busy) { LinearProgressIndicator(Modifier.fillMaxWidth(), color = MakerGold); Text(stringResource(R.string.video_please_wait), color = MakerGold) }
                         error?.let {

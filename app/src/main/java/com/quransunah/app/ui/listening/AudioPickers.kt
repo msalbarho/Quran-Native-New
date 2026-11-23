@@ -1,5 +1,10 @@
 package com.quransunah.app.ui.listening
 
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.size
 import com.quransunah.app.ui.theme.luxCard
 import com.quransunah.app.ui.shell.GoldCornerFrame
@@ -327,7 +332,11 @@ fun AudioReciterPicker(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(12.dp)
+                // t306: the card's bottom edge stops at the top of the main bottom nav (system bar inset +
+                // nav footprint), so nothing sits behind the bar; the list scrolls inside the bounded card.
+                .windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom))
+                .padding(bottom = com.quransunah.app.ui.shell.BottomNavBarHeight)
+                .padding(start = 12.dp, top = 12.dp, end = 12.dp)
                 .widthIn(max = 600.dp)
                 .heightIn(max = 448.dp)
                 .luxCard(DialogShape, elevation = 14.dp, opaque = true)
