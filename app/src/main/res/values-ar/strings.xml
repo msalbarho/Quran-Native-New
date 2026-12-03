@@ -125,7 +125,7 @@
     <string name="tafsir_title_with_ref">تفسير الآية · سورة %1$s · آية %2$s</string>
     <string name="tafsir_loading">جاري تحميل التفسير…</string>
     <string name="tafsir_empty">لا يوجد تفسير متاح لهذه الآية</string>
-    <string name="bookmarks_title">آخر موضع</string>
+    <string name="bookmarks_title">المواضع المحفوظة</string>
     <string name="training_progress_summary">ملخص التقدم</string>
     <string name="training_rate_review">تحتاج مراجعة</string>
     <string name="training_show_all">إظهار الكل</string>
@@ -151,8 +151,8 @@
     <string name="training_history_started">البداية: %1$s</string>
     <string name="training_history_ended">النهاية: %1$s</string>
     <string name="training_history_active">جارية</string>
-    <string name="last_position_title">آخر موضع</string>
-    <string name="training_tab">تدريبي</string>
+    <string name="last_position_title">المواضع المحفوظة</string>
+    <string name="training_tab">التحفيظ</string>
     <string name="bookmarks_saved">المواضع المحفوظة</string>
     <string name="bookmarks_saved_count">المواضع المحفوظة (%1$s)</string>
     <string name="bookmarks_empty_title">لا توجد مواضع محفوظة حالياً</string>

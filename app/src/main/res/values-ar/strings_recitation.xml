@@ -25,7 +25,7 @@
     <string name="training_go_to_page">اذهب</string>
     <string name="training_scope_open">تسميع مفتوح</string>
     <string name="training_scope_page">الصفحة الحالية</string>
-    <string name="training_screen_title">التدريب والتسميع</string>
+    <string name="training_screen_title">التحفيظ والتسميع</string>
     <string name="training_screen_description">اختر مقدار ما تود تسميعه، وتابع نتيجة الكلمات.</string>
     <string name="training_choose_mode">اختر طريقة التدريب</string>
     <string name="training_scope_open_desc">سمّع بالتتابع بدءًا من الآية المحددة.</string>

@@ -3,9 +3,9 @@ package com.quransunah.app.core
 import com.quransunah.app.domain.model.AyahRef
 import com.quransunah.app.domain.repository.MushafRepository
 
-/** Upper bound so the Home card can show the ayah in QCF script on about three lines. */
-internal const val DAILY_AYAH_MAX_WORDS = 14
-internal const val DAILY_AYAH_MAX_GLYPH_LENGTH = 52
+/** Conservative bounds for the Home/widget cards: the selected ayah should fit in one or two lines. */
+internal const val DAILY_AYAH_MAX_WORDS = 12
+internal const val DAILY_AYAH_MAX_GLYPH_LENGTH = 46
 
 /** Stable for a local calendar day. Uses only the packaged Quran, with no network or randomness. */
 fun dailyAyahRef(epochDay: Long): AyahRef {
@@ -49,7 +49,14 @@ data class DailyAyah(
 
 /** Today's ayah for [epochDay]; shared by the Home card and the home-screen widgets. */
 suspend fun MushafRepository.loadDailyAyah(epochDay: Long): DailyAyah {
-    val ref = dailyAyahRef(epochDay)
+    // Keep the day deterministic while advancing through the packaged Quran when the seed
+    // would require three or more visual lines. The bounded resolver guarantees progress and
+    // never introduces a hand-maintained verse list.
+    val ref = resolveDailyAyahRef(epochDay) { candidate ->
+        val words = getAyahWords(candidate.surah, candidate.ayah)
+            .filterNot { it.isAyahMarker }
+        dailyAyahFits(words.size, words.sumOf { it.textLigature.length })
+    }
     val words = getAyahWords(ref.surah, ref.ayah).sortedBy { it.wordIndex }
     val bodyText = words.filterNot { it.isAyahMarker }.joinToString(" ") { it.textHafs }
     val glyphWords = words.map { it.textLigature }.filter { it.isNotBlank() }

@@ -237,12 +237,15 @@ internal object GlassArt {
 
         /** Lays out day · month · year right-to-left, centred in [box]. Month height stays legible. */
         private fun dateRow(dayNumber: Int, year: Int, box: RectF, month: (RectF, Boolean) -> Float) {
-            val numberSize = box.height() * .62f
+            // Keep the row geometry unchanged while making the numerals more legible.
+            val numberSize = box.height() * .74f
             val brush = brush(numberSize, colors.soft, uiFace)
             val dayText = dayNumber.toString().arabicDigits()
             val yearText = year.toString().arabicDigits()
-            val gap = box.height() * .28f
-            val monthBox = RectF(0f, 0f, box.width() * .62f, box.height() * 1.05f)
+            val gap = box.height() * .24f
+            // The month artwork gets a wider measuring slot; dateRow still scales the
+            // complete row as one unit, so it cannot overlap or clip at narrow sizes.
+            val monthBox = RectF(0f, 0f, box.width() * .76f, box.height() * 1.05f)
             val monthWidth = month(monthBox, true)
             var total = brush.measureText(dayText) + brush.measureText(yearText) + monthWidth + gap * 2
             val scale = if (total > box.width()) box.width() / total else 1f
@@ -298,7 +301,7 @@ internal object GlassArt {
             line(ayah.caption, RectF(box.left, box.bottom - captionH, box.right, box.bottom), captionH * .78f, colors.soft)
         }
 
-        /** Ayah text: the largest size whose lines fit the box, ellipsized only as a last resort. */
+        /** Ayah text: draw the complete selected ayah; selection rejects text needing extra lines. */
         private fun paragraph(text: String, face: Typeface?, box: RectF) {
             val width = box.width().toInt().coerceAtLeast(1)
             var size = min(26f * dp, box.height() * .62f)
@@ -308,11 +311,6 @@ internal object GlassArt {
                 layout = build(text, face, size, width, Int.MAX_VALUE)
                 if (layout.height <= box.height() || size <= minSize) break
                 size = (size * .92f).coerceAtLeast(minSize)
-            }
-            if (layout.height > box.height()) {
-                val lineH = layout.height.toFloat() / layout.lineCount.coerceAtLeast(1)
-                val lines = (box.height() / lineH).toInt().coerceAtLeast(1)
-                layout = build(text, face, size, width, lines)
             }
             canvas.save()
             canvas.translate(box.left, box.centerY() - layout.height / 2f)
@@ -341,7 +339,7 @@ internal object GlassArt {
                 if (current.isNotEmpty()) lines += current.toString()
                 return lines
             }
-            fun height(lines: List<String>, size: Float) = lines.size * size * 1.18f
+            fun height(lines: List<String>, size: Float) = lines.size * size * 1.36f
             var lo = 8f * dp
             var hi = min(30f * dp, box.height())
             var best = lo
@@ -352,9 +350,7 @@ internal object GlassArt {
                 if (fits) { best = mid; lo = mid } else hi = mid
             }
             var lines = wrap(best)
-            val pitch = best * 1.18f
-            val maxLines = (box.height() / pitch).toInt().coerceAtLeast(1)
-            if (lines.size > maxLines) lines = lines.take(maxLines)
+            val pitch = best * 1.36f
             brush.textSize = best
             val fm = brush.fontMetrics
             // Draw into a layer first: QCF4 faces are colour fonts, and the widget shows the ayah in plain white.
@@ -406,9 +402,9 @@ internal object GlassArt {
                 .setAlignment(Layout.Alignment.ALIGN_CENTER)
                 .setTextDirection(TextDirectionHeuristics.RTL)
                 .setIncludePad(false)
-                .setLineSpacing(0f, 1.05f)
+                .setLineSpacing(0f, 1.20f)
                 .setMaxLines(maxLines)
-                .setEllipsize(if (maxLines == Int.MAX_VALUE) null else TextUtils.TruncateAt.END)
+                .setEllipsize(null)
                 .build()
         }
 

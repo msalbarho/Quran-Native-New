@@ -86,7 +86,7 @@ fun CurvedBottomNav(
         NavItemSpec(R.drawable.ic_format_list_bulleted, R.string.tab_index, onIndexPress),
         NavItemSpec(R.drawable.ic_nav_quran, R.string.tab_reading_short, { onTabChange(AppTab.Reading) }, activeTab == AppTab.Reading),
         NavItemSpec(R.drawable.ic_headset, R.string.tab_listening, { onTabChange(AppTab.Listening) }, activeTab == AppTab.Listening),
-        NavItemSpec(R.drawable.ic_training_brain, R.string.training_tab, onTrainingPress, activeTab == AppTab.Training),
+        NavItemSpec(R.drawable.ic_memorization_book, R.string.training_tab, onTrainingPress, activeTab == AppTab.Training),
         // Settings moved to the top bars (gear on Home, Mushaf, Listening, Index and Training).
     )
 

@@ -125,7 +125,7 @@
     <string name="tafsir_title_with_ref">Tafsir · Surah %1$s · ayah %2$s</string>
     <string name="tafsir_loading">Loading tafsir…</string>
     <string name="tafsir_empty">No tafsir is available for this ayah</string>
-    <string name="bookmarks_title">Last position</string>
+    <string name="bookmarks_title">Saved positions</string>
     <string name="training_progress_summary">Progress summary</string>
     <string name="training_rate_review">Needs review</string>
     <string name="training_show_all">Show all</string>
@@ -151,8 +151,8 @@
     <string name="training_history_started">Started: %1$s</string>
     <string name="training_history_ended">Ended: %1$s</string>
     <string name="training_history_active">In progress</string>
-    <string name="last_position_title">Last position</string>
-    <string name="training_tab">Training</string>
+    <string name="last_position_title">Saved positions</string>
+    <string name="training_tab">Memorization</string>
     <string name="bookmarks_saved">Saved positions</string>
     <string name="bookmarks_saved_count">Saved positions (%1$s)</string>
     <string name="bookmarks_empty_title">No saved positions yet</string>

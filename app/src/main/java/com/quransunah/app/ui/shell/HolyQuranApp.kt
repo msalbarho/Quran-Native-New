@@ -963,12 +963,7 @@ val restoreBar = tab == AppTab.Reading || tab == AppTab.Training
                 onTajweedGuide = { tajweedGuideOpen = true },
                 onSearch = viewModel::openSearch,
                 onThemeToggle = viewModel::toggleNightMode,
-                onGoHome = { viewModel.selectTab(AppTab.Home) },
-                onOpenSurahs = { viewModel.openIndexPicker(QuranIndexTab.Surah) },
-                onOpenJuz = { viewModel.openIndexPicker(QuranIndexTab.Juz) },
-                onSavePage = { studyViewModel.saveReadingPage(page, viewModel::openLastPositionPicker) },
-                onOpenBookmarks = viewModel::openLastPositionPicker,
-                onOpenPage = { pagePickerOpen = true },
+                    onOpenBookmarks = viewModel::openLastPositionPicker,
                 meaningsSelected = meaningsMode,
                 onSelectMeanings = { selectMeanings ->
                     if (!selectMeanings) {

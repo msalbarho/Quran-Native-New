@@ -122,7 +122,7 @@ fun ShellPickerHost(
         }
         ShellPicker.LastPosition -> MadinahPickerTheme {
             CenteredPickerCard(
-                title = stringResource(R.string.last_position_title),
+                title = stringResource(R.string.bookmarks_title),
                 onClose = onClose,
                 minHeight = 420.dp,
                 maxHeight = 640.dp,
