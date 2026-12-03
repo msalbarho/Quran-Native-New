@@ -1,8 +1,8 @@
 # Privacy Policy
 
-**Last updated:** September 27, 2026
+**Last updated:** December 3, 2026
 
-This Privacy Policy describes how the Quran application (“the App”) handles information. The App is a Quran reader and recitation player. It does not require an account or sign-in.
+This Privacy Policy describes how the Quran application (“the App”) handles information. The App is a Quran reader and recitation player, and it can check recitation when you use that feature. It does not require an account or sign-in.
 
 ## Information the App does not require
 
@@ -10,16 +10,29 @@ The App does not ask you to create an account, sign in, or provide your name, em
 
 The developer does not use the App to show advertising and does not include developer analytics or tracking tools.
 
-The App does not request access to the camera, microphone, contacts, or location.
+The App does not request access to the camera, contacts, or location.
 
 ## Permissions
 
 The App uses Android permissions to support features such as:
 
-- **Internet and network state**, so the App can stream recitation, load verse timing data, and tell whether a network is available.
+- **Microphone**, so the App can check your recitation when you use the recitation-checking feature. The permission is requested when you start that feature. The microphone is used only while checking is listening.
+- **Internet and network state**, so the App can stream recitation, load verse timing data, download an optional on-device recognition model if you choose that engine, and tell whether a network is available.
 - **Notifications**, so playback controls and status can be shown while audio is playing.
 - **Foreground media playback, a wake lock, and a battery-optimization prompt**, so Quran audio can continue in the background, including with the screen off and with Android Auto or connected audio devices.
 - **Storage on older Android versions only.** Current Android versions use scoped storage. The App does not need broad access to your files for ordinary use. On older versions, storage permission may be requested when saving a shared image or video.
+
+## Recitation checking
+
+If you use recitation checking (the memorization and recitation-practice feature), the App listens through the microphone and compares what you recite with the Quran text.
+
+The App offers three recognition engines:
+
+- **Zipformer Quran**, the default. Recognition runs entirely on your device and does not require a network connection. Your voice is processed on the device and is not uploaded.
+- **Whisper Quran**, which also runs on your device. The first time you choose this engine, the App downloads a recognition model (about 78 MB) into the App’s storage. After that download, recognition works without a network connection. Your voice is processed on the device and is not uploaded. The download is the model file, not your audio.
+- **Android speech recognition.** The App asks the system to prefer an on-device Arabic recognition pack when one is installed. If that pack is not available, the platform speech service on your device may send audio over the network to its provider in order to recognize speech. That service is not operated by the developer of the App. Its own privacy practices apply to that traffic.
+
+The App does not send your microphone audio to the developer, and it does not save a recording of your recitation. It keeps only the checking results and other data you create in the App, on the device.
 
 ## Quran audio, timing data, and downloads
 
@@ -29,19 +42,24 @@ Recitations are streamed from external servers when you play them. Verse timing 
 
 If you choose to download a recitation for offline listening, those audio files are saved in the App’s storage on your device. Downloads happen only when you start them.
 
+If you choose the Whisper recognition engine, the recognition model is saved in the App’s storage on your device. That download happens only when you start it.
+
 ## External services
 
 Playback and timing requests are sent over the network to the content hosts configured in the App. These include **MP3Quran** and **QuranCDN**, and may include other Quran audio hosts used to deliver a selected recitation.
 
-Those services are not operated by the developer of the App. A request can include ordinary technical information that any HTTPS connection carries, such as your IP address, and the address of the audio or timing file being requested. Their own privacy practices apply to that traffic.
+If you download the Whisper recognition model, that request is sent to **Hugging Face**, which hosts the model file.
+
+Those services are not operated by the developer of the App. A request can include ordinary technical information that any HTTPS connection carries, such as your IP address, and the address of the audio, timing, or model file being requested. Their own privacy practices apply to that traffic.
 
 ## Information stored on your device
 
 The App stores information locally so it can work without an account. This can include:
 
-- settings and preferences, such as language, appearance, and reading position
+- settings and preferences, such as language, appearance, reading position, and the recognition engine you select
 - downloaded recitations and cached timing data
-- bookmarks, memorization, and other data you create in the App
+- the optional Whisper recognition model, if you download it
+- bookmarks, memorization, recitation-checking results, and other data you create in the App
 - playback position and related playback state
 - a local note of the last fatal crash, kept on the device for diagnosis and not sent to the developer
 
@@ -65,7 +83,7 @@ Information the App stores remains on your device until it is removed. You can r
 
 ## Security
 
-Network requests for recitation and timing data use HTTPS. No method of transmission or storage is completely secure, and the developer cannot guarantee absolute security.
+Network requests for recitation, timing data, and the optional recognition-model download use HTTPS. No method of transmission or storage is completely secure, and the developer cannot guarantee absolute security.
 
 ## Changes to this policy
 
