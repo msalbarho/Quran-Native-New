@@ -1,2 +1,20 @@
-# Auto detect text files and perform LF normalization
+# Normalize text files to LF in the repository; check out platform line endings.
 * text=auto
+
+# Scripts that need fixed endings
+*.bat text eol=crlf
+*.cmd text eol=crlf
+gradlew text eol=lf
+*.sh text eol=lf
+
+# Binary assets
+*.ttf binary
+*.otf binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.db binary
+*.sqlite binary
+*.so binary
+*.jar binary
+*.onnx binary
