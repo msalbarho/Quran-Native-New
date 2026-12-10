@@ -108,13 +108,19 @@ class MainActivity : ComponentActivity() {
         super.onStop()
     }
 
-    /** Escape (keyboards, emulators, Chromebooks) behaves like Back: closes sheets and dialogs. */
-    override fun dispatchKeyEvent(event: android.view.KeyEvent): Boolean {
-        if (event.keyCode == android.view.KeyEvent.KEYCODE_ESCAPE) {
-            if (event.action == android.view.KeyEvent.ACTION_UP) onBackPressedDispatcher.onBackPressed()
+    /**
+     * Escape (keyboards, emulators, Chromebooks) behaves like Back: closes sheets and dialogs.
+     * Handled in onKeyDown/onKeyUp because ComponentActivity.dispatchKeyEvent is restricted API.
+     */
+    override fun onKeyDown(keyCode: Int, event: android.view.KeyEvent): Boolean =
+        keyCode == android.view.KeyEvent.KEYCODE_ESCAPE || super.onKeyDown(keyCode, event)
+
+    override fun onKeyUp(keyCode: Int, event: android.view.KeyEvent): Boolean {
+        if (keyCode == android.view.KeyEvent.KEYCODE_ESCAPE) {
+            onBackPressedDispatcher.onBackPressed()
             return true
         }
-        return super.dispatchKeyEvent(event)
+        return super.onKeyUp(keyCode, event)
     }
 
     override fun onNewIntent(intent: android.content.Intent) {
