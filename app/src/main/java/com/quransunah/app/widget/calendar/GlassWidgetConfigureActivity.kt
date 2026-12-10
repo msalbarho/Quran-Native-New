@@ -31,6 +31,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Slider
@@ -41,6 +43,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -52,17 +55,27 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.quransunah.app.R
+import com.quransunah.app.core.AppLog
 import com.quransunah.app.core.ArabicRtl
 import com.quransunah.app.core.EasternArabic
 import com.quransunah.app.ui.theme.HolyQuranTheme
 import dagger.hilt.android.EntryPointAccessors
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
 
-/** Configure / reconfigure screen for the glass widgets. */
+/**
+ * Configure / reconfigure screen for the glass widgets.
+ *
+ * Nothing is written until the user taps Done. Back or Cancel returns RESULT_CANCELED, so the launcher
+ * drops a widget that is being added and leaves an existing one exactly as it was.
+ */
 class GlassWidgetConfigureActivity : ComponentActivity() {
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(ArabicRtl.wrap(newBase))
@@ -72,42 +85,68 @@ class GlassWidgetConfigureActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         val id = intent?.extras?.getInt(AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID)
             ?: AppWidgetManager.INVALID_APPWIDGET_ID
+        // Until the user confirms, leaving the screen cancels.
+        setResult(RESULT_CANCELED, Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id))
         if (id == AppWidgetManager.INVALID_APPWIDGET_ID) {
             finish()
             return
         }
-        // The default look is valid, so leaving the screen still keeps the widget.
-        setResult(RESULT_OK, Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id))
         enableEdgeToEdge()
         val preferences = EntryPointAccessors.fromApplication(applicationContext, CalendarWidgetEntryPoint::class.java).preferences()
         setContent {
             val settings by preferences.settings.collectAsState(initial = null)
             val current = settings ?: return@setContent
             HolyQuranTheme(paletteId = current.palette, nightMode = current.nightMode) {
-                GlassConfigureScreen(id, GlassTint.resolve(current.palette, current.nightMode), onDone = ::finish)
+                GlassConfigureScreen(
+                    id = id,
+                    tint = GlassTint.resolve(current.palette, current.nightMode),
+                    onCancel = ::finish,
+                    onConfirmed = {
+                        setResult(RESULT_OK, Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id))
+                        finish()
+                    },
+                )
             }
         }
     }
 }
 
 @Composable
-private fun GlassConfigureScreen(id: Int, tint: GlassTint, onDone: () -> Unit) {
+private fun GlassConfigureScreen(id: Int, tint: GlassTint, onCancel: () -> Unit, onConfirmed: () -> Unit) {
     val context = LocalContext.current
     val app = context.applicationContext
+    val scope = rememberCoroutineScope()
     val initial = remember(id) { GlassPrefs.appearance(context, id) }
     var density by rememberSaveable(id) { mutableStateOf(initial.density) }
-    var savedDensity by rememberSaveable(id) { mutableStateOf(initial.density) }
     var levantine by rememberSaveable(id) { mutableStateOf(initial.levantine) }
     var preview by remember(id) { mutableStateOf<Bitmap?>(null) }
+    var saving by remember { mutableStateOf(false) }
+    // Live preview of the unsaved choice. The short pause lets a fast slider drag settle before rendering.
     LaunchedEffect(id, tint, density, levantine) {
+        if (preview != null) delay(40)
         val appearance = GlassAppearance(density, levantine)
-        preview = withContext(Dispatchers.Default) { GlassWidgets.preview(app, id, appearance, tint) }
+        val rendered = withContext(Dispatchers.Default) {
+            runCatching { GlassWidgets.preview(app, id, appearance, tint) }
+                .onFailure { AppLog.e("GlassConfigure", "preview failed", it) }
+                .getOrNull()
+        }
+        if (rendered != null) preview = rendered
     }
-    LaunchedEffect(id, savedDensity, levantine) {
-        GlassPrefs.save(app, id, GlassAppearance(savedDensity, levantine))
-        withContext(Dispatchers.IO) { GlassWidgets.refresh(app, onlyId = id) }
+    val confirm: () -> Unit = {
+        if (!saving) {
+            saving = true
+            scope.launch {
+                GlassPrefs.save(app, id, GlassAppearance(density, levantine))
+                withContext(Dispatchers.IO) {
+                    runCatching { GlassWidgets.refresh(app, onlyId = id) }
+                        .onFailure { AppLog.e("GlassConfigure", "refresh failed", it) }
+                }
+                onConfirmed()
+            }
+        }
     }
     val colors = MaterialTheme.colorScheme
+    val previewDescription = stringResource(R.string.glass_widget_config_title)
     Box(Modifier.fillMaxSize().background(colors.background)) {
         Column(
             Modifier
@@ -136,22 +175,28 @@ private fun GlassConfigureScreen(id: Int, tint: GlassTint, onDone: () -> Unit) {
                         bitmap.asImageBitmap(),
                         contentDescription = null,
                         contentScale = ContentScale.Fit,
-                        modifier = Modifier.fillMaxWidth().aspectRatio(bitmap.width.toFloat() / bitmap.height),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .aspectRatio(bitmap.width.toFloat() / bitmap.height)
+                            .semantics { contentDescription = previewDescription },
                     )
                 } else {
-                    Spacer(Modifier.fillMaxWidth().heightIn(min = 120.dp))
+                    Box(Modifier.fillMaxWidth().heightIn(min = 120.dp), contentAlignment = Alignment.Center) {
+                        CircularProgressIndicator(color = Color.White)
+                    }
                 }
             }
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(R.string.glass_widget_opacity), style = MaterialTheme.typography.titleMedium,
                     color = colors.onBackground, modifier = Modifier.weight(1f))
-                Text(EasternArabic.format((density * 100).roundToInt()) + "%", color = colors.primary)
+                Text(EasternArabic.format((density * 100).roundToInt()) + "%", style = MaterialTheme.typography.titleMedium,
+                    color = colors.primary)
             }
             Slider(
                 value = density,
                 onValueChange = { density = it },
-                onValueChangeFinished = { savedDensity = density },
                 valueRange = 0f..1f,
+                enabled = !saving,
                 modifier = Modifier.fillMaxWidth(),
             )
             if (GlassWidgets.kindOf(context, id) != GlassKind.AYAH) {
@@ -164,7 +209,7 @@ private fun GlassConfigureScreen(id: Int, tint: GlassTint, onDone: () -> Unit) {
                             Modifier
                                 .fillMaxWidth()
                                 .heightIn(min = 48.dp)
-                                .selectable(selected = levantine == value, role = Role.RadioButton) { levantine = value },
+                                .selectable(selected = levantine == value, enabled = !saving, role = Role.RadioButton) { levantine = value },
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             RadioButton(selected = levantine == value, onClick = null)
@@ -175,8 +220,13 @@ private fun GlassConfigureScreen(id: Int, tint: GlassTint, onDone: () -> Unit) {
                 }
             }
             Spacer(Modifier.height(4.dp))
-            Button(onClick = onDone, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                Text(stringResource(R.string.glass_widget_done))
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                OutlinedButton(onClick = onCancel, enabled = !saving, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
+                    Text(stringResource(android.R.string.cancel))
+                }
+                Button(onClick = confirm, enabled = !saving, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
+                    Text(stringResource(R.string.glass_widget_done))
+                }
             }
         }
     }

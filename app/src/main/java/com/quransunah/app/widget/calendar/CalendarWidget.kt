@@ -68,22 +68,57 @@ internal data class WidgetDailyAyah(
 
 internal data class GlassAppearance(val density: Float, val levantine: Boolean)
 
-/** Per-widget calendar preferences. */
+/** Per-widget calendar preferences. Written only when the user confirms the configure screen. */
 internal object GlassPrefs {
+    const val DEFAULT_DENSITY = .75f
+
+    /** 4.3.3 and earlier stored a glass tint opacity under `alpha_<id>` in this range. */
+    private const val LEGACY_MIN_ALPHA = .15f
+    private const val LEGACY_DEFAULT_ALPHA = .38f
+    private const val LEGACY_MAX_ALPHA = .70f
+    private const val LEGACY_MIN_DENSITY = .45f
+
     private fun prefs(context: Context) = context.getSharedPreferences("glass_widget", Context.MODE_PRIVATE)
+    private fun densityKey(id: Int) = "density_$id"
+    private fun legacyAlphaKey(id: Int) = "alpha_$id"
+    private fun levantineKey(id: Int) = "levantine_$id"
+
     fun appearance(context: Context, id: Int): GlassAppearance = prefs(context).let {
-        GlassAppearance(it.getFloat("alpha_$id", .75f).coerceIn(0f, 1f), it.getBoolean("levantine_$id", true))
+        val density = when {
+            it.contains(densityKey(id)) -> it.getFloat(densityKey(id), DEFAULT_DENSITY)
+            it.contains(legacyAlphaKey(id)) -> densityFromLegacyAlpha(it.getFloat(legacyAlphaKey(id), LEGACY_DEFAULT_ALPHA))
+            else -> DEFAULT_DENSITY
+        }
+        GlassAppearance(density.coerceIn(0f, 1f), it.getBoolean(levantineKey(id), true))
     }
 
     fun save(context: Context, id: Int, appearance: GlassAppearance) {
         prefs(context).edit()
-            .putFloat("alpha_$id", appearance.density.coerceIn(0f, 1f))
-            .putBoolean("levantine_$id", appearance.levantine)
+            .putFloat(densityKey(id), appearance.density.coerceIn(0f, 1f))
+            .remove(legacyAlphaKey(id))
+            .putBoolean(levantineKey(id), appearance.levantine)
             .apply()
     }
 
     fun remove(context: Context, ids: IntArray) {
-        prefs(context).edit().apply { ids.forEach { remove("alpha_$it"); remove("levantine_$it") } }.apply()
+        prefs(context).edit().apply {
+            ids.forEach { remove(densityKey(it)); remove(legacyAlphaKey(it)); remove(levantineKey(it)) }
+        }.apply()
+    }
+
+    /**
+     * Maps the old tint opacity onto the new glass density so widgets placed before the redesign keep a
+     * sensible look: the old default lands on the new default and the old maximum on full strength.
+     */
+    internal fun densityFromLegacyAlpha(alpha: Float): Float {
+        val a = alpha.coerceIn(LEGACY_MIN_ALPHA, LEGACY_MAX_ALPHA)
+        return if (a <= LEGACY_DEFAULT_ALPHA) {
+            val t = (a - LEGACY_MIN_ALPHA) / (LEGACY_DEFAULT_ALPHA - LEGACY_MIN_ALPHA)
+            LEGACY_MIN_DENSITY + (DEFAULT_DENSITY - LEGACY_MIN_DENSITY) * t
+        } else {
+            val t = (a - LEGACY_DEFAULT_ALPHA) / (LEGACY_MAX_ALPHA - LEGACY_DEFAULT_ALPHA)
+            DEFAULT_DENSITY + (1f - DEFAULT_DENSITY) * t
+        }
     }
 }
 
