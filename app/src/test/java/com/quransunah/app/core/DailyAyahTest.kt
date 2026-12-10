@@ -6,6 +6,8 @@ import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import kotlinx.coroutines.runBlocking
 import org.junit.Test
+import java.time.ZoneId
+import java.time.ZonedDateTime
 
 class DailyAyahTest {
     @Test fun deterministicAndAlwaysInQuranIncludingNegativeEpochDays() {
@@ -16,12 +18,11 @@ class DailyAyahTest {
             assertTrue(ref.ayah in 1..SurahAyahCounts.ayahCount(ref.surah))
         }
         assertNotEquals(dailyAyahRef(100), dailyAyahRef(101))
-        assertEquals(dailyAyahRef(0), dailyAyahRef(6236))
     }
 
     @Test fun resolveWalksForwardUntilAyahFitsAndStaysDeterministic() {
-        val allowed = setOf(AyahRef(2, 3), AyahRef(112, 1))
-        val day = 10L
+        val day = 6L
+        val allowed = setOf(nextAyahRef(dailyAyahRef(day)))
         val first = runBlocking { resolveDailyAyahRef(day) { it in allowed } }
         val again = runBlocking { resolveDailyAyahRef(day) { it in allowed } }
         assertEquals(first, again)
@@ -30,6 +31,21 @@ class DailyAyahTest {
         if (seed !in allowed) {
             assertNotEquals(seed, first)
         }
+    }
+
+    @Test fun sixStableSelectionsAndMidnightDoesNotRepeat() = runBlocking {
+        val day = ZonedDateTime.of(2026, 12, 9, 0, 0, 0, 0, ZoneId.of("Europe/Berlin"))
+        val selections = (0..6).map { period ->
+            val start = day.plusHours(period * 4L)
+            val slot = dailyAyahSlot(start)
+            assertEquals(slot, dailyAyahSlot(start.plusHours(4).minusSeconds(1)))
+            assertEquals(start.plusHours(4), nextDailyAyahBoundary(start))
+            val first = resolveDailyAyahRef(slot) { it.ayah % 5 == 0 }
+            assertEquals(first, resolveDailyAyahRef(slot) { it.ayah % 5 == 0 })
+            first
+        }
+        assertEquals(6, selections.take(6).toSet().size)
+        assertNotEquals(selections[5], selections[6])
     }
 
     @Test fun resolveFallsBackToSeedWhenNothingFits() {

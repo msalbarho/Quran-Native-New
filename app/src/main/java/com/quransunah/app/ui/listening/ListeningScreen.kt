@@ -3,7 +3,6 @@ package com.quransunah.app.ui.listening
 import kotlin.math.roundToInt
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -14,7 +13,6 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -205,29 +203,16 @@ fun ListeningScreenContent(
     )
     val glass = rememberGlass(nightFraction)
     var rangeOpen by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
-    val sheetExpanded = rangeOpen || downloading || downloadError ||
-        picker == ListeningPicker.DownloadFrom || picker == ListeningPicker.DownloadTo
-    BoxWithConstraints(modifier.fillMaxSize()) {
+    Box(modifier.fillMaxSize()) {
         CompositionLocalProvider(LocalLayoutDirection provides uiLayoutDirection(), LocalGlass provides glass) {
         val listeningScroll = rememberScrollState()
-        var topH by remember { mutableStateOf(0) }
-        var sheetH by remember { mutableStateOf(0) }
-        val available = constraints.maxHeight
-        val overflows = topH > 0 && sheetH > 0 && (topH + sheetH) > available + 2
-        val allowScroll = sheetExpanded || overflows
         CompositionLocalProvider(LocalListeningScroll provides listeningScroll) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .then(if (allowScroll) Modifier.verticalScroll(listeningScroll) else Modifier.fillMaxHeight()),
+                .verticalScroll(listeningScroll),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Column(
-                Modifier
-                    .fillMaxWidth()
-                    .onSizeChanged { topH = it.height },
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
             // Tablets / landscape: keep the player a comfortable column width.
             Column(Modifier.widthIn(max = 640.dp).fillMaxWidth()) {
             if (ui.reciters.isEmpty()) {
@@ -282,13 +267,8 @@ fun ListeningScreenContent(
                 SleepTimerControl(sleepTimer, onSleepTimer)
             }
             }
-            }
-            if (!allowScroll) {
-                Spacer(Modifier.weight(1f))
-            } else {
-                Spacer(Modifier.height(8.dp))
-            }
-            Column(Modifier.widthIn(max = 640.dp).fillMaxWidth().onSizeChanged { sheetH = it.height }) {
+            Spacer(Modifier.height(14.dp))
+            Column(Modifier.widthIn(max = 640.dp).fillMaxWidth()) {
                 ListeningControlSheet(
                     modifier = Modifier.fillMaxWidth(),
                     rangeOpen = rangeOpen,

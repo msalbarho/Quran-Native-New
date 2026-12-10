@@ -15,13 +15,13 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import android.os.Build
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.aspectRatio
@@ -74,12 +74,13 @@ import com.quransunah.app.ui.theme.LuxCard
 import com.quransunah.app.ui.theme.LuxChevron
 import com.quransunah.app.ui.theme.LuxIconTile
 import com.quransunah.app.ui.theme.ModernMadinahTheme
-import com.quransunah.app.widget.calendar.AndroidGlyphMap
+import com.quransunah.app.widget.calendar.Greeting
+import java.time.ZonedDateTime
 import kotlinx.coroutines.delay
 
 private val HomeNavGap = 12.dp
 private val HomeCardSpacing = 10.dp
-private val HomeMinCardsHeight = 260.dp
+private val HomeSceneCardReserve = 260.dp
 
 @Composable
 fun HomeScreen(
@@ -151,14 +152,11 @@ fun HomeScreen(
             val bookY = sceneRect.top + sceneRect.height * 0.84f
             val contentBottom = constraints.maxHeight - navigationInset -
                 with(density) { (BottomNavBarHeight + HomeNavGap).toPx() }
-            val columnHeight = with(density) { contentBottom.toDp() }
             val availableBelowHeader = (contentBottom - statusInset - headerHeight).coerceAtLeast(0f)
             val desiredGap = (bookY - statusInset - headerHeight).coerceAtLeast(0f)
-            val minCards = with(density) { HomeMinCardsHeight.toPx() }
-            val canFit = availableBelowHeader >= minCards
+            val minCards = with(density) { HomeSceneCardReserve.toPx() }
             val sceneGap = with(density) {
-                if (!canFit) 0.dp
-                else desiredGap.coerceAtMost((availableBelowHeader - minCards).coerceAtLeast(0f)).toDp()
+                desiredGap.coerceAtMost((availableBelowHeader - minCards).coerceAtLeast(0f)).toDp()
             }
             MosqueSceneBackground(
                 Modifier.matchParentSize(),
@@ -168,17 +166,17 @@ fun HomeScreen(
             )
             Column(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .height(columnHeight)
+                    .fillMaxSize()
                     .statusBarsPadding()
-                    .then(if (!canFit) Modifier.verticalScroll(scroll) else Modifier),
+                    .navigationBarsPadding()
+                    .padding(bottom = BottomNavBarHeight + HomeNavGap)
+                    .verticalScroll(scroll),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Column(
                     Modifier
                         .widthIn(max = 640.dp)
                         .fillMaxWidth()
-                        .then(if (canFit) Modifier.fillMaxHeight() else Modifier)
                         .padding(horizontal = 16.dp),
                 ) {
                     HomeHeader(
@@ -191,8 +189,8 @@ fun HomeScreen(
                     )
                     Spacer(Modifier.height(sceneGap))
                     Column(
-                        modifier = if (canFit) Modifier.weight(1f) else Modifier.fillMaxWidth(),
-                        verticalArrangement = if (canFit) Arrangement.SpaceBetween else Arrangement.spacedBy(HomeCardSpacing),
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(HomeCardSpacing),
                     ) {
                         Box(Modifier.luxEntrance(1)) {
                             ContinueReadingCard(
@@ -258,14 +256,14 @@ fun HomeScreen(
 @Composable
 private fun HomeHeader(onSearch: () -> Unit, onOpenSavedPlaces: () -> Unit, onSettings: () -> Unit, night: Boolean, onThemeToggle: () -> Unit, modifier: Modifier = Modifier) {
     val colors = MaterialTheme.colorScheme
-    // Time-of-day greeting from the device clock only (no new data).
-    val hour by produceState(java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)) {
+    val greeting by produceState(Greeting.at(ZonedDateTime.now())) {
         while (true) {
-            value = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
-            delay(60_000L)
+            val now = ZonedDateTime.now()
+            value = Greeting.at(now)
+            val minute = now.toInstant().toEpochMilli()
+            delay(60_000L - Math.floorMod(minute, 60_000L))
         }
     }
-    val morning = hour in 4..11
     val buttonBorder = com.quransunah.app.ui.theme.LuxGold.Line.copy(alpha = if (night) 0.26f else 0.40f)
     // Greeting and subtitle sit on the scene: push them to >= 4.5:1 for every palette (t249u).
     val paperBg = com.quransunah.app.ui.theme.LocalPaperColors.current.pageBackground
@@ -308,7 +306,7 @@ private fun HomeHeader(onSearch: () -> Unit, onOpenSavedPlaces: () -> Unit, onSe
                 contentAlignment = Alignment.Center,
             ) {
                 DecorativeGreetingGlyph(
-                    if (morning) AndroidGlyphMap.GoodMorning else AndroidGlyphMap.GoodEvening,
+                    greeting.glyph,
                     color = softText,
                     shadow = headerShadow,
                     modifier = Modifier.fillMaxSize(),

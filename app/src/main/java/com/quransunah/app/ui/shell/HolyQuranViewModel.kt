@@ -32,7 +32,9 @@ import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import com.quransunah.app.core.dailyAyahSlot
 import com.quransunah.app.core.loadDailyAyah
+import com.quransunah.app.core.nextDailyAyahBoundary
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -156,16 +158,18 @@ class HolyQuranViewModel @Inject constructor(
     val dailyAyah = kotlinx.coroutines.flow.flow<com.quransunah.app.core.DailyAyah?> {
         var previous: Long? = null
         while (kotlinx.coroutines.currentCoroutineContext().isActive) {
-            val day = com.quransunah.app.core.localEpochDay()
-            if (day != previous) {
+            val now = java.time.ZonedDateTime.now()
+            val slot = dailyAyahSlot(now)
+            if (slot != previous) {
                 hydration.first { it is HydrationState.Ready }
                 val value = runCatching { withContext(Dispatchers.IO) {
-                    loadHomeDailyAyah(day)
+                    mushafRepository.loadDailyAyah(slot)
                 } }.getOrNull()
                 emit(value)
-                if (value != null) previous = day
+                if (value != null) previous = slot
             }
-            delay(60_000)
+            val remaining = nextDailyAyahBoundary(now).toInstant().toEpochMilli() - System.currentTimeMillis()
+            delay(remaining.coerceIn(1_000L, 60_000L))
         }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
     private val _bookmarkEvents = kotlinx.coroutines.flow.MutableSharedFlow<Int>(extraBufferCapacity = 1)
@@ -174,9 +178,6 @@ class HolyQuranViewModel @Inject constructor(
     val savedPlayback = preferences.playbackProgress.stateIn(viewModelScope, SharingStarted.Eagerly, com.quransunah.app.domain.model.PlaybackProgress())
     private val _searchWordId = MutableStateFlow<Int?>(null)
     private var searchHighlightJob: Job? = null
-
-    private suspend fun loadHomeDailyAyah(day: Long): com.quransunah.app.core.DailyAyah =
-        mushafRepository.loadDailyAyah(day)
 
     private val _dailyAyahDialogRequest = MutableStateFlow(false)
     /** Set when the widget's ayah is tapped; Home opens the daily-ayah dialog once and clears it. */

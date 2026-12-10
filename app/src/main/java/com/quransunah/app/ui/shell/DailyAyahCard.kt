@@ -44,8 +44,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.quransunah.app.R
@@ -110,14 +110,24 @@ internal fun DailyAyahCard(
                 style = MaterialTheme.typography.labelMedium,
                 color = colors.onSurfaceVariant,
             )
+            if (ayah != null && ayah.text.isNotBlank()) {
+                Spacer(Modifier.height(4.dp))
+                QcfAyahScript(
+                    ayah = ayah,
+                    fontManager = fontManager,
+                    color = colors.onSurface,
+                    maxLines = null,
+                    minSp = 18f,
+                    maxSp = 18f,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
             if (meta.isNotEmpty()) {
                 Spacer(Modifier.height(4.dp))
                 Text(
                     meta,
                     style = MaterialTheme.typography.titleMedium,
                     color = colors.onSurface,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
                     textAlign = TextAlign.Center,
                 )
             }
@@ -235,29 +245,29 @@ private fun QcfAyahScript(
     var pageFace by remember(page, night, fontManager) {
         mutableStateOf(if (inspection) null else fontManager?.peekPageTypeface(page, night))
     }
-    var uthmanicFace by remember(fontManager) {
-        mutableStateOf(if (inspection) null else fontManager?.peekUthmanicTypeface())
-    }
     if (!inspection && fontManager != null && page > 0) {
         LaunchedEffect(fontManager, page, night) {
-            pageFace = runCatching { fontManager.loadPageTypeface(page, night) }.getOrNull() ?: pageFace
-            if (uthmanicFace == null) {
-                uthmanicFace = fontManager.loadUthmanicTypeface()
-            }
+            pageFace = runCatching { fontManager.loadExactPageTypeface(page, night) }.getOrNull() ?: pageFace
         }
     }
     val glyphWords = ayah?.glyphWords.orEmpty().ifEmpty {
         ayah?.glyphs?.takeIf { it.isNotBlank() }?.let { listOf(it) }.orEmpty()
     }
-    val usePage = pageFace != null && pageFace != Typeface.DEFAULT && glyphWords.isNotEmpty()
-    val face = if (usePage) pageFace else uthmanicFace
-    val words = if (usePage) glyphWords else ayah?.text?.split(" ")?.filter { it.isNotBlank() }.orEmpty()
-    if (words.isEmpty() || face == null) {
-        androidx.compose.foundation.layout.Box(modifier)
+    val face = pageFace
+    if (face == null || glyphWords.isEmpty()) {
+        com.quransunah.app.ui.mushaf.UthmanicText(
+            text = ayah?.text.orEmpty(),
+            fontManager = fontManager,
+            color = color,
+            modifier = modifier,
+            fontSize = minSp.sp,
+            lineHeight = maxOf(30f, minSp * 1.5f).sp,
+            maxLines = maxLines ?: Int.MAX_VALUE,
+        )
         return
     }
     QcfAyahCanvas(
-        words = words,
+        words = glyphWords,
         typeface = face,
         color = color,
         maxLines = maxLines,
@@ -302,10 +312,10 @@ private fun QcfAyahCanvas(
         val canvasModifier = if (constraints.hasBoundedHeight) {
             Modifier.fillMaxSize()
         } else {
-            val h = layout?.totalHeight ?: with(density) { 120.dp.toPx() }
+            val h = kotlin.math.ceil(layout?.totalHeight ?: 0f)
             Modifier
                 .fillMaxWidth()
-                .height(with(density) { h.toDp().coerceAtLeast(80.dp) })
+                .height(with(density) { h.toDp() })
         }
         Canvas(canvasModifier) {
             val drawn = layout ?: return@Canvas
