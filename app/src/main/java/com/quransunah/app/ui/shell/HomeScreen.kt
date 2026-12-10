@@ -331,7 +331,8 @@ private fun DecorativeGreetingGlyph(
 ) {
     val context = LocalContext.current
     val typeface = remember(context) {
-        ResourcesCompat.getFont(context, R.font.widget_font)
+        // A missing or damaged font only hides the decorative greeting; it must never crash Home.
+        runCatching { ResourcesCompat.getFont(context, R.font.widget_font) }.getOrNull()
     }
 
     Canvas(modifier) {

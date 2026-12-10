@@ -18,6 +18,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.graphics.ColorUtils
 import com.quransunah.app.R
+import com.quransunah.app.core.AppLog
 import com.quransunah.app.ui.theme.PaperPaletteId
 import com.quransunah.app.ui.theme.PaperPalettes
 import java.time.ZonedDateTime
@@ -69,6 +70,28 @@ internal enum class GlassLayout(
 }
 
 internal object GlassArt {
+    @Volatile private var widgetFace: Typeface? = null
+
+    /**
+     * The widget lettering face. Never throws: if res/font/widget_font cannot be loaded the widget is still
+     * drawn (with the platform default face) instead of crashing the launcher's widget host.
+     */
+    private fun widgetTypeface(context: Context): Typeface {
+        widgetFace?.let { return it }
+        val loaded = try {
+            ResourcesCompat.getFont(context, R.font.widget_font)
+        } catch (e: Exception) {
+            AppLog.e("GlassArt", "widget font failed to load; using the default typeface", e)
+            null
+        }
+        if (loaded == null) {
+            AppLog.w("GlassArt", "widget font unavailable; using the default typeface")
+            return Typeface.DEFAULT
+        }
+        widgetFace = loaded
+        return loaded
+    }
+
     private const val AYAH_TEXT_SCALE = .88f
     // Matches the TextClock weight in glass_widget_clock_slot.xml.
     const val CLOCK_DIGIT_WIDTH = .48f
@@ -177,7 +200,7 @@ internal object GlassArt {
         private val h = canvas.height.toFloat()
         private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
         private val bounds = Rect()
-        private val calendarFace = checkNotNull(ResourcesCompat.getFont(context, R.font.widget_font))
+        private val calendarFace = widgetTypeface(context)
         private val calligraphyPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG).apply {
             typeface = calendarFace
         }
