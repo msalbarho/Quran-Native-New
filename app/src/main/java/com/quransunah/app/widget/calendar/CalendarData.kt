@@ -7,15 +7,24 @@ import java.time.LocalDate
 import java.time.ZonedDateTime
 import java.util.Locale
 
-enum class Greeting(val label: String, val glyph: String) {
-    MORNING("صباح الخير", AndroidGlyphMap.GoodMorning),
-    EVENING("مساء الخير", AndroidGlyphMap.GoodEvening);
+enum class Greeting(val label: String, val glyph: String, private val startHour: Int) {
+    OVERNIGHT("السلام عليكم", AndroidGlyphMap.PeaceBeUponYou, 0),
+    MORNING("صباح الخير", AndroidGlyphMap.GoodMorning, 5),
+    AFTERNOON("طاب نهارك", AndroidGlyphMap.GoodAfternoon, 12),
+    EVENING("مساء الخير", AndroidGlyphMap.GoodEvening, 17);
 
     companion object {
-        const val MORNING_START = 5
-        const val EVENING_START = 12
+        fun at(time: ZonedDateTime) = entries.last { time.hour >= it.startHour }
 
-        fun at(hour: Int) = if (hour in MORNING_START until EVENING_START) MORNING else EVENING
+        /** The next local time the widget's greeting or civil date changes. */
+        fun nextWidgetRefresh(time: ZonedDateTime): ZonedDateTime {
+            val today = time.toLocalDate()
+            val midnight = today.plusDays(1).atStartOfDay(time.zone)
+            return entries.asSequence()
+                .map { today.atTime(it.startHour, 0).atZone(time.zone) }
+                .filter { it.isAfter(time) && it.isBefore(midnight) }
+                .minByOrNull { it.toInstant() } ?: midnight
+        }
     }
 }
 
@@ -36,7 +45,7 @@ data class CalendarSnapshot(val date: LocalDate, val hijri: CalendarDate, val gr
             // Convert the already-resolved local civil date, independently of DST and UTC offset.
             calendar.timeInMillis = date.toEpochDay() * 86_400_000L + 43_200_000L
             return CalendarSnapshot(date, CalendarDate(calendar.get(Calendar.YEAR),
-                calendar.get(Calendar.MONTH) + 1, calendar.get(Calendar.DAY_OF_MONTH)), Greeting.at(time.hour))
+                calendar.get(Calendar.MONTH) + 1, calendar.get(Calendar.DAY_OF_MONTH)), Greeting.at(time))
         }
     }
 }

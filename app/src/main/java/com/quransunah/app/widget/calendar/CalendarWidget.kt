@@ -19,7 +19,8 @@ import com.quransunah.app.R
 import com.quransunah.app.core.ArabicRtl
 import com.quransunah.app.core.EasternArabic
 import com.quransunah.app.core.loadDailyAyah
-import com.quransunah.app.core.localEpochDay
+import com.quransunah.app.core.dailyAyahSlot
+import com.quransunah.app.core.nextDailyAyahBoundary
 import com.quransunah.app.data.prefs.UserPreferences
 import com.quransunah.app.domain.repository.MushafRepository
 import com.quransunah.app.fonts.QcfFontManager
@@ -35,7 +36,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import java.time.ZonedDateTime
-import kotlin.math.min
 import kotlin.math.roundToInt
 
 @EntryPoint
@@ -46,15 +46,17 @@ interface CalendarWidgetEntryPoint {
     fun fonts(): QcfFontManager
 }
 
-internal enum class GlassKind(val layout: Int, val defaultWidthDp: Float, val defaultHeightDp: Float) {
-    DAY(R.layout.glass_widget_day, 300f, 230f),
-    CLOCK(R.layout.glass_widget_clock, 170f, 160f),
-    AYAH(R.layout.glass_widget_ayah, 320f, 90f),
+internal enum class GlassKind(val layout: Int, val defaultWidthDp: Float, val defaultHeightDp: Float, val calendarLayout: GlassLayout? = null) {
+    DAY(R.layout.glass_widget_day, 300f, 230f, GlassLayout.WITH_GREETING),
+    CLOCK(R.layout.glass_widget_clock, 170f, 160f, GlassLayout.WITHOUT_GREETING),
+    AYAH(R.layout.glass_widget_ayah, 320f, 90f);
+
+    val showsAyah get() = this != CLOCK
 }
 
-/** The daily ayah exactly as the Home card picks it ([com.quransunah.app.core.dailyAyahRef] for the local day). */
+/** The daily ayah exactly as the Home card picks it ([com.quransunah.app.core.dailyAyahRef] for the local four-hour period). */
 internal data class WidgetDailyAyah(
-    val epochDay: Long,
+    val slot: Long,
     val language: String,
     val text: String,
     val caption: String,
@@ -64,21 +66,22 @@ internal data class WidgetDailyAyah(
     val glyphWords: List<String>,
 )
 
-/** Per-widget glass tint opacity, chosen on the configure screen. */
+internal data class GlassAppearance(val density: Float, val levantine: Boolean)
+
+/** Per-widget calendar preferences. */
 internal object GlassPrefs {
-    const val MIN_ALPHA = .15f
-    const val MAX_ALPHA = .70f
-    const val DEFAULT_ALPHA = .38f
     private fun prefs(context: Context) = context.getSharedPreferences("glass_widget", Context.MODE_PRIVATE)
-    fun alpha(context: Context, id: Int) = prefs(context).getFloat("alpha_$id", DEFAULT_ALPHA).coerceIn(MIN_ALPHA, MAX_ALPHA)
-    fun setAlpha(context: Context, id: Int, value: Float) {
-        prefs(context).edit().putFloat("alpha_$id", value.coerceIn(MIN_ALPHA, MAX_ALPHA)).apply()
+    fun appearance(context: Context, id: Int): GlassAppearance = prefs(context).let {
+        GlassAppearance(it.getFloat("alpha_$id", .75f).coerceIn(0f, 1f), it.getBoolean("levantine_$id", true))
     }
-    /** Gregorian month names: Levantine (كانون الثاني، شباط…) by default, or يناير، فبراير… */
-    fun levantine(context: Context, id: Int) = prefs(context).getBoolean("levantine_$id", true)
-    fun setLevantine(context: Context, id: Int, value: Boolean) {
-        prefs(context).edit().putBoolean("levantine_$id", value).apply()
+
+    fun save(context: Context, id: Int, appearance: GlassAppearance) {
+        prefs(context).edit()
+            .putFloat("alpha_$id", appearance.density.coerceIn(0f, 1f))
+            .putBoolean("levantine_$id", appearance.levantine)
+            .apply()
     }
+
     fun remove(context: Context, ids: IntArray) {
         prefs(context).edit().apply { ids.forEach { remove("alpha_$it"); remove("levantine_$it") } }.apply()
     }
@@ -87,7 +90,7 @@ internal object GlassPrefs {
 /** Design 1: one glass card with greeting, day, clock, dates and the daily ayah. */
 class CalendarWidget : GlassWidgetProvider()
 
-/** Design 2: compact clock and dates. */
+/** Calendar and clock. */
 class GlassClockWidget : GlassWidgetProvider()
 
 /** Design 2: 4x1 daily ayah. */
@@ -165,53 +168,51 @@ internal object GlassWidgets {
         val all = placed(context)
         if (all.isEmpty()) return@withLock
         val manager = AppWidgetManager.getInstance(context)
-        val frame = frame(context, needsAyah = all.any { it.second != GlassKind.CLOCK })
+        val settings = entry(context).preferences().settings.first()
+        val tint = GlassTint.resolve(settings.palette, settings.nightMode)
+        val frame = frame(context, all.any { (id, kind) -> (onlyId == null || onlyId == id) && kind.showsAyah })
         for ((id, kind) in all) {
             if (onlyId != null && id != onlyId) continue
-            runCatching { manager.updateAppWidget(id, views(context, manager, id, kind, frame)) }
+            runCatching { manager.updateAppWidget(id, views(context, manager, id, kind, frame, tint)) }
         }
-        schedule(context, frame.now)
+        schedule(context, frame.now, all.any { it.second.showsAyah })
     }
 
     /** Bitmap of one widget as it looks now, for the configure preview. */
-    suspend fun preview(context: Context, id: Int, alpha: Float): Bitmap? {
-        // Reads the saved month style; callers save it before asking for a preview.
+    suspend fun preview(context: Context, id: Int, appearance: GlassAppearance, tint: GlassTint): Bitmap? {
         val kind = kindOf(context, id) ?: return null
-        val frame = frame(context, needsAyah = kind != GlassKind.CLOCK)
+        val frame = frame(context, kind.showsAyah)
         val (wDp, hDp) = sizeDp(context, AppWidgetManager.getInstance(context).getAppWidgetOptions(id), kind)
-        val size = WidgetSize.fromDp(wDp, hDp, 200_000f)
+        val size = WidgetSize.fromDp(wDp, hDp, 800_000f)
         val dp = size.width / wDp
-        val art = art(context, kind, size, dp, alpha, GlassPrefs.levantine(context, id), frame)
-        val slot = clockSlot(kind, wDp, hDp) ?: return art
-        val time = GlassArt.time(context, (slot.width() * dp).roundToInt(), (slot.height() * dp).roundToInt(), dp,
-            frame.colors, frame.now, frame.twentyFour)
-        Canvas(art).drawBitmap(time, slot.left * dp, slot.top * dp, null)
+        val art = art(context, kind, size, dp, appearance, frame, tint)
+        val slot = clockSlot(kind, size.width.toFloat(), size.height.toFloat()) ?: return art
+        val time = GlassArt.time(context, slot.width().roundToInt(), slot.height().roundToInt(), dp,
+            frame.now, frame.twentyFour)
+        Canvas(art).drawBitmap(time, slot.left, slot.top, null)
         return art
     }
 
-    private class Frame(val now: ZonedDateTime, val snapshot: CalendarSnapshot, val colors: GlassColors,
+    private class Frame(val now: ZonedDateTime, val snapshot: CalendarSnapshot,
                         val ayah: WidgetDailyAyah?, val ayahLabel: String, val twentyFour: Boolean)
 
     private suspend fun frame(context: Context, needsAyah: Boolean): Frame {
         val entry = entry(context)
-        val settings = entry.preferences().settings.first()
         val now = ZonedDateTime.now()
         val localized = ArabicRtl.wrap(context)
         return Frame(
             now = now,
             snapshot = CalendarSnapshot.at(now),
-            colors = GlassColors.resolve(settings.palette, settings.nightMode),
-            ayah = if (needsAyah) runCatching { dailyAyah(context, entry) }.getOrNull() else null,
+            ayah = if (needsAyah) runCatching { dailyAyah(context, entry, dailyAyahSlot(now)) }.getOrNull() else null,
             ayahLabel = localized.getString(R.string.daily_ayah),
             twentyFour = DateFormat.is24HourFormat(context),
         )
     }
 
-    private suspend fun dailyAyah(context: Context, entry: CalendarWidgetEntryPoint): WidgetDailyAyah? {
-        val day = localEpochDay()
+    private suspend fun dailyAyah(context: Context, entry: CalendarWidgetEntryPoint, slot: Long): WidgetDailyAyah? {
         val language = ArabicRtl.currentTag(context)
-        cachedAyah?.takeIf { it.epochDay == day && it.language == language }?.let { return it }
-        val ayah = entry.mushaf().loadDailyAyah(day)
+        cachedAyah?.takeIf { it.slot == slot && it.language == language }?.let { return it }
+        val ayah = entry.mushaf().loadDailyAyah(slot)
         if (ayah.text.isBlank()) return null
         val localized = ArabicRtl.wrap(context)
         val arabic = ayah.surahName.ifBlank { localized.getString(R.string.surah_fallback, EasternArabic.format(ayah.ref.surah)) }
@@ -221,7 +222,7 @@ internal object GlassWidgets {
         val face = runCatching { fonts.loadUthmanicTypeface() }.getOrNull()
         // Glass is dark-tinted with white ink, so the night palette of the page font reads best.
         val pageFace = runCatching { fonts.loadExactPageTypeface(ayah.page, night = true) }.getOrNull()
-        val result = WidgetDailyAyah(day, language, ayah.text, caption, face, pageFace, ayah.glyphWords)
+        val result = WidgetDailyAyah(slot, language, ayah.text, caption, face, pageFace, ayah.glyphWords)
         // Without the page font, keep retrying on later refreshes instead of caching the fallback.
         if (pageFace != null) cachedAyah = result
         return result
@@ -236,41 +237,46 @@ internal object GlassWidgets {
         return width to height
     }
 
-    /** Clock slot in dp, matching the weights in the widget layouts. */
-    private fun clockSlot(kind: GlassKind, wDp: Float, hDp: Float): android.graphics.RectF? = when (kind) {
-        GlassKind.DAY -> android.graphics.RectF(0f, hDp * GlassLayout.DAY_GREETING_END, wDp * .5f, hDp * GlassLayout.DAY_CLOCK_END)
-        GlassKind.CLOCK -> android.graphics.RectF(0f, hDp * GlassLayout.CLOCK_DAY_END, wDp, hDp * GlassLayout.CLOCK_TIME_END)
-        GlassKind.AYAH -> null
+    private fun clockSlot(kind: GlassKind, width: Float, height: Float) = kind.calendarLayout?.let {
+        android.graphics.RectF(0f, height * it.clockStart, width * GlassArt.CLOCK_DIGIT_WIDTH, height * it.clockEnd)
     }
 
-    private fun art(context: Context, kind: GlassKind, size: WidgetSize, dp: Float, alpha: Float, levantine: Boolean, frame: Frame): Bitmap =
-        when (kind) {
-            GlassKind.DAY -> GlassArt.day(context, size, dp, alpha, frame.colors, frame.snapshot, levantine, frame.ayah, frame.ayahLabel)
-            GlassKind.CLOCK -> GlassArt.clock(context, size, dp, alpha, frame.colors, frame.snapshot, levantine)
-            GlassKind.AYAH -> GlassArt.ayah(context, size, dp, alpha, frame.colors, frame.ayah, frame.ayahLabel)
+    private fun art(context: Context, kind: GlassKind, size: WidgetSize, dp: Float, appearance: GlassAppearance, frame: Frame, tint: GlassTint): Bitmap {
+        val layout = kind.calendarLayout
+        return if (layout == null) {
+            GlassArt.ayah(context, size, dp, frame.ayah, frame.ayahLabel, tint, appearance.density)
+        } else {
+            GlassArt.calendar(
+                context, size, dp, frame.snapshot, appearance.levantine, frame.ayah, frame.ayahLabel,
+                layout, tint, appearance.density,
+            )
         }
+    }
 
-    private fun views(context: Context, manager: AppWidgetManager, id: Int, kind: GlassKind, frame: Frame): RemoteViews {
+    private fun views(context: Context, manager: AppWidgetManager, id: Int, kind: GlassKind, frame: Frame, tint: GlassTint): RemoteViews {
         val (wDp, hDp) = sizeDp(context, manager.getAppWidgetOptions(id), kind)
         val size = WidgetSize.fromDp(wDp, hDp)
         val dp = size.width / wDp
+        val appearance = GlassPrefs.appearance(context, id)
         val views = RemoteViews(context.packageName, kind.layout)
-        views.setImageViewBitmap(R.id.glass_art, art(context, kind, size, dp, GlassPrefs.alpha(context, id), GlassPrefs.levantine(context, id), frame))
-        val ayahText = frame.ayah?.let { "${frame.ayahLabel}: ${it.text} — ${it.caption}" }
-        val levantine = GlassPrefs.levantine(context, id)
-        val description = when (kind) {
-            GlassKind.DAY -> listOfNotNull(GlassArt.description(frame.snapshot, levantine), ayahText).joinToString("، ")
-            GlassKind.CLOCK -> GlassArt.description(frame.snapshot, levantine)
-            GlassKind.AYAH -> ayahText ?: frame.ayahLabel
+        views.setImageViewBitmap(R.id.glass_art, art(context, kind, size, dp, appearance, frame, tint))
+        val ayahText = frame.ayah?.takeIf { kind.showsAyah }?.let { "${frame.ayahLabel}: ${it.text} — ${it.caption}" }
+        val description = if (kind.calendarLayout == null) {
+            ayahText ?: frame.ayahLabel
+        } else {
+            listOfNotNull(GlassArt.description(frame.snapshot, appearance.levantine, showGreeting = kind == GlassKind.DAY), ayahText)
+                .joinToString("، ")
         }
         views.setContentDescription(R.id.glass_art, description)
         clockSlot(kind, wDp, hDp)?.let { slot ->
             // The platform TextClock keeps the minutes current with the phone's own digits; no alarms needed.
             views.setTextViewTextSize(R.id.glass_textclock, TypedValue.COMPLEX_UNIT_DIP,
-                min(slot.height() * .70f, slot.width() * .88f / 2.8f).coerceAtLeast(12f))
+                GlassArt.clockTextSize(slot.width(), slot.height()))
+            views.setViewPadding(R.id.glass_textclock, 0, 0,
+                (GlassArt.CLOCK_DIGIT_PADDING_DP * context.resources.displayMetrics.density).roundToInt(), 0)
         }
         views.setOnClickPendingIntent(R.id.glass_root, openApp(context))
-        if (kind != GlassKind.CLOCK) views.setOnClickPendingIntent(R.id.glass_ayah_hit, openDailyAyah(context))
+        if (kind.showsAyah) views.setOnClickPendingIntent(R.id.glass_ayah_hit, openDailyAyah(context))
         return views
     }
 
@@ -296,12 +302,11 @@ internal object GlassWidgets {
     }
 
     /** Next greeting change or midnight, inexact (no exact-alarm permission). Also drops the old per-minute tick. */
-    private fun schedule(context: Context, now: ZonedDateTime) {
+    private fun schedule(context: Context, now: ZonedDateTime, needsAyah: Boolean) {
         val alarms = context.getSystemService(AlarmManager::class.java)
         alarms.cancel(legacyTick(context))
-        val next = listOf(Greeting.MORNING_START, Greeting.EVENING_START).firstOrNull { it > now.hour }?.let {
-            now.toLocalDate().atTime(it, 0).atZone(now.zone)
-        } ?: now.toLocalDate().plusDays(1).atStartOfDay(now.zone)
-        alarms.set(AlarmManager.RTC, next.toInstant().toEpochMilli(), refreshAlarm(context))
+        val greetingOrDate = Greeting.nextWidgetRefresh(now)
+        val next = if (needsAyah) minOf(greetingOrDate, nextDailyAyahBoundary(now)) else greetingOrDate
+        alarms.setAndAllowWhileIdle(AlarmManager.RTC, next.toInstant().toEpochMilli(), refreshAlarm(context))
     }
 }

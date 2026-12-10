@@ -1,23 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Clock slot of the glass widgets: the platform TextClock ticks on its own and uses the phone's locale digits. -->
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="0dp"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:layout_weight="1">
+    android:layoutDirection="ltr"
+    android:orientation="horizontal">
     <TextClock
         android:id="@+id/glass_textclock"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
+        android:layout_weight="48"
         android:layout_height="match_parent"
-        android:format12Hour="h:mm"
+        android:format12Hour="hh:mm"
         android:format24Hour="HH:mm"
         android:fontFamily="sans-serif-medium"
-        android:gravity="center"
+        android:gravity="right|center_vertical"
         android:includeFontPadding="false"
         android:maxLines="1"
         android:shadowColor="#8C000000"
-        android:shadowDy="2"
-        android:shadowRadius="6"
+        android:shadowDy="1"
+        android:shadowRadius="2"
         android:textColor="#FFFFFFFF"
         android:textSize="34sp"
         android:textStyle="bold" />
-</FrameLayout>
+    <!-- The clock label and separator are drawn by GlassArt. -->
+    <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="52" />
+</LinearLayout>

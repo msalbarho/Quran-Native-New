@@ -39,10 +39,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -59,11 +59,10 @@ import com.quransunah.app.core.EasternArabic
 import com.quransunah.app.ui.theme.HolyQuranTheme
 import dagger.hilt.android.EntryPointAccessors
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
 
-/** Configure / reconfigure screen for the glass widgets: one slider for the tint opacity. */
+/** Configure / reconfigure screen for the glass widgets. */
 class GlassWidgetConfigureActivity : ComponentActivity() {
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(ArabicRtl.wrap(newBase))
@@ -85,25 +84,28 @@ class GlassWidgetConfigureActivity : ComponentActivity() {
             val settings by preferences.settings.collectAsState(initial = null)
             val current = settings ?: return@setContent
             HolyQuranTheme(paletteId = current.palette, nightMode = current.nightMode) {
-                GlassConfigureScreen(id, onDone = ::finish)
+                GlassConfigureScreen(id, GlassTint.resolve(current.palette, current.nightMode), onDone = ::finish)
             }
         }
     }
 }
 
 @Composable
-private fun GlassConfigureScreen(id: Int, onDone: () -> Unit) {
+private fun GlassConfigureScreen(id: Int, tint: GlassTint, onDone: () -> Unit) {
     val context = LocalContext.current
     val app = context.applicationContext
-    var alpha by remember { mutableFloatStateOf(GlassPrefs.alpha(context, id)) }
-    var levantine by remember { mutableStateOf(GlassPrefs.levantine(context, id)) }
-    var preview by remember { mutableStateOf<Bitmap?>(null) }
-    LaunchedEffect(alpha, levantine) {
-        delay(90)
-        GlassPrefs.setAlpha(app, id, alpha)
-        GlassPrefs.setLevantine(app, id, levantine)
-        preview = withContext(Dispatchers.Default) { runCatching { GlassWidgets.preview(app, id, alpha) }.getOrNull() }
-        withContext(Dispatchers.IO) { runCatching { GlassWidgets.refresh(app, onlyId = id) } }
+    val initial = remember(id) { GlassPrefs.appearance(context, id) }
+    var density by rememberSaveable(id) { mutableStateOf(initial.density) }
+    var savedDensity by rememberSaveable(id) { mutableStateOf(initial.density) }
+    var levantine by rememberSaveable(id) { mutableStateOf(initial.levantine) }
+    var preview by remember(id) { mutableStateOf<Bitmap?>(null) }
+    LaunchedEffect(id, tint, density, levantine) {
+        val appearance = GlassAppearance(density, levantine)
+        preview = withContext(Dispatchers.Default) { GlassWidgets.preview(app, id, appearance, tint) }
+    }
+    LaunchedEffect(id, savedDensity, levantine) {
+        GlassPrefs.save(app, id, GlassAppearance(savedDensity, levantine))
+        withContext(Dispatchers.IO) { GlassWidgets.refresh(app, onlyId = id) }
     }
     val colors = MaterialTheme.colorScheme
     Box(Modifier.fillMaxSize().background(colors.background)) {
@@ -143,13 +145,13 @@ private fun GlassConfigureScreen(id: Int, onDone: () -> Unit) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(R.string.glass_widget_opacity), style = MaterialTheme.typography.titleMedium,
                     color = colors.onBackground, modifier = Modifier.weight(1f))
-                Text("${EasternArabic.format((alpha * 100).roundToInt())}%", style = MaterialTheme.typography.titleMedium,
-                    color = colors.primary)
+                Text(EasternArabic.format((density * 100).roundToInt()) + "%", color = colors.primary)
             }
             Slider(
-                value = alpha,
-                onValueChange = { alpha = it },
-                valueRange = GlassPrefs.MIN_ALPHA..GlassPrefs.MAX_ALPHA,
+                value = density,
+                onValueChange = { density = it },
+                onValueChangeFinished = { savedDensity = density },
+                valueRange = 0f..1f,
                 modifier = Modifier.fillMaxWidth(),
             )
             if (GlassWidgets.kindOf(context, id) != GlassKind.AYAH) {
