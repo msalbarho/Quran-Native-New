@@ -5,7 +5,7 @@ import android.media.MediaExtractor
 import android.media.MediaFormat
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -13,7 +13,9 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.quransunah.app.R
 import com.quransunah.app.data.catalog.ReciterCatalog
-import com.quransunah.app.ui.preview.PreviewTheme
+import com.quransunah.app.domain.model.SurahInfo
+import com.quransunah.app.ui.theme.HolyQuranTheme
+import com.quransunah.app.ui.theme.PaperPaletteId
 import com.quransunah.app.ui.study.ShareImagePreviewDialog
 import com.quransunah.app.fonts.QcfFontManager
 import com.quransunah.app.fonts.QpcV4Glyphs
@@ -34,8 +36,8 @@ class VideoMakerExportInstrumentedTest {
         val fonts = QcfFontManager(context, QpcV4Glyphs(context))
         val exporter = AyahShareExporter(context, fonts, ReciterCatalog(context))
         val output = File(context.getExternalFilesDir(null), "surah-frame-previews").apply { mkdirs() }
-        for (legacy in listOf(-1, 0, 1, 2, 3, 4)) {
-            assertEquals(VideoSurahFrame.Gold, VideoSurahFrame.fromId(legacy))
+        for (legacy in listOf(-1, 0, 1, 2, 3, 4, 12, 14)) {
+            assertEquals(VideoSurahFrame.AppTheme, VideoSurahFrame.fromId(legacy))
         }
         for ((surah, name, verse) in listOf(
             Triple(1, "الفاتحة", "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ"),
@@ -45,7 +47,7 @@ class VideoMakerExportInstrumentedTest {
                 surah, name, 1, 1,
                 listOf(AyahShareVerse(1, if (surah == 1) 1 else 50, "", verse)),
             )
-            for (frame in VideoSurahFrame.entries) {
+            for (frame in VideoSurahFrame.entries.filter { it.drawable != null }) {
                 val options = VideoMakerOptions(titleFrame = frame.id, marker = false)
                 val preview = exporter.makerPreview(content, options)
                 File(output, "${frame.name.lowercase()}-$surah.png").outputStream().use {
@@ -177,41 +179,114 @@ class VideoMakerExportInstrumentedTest {
 }
 
 @RunWith(AndroidJUnit4::class)
-class SilverImageShareInstrumentedTest {
+class ThemePlaqueShareInstrumentedTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
-    @Test fun alFatihah() = capture(1, 1, "الفاتحة", "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", "al-fatihah")
+    @Test fun alFatihah() = capture(
+        SurahInfo(1, "الفاتحة", 7, "meccan", 1),
+        "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", "al-fatihah",
+    )
 
-    @Test fun aliImran() = capture(3, 50, "آل عمران", "الم", "ali-imran")
+    @Test fun aliImran() = capture(SurahInfo(3, "آل عمران", 200, "medinan", 50), "الم", "ali-imran")
 
-    private fun capture(surah: Int, page: Int, name: String, verse: String, filename: String) {
-        val instrumentation = InstrumentationRegistry.getInstrumentation()
-        val context = instrumentation.targetContext
-        val output = File(context.getExternalFilesDir(null), "silver-image-share").apply { mkdirs() }
-        val exporter = AyahShareExporter(context, QcfFontManager(context, QpcV4Glyphs(context)), ReciterCatalog(context))
-        val content = AyahShareContent(surah, name, 1, 1, listOf(AyahShareVerse(1, page, "", verse)))
-        val shared = AtomicReference<File?>()
+    @Test fun missingPlaqueStillRendersImageAndAllVideoFrames() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val fonts = QcfFontManager(context, QpcV4Glyphs(context))
+        val exporter = AyahShareExporter(context, fonts, ReciterCatalog(context))
+        val content = AyahShareContent(1, "", 1, 1, listOf(AyahShareVerse(1, 1, "", "\u0627\u0644\u062d\u0645\u062f \u0644\u0644\u0647")))
+        runBlocking {
+            val gold = exporter.makerPreview(content, VideoMakerOptions(titleFrame = VideoSurahFrame.Gold.id))
+            val fallback = exporter.makerPreview(content, VideoMakerOptions())
+            assertTrue(gold.sameAs(fallback))
+            for (frame in VideoSurahFrame.entries.filter { it.drawable != null && it != VideoSurahFrame.Gold }) {
+                assertFalse(gold.sameAs(exporter.makerPreview(content, VideoMakerOptions(titleFrame = frame.id))))
+            }
+        }
+        val selected = AtomicReference<Boolean?>()
         compose.setContent {
-            PreviewTheme {
-                val scope = rememberCoroutineScope()
+            HolyQuranTheme(PaperPaletteId.Green, nightMode = false) {
                 ShareImagePreviewDialog(
-                    range = 1..1,
-                    load = { _, _ -> exporter.shareImagePreview(content) },
-                    onDismiss = {},
-                    onShare = { scope.launch { shared.set(exporter.makeShareImage(content)) } },
+                    range = 1..1, surah = null, fonts = fonts,
+                    load = { _, _, plaque -> exporter.shareImagePreview(content.copy(themePlaque = plaque)) },
+                    onDismiss = {}, onShare = { selected.set(it == null) },
                 )
             }
         }
         val title = compose.activity.getString(R.string.madinah_image_title)
-        val image = compose.onNodeWithContentDescription(title)
-        compose.waitUntil(30_000) { compose.onAllNodes(androidx.compose.ui.test.hasContentDescription(title)).fetchSemanticsNodes().isNotEmpty() }
-        image.assertExists()
-        compose.waitForIdle()
-        val screenshot = checkNotNull(instrumentation.uiAutomation.takeScreenshot())
-        File(output, "$filename.png").outputStream().use { assertTrue(screenshot.compress(Bitmap.CompressFormat.PNG, 100, it)) }
-        screenshot.recycle()
+        compose.waitUntil(10_000) {
+            compose.onAllNodes(androidx.compose.ui.test.hasContentDescription(title)).fetchSemanticsNodes().isNotEmpty()
+        }
         compose.onNodeWithText(compose.activity.getString(R.string.word_share_image)).performClick()
-        compose.waitUntil(30_000) { shared.get() != null }
-        requireNotNull(shared.get()).copyTo(File(output, "$filename.jpg"), overwrite = true)
+        assertEquals(true, selected.get())
+    }
+
+    private fun capture(surah: SurahInfo, verse: String, filename: String) {
+        val instrumentation = InstrumentationRegistry.getInstrumentation()
+        val context = instrumentation.targetContext
+        val output = File(context.getExternalFilesDir(null), "theme-plaque-share").apply { mkdirs() }
+        val fonts = QcfFontManager(context, QpcV4Glyphs(context))
+        val exporter = AyahShareExporter(context, fonts, ReciterCatalog(context))
+        val content = AyahShareContent(
+            surah.number, surah.nameArabic, 1, 1,
+            listOf(AyahShareVerse(1, surah.startPage, "", verse)),
+        )
+        val palette = mutableStateOf(PaperPaletteId.Purple)
+        val shared = AtomicReference<File?>()
+        val rendered = AtomicReference<Pair<PaperPaletteId, Bitmap>?>()
+        compose.setContent {
+            val theme = palette.value
+            HolyQuranTheme(theme, nightMode = false) {
+                val scope = rememberCoroutineScope()
+                ShareImagePreviewDialog(
+                    range = 1..1,
+                    surah = surah,
+                    fonts = fonts,
+                    load = { _, _, plaque ->
+                        exporter.shareImagePreview(content.copy(themePlaque = plaque)).also {
+                            if (plaque != null) rendered.set(theme to plaque)
+                        }
+                    },
+                    onDismiss = {},
+                    onShare = { plaque ->
+                        scope.launch { shared.set(exporter.makeShareImage(content.copy(themePlaque = plaque))) }
+                    },
+                )
+            }
+        }
+        assertEquals(VideoSurahFrame.AppTheme.id, VideoMakerOptions().titleFrame)
+        var previousPlaque: Bitmap? = null
+        for (theme in listOf(PaperPaletteId.Purple, PaperPaletteId.Green)) {
+            compose.runOnIdle { palette.value = theme }
+            val title = compose.activity.getString(R.string.madinah_image_title)
+            compose.waitUntil(30_000) {
+                rendered.get()?.first == theme &&
+                    compose.onAllNodes(androidx.compose.ui.test.hasContentDescription(title)).fetchSemanticsNodes().isNotEmpty()
+            }
+            compose.waitForIdle()
+            val plaque = checkNotNull(rendered.get()).second
+            assertFalse(previousPlaque?.sameAs(plaque) == true)
+            assertTrue((plaque.getPixel(plaque.width / 4, plaque.height / 2) ushr 24) != 0)
+            previousPlaque = plaque
+            val suffix = theme.name.lowercase()
+            val screenshot = checkNotNull(instrumentation.uiAutomation.takeScreenshot())
+            File(output, "image-$filename-$suffix.png").outputStream().use { assertTrue(screenshot.compress(Bitmap.CompressFormat.PNG, 100, it)) }
+            screenshot.recycle()
+            shared.set(null)
+            compose.onNodeWithText(compose.activity.getString(R.string.word_share_image)).performClick()
+            compose.waitUntil(30_000) { shared.get() != null }
+            requireNotNull(shared.get()).copyTo(File(output, "image-$filename-$suffix.jpg"), overwrite = true)
+            runBlocking {
+                val choices = if (theme == PaperPaletteId.Purple) VideoSurahFrame.entries else listOf(VideoSurahFrame.AppTheme)
+                for (frame in choices) {
+                    val bitmap = exporter.makerPreview(
+                        content.copy(themePlaque = plaque),
+                        VideoMakerOptions(titleFrame = frame.id),
+                    )
+                    File(output, "video-$filename-${frame.name.lowercase()}-$suffix.png").outputStream().use {
+                        assertTrue(bitmap.compress(Bitmap.CompressFormat.PNG, 100, it))
+                    }
+                }
+            }
+        }
     }
 }

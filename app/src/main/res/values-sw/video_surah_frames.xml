@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="video_frame_app_theme">Mandhari ya programu</string>
     <string name="video_frame_olive">Zaituni</string>
     <string name="video_frame_silver">Fedha</string>
-    <string name="video_frame_beige">Beji</string>
     <string name="video_frame_blue">Samawati hafifu</string>
     <string name="video_frame_gold">Dhahabu</string>
     <string name="video_frame_mint">Kijani cha mnanaa</string>

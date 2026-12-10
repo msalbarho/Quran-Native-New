@@ -14,6 +14,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
@@ -31,24 +32,39 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
 
 @Composable
 internal fun ShareImagePreviewDialog(
     range: IntRange,
-    load: suspend (Int, Int) -> Bitmap?,
+    surah: com.quransunah.app.domain.model.SurahInfo?,
+    fonts: com.quransunah.app.fonts.QcfFontManager,
+    load: suspend (Int, Int, Bitmap?) -> Bitmap?,
     onDismiss: () -> Unit,
-    onShare: () -> Unit,
+    onShare: (Bitmap?) -> Unit,
 ) {
-    val preview by produceState<Result<Bitmap?>?>(null, range) {
-        value = try {
-            Result.success(load(range.first, range.last))
-        } catch (cancelled: CancellationException) {
-            throw cancelled
-        } catch (error: Exception) {
-            Result.failure(error)
+    val paper = com.quransunah.app.ui.theme.LocalPaperColors.current
+    val night = com.quransunah.app.ui.theme.LocalNightMode.current
+    val capture = remember(surah, paper, night) { CompletableDeferred<Bitmap?>() }
+    val preview by produceState<Result<Pair<Bitmap?, Bitmap?>>?>(null, range, capture) {
+        value = null
+        suspend fun render(plaque: Bitmap?) {
+            value = try {
+                Result.success(load(range.first, range.last, plaque) to plaque)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                Result.failure(error)
+            }
         }
+
+        val plaque = capture.awaitSharePlaque("Image preview")
+        render(plaque)
+        // A successful late capture can replace the visible fallback.
+        if (plaque == null) capture.await()?.let { render(it) }
     }
-    val bitmap = preview?.getOrNull()
+    val rendered = preview?.getOrNull()
+    val bitmap = rendered?.first
     val configuration = LocalConfiguration.current
     key(configuration.orientation) {
         ModernMadinahTheme {
@@ -57,6 +73,7 @@ internal fun ShareImagePreviewDialog(
                 properties = DialogProperties(usePlatformDefaultWidth = false),
             ) {
                 Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+                    if (surah != null) ShareThemePlaque(surah, fonts) { capture.complete(it) }
                     com.quransunah.app.ui.theme.IslamicSceneBackground(Modifier.matchParentSize(), mosque = false)
                     Column(Modifier.fillMaxSize().padding(horizontal = 12.dp, vertical = 8.dp)) {
                         Box(
@@ -100,7 +117,7 @@ internal fun ShareImagePreviewDialog(
                                 Text(stringResource(R.string.close))
                             }
                             Button(
-                                onClick = onShare,
+                                onClick = { onShare(rendered?.second) },
                                 enabled = bitmap != null,
                                 shape = RoundedCornerShape(16.dp),
                                 modifier = Modifier.weight(1f).heightIn(min = 52.dp),

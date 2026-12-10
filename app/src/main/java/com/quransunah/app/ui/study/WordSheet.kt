@@ -151,6 +151,17 @@ fun WordSheet(
     val selected = ui.word?.takeIf { it.surah == word.surah && it.ayah == word.ayah } ?: word
     var makerOpen by remember { mutableStateOf(false) }
     var imageRange by remember(word.surah, word.ayah) { mutableStateOf<IntRange?>(null) }
+    var directShare by remember(word.surah, word.ayah) {
+        mutableStateOf<kotlinx.coroutines.CompletableDeferred<android.graphics.Bitmap?>?>(null)
+    }
+    val directRequest = directShare
+    LaunchedEffect(directRequest) {
+        if (directRequest != null) {
+            val plaque = directRequest.awaitSharePlaque("Direct image share")
+            viewModel.shareImage(word.ayah, word.ayah, plaque)
+            directShare = null
+        }
+    }
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val requestClose = {
         viewModel.onDismiss()
@@ -189,7 +200,9 @@ fun WordSheet(
             onSelectReciter = viewModel::selectReciter,
             onOpenTafsir = viewModel::openTafsir,
             onToggleBookmark = viewModel::toggleBookmark,
-            onShareImage = { viewModel.shareImage() },
+            onShareImage = {
+                if (directShare == null) directShare = kotlinx.coroutines.CompletableDeferred()
+            },
             onShareRangeImage = { from, to -> imageRange = from..to },
             onShareText = { viewModel.shareText(translationTag) },
             onVideoFrom = viewModel::setVideoFrom,
@@ -204,6 +217,12 @@ fun WordSheet(
         val colors = MaterialTheme.colorScheme
         val sheetContent: @Composable () -> Unit = {
             Box(Modifier.fillMaxWidth().fillMaxHeight(0.84f)) {
+                if (directRequest != null) {
+                    val surah by androidx.compose.runtime.produceState<com.quransunah.app.domain.model.SurahInfo?>(null, word.surah) {
+                        value = viewModel.shareSurahInfo(word.surah)
+                    }
+                    surah?.let { ShareThemePlaque(it, viewModel.fontManager) { directRequest.complete(it) } }
+                }
                 com.quransunah.app.ui.theme.IslamicSceneBackground(Modifier.matchParentSize(), mosque = false)
                 Column(Modifier.fillMaxSize()) {
                     // Handle inside the tiled area: one continuous pattern from the top edge down.
@@ -231,13 +250,18 @@ fun WordSheet(
     }
 
     imageRange?.let { range ->
+        val surah by androidx.compose.runtime.produceState<com.quransunah.app.domain.model.SurahInfo?>(null, word.surah) {
+            value = viewModel.shareSurahInfo(word.surah)
+        }
         ShareImagePreviewDialog(
+            surah = surah,
+            fonts = viewModel.fontManager,
             range = range,
             load = viewModel::previewShareImage,
             onDismiss = { imageRange = null },
-            onShare = {
+            onShare = { plaque ->
                 imageRange = null
-                viewModel.shareImage(range.first, range.last)
+                viewModel.shareImage(range.first, range.last, plaque)
             },
         )
     }

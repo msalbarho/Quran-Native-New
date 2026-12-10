@@ -2,16 +2,16 @@ package com.quransunah.app.share
 
 import com.quransunah.app.R
 
-internal enum class VideoSurahFrame(val id: Int, val drawable: Int, val label: Int) {
+internal enum class VideoSurahFrame(val id: Int, val drawable: Int?, val label: Int) {
+    AppTheme(16, null, R.string.video_frame_app_theme),
     Olive(10, R.drawable.surah_frame_olive, R.string.video_frame_olive),
     Silver(11, R.drawable.surah_frame_silver, R.string.video_frame_silver),
-    Beige(12, R.drawable.surah_frame_beige, R.string.video_frame_beige),
     Blue(13, R.drawable.surah_frame_blue, R.string.video_frame_blue),
-    Gold(14, R.drawable.surah_frame_gold, R.string.video_frame_gold),
+    Gold(17, R.drawable.surah_frame_gold, R.string.video_frame_gold),
     Mint(15, R.drawable.surah_frame_mint, R.string.video_frame_mint);
 
     companion object {
-        fun fromId(id: Int): VideoSurahFrame = entries.firstOrNull { it.id == id } ?: Gold
+        fun fromId(id: Int): VideoSurahFrame = entries.firstOrNull { it.id == id } ?: AppTheme
     }
 }
 
@@ -29,7 +29,7 @@ data class VideoMakerOptions(
     val motion: Boolean = false, // Ken Burns on the background
     val textBackdrop: Boolean = false,
     val showTitle: Boolean = true,
-    val titleFrame: Int = VideoSurahFrame.Gold.id,
+    val titleFrame: Int = VideoSurahFrame.AppTheme.id,
     val translation: Boolean = false,
     val marker: Boolean = true,
     val tajweedText: Boolean = false,

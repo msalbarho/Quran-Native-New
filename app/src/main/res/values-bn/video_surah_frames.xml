@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="video_frame_app_theme">অ্যাপের থিম</string>
     <string name="video_frame_olive">জলপাই</string>
     <string name="video_frame_silver">রুপালি</string>
-    <string name="video_frame_beige">বেইজ</string>
     <string name="video_frame_blue">হালকা নীল</string>
     <string name="video_frame_gold">সোনালি</string>
     <string name="video_frame_mint">পুদিনা সবুজ</string>

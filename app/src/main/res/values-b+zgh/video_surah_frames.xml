@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="video_frame_app_theme">ⴰⵙⵓⵔⵙ ⵏ ⵓⵙⵏⵙⵉ</string>
     <string name="video_frame_olive">Azemmur</string>
     <string name="video_frame_silver">Aẓṛaf</string>
-    <string name="video_frame_beige">Abij</string>
     <string name="video_frame_blue">Anili afaw</string>
     <string name="video_frame_gold">Ureɣ</string>
     <string name="video_frame_mint">Amɛṭṭan</string>

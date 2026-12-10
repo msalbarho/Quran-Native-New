@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="video_frame_app_theme">Ilova mavzusi</string>
     <string name="video_frame_olive">Zaytunrang</string>
     <string name="video_frame_silver">Kumushrang</string>
-    <string name="video_frame_beige">Bej</string>
     <string name="video_frame_blue">Och ko‘k</string>
     <string name="video_frame_gold">Oltinrang</string>
     <string name="video_frame_mint">Yalpizrang</string>

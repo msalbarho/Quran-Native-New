@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="video_frame_app_theme">د اپ بڼه</string>
     <string name="video_frame_olive">زیتوني</string>
     <string name="video_frame_silver">سپین‌زر</string>
-    <string name="video_frame_beige">بېژ</string>
     <string name="video_frame_blue">روښانه آبي</string>
     <string name="video_frame_gold">طلایي</string>
     <string name="video_frame_mint">نعنايي شین</string>

@@ -1,6 +1,8 @@
 package com.quransunah.app.share
 
+import android.content.ComponentCallbacks2
 import android.content.Context
+import android.content.res.Configuration
 import android.content.Intent
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffColorFilter
@@ -32,6 +34,7 @@ import androidx.media3.transformer.ExportResult
 import androidx.media3.transformer.Transformer
 import androidx.media3.transformer.VideoEncoderSettings
 import com.quransunah.app.R
+import com.quransunah.app.core.AppLog
 import com.quransunah.app.core.AppPermissions
 import com.quransunah.app.core.EasternArabic
 import com.quransunah.app.core.SurahAyahCounts
@@ -92,6 +95,14 @@ class AyahShareExporter @Inject constructor(
     private val reciterCatalog: ReciterCatalog,
 ) {
     private val titleFrames = android.util.LruCache<VideoSurahFrame, Bitmap>(6)
+    init {
+        context.registerComponentCallbacks(object : ComponentCallbacks2 {
+            override fun onConfigurationChanged(newConfig: Configuration) = Unit
+            override fun onLowMemory() = titleFrames.evictAll()
+            override fun onTrimMemory(level: Int) = titleFrames.evictAll()
+        })
+    }
+
     private val titleFramePaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
 
     private val backgroundCache = object : android.util.LruCache<String, Bitmap>(24 * 1024 * 1024) {
@@ -239,7 +250,7 @@ class AyahShareExporter @Inject constructor(
         val pageIndex = pageIndexForWord(previewPages, word)
         val key = java.util.Objects.hash(
             content.surah, content.fromAyah, content.toAyah, content.translationTag, current.ayah,
-            pageIndex,
+            pageIndex, content.themePlaque,
             options.copy(highlightColor = 0, trackingMode = 0), previewBackground,
         )
         var plate = previewPlate
@@ -681,7 +692,18 @@ class AyahShareExporter @Inject constructor(
             titlePaint.textLocale = java.util.Locale.forLanguageTag(uiLanguage)
         }
         val titleFrameWidth = width * .90f
-        val titleFrameH = if (options.showTitle) titleFrameWidth * (181f / 1586f) else 0f
+        val requestedFrame = if (imageRange) VideoSurahFrame.AppTheme else VideoSurahFrame.fromId(options.titleFrame)
+        val titleFrame = if (requestedFrame == VideoSurahFrame.AppTheme && content.themePlaque == null) {
+            VideoSurahFrame.Gold
+        } else {
+            requestedFrame
+        }
+        val titleAspect = if (titleFrame == VideoSurahFrame.AppTheme) {
+            com.quransunah.app.ui.mushaf.SURAH_FRAME_ASPECT
+        } else {
+            1586f / 181f
+        }
+        val titleFrameH = if (options.showTitle) titleFrameWidth / titleAspect else 0f
         val heading = if (content.shouldShowBasmalah() && verse.ayah == content.verses.firstOrNull()?.ayah) {
             fontManager.displayBasmalahLigature()
         } else {
@@ -861,8 +883,7 @@ class AyahShareExporter @Inject constructor(
             val x = width * options.titleX
             drawVideoSurahTitle(
                 canvas, title, titlePaint, x.coerceIn(titleFrameWidth / 2, width - titleFrameWidth / 2),
-                y, if (imageRange) VideoSurahFrame.Silver else VideoSurahFrame.fromId(options.titleFrame),
-                titleFrameWidth, titleFrameH,
+                y, titleFrame, titleFrameWidth, titleFrameH, content.themePlaque,
             )
         }
         val english = displayVerses.mapNotNull { it.englishTranslation }.joinToString("\n")
@@ -1308,15 +1329,23 @@ class AyahShareExporter @Inject constructor(
 
     private fun drawVideoSurahTitle(
         canvas: Canvas, title: String, paint: TextPaint, centerX: Float, centerY: Float,
-        frame: VideoSurahFrame, width: Float, height: Float,
+        frame: VideoSurahFrame, width: Float, height: Float, themePlaque: Bitmap?,
     ) {
-        if (title.isEmpty()) return
-        val bitmap = titleFrames.get(frame) ?: requireNotNull(BitmapFactory.decodeResource(context.resources, frame.drawable))
-            .also { titleFrames.put(frame, it) }
         val rect = android.graphics.RectF(
             centerX - width / 2, centerY - height / 2, centerX + width / 2, centerY + height / 2,
         )
-        canvas.drawBitmap(bitmap, null, rect, titleFramePaint)
+        val drawable = frame.drawable
+        if (drawable == null && themePlaque != null) {
+            canvas.drawBitmap(themePlaque, null, rect, titleFramePaint)
+            return
+        }
+        if (title.isEmpty()) return
+        val bitmap = drawable?.let {
+            titleFrames.get(frame) ?: runCatching { BitmapFactory.decodeResource(context.resources, it) }
+                .onFailure { error -> AppLog.w("AyahShareExporter", "Could not decode surah frame " + frame.name, error) }
+                .getOrNull()?.also { decoded -> titleFrames.put(frame, decoded) }
+        }
+        if (bitmap != null) canvas.drawBitmap(bitmap, null, rect, titleFramePaint)
 
         // A narrower safe box also clears the curved ends at the top and bottom.
         val maxInkWidth = width * .30f
@@ -1324,7 +1353,7 @@ class AyahShareExporter @Inject constructor(
         val bounds = Rect()
         paint.textAlign = Paint.Align.LEFT
         paint.clearShadowLayer()
-        paint.color = 0xFF2B2219.toInt()
+        paint.color = if (bitmap != null) 0xFF2B2219.toInt() else TEXT_WHITE
         repeat(3) {
             paint.getTextBounds(title, 0, title.length, bounds)
             val scale = minOf(1f, maxInkWidth / bounds.width().coerceAtLeast(1), maxInkHeight / bounds.height().coerceAtLeast(1))

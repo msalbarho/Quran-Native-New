@@ -99,14 +99,17 @@ import androidx.compose.ui.graphics.nativeCanvas
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun VideoMaker(viewModel: StudyViewModel, ui: StudyUiState, onClose: () -> Unit) {
+    val plaquePaper = LocalPaperColors.current
     MadinahPickerTheme {
-        VideoMakerContent(viewModel, ui, onClose)
+        VideoMakerContent(viewModel, ui, plaquePaper, onClose)
     }
 }
 
 @Composable
 @OptIn(ExperimentalMaterial3Api::class)
-private fun VideoMakerContent(viewModel: StudyViewModel, ui: StudyUiState, onClose: () -> Unit) {
+private fun VideoMakerContent(
+    viewModel: StudyViewModel, ui: StudyUiState, plaquePaper: com.quransunah.app.ui.theme.PaperColors, onClose: () -> Unit,
+) {
     val paper = LocalPaperColors.current
     val MakerGold = paper.accent
     val MakerPaper = paper.pageBackground
@@ -114,7 +117,18 @@ private fun VideoMakerContent(viewModel: StudyViewModel, ui: StudyUiState, onClo
     var options by remember { mutableStateOf(VideoMakerOptions()) }
     var reciters by remember { mutableStateOf(false) }
     var styleTab by remember { mutableIntStateOf(0) }
-    var content by remember { mutableStateOf<AyahShareContent?>(null) }
+    var rawContent by remember { mutableStateOf<AyahShareContent?>(null) }
+    val night = com.quransunah.app.ui.theme.LocalNightMode.current
+    val plaqueCapture = remember(rawContent?.surah, plaquePaper, night) { CompletableDeferred<Bitmap?>() }
+    var plaque by remember(plaqueCapture) { mutableStateOf<Bitmap?>(null) }
+    val plaqueSurah by produceState<com.quransunah.app.domain.model.SurahInfo?>(null, rawContent?.surah) {
+        value = rawContent?.surah?.let { viewModel.shareSurahInfo(it) }
+    }
+    val content = rawContent
+    val useThemePlaque = options.showTitle && VideoSurahFrame.fromId(options.titleFrame) == VideoSurahFrame.AppTheme
+    LaunchedEffect(plaqueCapture, useThemePlaque, content?.surah) {
+        if (useThemePlaque && content != null) plaqueCapture.awaitSharePlaque("Video preview")
+    }
     var preview by remember { mutableStateOf<Bitmap?>(null) }
     var previewStamp by remember { mutableIntStateOf(0) }
     var retiredPreview by remember { mutableStateOf<Bitmap?>(null) }
@@ -139,10 +153,10 @@ private fun VideoMakerContent(viewModel: StudyViewModel, ui: StudyUiState, onClo
     }
     var contentReload by remember { mutableStateOf(0) }
     LaunchedEffect(ui.videoFromAyah, ui.videoToAyah, contentReload) {
-        try { content = viewModel.makerContent(); if (contentReload > 0) error = null } catch (e: Exception) { error = e.message }
+        try { rawContent = viewModel.makerContent(); if (contentReload > 0) error = null } catch (e: Exception) { error = e.message }
         saved = false
     }
-    LaunchedEffect(options) { saved = false }
+    LaunchedEffect(options, plaque.takeIf { useThemePlaque }) { saved = false }
     var focusedBackground by remember { mutableStateOf(options.background) }
     var previewAyahSpans by remember { mutableStateOf(emptyList<Pair<LongRange, Int>>()) }
     var previewClips by remember { mutableStateOf(emptyList<PreviewClip>()) }
@@ -312,9 +326,12 @@ private fun VideoMakerContent(viewModel: StudyViewModel, ui: StudyUiState, onClo
     }
     LaunchedEffect(content) {
         val data = content ?: return@LaunchedEffect
-        snapshotFlow { Triple(options,previewClockMs,previewTimings) to (focusedBackground to step) }.conflate().collect { (triple, focusStep) ->
+        snapshotFlow {
+            Triple(options,previewClockMs,previewTimings) to Triple(focusedBackground, step,
+                plaque.takeIf { options.showTitle && VideoSurahFrame.fromId(options.titleFrame) == VideoSurahFrame.AppTheme })
+        }.conflate().collect { (triple, focusStep) ->
             val (settings,clock,timings)=triple
-            val (focused, currentStep)=focusStep
+            val (focused, currentStep, captured)=focusStep
             val durationMs = (timings.lastOrNull()?.endMs ?: 1L).coerceAtLeast(clock).coerceAtLeast(1L)
             val held = timings.cursorSegments(durationMs * 1000).lastOrNull { clock >= it.startMs }
             val spoken = held?.let { word -> timings.firstOrNull { it.position == word.position && clock in it.startMs until it.endMs } }
@@ -326,7 +343,7 @@ private fun VideoMakerContent(viewModel: StudyViewModel, ui: StudyUiState, onClo
             val ayah=previewAyahSpans.firstOrNull { clock in it.first }?.second ?: data.verses.first().ayah
             try {
                 var nextGeometry=geometry
-                val image=exporter.makerPreview(data,settings,held?.position,fraction,clock*1000,
+                val image=exporter.makerPreview(data.copy(themePlaque = captured),settings,held?.position,fraction,clock*1000,
                     durationMs * 1000,onGeometry={nextGeometry=it},
                     previewBackground=if(currentStep==1) focused else null, activeAyah=ayah)
                 val shown = preview
@@ -343,12 +360,17 @@ private fun VideoMakerContent(viewModel: StudyViewModel, ui: StudyUiState, onClo
     fun export(share:Boolean=false) {
         if(busy)return
         val data=content ?: return
-        val key=MakerExportKey(data,ui.videoReciterId,options)
+        val selectedOptions = options
+        val reciterId = ui.videoReciterId
+        val capture = plaqueCapture
         busy=true;sharing=share;error=null
         scope.launch {
             try {
+                val captured = if (useThemePlaque) capture.awaitSharePlaque("Video export") else null
+                val exportData = data.copy(themePlaque = captured)
+                val key = MakerExportKey(exportData, reciterId, selectedOptions)
                 val file=exportSession.ensureSaved(key,
-                    create={exporter.makeVideo(data,key.reciterId,key.options)},
+                    create={exporter.makeVideo(exportData,key.reciterId,key.options)},
                     save={exporter.saveMakerVideo(it)})
                 saved=true
                 if(share)exporter.shareMakerVideo(file)
@@ -379,6 +401,14 @@ private fun VideoMakerContent(viewModel: StudyViewModel, ui: StudyUiState, onClo
                     .fillMaxSize()
                     .background(MakerPaper),
             ) {
+                CompositionLocalProvider(LocalPaperColors provides plaquePaper) {
+                    plaqueSurah?.takeIf { it.number == rawContent?.surah }?.let { surah ->
+                        ShareThemePlaque(surah, viewModel.fontManager) {
+                            plaque = it
+                            plaqueCapture.complete(it)
+                        }
+                    }
+                }
                 com.quransunah.app.ui.theme.IslamicSceneBackground(Modifier.matchParentSize(), mosque = false)
                 Column(
                     Modifier

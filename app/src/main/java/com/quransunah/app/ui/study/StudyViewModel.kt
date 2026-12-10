@@ -444,12 +444,27 @@ class StudyViewModel @Inject constructor(
         }
     }
 
-    internal suspend fun previewShareImage(fromAyah: Int, toAyah: Int): android.graphics.Bitmap? =
-        shareContent(fromAyah, toAyah)?.let { shareExporter.shareImagePreview(it) }
+    internal suspend fun shareSurahInfo(surah: Int): com.quransunah.app.domain.model.SurahInfo {
+        val known = try {
+            mushafRepository.getSurahs().firstOrNull { it.number == surah }
+        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            com.quransunah.app.core.AppLog.w("ShareThemePlaque", "Could not load surah metadata", error)
+            null
+        }
+        val state = _ui.value
+        return known ?: com.quransunah.app.domain.model.SurahInfo(
+            surah, state.surahName, SurahAyahCounts.ayahCount(surah), "", state.pageNumber,
+        )
+    }
 
-    fun shareImage(fromAyah: Int? = null, toAyah: Int? = null) {
+    internal suspend fun previewShareImage(fromAyah: Int, toAyah: Int, plaque: android.graphics.Bitmap?): android.graphics.Bitmap? =
+        shareContent(fromAyah, toAyah)?.let { shareExporter.shareImagePreview(it.copy(themePlaque = plaque)) }
+
+    fun shareImage(fromAyah: Int, toAyah: Int, plaque: android.graphics.Bitmap?) {
         viewModelScope.launch {
-            val content = shareContent(fromAyah, toAyah) ?: return@launch
+            val content = shareContent(fromAyah, toAyah)?.copy(themePlaque = plaque) ?: return@launch
             _ui.update { it.copy(sharing = true, shareError = null) }
             runCatching { shareExporter.shareImage(content) }
                 .onFailure { error -> _ui.update { it.copy(shareError = error.message) } }

@@ -20,6 +20,7 @@ data class AyahShareContent(
     val mushafLines: List<ShareMushafLine> = emptyList(),
     /** Packaged translation used for [AyahShareVerse.englishTranslation]. */
     val translationTag: String? = null,
+    val themePlaque: android.graphics.Bitmap? = null,
 ) {
     fun shouldShowBasmalah(): Boolean = surah !in SURAHS_WITHOUT_BASMALAH
 
