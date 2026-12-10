@@ -2,7 +2,7 @@
 <resources>
     <string name="settings_recitation_engine">Tilavet kontrol motoru</string>
     <string name="recitation_engine_zipformer">Zipformer Quran (cihazda)</string>
-    <string name="recitation_engine_zipformer_desc">Varsayılan. Çevrimdışı, gerçek zamanlı, telaffuzu harf harf kontrol eder.</string>
+    <string name="recitation_engine_zipformer_desc">Varsayılan. Çevrimdışı, gerçek zamanlı, telaffuzu harf düzeyinde kontrol eder.</string>
     <string name="recitation_engine_whisper">Whisper Quran (cihazda)</string>
     <string name="recitation_engine_whisper_desc">Tek seferlik indirmeden sonra çevrimdışı (~78 MB).</string>
     <string name="recitation_engine_android">Android konuşma tanıma</string>
