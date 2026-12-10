@@ -72,7 +72,8 @@ class TrainingRecitationViewModel @Inject constructor(
         (engine != RecitationEngineId.WHISPER || engines.whisperModels.state.value == ModelState.Ready)
 
     /** Pre-loads the engine when the training view opens, so pressing Start begins listening quickly. */
-    fun warmUp(engine: RecitationEngineId) {
+    fun warmUp(requested: RecitationEngineId) {
+        val engine = usableEngine(requested)
         if (!engineAvailable(engine) || _ui.value.phase == TrainingPhase.During) return
         obtainRecognizer(engine).warmUp()
     }
@@ -89,8 +90,18 @@ class TrainingRecitationViewModel @Inject constructor(
         stopRequested = false
     }
 
-    fun start(engine: RecitationEngineId) {
+    /**
+     * The selected engine, or the first one that can run on this device when it cannot
+     * (for example Zipformer, the default, on 32-bit ARM phones). Never starts a download.
+     */
+    fun usableEngine(selected: RecitationEngineId): RecitationEngineId {
+        if (engineAvailable(selected)) return selected
+        return RecitationEngineId.entries.firstOrNull { engineAvailable(it) } ?: selected
+    }
+
+    fun start(requested: RecitationEngineId) {
         if (_ui.value.phase == TrainingPhase.During) return
+        val engine = usableEngine(requested)
         val words = expected
         if (words.isEmpty()) {
             _ui.update { it.copy(phase = TrainingPhase.Before, panelOpen = false, summary = null) }

@@ -1030,6 +1030,8 @@ class SettingsViewModel @Inject constructor(
     val androidSpeechAvailable: Boolean get() = engines.isAvailable(RecitationEngineId.ANDROID)
 
     fun setRecitationEngine(engine: RecitationEngineId) {
+        // An engine this device cannot run (Zipformer on 32-bit ARM) stays visible but cannot be chosen.
+        if (!engines.isAvailable(engine)) return
         viewModelScope.launch { preferences.setRecitationEngine(engine) }
     }
 

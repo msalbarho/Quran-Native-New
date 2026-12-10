@@ -44,7 +44,12 @@ class ZipformerEngine(internal val context: Context) {
         runCatching { context.assets.list(DIR)?.toSet().orEmpty().containsAll(listOf(MODEL, TOKENS, LEXICON)) }.getOrDefault(false)
     }
     val nativeOk: Boolean by lazy { runCatching { System.loadLibrary("sherpa-onnx-jni"); true }.getOrElse { Log.w(TAG, "no sherpa-onnx", it); false } }
-    fun isAvailable() = bundled && nativeOk
+    /**
+     * The sherpa-onnx JNI library ships for arm64-v8a only. On 32-bit ARM (and x86) devices the engine is
+     * reported unavailable up front, without touching the model or trying to load the library.
+     */
+    val abiSupported: Boolean by lazy { Build.SUPPORTED_ABIS.contains(NATIVE_ABI) }
+    fun isAvailable() = abiSupported && bundled && nativeOk
 
     fun get(): Pair<OnlineRecognizer, Map<Long, String>> {
         recognizer?.let { r -> lexicon?.let { return r to it } }
@@ -88,6 +93,8 @@ class ZipformerEngine(internal val context: Context) {
         const val TOKENS = "tokens.txt"
         const val LEXICON = "word_phonemes.tsvz"
         const val LICENSE = "zipformer/LICENSE.txt"
+        /** The only ABI libsherpa-onnx-jni.so is shipped for (app/src/main/jniLibs). */
+        const val NATIVE_ABI = "arm64-v8a"
         private const val TAG = "QuranZipformer"
     }
 }
