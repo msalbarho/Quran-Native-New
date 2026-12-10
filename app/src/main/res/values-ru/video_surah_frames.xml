@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_frame_olive">Оливковый</string>
+    <string name="video_frame_silver">Серебристый</string>
+    <string name="video_frame_beige">Бежевый</string>
+    <string name="video_frame_blue">Голубой</string>
+    <string name="video_frame_gold">Золотой</string>
+    <string name="video_frame_mint">Мятный</string>
+</resources>

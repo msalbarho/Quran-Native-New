@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_frame_olive">زیتونی</string>
+    <string name="video_frame_silver">نقره‌ای</string>
+    <string name="video_frame_beige">بژ</string>
+    <string name="video_frame_blue">آبی روشن</string>
+    <string name="video_frame_gold">طلایی</string>
+    <string name="video_frame_mint">سبز نعنایی</string>
+</resources>

@@ -574,15 +574,14 @@ private fun VideoMakerContent(viewModel: StudyViewModel, ui: StudyUiState, onClo
                                         MakerToggle(stringResource(R.string.video_surah_name), options.showTitle) { options = options.copy(showTitle = it) }
                                         if (options.showTitle) {
                                             Text(stringResource(R.string.video_name_frame), fontSize = 14.sp, color = MakerGold)
-                                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                                                listOf(
-                                                    0 to R.string.video_frame_mushaf,
-                                                    1 to R.string.video_frame_ornate,
-                                                    ShareMushafLayout.TITLE_FRAME_STAR to R.string.video_frame_star,
-                                                    ShareMushafLayout.TITLE_FRAME_ARCH to R.string.video_frame_arch,
-                                                ).forEach { (frame, label) ->
-                                                    MakerChoice(stringResource(label), options.titleFrame == frame, Modifier.weight(1f)) {
-                                                        options = options.copy(titleFrame = frame)
+                                            VideoSurahFrame.entries.chunked(3).forEach { row ->
+                                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                                    row.forEach { frame ->
+                                                        MakerChoice(
+                                                            stringResource(frame.label),
+                                                            VideoSurahFrame.fromId(options.titleFrame) == frame,
+                                                            Modifier.weight(1f),
+                                                        ) { options = options.copy(titleFrame = frame.id) }
                                                     }
                                                 }
                                             }

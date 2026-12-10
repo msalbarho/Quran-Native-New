@@ -284,8 +284,6 @@
     <string name="video_highlight_color">Rangi ya neno linalosomwa</string>
     <string name="video_surah_name">Jina la sura</string>
     <string name="video_name_frame">Fremu ya jina</string>
-    <string name="video_frame_mushaf">Mushaf</string>
-    <string name="video_frame_ornate">Iliyopambwa</string>
     <string name="video_backdrop">Sehemu nyeusi nyuma ya maandishi</string>
     <string name="video_color_white">Nyeupe</string>
     <string name="video_color_tajweed">Tajwidi</string>
@@ -320,8 +318,6 @@
     <string name="settings_scene_background_hint">Mandhari ya picha na mwendo mwepesi wa kusogeza</string>
     <string name="tab_home">Nyumbani</string>
     <string name="tab_reading_short">Msahafu</string>
-    <string name="video_frame_star">Nyota</string>
-    <string name="video_frame_arch">Tao</string>
     <string name="video_marker_multicolor">Rangi nyingi</string>
     <string name="glass_widget_ayah_description">Aya ileile ya kutafakari inayoonekana kwenye skrini ya Mwanzo</string>
     <string name="glass_widget_ayah_label">Aya ya kutafakari</string>

@@ -284,8 +284,6 @@
     <string name="video_highlight_color">Warna perkataan yang dibaca</string>
     <string name="video_surah_name">Nama surah</string>
     <string name="video_name_frame">Bingkai nama</string>
-    <string name="video_frame_mushaf">Mushaf</string>
-    <string name="video_frame_ornate">Berhias</string>
     <string name="video_backdrop">Panel gelap di belakang teks</string>
     <string name="video_color_white">Putih</string>
     <string name="video_color_tajweed">Tajwid</string>
@@ -320,8 +318,6 @@
     <string name="settings_scene_background_hint">Latar bergambar dan gerakan tatal lembut</string>
     <string name="tab_home">Utama</string>
     <string name="tab_reading_short">Mushaf</string>
-    <string name="video_frame_star">Bintang</string>
-    <string name="video_frame_arch">Gerbang</string>
     <string name="video_marker_multicolor">Pelbagai warna</string>
     <string name="glass_widget_ayah_description">Ayat untuk direnungi, bertukar setiap empat jam: sama seperti di skrin Utama</string>
     <string name="glass_widget_ayah_label">Ayat untuk direnungi</string>

@@ -91,6 +91,9 @@ class AyahShareExporter @Inject constructor(
     private val fontManager: QcfFontManager,
     private val reciterCatalog: ReciterCatalog,
 ) {
+    private val titleFrames = android.util.LruCache<VideoSurahFrame, Bitmap>(6)
+    private val titleFramePaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
+
     private val backgroundCache = object : android.util.LruCache<String, Bitmap>(24 * 1024 * 1024) {
         override fun sizeOf(key: String, value: Bitmap): Int = value.allocationByteCount
     }
@@ -677,12 +680,19 @@ class AyahShareExporter @Inject constructor(
         if (!arabicTitle && title.isNotEmpty()) {
             titlePaint.textLocale = java.util.Locale.forLanguageTag(uiLanguage)
         }
-        fitWidth(titlePaint, title, width * .62f, 16f)
-        applyTextEffects(titlePaint, options, width)
         val titleBounds = Rect()
-        if (title.isNotEmpty()) titlePaint.getTextBounds(title, 0, title.length, titleBounds)
-        val titleInk = if (options.showTitle) maxOf(titleBounds.height().toFloat(), width * .062f) else 0f
-        val titleFrameH = titleInk * (1f + 2f * ShareMushafLayout.TITLE_PAD_Y_FACTOR)
+        val titleFrameWidth = width * .90f
+        val titleFrameH = when {
+            !options.showTitle -> 0f
+            imageRange -> {
+                fitWidth(titlePaint, title, width * .62f, 16f)
+                applyTextEffects(titlePaint, options, width)
+                if (title.isNotEmpty()) titlePaint.getTextBounds(title, 0, title.length, titleBounds)
+                maxOf(titleBounds.height().toFloat(), width * .062f) *
+                    (1f + 2f * ShareMushafLayout.TITLE_PAD_Y_FACTOR)
+            }
+            else -> titleFrameWidth * (181f / 1586f)
+        }
         val heading = if (content.shouldShowBasmalah() && verse.ayah == content.verses.firstOrNull()?.ayah) {
             fontManager.displayBasmalahLigature()
         } else {
@@ -855,15 +865,19 @@ class AyahShareExporter @Inject constructor(
             canvas.drawText(heading, width / 2f, bodyTop - headingHeight - headingBounds.top, headingPaint)
         }
         if (options.showTitle && !glyphsOnly) {
-            drawSurahTitle(
-                canvas, title, titlePaint, titleBounds,
-                width * options.titleX,
-                height * makerVerticalPlacement(
-                    options.ayahY, options.titleY, (bodyHeight + headingHeight) / height, titleFrameH / height,
-                    options.showTitle, options.translation,
-                ).titleCenterY,
-                options.titleFrame, width,
-            )
+            val y = height * makerVerticalPlacement(
+                options.ayahY, options.titleY, (bodyHeight + headingHeight) / height, titleFrameH / height,
+                options.showTitle, options.translation,
+            ).titleCenterY
+            val x = width * options.titleX
+            if (imageRange) {
+                drawImageShareTitle(canvas, title, titlePaint, titleBounds, x, y, width)
+            } else {
+                drawVideoSurahTitle(
+                    canvas, title, titlePaint, x.coerceIn(titleFrameWidth / 2, width - titleFrameWidth / 2),
+                    y, VideoSurahFrame.fromId(options.titleFrame), titleFrameWidth, titleFrameH,
+                )
+            }
         }
         val english = displayVerses.mapNotNull { it.englishTranslation }.joinToString("\n")
         if (!glyphsOnly && options.translation && english.isNotBlank()) {
@@ -1306,14 +1320,41 @@ class AyahShareExporter @Inject constructor(
         }
     }
 
-    private fun drawSurahTitle(
+    private fun drawVideoSurahTitle(
+        canvas: Canvas, title: String, paint: TextPaint, centerX: Float, centerY: Float,
+        frame: VideoSurahFrame, width: Float, height: Float,
+    ) {
+        if (title.isEmpty()) return
+        val bitmap = titleFrames.get(frame) ?: requireNotNull(BitmapFactory.decodeResource(context.resources, frame.drawable))
+            .also { titleFrames.put(frame, it) }
+        val rect = android.graphics.RectF(
+            centerX - width / 2, centerY - height / 2, centerX + width / 2, centerY + height / 2,
+        )
+        canvas.drawBitmap(bitmap, null, rect, titleFramePaint)
+
+        // A narrower safe box also clears the curved ends at the top and bottom.
+        val maxInkWidth = width * .30f
+        val maxInkHeight = height * .66f
+        val bounds = Rect()
+        paint.textAlign = Paint.Align.LEFT
+        paint.clearShadowLayer()
+        paint.color = 0xFF2B2219.toInt()
+        repeat(3) {
+            paint.getTextBounds(title, 0, title.length, bounds)
+            val scale = minOf(1f, maxInkWidth / bounds.width().coerceAtLeast(1), maxInkHeight / bounds.height().coerceAtLeast(1))
+            if (scale < 1f) paint.textSize *= scale
+        }
+        paint.getTextBounds(title, 0, title.length, bounds)
+        canvas.drawText(title, centerX - bounds.exactCenterX(), centerY - bounds.exactCenterY(), paint)
+    }
+
+    private fun drawImageShareTitle(
         canvas: Canvas,
         title: String,
         paint: TextPaint,
         bounds: Rect,
         centerX: Float,
         centerY: Float,
-        frame: Int,
         width: Int,
     ) {
         if (title.isEmpty()) return
@@ -1331,116 +1372,12 @@ class AyahShareExporter @Inject constructor(
             strokeWidth = width * .0045f
         }
         val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0x66000000.toInt() }
-        when (frame) {
-            1 -> {
-                val rect = android.graphics.RectF(left, top, right, bottom)
-                canvas.drawRoundRect(rect, width * .012f, width * .012f, fill)
-                canvas.drawRoundRect(rect, width * .012f, width * .012f, gold)
-                val inset = android.graphics.RectF(left + width * .008f, top + width * .008f, right - width * .008f, bottom - width * .008f)
-                gold.strokeWidth = width * .0022f
-                canvas.drawRoundRect(inset, width * .008f, width * .008f, gold)
-            }
-            2 -> {
-                val oval = android.graphics.RectF(left, top, right, bottom)
-                canvas.drawOval(oval, fill)
-                canvas.drawOval(oval, gold)
-                gold.strokeWidth = width * .0022f
-                canvas.drawOval(android.graphics.RectF(left + width * .01f, top + width * .01f, right - width * .01f, bottom - width * .01f), gold)
-            }
-            ShareMushafLayout.TITLE_FRAME_STAR -> {
-                // Plaque body with an eight-point star at each end and dotted inner rule.
-                val h = bottom - top
-                val starR = h * 0.36f
-                // Stars sit outside the text box so they never touch the surah name.
-                val outerL = left - starR * 1.6f
-                val outerR = right + starR * 1.6f
-                val bodyL = outerL + starR * 0.9f
-                val bodyR = outerR - starR * 0.9f
-                val path = plaquePath(bodyL, top, bodyR, bottom)
-                canvas.drawPath(path, fill)
-                canvas.drawPath(path, gold)
-                val inner = Paint(gold).apply {
-                    strokeWidth = width * .0022f
-                    strokeCap = Paint.Cap.ROUND
-                    pathEffect = android.graphics.DashPathEffect(floatArrayOf(0f, width * .009f), 0f)
-                    strokeWidth = width * .004f
-                }
-                canvas.drawPath(plaquePath(bodyL + width * .011f, top + width * .011f, bodyR - width * .011f, bottom - width * .011f), inner)
-                val cy = (top + bottom) / 2f
-                val starFill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xCC000000.toInt() }
-                listOf(outerL + starR, outerR - starR).forEach { cx ->
-                    val star = eightPointStar(cx, cy, starR)
-                    canvas.drawPath(star, starFill)
-                    canvas.drawPath(star, Paint(gold).apply { strokeWidth = width * .0035f })
-                    canvas.drawCircle(cx, cy, starR * 0.28f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = AYAH_MARKER_ACCENT })
-                }
-                // Small diamonds crowning the centre of the top and bottom edges.
-                val d = h * 0.11f
-                val diamond = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = AYAH_MARKER_ACCENT }
-                listOf(top, bottom).forEach { y ->
-                    canvas.drawPath(android.graphics.Path().apply {
-                        moveTo(centerX, y - d); lineTo(centerX + d, y); lineTo(centerX, y + d); lineTo(centerX - d, y); close()
-                    }, diamond)
-                }
-            }
-            ShareMushafLayout.TITLE_FRAME_ARCH -> {
-                // Scalloped cartouche: lobed ends, double gold rule, corner rosettes.
-                val path = scallopPath(left, top, right, bottom)
-                canvas.drawPath(path, fill)
-                canvas.drawPath(path, gold)
-                gold.strokeWidth = width * .0022f
-                val inset = width * .012f
-                canvas.drawPath(scallopPath(left + inset, top + inset, right - inset, bottom - inset), gold)
-                val dot = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = AYAH_MARKER_ACCENT }
-                val lobe = (bottom - top) / 3f
-                listOf(left + lobe * 1.15f, right - lobe * 1.15f).forEach { x ->
-                    listOf(top + inset * 1.9f, bottom - inset * 1.9f).forEach { y -> canvas.drawCircle(x, y, width * .0045f, dot) }
-                }
-            }
-            else -> {
-                val path = plaquePath(left, top, right, bottom)
-                canvas.drawPath(path, fill)
-                canvas.drawPath(path, gold)
-                gold.strokeWidth = width * .0022f
-                canvas.drawPath(plaquePath(left + width * .01f, top + width * .01f, right - width * .01f, bottom - width * .01f), gold)
-            }
-        }
+        val path = plaquePath(left, top, right, bottom)
+        canvas.drawPath(path, fill)
+        canvas.drawPath(path, gold)
+        gold.strokeWidth = width * .0022f
+        canvas.drawPath(plaquePath(left + width * .01f, top + width * .01f, right - width * .01f, bottom - width * .01f), gold)
         canvas.drawText(title, centerX, centerY - (bounds.top + bounds.bottom) / 2f, paint)
-    }
-
-    private fun eightPointStar(cx: Float, cy: Float, r: Float): android.graphics.Path {
-        val path = android.graphics.Path()
-        val inner = r * 0.62f
-        for (i in 0 until 16) {
-            val radius = if (i % 2 == 0) r else inner
-            val a = Math.PI / 8.0 * i - Math.PI / 2.0
-            val x = cx + (radius * kotlin.math.cos(a)).toFloat()
-            val y = cy + (radius * kotlin.math.sin(a)).toFloat()
-            if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
-        }
-        path.close()
-        return path
-    }
-
-    /** Rectangle whose short sides are three outward lobes (a classic cartouche). */
-    private fun scallopPath(left: Float, top: Float, right: Float, bottom: Float): android.graphics.Path {
-        val h = (bottom - top).coerceAtLeast(1f)
-        val lobe = h / 3f
-        val bulge = lobe * 0.55f
-        return android.graphics.Path().apply {
-            moveTo(left + bulge, top)
-            lineTo(right - bulge, top)
-            for (i in 0 until 3) {
-                val y0 = top + lobe * i
-                quadTo(right + bulge * 0.4f, y0 + lobe / 2f, right - bulge, y0 + lobe)
-            }
-            lineTo(left + bulge, bottom)
-            for (i in 0 until 3) {
-                val y0 = bottom - lobe * i
-                quadTo(left - bulge * 0.4f, y0 - lobe / 2f, left + bulge, y0 - lobe)
-            }
-            close()
-        }
     }
 
     private fun plaquePath(left: Float, top: Float, right: Float, bottom: Float): android.graphics.Path {

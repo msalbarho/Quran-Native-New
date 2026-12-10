@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_frame_olive">ਜ਼ੈਤੂਨੀ</string>
+    <string name="video_frame_silver">ਚਾਂਦੀ</string>
+    <string name="video_frame_beige">ਬੇਜ</string>
+    <string name="video_frame_blue">ਹਲਕਾ ਨੀਲਾ</string>
+    <string name="video_frame_gold">ਸੁਨਹਿਰੀ</string>
+    <string name="video_frame_mint">ਪੁਦੀਨਾ ਹਰਾ</string>
+</resources>

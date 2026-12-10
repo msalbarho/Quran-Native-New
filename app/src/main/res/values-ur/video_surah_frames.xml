@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_frame_olive">زیتونی</string>
+    <string name="video_frame_silver">چاندی</string>
+    <string name="video_frame_beige">بیج</string>
+    <string name="video_frame_blue">ہلکا نیلا</string>
+    <string name="video_frame_gold">سنہری</string>
+    <string name="video_frame_mint">پودینے کا سبز</string>
+</resources>

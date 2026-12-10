@@ -284,8 +284,6 @@
     <string name="video_highlight_color">د لوستل کېدونکي کلمې رنګ</string>
     <string name="video_surah_name">د سورې نوم</string>
     <string name="video_name_frame">د نوم چوکاټ</string>
-    <string name="video_frame_mushaf">مصحف</string>
-    <string name="video_frame_ornate">ښکلی</string>
     <string name="video_backdrop">د متن تر شا تیاره شالید</string>
     <string name="video_color_white">سپین</string>
     <string name="video_color_tajweed">تجوید</string>
@@ -320,8 +318,6 @@
     <string name="settings_scene_background_hint">انځوریز شالید او نرم سکرول خوځښت</string>
     <string name="tab_home">کور</string>
     <string name="tab_reading_short">مصحف</string>
-    <string name="video_frame_star">ستوری</string>
-    <string name="video_frame_arch">محراب</string>
     <string name="video_marker_multicolor">رنګارنګ</string>
     <string name="glass_widget_ayah_description">د تدبر هماغه آیت چې په کور پاڼه کې ښکاري</string>
     <string name="glass_widget_ayah_label">د تدبر آیت</string>

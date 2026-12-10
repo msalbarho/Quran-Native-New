@@ -284,8 +284,6 @@
     <string name="video_highlight_color">Okunan kelimenin rengi</string>
     <string name="video_surah_name">Sure adı</string>
     <string name="video_name_frame">Ad çerçevesi</string>
-    <string name="video_frame_mushaf">Mushaf</string>
-    <string name="video_frame_ornate">Süslü</string>
     <string name="video_backdrop">Metnin arkasında koyu zemin</string>
     <string name="video_color_white">Beyaz</string>
     <string name="video_color_tajweed">Tecvid</string>
@@ -320,8 +318,6 @@
     <string name="settings_scene_background_hint">Resimli arka plan ve hafif kaydırma hareketi</string>
     <string name="tab_home">Ana sayfa</string>
     <string name="tab_reading_short">Mushaf</string>
-    <string name="video_frame_star">Yıldız</string>
-    <string name="video_frame_arch">Kemer</string>
     <string name="video_marker_multicolor">Renkli</string>
     <string name="glass_widget_ayah_description">Her dört saatte yenilenen tefekkür ayeti; ana sayfadakinin aynısı</string>
     <string name="glass_widget_ayah_label">Tefekkür ayeti</string>

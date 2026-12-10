@@ -284,8 +284,6 @@
     <string name="video_highlight_color">ⴰⴽⵍⵓ ⵏ ⵡⴰⵡⴰⵍ ⵉⵜⵜⵖⵔⴰⵏ</string>
     <string name="video_surah_name">ⵉⵙⵎ ⵏ ⵜⵙⵓⵔⵜ</string>
     <string name="video_name_frame">ⴰⵙⴳⴳⵯⵙ ⵏ ⵢⵉⵙⵎ</string>
-    <string name="video_frame_mushaf">ⵎⵓⵚⵃⴰⴼ</string>
-    <string name="video_frame_ornate">ⵉⵜⵜⵓⵥⵥⴰⵏ</string>
     <string name="video_backdrop">ⴰⴳⵯⵏⵙ ⴰⴱⵔⴽⴰⵏ ⴷⴼⴼⵉⵔ ⵓⴹⵕⵉⵚ</string>
     <string name="video_color_white">ⴰⵎⵍⵍⴰⵍ</string>
     <string name="video_color_tajweed">ⵜⴰⵊⵡⵉⴷ</string>
@@ -320,8 +318,6 @@
     <string name="settings_scene_background_hint">ⴰⴳⵉⵍⴰⵍ ⴷ ⵜⵎⵓⵙⵙⵓ</string>
     <string name="tab_home">ⴰⵙⵏⵓⴱⴳ</string>
     <string name="tab_reading_short">ⵍⵇⵓⵔⴰⵏ</string>
-    <string name="video_frame_star">ⵉⵜⵔⵉ</string>
-    <string name="video_frame_arch">ⴰⵎⵃⵔⴰⴱ</string>
     <string name="video_marker_multicolor">ⵙ ⵡⴰⵟⵟⴰⵙ ⵏ ⵉⴽⵍⴰⵏ</string>
     <string name="glass_widget_ayah_description">ⵜⴰⵢⴰⵜ ⵏ ⵓⵙⵡⵉⵏⴳⵎ ⵏⵏⴰ ⵉⵜⵜⴱⴰⵢⴰⵏⵏ ⴳ ⵜⵙⵏⴰ ⵜⴰⵎⵣⵡⴰⵔⵓⵜ</string>
     <string name="glass_widget_ayah_label">ⵜⴰⵢⴰⵜ ⵏ ⵓⵙⵡⵉⵏⴳⵎ</string>

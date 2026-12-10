@@ -284,8 +284,6 @@
     <string name="video_highlight_color">Rengê peyva ku tê xwendin</string>
     <string name="video_surah_name">Navê sûreyê</string>
     <string name="video_name_frame">Çarçoveya nav</string>
-    <string name="video_frame_mushaf">Mushaf</string>
-    <string name="video_frame_ornate">Xemilandî</string>
     <string name="video_backdrop">Rûyê tarî li pişt nivîsê</string>
     <string name="video_color_white">Spî</string>
     <string name="video_color_tajweed">Tecwîd</string>
@@ -320,8 +318,6 @@
     <string name="settings_scene_background_hint">Paşxaneya wêneyî û tevgera nerm a gerandinê</string>
     <string name="tab_home">Destpêk</string>
     <string name="tab_reading_short">Quran</string>
-    <string name="video_frame_star">Stêrk</string>
-    <string name="video_frame_arch">Kevan</string>
     <string name="video_marker_multicolor">Pirreng</string>
     <string name="glass_widget_ayah_description">Heman ayeta ji bo ramanê ya ku li ser rûpela Destpêkê xuya dike</string>
     <string name="glass_widget_ayah_label">Ayeta ji bo ramanê</string>

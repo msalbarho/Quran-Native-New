@@ -284,8 +284,6 @@
     <string name="video_highlight_color">Цвет читаемого слова</string>
     <string name="video_surah_name">Название суры</string>
     <string name="video_name_frame">Рамка названия</string>
-    <string name="video_frame_mushaf">Мусхаф</string>
-    <string name="video_frame_ornate">Узор</string>
     <string name="video_backdrop">Тёмная подложка за текстом</string>
     <string name="video_color_white">Белый</string>
     <string name="video_color_tajweed">Таджвид</string>
@@ -320,8 +318,6 @@
     <string name="settings_scene_background_hint">Иллюстрированный фон и лёгкое движение при прокрутке</string>
     <string name="tab_home">Главная</string>
     <string name="tab_reading_short">Коран</string>
-    <string name="video_frame_star">Звезда</string>
-    <string name="video_frame_arch">Арка</string>
     <string name="video_marker_multicolor">Цветной</string>
     <string name="glass_widget_ayah_description">Аят для размышления, обновляется каждые четыре часа: тот же, что и на главном экране</string>
     <string name="glass_widget_ayah_label">Аят для размышления</string>

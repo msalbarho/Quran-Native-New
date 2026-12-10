@@ -1,5 +1,20 @@
 package com.quransunah.app.share
 
+import com.quransunah.app.R
+
+internal enum class VideoSurahFrame(val id: Int, val drawable: Int, val label: Int) {
+    Olive(10, R.drawable.surah_frame_olive, R.string.video_frame_olive),
+    Silver(11, R.drawable.surah_frame_silver, R.string.video_frame_silver),
+    Beige(12, R.drawable.surah_frame_beige, R.string.video_frame_beige),
+    Blue(13, R.drawable.surah_frame_blue, R.string.video_frame_blue),
+    Gold(14, R.drawable.surah_frame_gold, R.string.video_frame_gold),
+    Mint(15, R.drawable.surah_frame_mint, R.string.video_frame_mint);
+
+    companion object {
+        fun fromId(id: Int): VideoSurahFrame = entries.firstOrNull { it.id == id } ?: Gold
+    }
+}
+
 /** Immutable editor state; positions are normalized so preview and export agree. */
 data class VideoMakerOptions(
     val background: String = ShareBackgrounds.FILES.first(),
@@ -14,7 +29,7 @@ data class VideoMakerOptions(
     val motion: Boolean = false, // Ken Burns on the background
     val textBackdrop: Boolean = false,
     val showTitle: Boolean = true,
-    val titleFrame: Int = 0, // 0 Madinah header, 1 slim ornate frame, 3 star ornament, 4 scalloped arch
+    val titleFrame: Int = VideoSurahFrame.Gold.id,
     val translation: Boolean = false,
     val marker: Boolean = true,
     val tajweedText: Boolean = false,

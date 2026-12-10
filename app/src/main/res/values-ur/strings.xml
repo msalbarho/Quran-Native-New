@@ -284,8 +284,6 @@
     <string name="video_highlight_color">پڑھی جانے والی لفظ کا رنگ</string>
     <string name="video_surah_name">سورہ کا نام</string>
     <string name="video_name_frame">نام کا فریم</string>
-    <string name="video_frame_mushaf">مصحف</string>
-    <string name="video_frame_ornate">مزین</string>
     <string name="video_backdrop">متن کے پیچھے گہرا پس منظر</string>
     <string name="video_color_white">سفید</string>
     <string name="video_color_tajweed">تجوید</string>
@@ -320,8 +318,6 @@
     <string name="settings_scene_background_hint">تصویری پس منظر اور ہلکی اسکرول حرکت</string>
     <string name="tab_home">ہوم</string>
     <string name="tab_reading_short">مصحف</string>
-    <string name="video_frame_star">ستارہ</string>
-    <string name="video_frame_arch">محراب</string>
     <string name="video_marker_multicolor">رنگین</string>
     <string name="glass_widget_ayah_description">تدبّر کے لیے آیت جو ہر چار گھنٹے بعد بدلتی ہے؛ وہی جو ہوم اسکرین پر نظر آتی ہے</string>
     <string name="glass_widget_ayah_label">تدبّر کے لیے آیت</string>

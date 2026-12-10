@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_frame_olive">Olive</string>
+    <string name="video_frame_silver">Argenté</string>
+    <string name="video_frame_beige">Beige</string>
+    <string name="video_frame_blue">Bleu clair</string>
+    <string name="video_frame_gold">Doré</string>
+    <string name="video_frame_mint">Vert menthe</string>
+</resources>

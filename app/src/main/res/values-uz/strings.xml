@@ -284,8 +284,6 @@
     <string name="video_highlight_color">O‘qilayotgan so‘z rangi</string>
     <string name="video_surah_name">Sura nomi</string>
     <string name="video_name_frame">Nom ramkasi</string>
-    <string name="video_frame_mushaf">Mushaf</string>
-    <string name="video_frame_ornate">Bezakli</string>
     <string name="video_backdrop">Matn ortidagi to‘q fon</string>
     <string name="video_color_white">Oq</string>
     <string name="video_color_tajweed">Tajvid</string>
@@ -320,8 +318,6 @@
     <string name="settings_scene_background_hint">Rasmli fon va yengil aylantirish harakati</string>
     <string name="tab_home">Bosh sahifa</string>
     <string name="tab_reading_short">Mushaf</string>
-    <string name="video_frame_star">Yulduz</string>
-    <string name="video_frame_arch">Ravoq</string>
     <string name="video_marker_multicolor">Rang-barang</string>
     <string name="glass_widget_ayah_description">Bosh sahifadagi tafakkur oyatining aynan oʻzi</string>
     <string name="glass_widget_ayah_label">Tafakkur oyati</string>

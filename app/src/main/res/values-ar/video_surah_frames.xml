@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_frame_olive">زيتوني</string>
+    <string name="video_frame_silver">فضي</string>
+    <string name="video_frame_beige">بيج</string>
+    <string name="video_frame_blue">أزرق فاتح</string>
+    <string name="video_frame_gold">ذهبي</string>
+    <string name="video_frame_mint">نعناعي</string>
+</resources>

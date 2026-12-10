@@ -17,6 +17,32 @@ import org.junit.runner.RunWith
 /** App-only exporter smoke test; launches no activity and never invokes a share intent. */
 @RunWith(AndroidJUnit4::class)
 class VideoMakerExportInstrumentedTest {
+    @Test fun ornamentalSurahFramePreviews() = runBlocking {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val fonts = QcfFontManager(context, QpcV4Glyphs(context))
+        val exporter = AyahShareExporter(context, fonts, ReciterCatalog(context))
+        val output = File(context.getExternalFilesDir(null), "surah-frame-previews").apply { mkdirs() }
+        for (legacy in listOf(-1, 0, 1, 2, 3, 4)) {
+            assertEquals(VideoSurahFrame.Gold, VideoSurahFrame.fromId(legacy))
+        }
+        for ((surah, name, verse) in listOf(
+            Triple(1, "الفاتحة", "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ"),
+            Triple(3, "آل عمران", "الم"),
+        )) {
+            val content = AyahShareContent(
+                surah, name, 1, 1,
+                listOf(AyahShareVerse(1, if (surah == 1) 1 else 50, "", verse)),
+            )
+            for (frame in VideoSurahFrame.entries) {
+                val options = VideoMakerOptions(titleFrame = frame.id, marker = false)
+                val preview = exporter.makerPreview(content, options)
+                File(output, "${frame.name.lowercase()}-$surah.png").outputStream().use {
+                    assertTrue(preview.compress(Bitmap.CompressFormat.PNG, 100, it))
+                }
+            }
+        }
+    }
+
     @Test fun fatihaCleanVideoAndWordTint() = runBlocking {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val glyphs = QpcV4Glyphs(context)

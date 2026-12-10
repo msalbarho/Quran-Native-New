@@ -269,8 +269,6 @@
     <string name="video_highlight_color">رنگ واژه خوانده‌شده</string>
     <string name="video_surah_name">نام سوره</string>
     <string name="video_name_frame">قاب نام</string>
-    <string name="video_frame_mushaf">مصحف</string>
-    <string name="video_frame_ornate">مزین</string>
     <string name="video_backdrop">زمینه تاریک پشت متن</string>
     <string name="video_color_white">سفید</string>
     <string name="video_color_tajweed">تجوید</string>
@@ -305,7 +303,5 @@
     <string name="settings_scene_background_hint">پس‌زمینهٔ تصویری و حرکت ملایم پیمایش</string>
     <string name="tab_home">خانه</string>
     <string name="tab_reading_short">مصحف</string>
-    <string name="video_frame_star">ستاره‌ای</string>
-    <string name="video_frame_arch">محرابی</string>
     <string name="video_marker_multicolor">رنگارنگ</string>
 </resources>

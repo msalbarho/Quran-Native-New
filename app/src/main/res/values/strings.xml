@@ -311,8 +311,6 @@
     <string name="video_highlight_color">Recited word color</string>
     <string name="video_surah_name">Surah name</string>
     <string name="video_name_frame">Name frame</string>
-    <string name="video_frame_mushaf">Mushaf</string>
-    <string name="video_frame_ornate">Ornate</string>
     <string name="video_backdrop">Dark panel behind the text</string>
     <string name="video_color_white">White</string>
     <string name="video_color_tajweed">Tajweed</string>
@@ -360,8 +358,6 @@
     <string name="settings_scene_background_hint">Illustrated background and subtle scroll motion</string>
     <string name="tab_home">Home</string>
     <string name="tab_reading_short">Quran</string>
-    <string name="video_frame_star">Star</string>
-    <string name="video_frame_arch">Arch</string>
     <string name="video_marker_multicolor">Multicolor</string>
     <string name="about_license_fonts">Font licences (SIL OFL 1.1)</string>
     <string name="widget_greeting_overnight">Peace be upon you</string>

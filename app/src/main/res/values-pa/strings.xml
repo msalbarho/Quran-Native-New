@@ -284,8 +284,6 @@
     <string name="video_highlight_color">ਪੜ੍ਹੇ ਜਾ ਰਹੇ ਸ਼ਬਦ ਦਾ ਰੰਗ</string>
     <string name="video_surah_name">ਸੂਰਤ ਦਾ ਨਾਮ</string>
     <string name="video_name_frame">ਨਾਮ ਦਾ ਫਰੇਮ</string>
-    <string name="video_frame_mushaf">ਮੁਸ਼ਫ਼</string>
-    <string name="video_frame_ornate">ਸਜਿਆ</string>
     <string name="video_backdrop">ਲਿਖਤ ਪਿੱਛੇ ਗੂੜ੍ਹਾ ਪੱਟ</string>
     <string name="video_color_white">ਚਿੱਟਾ</string>
     <string name="video_color_tajweed">ਤਜਵੀਦ</string>
@@ -320,8 +318,6 @@
     <string name="settings_scene_background_hint">ਚਿੱਤਰਿਤ ਪਿਛੋਕੜ ਅਤੇ ਹਲਕੀ ਸਕ੍ਰੋਲ ਹਿਲਜੁਲ</string>
     <string name="tab_home">ਹੋਮ</string>
     <string name="tab_reading_short">ਕੁਰਆਨ</string>
-    <string name="video_frame_star">ਤਾਰਾ</string>
-    <string name="video_frame_arch">ਮਹਿਰਾਬ</string>
     <string name="video_marker_multicolor">ਬਹੁਰੰਗੀ</string>
     <string name="glass_widget_ayah_description">ਹੋਮ ਸਕ੍ਰੀਨ ਵਾਲੀ ਵਿਚਾਰ ਲਈ ਉਹੀ ਆਯਤ</string>
     <string name="glass_widget_ayah_label">ਵਿਚਾਰ ਲਈ ਆਯਤ</string>

@@ -284,8 +284,6 @@
     <string name="video_highlight_color">Midabka erayga la akhrinayo</string>
     <string name="video_surah_name">Magaca suuradda</string>
     <string name="video_name_frame">Fareemka magaca</string>
-    <string name="video_frame_mushaf">Musxaf</string>
-    <string name="video_frame_ornate">La qurxiyay</string>
     <string name="video_backdrop">Gogol madow qoraalka gadaashiisa</string>
     <string name="video_color_white">Caddaan</string>
     <string name="video_color_tajweed">Tajwiid</string>
@@ -320,8 +318,6 @@
     <string name="settings_scene_background_hint">Asal sawirro leh iyo dhaqdhaqaaq fudud</string>
     <string name="tab_home">Bogga hore</string>
     <string name="tab_reading_short">Quraan</string>
-    <string name="video_frame_star">Xiddig</string>
-    <string name="video_frame_arch">Qaanso</string>
     <string name="video_marker_multicolor">Midabo badan</string>
     <string name="glass_widget_ayah_description">Aayadda lagu fekero ee la mid ah tan ka muuqata bogga Hore</string>
     <string name="glass_widget_ayah_label">Aayad lagu fekero</string>

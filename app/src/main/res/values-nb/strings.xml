@@ -284,8 +284,6 @@
     <string name="video_highlight_color">Farge på ordet som leses</string>
     <string name="video_surah_name">Surenavn</string>
     <string name="video_name_frame">Navneramme</string>
-    <string name="video_frame_mushaf">Mushaf</string>
-    <string name="video_frame_ornate">Ornament</string>
     <string name="video_backdrop">Mørkt felt bak teksten</string>
     <string name="video_color_white">Hvit</string>
     <string name="video_color_tajweed">Tajweed</string>
@@ -320,8 +318,6 @@
     <string name="settings_scene_background_hint">Illustrert bakgrunn og diskret rullebevegelse</string>
     <string name="tab_home">Hjem</string>
     <string name="tab_reading_short">Koranen</string>
-    <string name="video_frame_star">Stjerne</string>
-    <string name="video_frame_arch">Bue</string>
     <string name="video_marker_multicolor">Flerfarget</string>
     <string name="glass_widget_ayah_description">Et vers til ettertanke, fornyes hver fjerde time: det samme som på startsiden</string>
     <string name="glass_widget_ayah_label">Vers til ettertanke</string>

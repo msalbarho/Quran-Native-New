@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_frame_olive">Saytuun</string>
+    <string name="video_frame_silver">Qalin</string>
+    <string name="video_frame_beige">Beeyj</string>
+    <string name="video_frame_blue">Buluug khafiif ah</string>
+    <string name="video_frame_gold">Dahab</string>
+    <string name="video_frame_mint">Cagaar naacnaac</string>
+</resources>

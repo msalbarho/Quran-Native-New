@@ -284,8 +284,6 @@
     <string name="video_highlight_color">Farbe des gelesenen Wortes</string>
     <string name="video_surah_name">Surenname</string>
     <string name="video_name_frame">Namensrahmen</string>
-    <string name="video_frame_mushaf">Mushaf</string>
-    <string name="video_frame_ornate">Verziert</string>
     <string name="video_backdrop">Dunkle Fläche hinter dem Text</string>
     <string name="video_color_white">Weiß</string>
     <string name="video_color_tajweed">Tadschwīd</string>
@@ -320,8 +318,6 @@
     <string name="settings_scene_background_hint">Bildhintergrund und dezente Scrollbewegung</string>
     <string name="tab_home">Startseite</string>
     <string name="tab_reading_short">Koran</string>
-    <string name="video_frame_star">Stern</string>
-    <string name="video_frame_arch">Bogen</string>
     <string name="video_marker_multicolor">Mehrfarbig</string>
     <string name="glass_widget_ayah_description">Ein Vers zum Nachsinnen, alle vier Stunden neu: derselbe wie auf der Startseite</string>
     <string name="glass_widget_ayah_label">Vers zum Nachsinnen</string>

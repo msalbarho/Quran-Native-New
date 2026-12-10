@@ -284,8 +284,6 @@
     <string name="video_highlight_color">Couleur du mot récité</string>
     <string name="video_surah_name">Nom de la sourate</string>
     <string name="video_name_frame">Cadre du nom</string>
-    <string name="video_frame_mushaf">Mushaf</string>
-    <string name="video_frame_ornate">Orné</string>
     <string name="video_backdrop">Panneau sombre derrière le texte</string>
     <string name="video_color_white">Blanc</string>
     <string name="video_color_tajweed">Tajwid</string>
@@ -320,8 +318,6 @@
     <string name="settings_scene_background_hint">Fond illustré et léger effet de défilement</string>
     <string name="tab_home">Accueil</string>
     <string name="tab_reading_short">Coran</string>
-    <string name="video_frame_star">Étoile</string>
-    <string name="video_frame_arch">Arc</string>
     <string name="video_marker_multicolor">Multicolore</string>
     <string name="glass_widget_ayah_description">Un verset à méditer, renouvelé toutes les quatre heures : le même que sur l’écran d’accueil</string>
     <string name="glass_widget_ayah_label">Verset à méditer</string>

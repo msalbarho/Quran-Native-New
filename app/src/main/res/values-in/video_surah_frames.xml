@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_frame_olive">Zaitun</string>
+    <string name="video_frame_silver">Perak</string>
+    <string name="video_frame_beige">Krem</string>
+    <string name="video_frame_blue">Biru muda</string>
+    <string name="video_frame_gold">Emas</string>
+    <string name="video_frame_mint">Hijau mint</string>
+</resources>

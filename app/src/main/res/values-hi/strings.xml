@@ -284,8 +284,6 @@
     <string name="video_highlight_color">पढ़ी जा रही शब्द का रंग</string>
     <string name="video_surah_name">सूरह का नाम</string>
     <string name="video_name_frame">नाम का फ़्रेम</string>
-    <string name="video_frame_mushaf">मुसहफ़</string>
-    <string name="video_frame_ornate">सजाया</string>
     <string name="video_backdrop">पाठ के पीछे गहरा पटल</string>
     <string name="video_color_white">सफ़ेद</string>
     <string name="video_color_tajweed">तजवीद</string>
@@ -320,8 +318,6 @@
     <string name="settings_scene_background_hint">चित्रित पृष्ठभूमि और हल्की स्क्रॉल गति</string>
     <string name="tab_home">होम</string>
     <string name="tab_reading_short">क़ुरआन</string>
-    <string name="video_frame_star">तारा</string>
-    <string name="video_frame_arch">मेहराब</string>
     <string name="video_marker_multicolor">बहुरंगी</string>
     <string name="glass_widget_ayah_description">होम स्क्रीन वाली वही चिंतन की आयत</string>
     <string name="glass_widget_ayah_label">चिंतन की आयत</string>

@@ -284,8 +284,6 @@
     <string name="video_highlight_color">পঠিত শব্দের রঙ</string>
     <string name="video_surah_name">সূরার নাম</string>
     <string name="video_name_frame">নামের ফ্রেম</string>
-    <string name="video_frame_mushaf">মুসহাফ</string>
-    <string name="video_frame_ornate">অলংকৃত</string>
     <string name="video_backdrop">পাঠের পেছনে গাঢ় পট</string>
     <string name="video_color_white">সাদা</string>
     <string name="video_color_tajweed">তাজবিদ</string>
@@ -320,8 +318,6 @@
     <string name="settings_scene_background_hint">চিত্রিত পটভূমি ও হালকা স্ক্রল গতি</string>
     <string name="tab_home">হোম</string>
     <string name="tab_reading_short">কুরআন</string>
-    <string name="video_frame_star">তারকা</string>
-    <string name="video_frame_arch">মিহরাব</string>
     <string name="video_marker_multicolor">বহুরঙা</string>
     <string name="glass_widget_ayah_description">হোম স্ক্রিনে দেখানো সেই একই ভাবনার আয়াত</string>
     <string name="glass_widget_ayah_label">ভাবনার আয়াত</string>

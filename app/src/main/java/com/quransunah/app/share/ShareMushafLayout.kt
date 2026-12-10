@@ -67,8 +67,6 @@ object ShareMushafLayout {
         if (markerColor == MARKER_MULTICOLOUR) MARKER_COLOURS.first().second else markerColor
 
     /** Title frames: 0 Madinah plaque, 1 slim double frame, 2 oval (legacy), 3 star ornament, 4 scalloped arch. */
-    const val TITLE_FRAME_STAR = 3
-    const val TITLE_FRAME_ARCH = 4
 
     fun wordGap(textSize: Float, pageFont: Boolean): Float =
         textSize * if (pageFont) PAGE_WORD_GAP else TEXT_WORD_GAP
