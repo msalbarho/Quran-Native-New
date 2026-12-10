@@ -329,12 +329,12 @@
     <string name="video_frame_star">Xiddig</string>
     <string name="video_frame_arch">Qaanso</string>
     <string name="video_marker_multicolor">Midabo badan</string>
-    <string name="glass_widget_ayah_description">Aayadda maanta ee la mid ah tan ka muuqata bogga Hore</string>
-    <string name="glass_widget_ayah_label">Aayadda maanta</string>
+    <string name="glass_widget_ayah_description">Aayadda lagu fekero ee la mid ah tan ka muuqata bogga Hore</string>
+    <string name="glass_widget_ayah_label">Aayad lagu fekero</string>
     <string name="glass_widget_clock_description">Saacad leh taariikhda Hijriga iyo Miilaadiga oo ku dul taal muraayad baraf u eg</string>
     <string name="glass_widget_clock_label">Saacadda iyo taariikhda</string>
-    <string name="glass_widget_day_description">Salaan, maalinta, saacadda, taariikhda Hijriga iyo Miilaadiga iyo aayadda maanta oo ku dul taal muraayad baraf u eg</string>
-    <string name="quran_calendar_widget_label">Kalandarka iyo aayadda maanta</string>
+    <string name="glass_widget_day_description">Salaan, maalinta, saacadda, taariikhda Hijriga iyo Miilaadiga iyo aayadda lagu fekero oo ku dul taal muraayad baraf u eg</string>
+    <string name="quran_calendar_widget_label">Kalandarka iyo aayad lagu fekero</string>
     <string name="madinah_ayah_tools">Qalabka aayadda</string>
     <string name="madinah_current_page">Bogga %1$s</string>
     <string name="madinah_home_subtitle">Mushafka Madiina</string>
@@ -377,7 +377,7 @@
     <string name="bookmark_save_failed">Aayadda lama kaydin karin. Fadlan isku day mar kale.</string>
     <string name="bookmark_saved_hint">Aayadda waxaa lagu kaydiyay calaamadaha</string>
     <string name="continue_listening">Sii wad dhageysiga · %1$s</string>
-    <string name="daily_ayah">Aayadda maanta</string>
+    <string name="daily_ayah">Aayad lagu fekero</string>
     <string name="daily_ayah_meta">%1$s • aayadda %2$s</string>
     <string name="daily_ayah_open">U gudub bogga</string>
     <string name="glass_widget_config_title">Muuqaalka widget-ka</string>
@@ -393,7 +393,7 @@
     <string name="sleep_surah">Dhammaadka suuradda</string>
     <string name="sleep_timer">Saacadda hurdada</string>
     <string name="whats_new">Waxa cusub</string>
-    <string name="whats_new_body">Ka sii wad dhageysiga bogga Hore, saacadda hurdada, xasuusiye maalinle ah oo ikhtiyaari ah, dhaqdhaqaaqa akhriska iyo widget akhris. Ogow aayadda maanta oo calaamadee aayad adigoo riixaya lambarkeeda.</string>
+    <string name="whats_new_body">Ka sii wad dhageysiga bogga Hore, saacadda hurdada, xasuusiye maalinle ah oo ikhtiyaari ah, dhaqdhaqaaqa akhriska iyo widget akhris. Ogow aayadda lagu fekero oo calaamadee aayad adigoo riixaya lambarkeeda.</string>
     <string name="widget_page">Bogga %1$d</string>
     <string name="widget_reading">Sii wad akhriska</string>
     <string name="wird_reminder">Xasuusiyaha wirdiga maalinlaha ah</string>

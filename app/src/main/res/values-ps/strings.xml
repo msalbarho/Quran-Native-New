@@ -329,12 +329,12 @@
     <string name="video_frame_star">ستوری</string>
     <string name="video_frame_arch">محراب</string>
     <string name="video_marker_multicolor">رنګارنګ</string>
-    <string name="glass_widget_ayah_description">د ورځې هماغه آیت چې په کور پاڼه کې ښکاري</string>
-    <string name="glass_widget_ayah_label">د ورځې آیت</string>
+    <string name="glass_widget_ayah_description">د تدبر هماغه آیت چې په کور پاڼه کې ښکاري</string>
+    <string name="glass_widget_ayah_label">د تدبر آیت</string>
     <string name="glass_widget_clock_description">په خړ ښیښه باندې د هجري او میلادي نېټې سره ساعت</string>
     <string name="glass_widget_clock_label">ساعت او نېټه</string>
-    <string name="glass_widget_day_description">په خړ ښیښه باندې سلام، ورځ، ساعت، هجري او میلادي نېټې او د ورځې آیت</string>
-    <string name="quran_calendar_widget_label">جنتري او د ورځې آیت</string>
+    <string name="glass_widget_day_description">په خړ ښیښه باندې سلام، ورځ، ساعت، هجري او میلادي نېټې او د تدبر آیت</string>
+    <string name="quran_calendar_widget_label">جنتري او د تدبر آیت</string>
     <string name="madinah_ayah_tools">د آیت وسایل</string>
     <string name="madinah_current_page">پاڼه %1$s</string>
     <string name="madinah_home_subtitle">د مدینې مصحف</string>
@@ -377,7 +377,7 @@
     <string name="bookmark_save_failed">آیت خوندي نه شو. مهرباني وکړئ بیا هڅه وکړئ.</string>
     <string name="bookmark_saved_hint">آیت په نښو کې خوندي شو</string>
     <string name="continue_listening">اورېدل دوام ورکړئ · %1$s</string>
-    <string name="daily_ayah">د ورځې آیت</string>
+    <string name="daily_ayah">د تدبر آیت</string>
     <string name="daily_ayah_meta">%1$s • آیت %2$s</string>
     <string name="daily_ayah_open">پاڼې ته لاړ شئ</string>
     <string name="glass_widget_config_title">د وېجټ بڼه</string>
@@ -393,7 +393,7 @@
     <string name="sleep_surah">د سورت پای</string>
     <string name="sleep_timer">د خوب ټایمر</string>
     <string name="whats_new">څه نوي دي</string>
-    <string name="whats_new_body">له کور پاڼې اورېدلو ته دوام، د خوب ټایمر، اختیاري ورځنۍ یادونه، د لوستلو فعالیت او د لوستلو وېجټ. د ورځې آیت ومومئ او د آیت شمېره ونیسئ ترڅو نښه شي.</string>
+    <string name="whats_new_body">له کور پاڼې اورېدلو ته دوام، د خوب ټایمر، اختیاري ورځنۍ یادونه، د لوستلو فعالیت او د لوستلو وېجټ. د تدبر آیت ومومئ او د آیت شمېره ونیسئ ترڅو نښه شي.</string>
     <string name="widget_page">پاڼه %1$d</string>
     <string name="widget_reading">لوستل دوام ورکړئ</string>
     <string name="wird_reminder">د ورځني ورد یادونه</string>

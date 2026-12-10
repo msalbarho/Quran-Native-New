@@ -329,12 +329,12 @@
     <string name="video_frame_star">तारा</string>
     <string name="video_frame_arch">मेहराब</string>
     <string name="video_marker_multicolor">बहुरंगी</string>
-    <string name="glass_widget_ayah_description">होम स्क्रीन वाली आज की वही आयत</string>
-    <string name="glass_widget_ayah_label">आज की आयत</string>
+    <string name="glass_widget_ayah_description">होम स्क्रीन वाली वही चिंतन की आयत</string>
+    <string name="glass_widget_ayah_label">चिंतन की आयत</string>
     <string name="glass_widget_clock_description">धुंधले काँच पर हिजरी और ग्रेगोरियन तारीख़ वाली घड़ी</string>
     <string name="glass_widget_clock_label">घड़ी और तारीख़</string>
-    <string name="glass_widget_day_description">धुंधले काँच पर अभिवादन, दिन, घड़ी, हिजरी और ग्रेगोरियन तारीख़ के साथ आज की आयत</string>
-    <string name="quran_calendar_widget_label">कैलेंडर और आज की आयत</string>
+    <string name="glass_widget_day_description">धुंधले काँच पर अभिवादन, दिन, घड़ी, हिजरी और ग्रेगोरियन तारीख़ के साथ चिंतन की आयत</string>
+    <string name="quran_calendar_widget_label">कैलेंडर और चिंतन की आयत</string>
     <string name="madinah_ayah_tools">आयत के टूल</string>
     <string name="madinah_current_page">पृष्ठ %1$s</string>
     <string name="madinah_home_subtitle">मदीना मुसहफ़</string>
@@ -377,7 +377,7 @@
     <string name="bookmark_save_failed">आयत सहेजी नहीं जा सकी। कृपया फिर से कोशिश करें।</string>
     <string name="bookmark_saved_hint">आयत बुकमार्क में सहेजी गई</string>
     <string name="continue_listening">सुनना जारी रखें · %1$s</string>
-    <string name="daily_ayah">आज की आयत</string>
+    <string name="daily_ayah">चिंतन की आयत</string>
     <string name="daily_ayah_meta">%1$s • आयत %2$s</string>
     <string name="daily_ayah_open">पृष्ठ पर जाएँ</string>
     <string name="glass_widget_config_title">विजेट का रूप</string>
@@ -393,7 +393,7 @@
     <string name="sleep_surah">सूरह के अंत तक</string>
     <string name="sleep_timer">स्लीप टाइमर</string>
     <string name="whats_new">नया क्या है</string>
-    <string name="whats_new_body">होम से सुनना जारी रखें, स्लीप टाइमर, वैकल्पिक दैनिक रिमाइंडर, पढ़ने की गतिविधि और पढ़ने का विजेट। आज की आयत देखें और आयत नंबर दबाकर रखें ताकि आयत बुकमार्क हो जाए।</string>
+    <string name="whats_new_body">होम से सुनना जारी रखें, स्लीप टाइमर, वैकल्पिक दैनिक रिमाइंडर, पढ़ने की गतिविधि और पढ़ने का विजेट। चिंतन की आयत देखें और आयत नंबर दबाकर रखें ताकि आयत बुकमार्क हो जाए।</string>
     <string name="widget_page">पृष्ठ %1$d</string>
     <string name="widget_reading">पढ़ना जारी रखें</string>
     <string name="wird_reminder">दैनिक विर्द रिमाइंडर</string>

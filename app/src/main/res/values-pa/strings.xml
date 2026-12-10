@@ -329,12 +329,12 @@
     <string name="video_frame_star">ਤਾਰਾ</string>
     <string name="video_frame_arch">ਮਹਿਰਾਬ</string>
     <string name="video_marker_multicolor">ਬਹੁਰੰਗੀ</string>
-    <string name="glass_widget_ayah_description">ਹੋਮ ਸਕ੍ਰੀਨ ਵਾਲੀ ਅੱਜ ਦੀ ਉਹੀ ਆਯਤ</string>
-    <string name="glass_widget_ayah_label">ਅੱਜ ਦੀ ਆਯਤ</string>
+    <string name="glass_widget_ayah_description">ਹੋਮ ਸਕ੍ਰੀਨ ਵਾਲੀ ਵਿਚਾਰ ਲਈ ਉਹੀ ਆਯਤ</string>
+    <string name="glass_widget_ayah_label">ਵਿਚਾਰ ਲਈ ਆਯਤ</string>
     <string name="glass_widget_clock_description">ਧੁੰਦਲੇ ਸ਼ੀਸ਼ੇ ਉੱਤੇ ਹਿਜਰੀ ਅਤੇ ਗ੍ਰੇਗੋਰੀਅਨ ਤਾਰੀਖ਼ ਵਾਲੀ ਘੜੀ</string>
     <string name="glass_widget_clock_label">ਘੜੀ ਅਤੇ ਤਾਰੀਖ਼</string>
-    <string name="glass_widget_day_description">ਧੁੰਦਲੇ ਸ਼ੀਸ਼ੇ ਉੱਤੇ ਸਲਾਮ, ਦਿਨ, ਘੜੀ, ਹਿਜਰੀ ਅਤੇ ਗ੍ਰੇਗੋਰੀਅਨ ਤਾਰੀਖ਼ ਨਾਲ ਅੱਜ ਦੀ ਆਯਤ</string>
-    <string name="quran_calendar_widget_label">ਕੈਲੰਡਰ ਅਤੇ ਅੱਜ ਦੀ ਆਯਤ</string>
+    <string name="glass_widget_day_description">ਧੁੰਦਲੇ ਸ਼ੀਸ਼ੇ ਉੱਤੇ ਸਲਾਮ, ਦਿਨ, ਘੜੀ, ਹਿਜਰੀ ਅਤੇ ਗ੍ਰੇਗੋਰੀਅਨ ਤਾਰੀਖ਼ ਨਾਲ ਵਿਚਾਰ ਲਈ ਆਯਤ</string>
+    <string name="quran_calendar_widget_label">ਕੈਲੰਡਰ ਅਤੇ ਵਿਚਾਰ ਲਈ ਆਯਤ</string>
     <string name="madinah_ayah_tools">ਆਯਤ ਦੇ ਟੂਲ</string>
     <string name="madinah_current_page">ਪੰਨਾ %1$s</string>
     <string name="madinah_home_subtitle">ਮਦੀਨਾ ਮੁਸਹਫ਼</string>
@@ -377,7 +377,7 @@
     <string name="bookmark_save_failed">ਆਯਤ ਸੰਭਾਲੀ ਨਹੀਂ ਜਾ ਸਕੀ। ਕਿਰਪਾ ਕਰਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
     <string name="bookmark_saved_hint">ਆਯਤ ਬੁੱਕਮਾਰਕ ਵਿੱਚ ਸੰਭਾਲੀ ਗਈ</string>
     <string name="continue_listening">ਸੁਣਨਾ ਜਾਰੀ ਰੱਖੋ · %1$s</string>
-    <string name="daily_ayah">ਅੱਜ ਦੀ ਆਯਤ</string>
+    <string name="daily_ayah">ਵਿਚਾਰ ਲਈ ਆਯਤ</string>
     <string name="daily_ayah_meta">%1$s • ਆਯਤ %2$s</string>
     <string name="daily_ayah_open">ਪੰਨੇ ਉੱਤੇ ਜਾਓ</string>
     <string name="glass_widget_config_title">ਵਿਜੇਟ ਦੀ ਦਿੱਖ</string>
@@ -393,7 +393,7 @@
     <string name="sleep_surah">ਸੂਰਤ ਦੇ ਅੰਤ ਤੱਕ</string>
     <string name="sleep_timer">ਸਲੀਪ ਟਾਈਮਰ</string>
     <string name="whats_new">ਨਵਾਂ ਕੀ ਹੈ</string>
-    <string name="whats_new_body">ਹੋਮ ਤੋਂ ਸੁਣਨਾ ਜਾਰੀ ਰੱਖੋ, ਸਲੀਪ ਟਾਈਮਰ, ਚੋਣਵੀਂ ਰੋਜ਼ਾਨਾ ਯਾਦ-ਦਹਾਨੀ, ਪੜ੍ਹਨ ਦੀ ਗਤੀਵਿਧੀ ਅਤੇ ਪੜ੍ਹਨ ਵਾਲਾ ਵਿਜੇਟ। ਅੱਜ ਦੀ ਆਯਤ ਵੇਖੋ ਅਤੇ ਆਯਤ ਨੰਬਰ ਦਬਾ ਕੇ ਰੱਖ ਕੇ ਉਸਨੂੰ ਬੁੱਕਮਾਰਕ ਕਰੋ।</string>
+    <string name="whats_new_body">ਹੋਮ ਤੋਂ ਸੁਣਨਾ ਜਾਰੀ ਰੱਖੋ, ਸਲੀਪ ਟਾਈਮਰ, ਚੋਣਵੀਂ ਰੋਜ਼ਾਨਾ ਯਾਦ-ਦਹਾਨੀ, ਪੜ੍ਹਨ ਦੀ ਗਤੀਵਿਧੀ ਅਤੇ ਪੜ੍ਹਨ ਵਾਲਾ ਵਿਜੇਟ। ਵਿਚਾਰ ਲਈ ਆਯਤ ਵੇਖੋ ਅਤੇ ਆਯਤ ਨੰਬਰ ਦਬਾ ਕੇ ਰੱਖ ਕੇ ਉਸਨੂੰ ਬੁੱਕਮਾਰਕ ਕਰੋ।</string>
     <string name="widget_page">ਪੰਨਾ %1$d</string>
     <string name="widget_reading">ਪੜ੍ਹਨਾ ਜਾਰੀ ਰੱਖੋ</string>
     <string name="wird_reminder">ਰੋਜ਼ਾਨਾ ਵਿਰਦ ਯਾਦ-ਦਹਾਨੀ</string>

@@ -329,12 +329,12 @@
     <string name="video_frame_star">Bintang</string>
     <string name="video_frame_arch">Gerbang</string>
     <string name="video_marker_multicolor">Pelbagai warna</string>
-    <string name="glass_widget_ayah_description">Ayat hari ini yang sama seperti di skrin Utama</string>
-    <string name="glass_widget_ayah_label">Ayat hari ini</string>
+    <string name="glass_widget_ayah_description">Ayat untuk direnungi, bertukar setiap empat jam: sama seperti di skrin Utama</string>
+    <string name="glass_widget_ayah_label">Ayat untuk direnungi</string>
     <string name="glass_widget_clock_description">Jam dengan tarikh Hijrah dan Masihi di atas kaca kabur</string>
     <string name="glass_widget_clock_label">Jam dan tarikh</string>
-    <string name="glass_widget_day_description">Ucapan, hari, jam, tarikh Hijrah dan Masihi berserta ayat hari ini di atas kaca kabur</string>
-    <string name="quran_calendar_widget_label">Kalendar dan ayat hari ini</string>
+    <string name="glass_widget_day_description">Ucapan, hari, jam, tarikh Hijrah dan Masihi berserta ayat untuk direnungi di atas kaca kabur</string>
+    <string name="quran_calendar_widget_label">Kalendar dan ayat untuk direnungi</string>
     <string name="madinah_ayah_tools">Alat ayat</string>
     <string name="madinah_current_page">Halaman %1$s</string>
     <string name="madinah_home_subtitle">Mushaf Madinah</string>
@@ -377,7 +377,7 @@
     <string name="bookmark_save_failed">Ayat tidak dapat disimpan. Sila cuba lagi.</string>
     <string name="bookmark_saved_hint">Ayat disimpan ke penanda</string>
     <string name="continue_listening">Teruskan mendengar · %1$s</string>
-    <string name="daily_ayah">Ayat hari ini</string>
+    <string name="daily_ayah">Ayat untuk direnungi</string>
     <string name="daily_ayah_meta">%1$s • ayat %2$s</string>
     <string name="daily_ayah_open">Pergi ke halaman</string>
     <string name="glass_widget_config_title">Rupa widget</string>
@@ -393,7 +393,7 @@
     <string name="sleep_surah">Akhir surah</string>
     <string name="sleep_timer">Pemasa tidur</string>
     <string name="whats_new">Apa yang baharu</string>
-    <string name="whats_new_body">Teruskan mendengar dari skrin Utama, pemasa tidur, peringatan harian pilihan, aktiviti bacaan dan widget bacaan. Temui ayat hari ini dan tandakan ayat dengan menahan nombornya.</string>
+    <string name="whats_new_body">Teruskan mendengar dari skrin Utama, pemasa tidur, peringatan harian pilihan, aktiviti bacaan dan widget bacaan. Temui ayat untuk direnungi dan tandakan ayat dengan menahan nombornya.</string>
     <string name="widget_page">Halaman %1$d</string>
     <string name="widget_reading">Teruskan membaca</string>
     <string name="wird_reminder">Peringatan wirid harian</string>

@@ -329,12 +329,12 @@
     <string name="video_frame_star">ستارہ</string>
     <string name="video_frame_arch">محراب</string>
     <string name="video_marker_multicolor">رنگین</string>
-    <string name="glass_widget_ayah_description">ہوم اسکرین والی آج کی وہی آیت</string>
-    <string name="glass_widget_ayah_label">آج کی آیت</string>
+    <string name="glass_widget_ayah_description">تدبّر کے لیے آیت جو ہر چار گھنٹے بعد بدلتی ہے؛ وہی جو ہوم اسکرین پر نظر آتی ہے</string>
+    <string name="glass_widget_ayah_label">تدبّر کے لیے آیت</string>
     <string name="glass_widget_clock_description">دھندلے شیشے پر ہجری اور عیسوی تاریخ کے ساتھ گھڑی</string>
     <string name="glass_widget_clock_label">گھڑی اور تاریخ</string>
-    <string name="glass_widget_day_description">دھندلے شیشے پر سلام، دن، گھڑی، ہجری اور عیسوی تاریخیں اور آج کی آیت</string>
-    <string name="quran_calendar_widget_label">کیلنڈر اور آج کی آیت</string>
+    <string name="glass_widget_day_description">دھندلے شیشے پر سلام، دن، گھڑی، ہجری اور عیسوی تاریخیں اور تدبّر کے لیے آیت</string>
+    <string name="quran_calendar_widget_label">کیلنڈر اور تدبّر کے لیے آیت</string>
     <string name="madinah_ayah_tools">آیت کے ٹولز</string>
     <string name="madinah_current_page">صفحہ %1$s</string>
     <string name="madinah_home_subtitle">مدینہ مصحف</string>
@@ -377,7 +377,7 @@
     <string name="bookmark_save_failed">آیت محفوظ نہیں ہو سکی۔ براہ کرم دوبارہ کوشش کریں۔</string>
     <string name="bookmark_saved_hint">آیت بُک مارکس میں محفوظ ہو گئی</string>
     <string name="continue_listening">سننا جاری رکھیں · %1$s</string>
-    <string name="daily_ayah">آج کی آیت</string>
+    <string name="daily_ayah">تدبّر کے لیے آیت</string>
     <string name="daily_ayah_meta">%1$s • آیت %2$s</string>
     <string name="daily_ayah_open">صفحے پر جائیں</string>
     <string name="glass_widget_config_title">ویجیٹ کی شکل</string>
@@ -393,7 +393,7 @@
     <string name="sleep_surah">سورت کے اختتام تک</string>
     <string name="sleep_timer">سلیپ ٹائمر</string>
     <string name="whats_new">نیا کیا ہے</string>
-    <string name="whats_new_body">ہوم سے سننا جاری رکھیں، سلیپ ٹائمر، اختیاری روزانہ یاد دہانی، پڑھنے کی سرگرمی اور پڑھنے کا ویجیٹ۔ آج کی آیت دریافت کریں اور آیت نمبر دبا کر رکھیں تاکہ آیت بُک مارک ہو جائے۔</string>
+    <string name="whats_new_body">ہوم سے سننا جاری رکھیں، سلیپ ٹائمر، اختیاری روزانہ یاد دہانی، پڑھنے کی سرگرمی اور پڑھنے کا ویجیٹ۔ تدبّر کے لیے آیت دریافت کریں اور آیت نمبر دبا کر رکھیں تاکہ آیت بُک مارک ہو جائے۔</string>
     <string name="widget_page">صفحہ %1$d</string>
     <string name="widget_reading">پڑھنا جاری رکھیں</string>
     <string name="wird_reminder">روزانہ ورد کی یاد دہانی</string>

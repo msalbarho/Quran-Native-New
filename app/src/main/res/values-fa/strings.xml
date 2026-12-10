@@ -329,12 +329,12 @@
     <string name="video_frame_star">ستاره‌ای</string>
     <string name="video_frame_arch">محرابی</string>
     <string name="video_marker_multicolor">رنگارنگ</string>
-    <string name="glass_widget_ayah_description">همان آیهٔ روز که در صفحهٔ اصلی نمایش داده می‌شود</string>
-    <string name="glass_widget_ayah_label">آیهٔ روز</string>
+    <string name="glass_widget_ayah_description">آیه‌ای برای تدبّر که هر چهار ساعت تازه می‌شود؛ همان که در صفحهٔ اصلی نمایش داده می‌شود</string>
+    <string name="glass_widget_ayah_label">آیه‌ای برای تدبّر</string>
     <string name="glass_widget_clock_description">ساعت با تاریخ هجری قمری و میلادی روی شیشهٔ مات</string>
     <string name="glass_widget_clock_label">ساعت و تاریخ</string>
-    <string name="glass_widget_day_description">سلام، روز هفته، ساعت، تاریخ هجری قمری و میلادی همراه با آیهٔ روز روی شیشهٔ مات</string>
-    <string name="quran_calendar_widget_label">تقویم و آیهٔ روز</string>
+    <string name="glass_widget_day_description">سلام، روز هفته، ساعت، تاریخ هجری قمری و میلادی همراه با آیه‌ای برای تدبّر روی شیشهٔ مات</string>
+    <string name="quran_calendar_widget_label">تقویم و آیه‌ای برای تدبّر</string>
     <string name="madinah_ayah_tools">ابزارهای آیه</string>
     <string name="madinah_current_page">صفحهٔ %1$s</string>
     <string name="madinah_home_subtitle">مصحف مدینه</string>
@@ -377,7 +377,7 @@
     <string name="bookmark_save_failed">ذخیرهٔ آیه ممکن نشد. لطفاً دوباره تلاش کنید.</string>
     <string name="bookmark_saved_hint">آیه در نشانک‌ها ذخیره شد</string>
     <string name="continue_listening">ادامهٔ شنیدن · %1$s</string>
-    <string name="daily_ayah">آیهٔ روز</string>
+    <string name="daily_ayah">آیه‌ای برای تدبّر</string>
     <string name="daily_ayah_meta">%1$s • آیهٔ %2$s</string>
     <string name="daily_ayah_open">رفتن به صفحه</string>
     <string name="glass_widget_config_title">ظاهر ابزارک</string>
@@ -393,7 +393,7 @@
     <string name="sleep_surah">پایان سوره</string>
     <string name="sleep_timer">زمان‌سنج خواب</string>
     <string name="whats_new">تازه‌ها</string>
-    <string name="whats_new_body">ادامهٔ شنیدن از صفحهٔ اصلی، زمان‌سنج خواب، یادآور روزانهٔ اختیاری، فعالیت خواندن و ابزارک خواندن. آیهٔ روز را کشف کنید و با نگه داشتن شمارهٔ آیه، آن را نشانک بگذارید.</string>
+    <string name="whats_new_body">ادامهٔ شنیدن از صفحهٔ اصلی، زمان‌سنج خواب، یادآور روزانهٔ اختیاری، فعالیت خواندن و ابزارک خواندن. آیه‌ای برای تدبّر را کشف کنید و با نگه داشتن شمارهٔ آیه، آن را نشانک بگذارید.</string>
     <string name="widget_page">صفحهٔ %1$d</string>
     <string name="widget_reading">ادامهٔ خواندن</string>
     <string name="wird_reminder">یادآور ورد روزانه</string>

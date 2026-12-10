@@ -329,12 +329,12 @@
     <string name="video_frame_star">Yıldız</string>
     <string name="video_frame_arch">Kemer</string>
     <string name="video_marker_multicolor">Renkli</string>
-    <string name="glass_widget_ayah_description">Ana sayfadaki günün ayetinin aynısı</string>
-    <string name="glass_widget_ayah_label">Günün ayeti</string>
+    <string name="glass_widget_ayah_description">Her dört saatte yenilenen tefekkür ayeti; ana sayfadakinin aynısı</string>
+    <string name="glass_widget_ayah_label">Tefekkür ayeti</string>
     <string name="glass_widget_clock_description">Buzlu cam üzerinde Hicri ve Miladi tarihli saat</string>
     <string name="glass_widget_clock_label">Saat ve tarih</string>
-    <string name="glass_widget_day_description">Buzlu cam üzerinde selamlama, gün, saat, Hicri ve Miladi tarihler ile günün ayeti</string>
-    <string name="quran_calendar_widget_label">Takvim ve günün ayeti</string>
+    <string name="glass_widget_day_description">Buzlu cam üzerinde selamlama, gün, saat, Hicri ve Miladi tarihler ile tefekkür ayeti</string>
+    <string name="quran_calendar_widget_label">Takvim ve tefekkür ayeti</string>
     <string name="madinah_ayah_tools">Ayet araçları</string>
     <string name="madinah_current_page">Sayfa %1$s</string>
     <string name="madinah_home_subtitle">Medine Mushafı</string>
@@ -377,7 +377,7 @@
     <string name="bookmark_save_failed">Ayet kaydedilemedi. Lütfen tekrar deneyin.</string>
     <string name="bookmark_saved_hint">Ayet yer imlerine kaydedildi</string>
     <string name="continue_listening">Dinlemeye devam et · %1$s</string>
-    <string name="daily_ayah">Günün ayeti</string>
+    <string name="daily_ayah">Tefekkür ayeti</string>
     <string name="daily_ayah_meta">%1$s • ayet %2$s</string>
     <string name="daily_ayah_open">Sayfaya git</string>
     <string name="glass_widget_config_title">Widget görünümü</string>
@@ -393,7 +393,7 @@
     <string name="sleep_surah">Sure sonu</string>
     <string name="sleep_timer">Uyku zamanlayıcısı</string>
     <string name="whats_new">Yenilikler</string>
-    <string name="whats_new_body">Ana sayfadan dinlemeye devam, uyku zamanlayıcısı, isteğe bağlı günlük hatırlatıcı, okuma etkinliği ve okuma widget’ı. Günün ayetini keşfedin ve ayet numarasına basılı tutarak ayeti yer imlerine ekleyin.</string>
+    <string name="whats_new_body">Ana sayfadan dinlemeye devam, uyku zamanlayıcısı, isteğe bağlı günlük hatırlatıcı, okuma etkinliği ve okuma widget’ı. Tefekkür ayetini keşfedin ve ayet numarasına basılı tutarak ayeti yer imlerine ekleyin.</string>
     <string name="widget_page">Sayfa %1$d</string>
     <string name="widget_reading">Okumaya devam et</string>
     <string name="wird_reminder">Günlük vird hatırlatıcısı</string>

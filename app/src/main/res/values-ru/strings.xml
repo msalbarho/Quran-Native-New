@@ -329,12 +329,12 @@
     <string name="video_frame_star">Звезда</string>
     <string name="video_frame_arch">Арка</string>
     <string name="video_marker_multicolor">Цветной</string>
-    <string name="glass_widget_ayah_description">Тот же аят дня, что и на главном экране</string>
-    <string name="glass_widget_ayah_label">Аят дня</string>
+    <string name="glass_widget_ayah_description">Аят для размышления, обновляется каждые четыре часа: тот же, что и на главном экране</string>
+    <string name="glass_widget_ayah_label">Аят для размышления</string>
     <string name="glass_widget_clock_description">Часы с датами по хиджре и григорианскому календарю на матовом стекле</string>
     <string name="glass_widget_clock_label">Часы и дата</string>
-    <string name="glass_widget_day_description">Приветствие, день недели, время, даты по хиджре и григорианскому календарю и аят дня на матовом стекле</string>
-    <string name="quran_calendar_widget_label">Календарь и аят дня</string>
+    <string name="glass_widget_day_description">Приветствие, день недели, время, даты по хиджре и григорианскому календарю и аят для размышления на матовом стекле</string>
+    <string name="quran_calendar_widget_label">Календарь и аят для размышления</string>
     <string name="madinah_ayah_tools">Инструменты аята</string>
     <string name="madinah_current_page">Страница %1$s</string>
     <string name="madinah_home_subtitle">Мединский мусхаф</string>
@@ -377,7 +377,7 @@
     <string name="bookmark_save_failed">Не удалось сохранить аят. Попробуйте ещё раз.</string>
     <string name="bookmark_saved_hint">Аят добавлен в закладки</string>
     <string name="continue_listening">Продолжить прослушивание · %1$s</string>
-    <string name="daily_ayah">Аят дня</string>
+    <string name="daily_ayah">Аят для размышления</string>
     <string name="daily_ayah_meta">%1$s • аят %2$s</string>
     <string name="daily_ayah_open">Перейти к странице</string>
     <string name="glass_widget_config_title">Вид виджета</string>
@@ -393,7 +393,7 @@
     <string name="sleep_surah">До конца суры</string>
     <string name="sleep_timer">Таймер сна</string>
     <string name="whats_new">Что нового</string>
-    <string name="whats_new_body">Продолжение прослушивания с главного экрана, таймер сна, необязательное ежедневное напоминание, активность чтения и виджет чтения. Откройте для себя аят дня и добавляйте аят в закладки, удерживая его номер.</string>
+    <string name="whats_new_body">Продолжение прослушивания с главного экрана, таймер сна, необязательное ежедневное напоминание, активность чтения и виджет чтения. Откройте для себя аят для размышления и добавляйте аят в закладки, удерживая его номер.</string>
     <string name="widget_page">Страница %1$d</string>
     <string name="widget_reading">Продолжить чтение</string>
     <string name="wird_reminder">Ежедневное напоминание о вирде</string>

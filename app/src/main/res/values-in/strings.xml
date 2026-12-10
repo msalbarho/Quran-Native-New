@@ -329,12 +329,12 @@
     <string name="video_frame_star">Bintang</string>
     <string name="video_frame_arch">Lengkung</string>
     <string name="video_marker_multicolor">Warna-warni</string>
-    <string name="glass_widget_ayah_description">Ayat hari ini yang sama dengan di layar Beranda</string>
-    <string name="glass_widget_ayah_label">Ayat hari ini</string>
+    <string name="glass_widget_ayah_description">Ayat untuk direnungkan, berganti setiap empat jam: sama dengan di layar Beranda</string>
+    <string name="glass_widget_ayah_label">Ayat untuk direnungkan</string>
     <string name="glass_widget_clock_description">Jam dengan tanggal Hijriah dan Masehi di atas kaca buram</string>
     <string name="glass_widget_clock_label">Jam dan tanggal</string>
-    <string name="glass_widget_day_description">Salam, hari, jam, tanggal Hijriah dan Masehi beserta ayat hari ini di atas kaca buram</string>
-    <string name="quran_calendar_widget_label">Kalender dan ayat hari ini</string>
+    <string name="glass_widget_day_description">Salam, hari, jam, tanggal Hijriah dan Masehi beserta ayat untuk direnungkan di atas kaca buram</string>
+    <string name="quran_calendar_widget_label">Kalender dan ayat untuk direnungkan</string>
     <string name="madinah_ayah_tools">Alat ayat</string>
     <string name="madinah_current_page">Halaman %1$s</string>
     <string name="madinah_home_subtitle">Mushaf Madinah</string>
@@ -377,7 +377,7 @@
     <string name="bookmark_save_failed">Ayat tidak dapat disimpan. Silakan coba lagi.</string>
     <string name="bookmark_saved_hint">Ayat disimpan ke penanda</string>
     <string name="continue_listening">Lanjutkan mendengarkan · %1$s</string>
-    <string name="daily_ayah">Ayat hari ini</string>
+    <string name="daily_ayah">Ayat untuk direnungkan</string>
     <string name="daily_ayah_meta">%1$s • ayat %2$s</string>
     <string name="daily_ayah_open">Buka halaman</string>
     <string name="glass_widget_config_title">Tampilan widget</string>
@@ -393,7 +393,7 @@
     <string name="sleep_surah">Akhir surah</string>
     <string name="sleep_timer">Pengatur waktu tidur</string>
     <string name="whats_new">Yang baru</string>
-    <string name="whats_new_body">Lanjutkan mendengarkan dari Beranda, pengatur waktu tidur, pengingat harian opsional, aktivitas membaca, dan widget membaca. Temukan ayat hari ini dan tandai ayat dengan menahan nomornya.</string>
+    <string name="whats_new_body">Lanjutkan mendengarkan dari Beranda, pengatur waktu tidur, pengingat harian opsional, aktivitas membaca, dan widget membaca. Temukan ayat untuk direnungkan dan tandai ayat dengan menahan nomornya.</string>
     <string name="widget_page">Halaman %1$d</string>
     <string name="widget_reading">Lanjutkan membaca</string>
     <string name="wird_reminder">Pengingat wirid harian</string>

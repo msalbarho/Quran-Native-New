@@ -329,12 +329,12 @@
     <string name="video_frame_star">Yulduz</string>
     <string name="video_frame_arch">Ravoq</string>
     <string name="video_marker_multicolor">Rang-barang</string>
-    <string name="glass_widget_ayah_description">Bosh sahifadagi kun oyatining aynan oʻzi</string>
-    <string name="glass_widget_ayah_label">Kun oyati</string>
+    <string name="glass_widget_ayah_description">Bosh sahifadagi tafakkur oyatining aynan oʻzi</string>
+    <string name="glass_widget_ayah_label">Tafakkur oyati</string>
     <string name="glass_widget_clock_description">Xira oyna ustida hijriy va milodiy sanali soat</string>
     <string name="glass_widget_clock_label">Soat va sana</string>
-    <string name="glass_widget_day_description">Xira oyna ustida salomlashuv, hafta kuni, soat, hijriy va milodiy sana hamda kun oyati</string>
-    <string name="quran_calendar_widget_label">Taqvim va kun oyati</string>
+    <string name="glass_widget_day_description">Xira oyna ustida salomlashuv, hafta kuni, soat, hijriy va milodiy sana hamda tafakkur oyati</string>
+    <string name="quran_calendar_widget_label">Taqvim va tafakkur oyati</string>
     <string name="madinah_ayah_tools">Oyat vositalari</string>
     <string name="madinah_current_page">%1$s-sahifa</string>
     <string name="madinah_home_subtitle">Madina Mushafi</string>
@@ -377,7 +377,7 @@
     <string name="bookmark_save_failed">Oyatni saqlab boʻlmadi. Qaytadan urinib koʻring.</string>
     <string name="bookmark_saved_hint">Oyat xatchoʻplarga saqlandi</string>
     <string name="continue_listening">Tinglashni davom ettirish · %1$s</string>
-    <string name="daily_ayah">Kun oyati</string>
+    <string name="daily_ayah">Tafakkur oyati</string>
     <string name="daily_ayah_meta">%1$s • %2$s-oyat</string>
     <string name="daily_ayah_open">Sahifaga oʻtish</string>
     <string name="glass_widget_config_title">Vidjet koʻrinishi</string>
@@ -393,7 +393,7 @@
     <string name="sleep_surah">Sura oxiri</string>
     <string name="sleep_timer">Uyqu taymeri</string>
     <string name="whats_new">Yangiliklar</string>
-    <string name="whats_new_body">Bosh sahifadan tinglashni davom ettirish, uyqu taymeri, ixtiyoriy kundalik eslatma, oʻqish faolligi va oʻqish vidjeti. Kun oyatini kashf eting va oyat raqamini bosib turib uni xatchoʻpga qoʻshing.</string>
+    <string name="whats_new_body">Bosh sahifadan tinglashni davom ettirish, uyqu taymeri, ixtiyoriy kundalik eslatma, oʻqish faolligi va oʻqish vidjeti. Tafakkur oyatini kashf eting va oyat raqamini bosib turib uni xatchoʻpga qoʻshing.</string>
     <string name="widget_page">%1$d-sahifa</string>
     <string name="widget_reading">Oʻqishni davom ettirish</string>
     <string name="wird_reminder">Kundalik vird eslatmasi</string>

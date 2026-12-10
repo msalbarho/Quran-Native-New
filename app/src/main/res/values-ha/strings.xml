@@ -329,12 +329,12 @@
     <string name="video_frame_star">Tauraro</string>
     <string name="video_frame_arch">Mihrabi</string>
     <string name="video_marker_multicolor">Launuka da yawa</string>
-    <string name="glass_widget_ayah_description">Ayar yau ɗaya da wadda ke kan shafin Gida</string>
-    <string name="glass_widget_ayah_label">Ayar yau</string>
+    <string name="glass_widget_ayah_description">Ayar tunani ɗaya da wadda ke kan shafin Gida</string>
+    <string name="glass_widget_ayah_label">Ayar tunani</string>
     <string name="glass_widget_clock_description">Agogo mai kwanan watan Hijira da na Miladiyya a kan gilashi mai hazo</string>
     <string name="glass_widget_clock_label">Agogo da kwanan wata</string>
-    <string name="glass_widget_day_description">Gaisuwa, rana, agogo, kwanan watan Hijira da na Miladiyya tare da ayar yau a kan gilashi mai hazo</string>
-    <string name="quran_calendar_widget_label">Kalanda da ayar yau</string>
+    <string name="glass_widget_day_description">Gaisuwa, rana, agogo, kwanan watan Hijira da na Miladiyya tare da ayar tunani a kan gilashi mai hazo</string>
+    <string name="quran_calendar_widget_label">Kalanda da ayar tunani</string>
     <string name="madinah_ayah_tools">Kayan aikin aya</string>
     <string name="madinah_current_page">Shafi %1$s</string>
     <string name="madinah_home_subtitle">Mushaf na Madina</string>
@@ -377,7 +377,7 @@
     <string name="bookmark_save_failed">Ba a iya ajiye ayar ba. Da fatan a sake gwadawa.</string>
     <string name="bookmark_saved_hint">An ajiye ayar cikin alamomi</string>
     <string name="continue_listening">Ci gaba da sauraro · %1$s</string>
-    <string name="daily_ayah">Ayar yau</string>
+    <string name="daily_ayah">Ayar tunani</string>
     <string name="daily_ayah_meta">%1$s • aya %2$s</string>
     <string name="daily_ayah_open">Je zuwa shafin</string>
     <string name="glass_widget_config_title">Kamannin widget</string>
@@ -393,7 +393,7 @@
     <string name="sleep_surah">Ƙarshen sura</string>
     <string name="sleep_timer">Lokacin barci</string>
     <string name="whats_new">Sababbin abubuwa</string>
-    <string name="whats_new_body">Ci gaba da sauraro daga Gida, lokacin barci, tunatarwar yau da kullum ta zaɓi, ayyukan karatu da widget na karatu. Gano ayar yau kuma ka sa alama a aya ta hanyar riƙe lambarta.</string>
+    <string name="whats_new_body">Ci gaba da sauraro daga Gida, lokacin barci, tunatarwar yau da kullum ta zaɓi, ayyukan karatu da widget na karatu. Gano ayar tunani kuma ka sa alama a aya ta hanyar riƙe lambarta.</string>
     <string name="widget_page">Shafi %1$d</string>
     <string name="widget_reading">Ci gaba da karatu</string>
     <string name="wird_reminder">Tunatarwar wirdi ta yau da kullum</string>

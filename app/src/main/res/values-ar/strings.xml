@@ -368,10 +368,10 @@
     <string name="video_frame_star">نجمي</string>
     <string name="video_frame_arch">محراب</string>
     <string name="video_marker_multicolor">ملوّن</string>
-    <string name="quran_calendar_widget_label">التقويم وآية اليوم</string>
+    <string name="quran_calendar_widget_label">التقويم وآية للتدبّر</string>
     <string name="glass_widget_clock_label">الساعة والتاريخ</string>
-    <string name="glass_widget_ayah_label">آية اليوم</string>
-    <string name="glass_widget_day_description">التحية واليوم والساعة والتاريخان الهجري والميلادي مع آية اليوم على خلفية زجاجية</string>
+    <string name="glass_widget_ayah_label">آية للتدبّر</string>
+    <string name="glass_widget_day_description">التحية واليوم والساعة والتاريخان الهجري والميلادي مع آية للتدبّر على خلفية زجاجية</string>
     <string name="glass_widget_clock_description">ساعة وتاريخ هجري وميلادي على خلفية زجاجية</string>
-    <string name="glass_widget_ayah_description">آية اليوم نفسها التي تظهر في الصفحة الرئيسية</string>
+    <string name="glass_widget_ayah_description">آية للتدبّر تتجدّد كل أربع ساعات، وهي نفسها التي تظهر في الصفحة الرئيسية</string>
 </resources>

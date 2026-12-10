@@ -329,12 +329,12 @@
     <string name="video_frame_star">Stern</string>
     <string name="video_frame_arch">Bogen</string>
     <string name="video_marker_multicolor">Mehrfarbig</string>
-    <string name="glass_widget_ayah_description">Derselbe Vers des Tages wie auf der Startseite</string>
-    <string name="glass_widget_ayah_label">Vers des Tages</string>
+    <string name="glass_widget_ayah_description">Ein Vers zum Nachsinnen, alle vier Stunden neu: derselbe wie auf der Startseite</string>
+    <string name="glass_widget_ayah_label">Vers zum Nachsinnen</string>
     <string name="glass_widget_clock_description">Uhr mit Hidschri- und gregorianischem Datum auf Milchglas</string>
     <string name="glass_widget_clock_label">Uhr und Datum</string>
-    <string name="glass_widget_day_description">Gruß, Wochentag, Uhrzeit, Hidschri- und gregorianisches Datum mit dem Vers des Tages auf Milchglas</string>
-    <string name="quran_calendar_widget_label">Kalender und Vers des Tages</string>
+    <string name="glass_widget_day_description">Gruß, Wochentag, Uhrzeit, Hidschri- und gregorianisches Datum mit einem Vers zum Nachsinnen auf Milchglas</string>
+    <string name="quran_calendar_widget_label">Kalender und Vers zum Nachsinnen</string>
     <string name="madinah_ayah_tools">Vers-Werkzeuge</string>
     <string name="madinah_current_page">Seite %1$s</string>
     <string name="madinah_home_subtitle">Mus-haf von Medina</string>
@@ -377,7 +377,7 @@
     <string name="bookmark_save_failed">Der Vers konnte nicht gespeichert werden. Bitte versuche es erneut.</string>
     <string name="bookmark_saved_hint">Vers zu den Lesezeichen hinzugefügt</string>
     <string name="continue_listening">Weiter hören · %1$s</string>
-    <string name="daily_ayah">Vers des Tages</string>
+    <string name="daily_ayah">Vers zum Nachsinnen</string>
     <string name="daily_ayah_meta">%1$s • Vers %2$s</string>
     <string name="daily_ayah_open">Zur Seite</string>
     <string name="glass_widget_config_title">Widget-Aussehen</string>
@@ -393,7 +393,7 @@
     <string name="sleep_surah">Ende der Sure</string>
     <string name="sleep_timer">Schlaf-Timer</string>
     <string name="whats_new">Neuigkeiten</string>
-    <string name="whats_new_body">Weiterhören von der Startseite, Schlaf-Timer, optionale tägliche Erinnerung, Leseaktivität und ein Lese-Widget. Entdecke den Vers des Tages und setze ein Lesezeichen, indem du die Versnummer gedrückt hältst.</string>
+    <string name="whats_new_body">Weiterhören von der Startseite, Schlaf-Timer, optionale tägliche Erinnerung, Leseaktivität und ein Lese-Widget. Entdecke den Vers zum Nachsinnen und setze ein Lesezeichen, indem du die Versnummer gedrückt hältst.</string>
     <string name="widget_page">Seite %1$d</string>
     <string name="widget_reading">Weiterlesen</string>
     <string name="wird_reminder">Tägliche Wird-Erinnerung</string>

@@ -329,12 +329,12 @@
     <string name="video_frame_star">Stêrk</string>
     <string name="video_frame_arch">Kevan</string>
     <string name="video_marker_multicolor">Pirreng</string>
-    <string name="glass_widget_ayah_description">Heman ayeta rojê ya ku li ser rûpela Destpêkê xuya dike</string>
-    <string name="glass_widget_ayah_label">Ayeta rojê</string>
+    <string name="glass_widget_ayah_description">Heman ayeta ji bo ramanê ya ku li ser rûpela Destpêkê xuya dike</string>
+    <string name="glass_widget_ayah_label">Ayeta ji bo ramanê</string>
     <string name="glass_widget_clock_description">Demjimêr bi dîroka Hicrî û Mîladî li ser cama mijdar</string>
     <string name="glass_widget_clock_label">Demjimêr û dîrok</string>
-    <string name="glass_widget_day_description">Silav, roj, demjimêr, dîrokên Hicrî û Mîladî û ayeta rojê li ser cama mijdar</string>
-    <string name="quran_calendar_widget_label">Salname û ayeta rojê</string>
+    <string name="glass_widget_day_description">Silav, roj, demjimêr, dîrokên Hicrî û Mîladî û ayeta ji bo ramanê li ser cama mijdar</string>
+    <string name="quran_calendar_widget_label">Salname û ayeta ji bo ramanê</string>
     <string name="madinah_ayah_tools">Amûrên ayetê</string>
     <string name="madinah_current_page">Rûpel %1$s</string>
     <string name="madinah_home_subtitle">Mushafa Medîneyê</string>
@@ -377,7 +377,7 @@
     <string name="bookmark_save_failed">Ayet nehat tomarkirin. Ji kerema xwe dîsa biceribîne.</string>
     <string name="bookmark_saved_hint">Ayet li nîşankirinan hat tomarkirin</string>
     <string name="continue_listening">Guhdarîkirinê bidomîne · %1$s</string>
-    <string name="daily_ayah">Ayeta rojê</string>
+    <string name="daily_ayah">Ayeta ji bo ramanê</string>
     <string name="daily_ayah_meta">%1$s • ayet %2$s</string>
     <string name="daily_ayah_open">Here rûpelê</string>
     <string name="glass_widget_config_title">Xuyabûna wîdgetê</string>
@@ -393,7 +393,7 @@
     <string name="sleep_surah">Dawiya sûreyê</string>
     <string name="sleep_timer">Demjimêra xewê</string>
     <string name="whats_new">Çi nû ye</string>
-    <string name="whats_new_body">Ji Destpêkê guhdarîkirinê bidomîne, demjimêra xewê, bîranîna rojane ya bijarte, çalakiya xwendinê û wîdgeta xwendinê. Ayeta rojê kifş bike û bi girtina hejmara ayetekê wê nîşan bike.</string>
+    <string name="whats_new_body">Ji Destpêkê guhdarîkirinê bidomîne, demjimêra xewê, bîranîna rojane ya bijarte, çalakiya xwendinê û wîdgeta xwendinê. Ayeta ji bo ramanê kifş bike û bi girtina hejmara ayetekê wê nîşan bike.</string>
     <string name="widget_page">Rûpel %1$d</string>
     <string name="widget_reading">Xwendinê bidomîne</string>
     <string name="wird_reminder">Bîranîna wirda rojane</string>

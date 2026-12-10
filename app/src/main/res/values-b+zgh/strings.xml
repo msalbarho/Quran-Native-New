@@ -329,12 +329,12 @@
     <string name="video_frame_star">ⵉⵜⵔⵉ</string>
     <string name="video_frame_arch">ⴰⵎⵃⵔⴰⴱ</string>
     <string name="video_marker_multicolor">ⵙ ⵡⴰⵟⵟⴰⵙ ⵏ ⵉⴽⵍⴰⵏ</string>
-    <string name="glass_widget_ayah_description">ⵜⴰⵢⴰⵜ ⵏ ⵡⴰⵙⵙ ⵏⵏⴰ ⵉⵜⵜⴱⴰⵢⴰⵏⵏ ⴳ ⵜⵙⵏⴰ ⵜⴰⵎⵣⵡⴰⵔⵓⵜ</string>
-    <string name="glass_widget_ayah_label">ⵜⴰⵢⴰⵜ ⵏ ⵡⴰⵙⵙ</string>
+    <string name="glass_widget_ayah_description">ⵜⴰⵢⴰⵜ ⵏ ⵓⵙⵡⵉⵏⴳⵎ ⵏⵏⴰ ⵉⵜⵜⴱⴰⵢⴰⵏⵏ ⴳ ⵜⵙⵏⴰ ⵜⴰⵎⵣⵡⴰⵔⵓⵜ</string>
+    <string name="glass_widget_ayah_label">ⵜⴰⵢⴰⵜ ⵏ ⵓⵙⵡⵉⵏⴳⵎ</string>
     <string name="glass_widget_clock_description">ⵜⴰⵙⵔⴰⴳⵜ ⴷ ⵓⵣⵎⵣ ⴰⵀⵉⵊⵔⵉ ⴷ ⵓⵎⵉⵍⴰⴷⵉ ⵅⴼ ⵜⵊⴰⵊⵜ ⵜⴰⵎⵍⵍⴰⵍⵜ</string>
     <string name="glass_widget_clock_label">ⵜⴰⵙⵔⴰⴳⵜ ⴷ ⵓⵣⵎⵣ</string>
-    <string name="glass_widget_day_description">ⴰⵙⵏⵓⴱⴳ, ⴰⵙⵙ, ⵜⴰⵙⵔⴰⴳⵜ, ⴰⵣⵎⵣ ⴰⵀⵉⵊⵔⵉ ⴷ ⵓⵎⵉⵍⴰⴷⵉ ⴷ ⵜⴰⵢⴰⵜ ⵏ ⵡⴰⵙⵙ ⵅⴼ ⵜⵊⴰⵊⵜ ⵜⴰⵎⵍⵍⴰⵍⵜ</string>
-    <string name="quran_calendar_widget_label">ⴰⵣⵎⵣ ⴷ ⵜⴰⵢⴰⵜ ⵏ ⵡⴰⵙⵙ</string>
+    <string name="glass_widget_day_description">ⴰⵙⵏⵓⴱⴳ, ⴰⵙⵙ, ⵜⴰⵙⵔⴰⴳⵜ, ⴰⵣⵎⵣ ⴰⵀⵉⵊⵔⵉ ⴷ ⵓⵎⵉⵍⴰⴷⵉ ⴷ ⵜⴰⵢⴰⵜ ⵏ ⵓⵙⵡⵉⵏⴳⵎ ⵅⴼ ⵜⵊⴰⵊⵜ ⵜⴰⵎⵍⵍⴰⵍⵜ</string>
+    <string name="quran_calendar_widget_label">ⴰⵣⵎⵣ ⴷ ⵜⴰⵢⴰⵜ ⵏ ⵓⵙⵡⵉⵏⴳⵎ</string>
     <string name="madinah_ayah_tools">ⵉⵎⴰⵙⵙⵏ ⵏ ⵜⴰⵢⴰⵜ</string>
     <string name="madinah_current_page">ⵜⴰⵙⵏⴰ %1$s</string>
     <string name="madinah_home_subtitle">ⵍⵎⵓⵙⵃⴰⴼ ⵏ ⵍⵎⴰⴷⵉⵏⴰ</string>
@@ -377,7 +377,7 @@
     <string name="bookmark_save_failed">ⵓⵔ ⵜⵜⵓⵙⴽⵍⵙ ⵜⴰⵢⴰⵜ. ⴰⵍⵙ ⵜⵉⵔⵎⵉⵜ.</string>
     <string name="bookmark_saved_hint">ⵜⴰⵢⴰⵜ ⵜⵜⵓⵙⴽⵍⵙ ⴳ ⵉⵛⵔⴰⴹ</string>
     <string name="continue_listening">ⴽⵎⵎⵍ ⴰⵙⴼⵍⴷ · %1$s</string>
-    <string name="daily_ayah">ⵜⴰⵢⴰⵜ ⵏ ⵡⴰⵙⵙ</string>
+    <string name="daily_ayah">ⵜⴰⵢⴰⵜ ⵏ ⵓⵙⵡⵉⵏⴳⵎ</string>
     <string name="daily_ayah_meta">%1$s • ⵜⴰⵢⴰⵜ %2$s</string>
     <string name="daily_ayah_open">ⴷⴷⵓ ⵙ ⵜⴰⵙⵏⴰ</string>
     <string name="glass_widget_config_title">ⴰⵙⴽⴽⵉⵍ ⵏ ⵡⵉⴷⵊⵉⵜ</string>
@@ -393,7 +393,7 @@
     <string name="sleep_surah">ⵜⵉⴳⵉⵔⴰ ⵏ ⵜⵙⵓⵔⵜ</string>
     <string name="sleep_timer">ⴰⵎⵙⵙⵓⴷⵙ ⵏ ⵉⴹⵙ</string>
     <string name="whats_new">ⵎⴰ ⵉⵜⵜⵓⵙⵏⴼⵍⵏ</string>
-    <string name="whats_new_body">ⴽⵎⵎⵍ ⴰⵙⴼⵍⴷ ⵙⴳ ⵜⵙⵏⴰ ⵜⴰⵎⵣⵡⴰⵔⵓⵜ, ⴰⵎⵙⵙⵓⴷⵙ ⵏ ⵉⴹⵙ, ⴰⵙⵎⵜⵜⵉ ⵏ ⵢⴰⵍ ⴰⵙⵙ ⵙ ⵓⴼⵔⴰⵏ, ⵜⴰⵎⵙⴽⵉⵜ ⵏ ⵜⵖⵔⵉ ⴷ ⵡⵉⴷⵊⵉⵜ ⵏ ⵜⵖⵔⵉ. ⴰⴼ ⵜⴰⵢⴰⵜ ⵏ ⵡⴰⵙⵙ ⵜⵙⴽⵍⵙⴷ ⵜⴰⵢⴰⵜ ⵙ ⵓⵟⵟⴰⴼ ⵅⴼ ⵓⵟⵟⵓⵏ ⵏⵏⵙ.</string>
+    <string name="whats_new_body">ⴽⵎⵎⵍ ⴰⵙⴼⵍⴷ ⵙⴳ ⵜⵙⵏⴰ ⵜⴰⵎⵣⵡⴰⵔⵓⵜ, ⴰⵎⵙⵙⵓⴷⵙ ⵏ ⵉⴹⵙ, ⴰⵙⵎⵜⵜⵉ ⵏ ⵢⴰⵍ ⴰⵙⵙ ⵙ ⵓⴼⵔⴰⵏ, ⵜⴰⵎⵙⴽⵉⵜ ⵏ ⵜⵖⵔⵉ ⴷ ⵡⵉⴷⵊⵉⵜ ⵏ ⵜⵖⵔⵉ. ⴰⴼ ⵜⴰⵢⴰⵜ ⵏ ⵓⵙⵡⵉⵏⴳⵎ ⵜⵙⴽⵍⵙⴷ ⵜⴰⵢⴰⵜ ⵙ ⵓⵟⵟⴰⴼ ⵅⴼ ⵓⵟⵟⵓⵏ ⵏⵏⵙ.</string>
     <string name="widget_page">ⵜⴰⵙⵏⴰ %1$d</string>
     <string name="widget_reading">ⴽⵎⵎⵍ ⵜⵉⵖⵔⵉ</string>
     <string name="wird_reminder">ⴰⵙⵎⵜⵜⵉ ⵏ ⵍⵡⵉⵔⴷ ⵏ ⵢⴰⵍ ⴰⵙⵙ</string>

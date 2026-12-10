@@ -329,12 +329,12 @@
     <string name="video_frame_star">Étoile</string>
     <string name="video_frame_arch">Arc</string>
     <string name="video_marker_multicolor">Multicolore</string>
-    <string name="glass_widget_ayah_description">Le même verset du jour que sur l’écran d’accueil</string>
-    <string name="glass_widget_ayah_label">Verset du jour</string>
+    <string name="glass_widget_ayah_description">Un verset à méditer, renouvelé toutes les quatre heures : le même que sur l’écran d’accueil</string>
+    <string name="glass_widget_ayah_label">Verset à méditer</string>
     <string name="glass_widget_clock_description">Horloge avec dates hégirienne et grégorienne sur verre dépoli</string>
     <string name="glass_widget_clock_label">Horloge et date</string>
-    <string name="glass_widget_day_description">Salutation, jour, heure, dates hégirienne et grégorienne avec le verset du jour sur verre dépoli</string>
-    <string name="quran_calendar_widget_label">Calendrier et verset du jour</string>
+    <string name="glass_widget_day_description">Salutation, jour, heure, dates hégirienne et grégorienne avec un verset à méditer sur verre dépoli</string>
+    <string name="quran_calendar_widget_label">Calendrier et verset à méditer</string>
     <string name="madinah_ayah_tools">Outils du verset</string>
     <string name="madinah_current_page">Page %1$s</string>
     <string name="madinah_home_subtitle">Mushaf de Médine</string>
@@ -377,7 +377,7 @@
     <string name="bookmark_save_failed">Impossible d’enregistrer le verset. Veuillez réessayer.</string>
     <string name="bookmark_saved_hint">Verset ajouté aux signets</string>
     <string name="continue_listening">Reprendre l’écoute · %1$s</string>
-    <string name="daily_ayah">Verset du jour</string>
+    <string name="daily_ayah">Verset à méditer</string>
     <string name="daily_ayah_meta">%1$s • verset %2$s</string>
     <string name="daily_ayah_open">Aller à la page</string>
     <string name="glass_widget_config_title">Apparence du widget</string>
@@ -393,7 +393,7 @@
     <string name="sleep_surah">Fin de la sourate</string>
     <string name="sleep_timer">Minuteur de sommeil</string>
     <string name="whats_new">Nouveautés</string>
-    <string name="whats_new_body">Reprise de l’écoute depuis l’accueil, minuteur de sommeil, rappel quotidien facultatif, activité de lecture et widget de lecture. Découvrez le verset du jour et ajoutez un verset aux signets en maintenant son numéro.</string>
+    <string name="whats_new_body">Reprise de l’écoute depuis l’accueil, minuteur de sommeil, rappel quotidien facultatif, activité de lecture et widget de lecture. Découvrez un verset à méditer et ajoutez un verset aux signets en maintenant son numéro.</string>
     <string name="widget_page">Page %1$d</string>
     <string name="widget_reading">Reprendre la lecture</string>
     <string name="wird_reminder">Rappel quotidien du wird</string>

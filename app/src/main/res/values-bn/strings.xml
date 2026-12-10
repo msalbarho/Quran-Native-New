@@ -329,12 +329,12 @@
     <string name="video_frame_star">তারকা</string>
     <string name="video_frame_arch">মিহরাব</string>
     <string name="video_marker_multicolor">বহুরঙা</string>
-    <string name="glass_widget_ayah_description">হোম স্ক্রিনে দেখানো আজকের সেই একই আয়াত</string>
-    <string name="glass_widget_ayah_label">আজকের আয়াত</string>
+    <string name="glass_widget_ayah_description">হোম স্ক্রিনে দেখানো সেই একই ভাবনার আয়াত</string>
+    <string name="glass_widget_ayah_label">ভাবনার আয়াত</string>
     <string name="glass_widget_clock_description">ঘষা কাচের ওপর হিজরি ও খ্রিস্টীয় তারিখসহ ঘড়ি</string>
     <string name="glass_widget_clock_label">ঘড়ি ও তারিখ</string>
-    <string name="glass_widget_day_description">ঘষা কাচের ওপর শুভেচ্ছা, দিন, ঘড়ি, হিজরি ও খ্রিস্টীয় তারিখ এবং আজকের আয়াত</string>
-    <string name="quran_calendar_widget_label">ক্যালেন্ডার ও আজকের আয়াত</string>
+    <string name="glass_widget_day_description">ঘষা কাচের ওপর শুভেচ্ছা, দিন, ঘড়ি, হিজরি ও খ্রিস্টীয় তারিখ এবং ভাবনার আয়াত</string>
+    <string name="quran_calendar_widget_label">ক্যালেন্ডার ও ভাবনার আয়াত</string>
     <string name="madinah_ayah_tools">আয়াতের টুল</string>
     <string name="madinah_current_page">পৃষ্ঠা %1$s</string>
     <string name="madinah_home_subtitle">মদিনা মুসহাফ</string>
@@ -377,7 +377,7 @@
     <string name="bookmark_save_failed">আয়াত সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।</string>
     <string name="bookmark_saved_hint">আয়াত বুকমার্কে সংরক্ষিত হয়েছে</string>
     <string name="continue_listening">শোনা চালিয়ে যান · %1$s</string>
-    <string name="daily_ayah">আজকের আয়াত</string>
+    <string name="daily_ayah">ভাবনার আয়াত</string>
     <string name="daily_ayah_meta">%1$s • আয়াত %2$s</string>
     <string name="daily_ayah_open">পৃষ্ঠায় যান</string>
     <string name="glass_widget_config_title">উইজেটের চেহারা</string>
@@ -393,7 +393,7 @@
     <string name="sleep_surah">সূরার শেষ পর্যন্ত</string>
     <string name="sleep_timer">স্লিপ টাইমার</string>
     <string name="whats_new">নতুন কী</string>
-    <string name="whats_new_body">হোম থেকে শোনা চালিয়ে যাওয়া, স্লিপ টাইমার, ঐচ্ছিক দৈনিক রিমাইন্ডার, পড়ার কার্যকলাপ এবং পড়ার উইজেট। আজকের আয়াত দেখুন এবং আয়াত নম্বর চেপে ধরে আয়াত বুকমার্ক করুন।</string>
+    <string name="whats_new_body">হোম থেকে শোনা চালিয়ে যাওয়া, স্লিপ টাইমার, ঐচ্ছিক দৈনিক রিমাইন্ডার, পড়ার কার্যকলাপ এবং পড়ার উইজেট। ভাবনার আয়াত দেখুন এবং আয়াত নম্বর চেপে ধরে আয়াত বুকমার্ক করুন।</string>
     <string name="widget_page">পৃষ্ঠা %1$d</string>
     <string name="widget_reading">পড়া চালিয়ে যান</string>
     <string name="wird_reminder">দৈনিক ওয়ির্দ রিমাইন্ডার</string>

@@ -329,12 +329,12 @@
     <string name="video_frame_star">Stjerne</string>
     <string name="video_frame_arch">Bue</string>
     <string name="video_marker_multicolor">Flerfarget</string>
-    <string name="glass_widget_ayah_description">Det samme dagens vers som på startsiden</string>
-    <string name="glass_widget_ayah_label">Dagens vers</string>
+    <string name="glass_widget_ayah_description">Et vers til ettertanke, fornyes hver fjerde time: det samme som på startsiden</string>
+    <string name="glass_widget_ayah_label">Vers til ettertanke</string>
     <string name="glass_widget_clock_description">Klokke med hijri- og gregoriansk dato på frostet glass</string>
     <string name="glass_widget_clock_label">Klokke og dato</string>
-    <string name="glass_widget_day_description">Hilsen, ukedag, klokke, hijri- og gregoriansk dato med dagens vers på frostet glass</string>
-    <string name="quran_calendar_widget_label">Kalender og dagens vers</string>
+    <string name="glass_widget_day_description">Hilsen, ukedag, klokke, hijri- og gregoriansk dato med et vers til ettertanke på frostet glass</string>
+    <string name="quran_calendar_widget_label">Kalender og vers til ettertanke</string>
     <string name="madinah_ayah_tools">Versverktøy</string>
     <string name="madinah_current_page">Side %1$s</string>
     <string name="madinah_home_subtitle">Medina-mushaf</string>
@@ -377,7 +377,7 @@
     <string name="bookmark_save_failed">Kunne ikke lagre verset. Prøv igjen.</string>
     <string name="bookmark_saved_hint">Verset er lagret i bokmerker</string>
     <string name="continue_listening">Fortsett å lytte · %1$s</string>
-    <string name="daily_ayah">Dagens vers</string>
+    <string name="daily_ayah">Vers til ettertanke</string>
     <string name="daily_ayah_meta">%1$s • vers %2$s</string>
     <string name="daily_ayah_open">Gå til siden</string>
     <string name="glass_widget_config_title">Widgetens utseende</string>
@@ -393,7 +393,7 @@
     <string name="sleep_surah">Slutten av suraen</string>
     <string name="sleep_timer">Søvntimer</string>
     <string name="whats_new">Nyheter</string>
-    <string name="whats_new_body">Fortsett å lytte fra startsiden, søvntimer, valgfri daglig påminnelse, leseaktivitet og en lesewidget. Oppdag dagens vers, og bokmerk et vers ved å holde inne versnummeret.</string>
+    <string name="whats_new_body">Fortsett å lytte fra startsiden, søvntimer, valgfri daglig påminnelse, leseaktivitet og en lesewidget. Oppdag et vers til ettertanke, og bokmerk et vers ved å holde inne versnummeret.</string>
     <string name="widget_page">Side %1$d</string>
     <string name="widget_reading">Fortsett å lese</string>
     <string name="wird_reminder">Daglig wird-påminnelse</string>

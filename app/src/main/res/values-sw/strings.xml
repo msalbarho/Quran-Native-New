@@ -329,12 +329,12 @@
     <string name="video_frame_star">Nyota</string>
     <string name="video_frame_arch">Tao</string>
     <string name="video_marker_multicolor">Rangi nyingi</string>
-    <string name="glass_widget_ayah_description">Aya ileile ya leo inayoonekana kwenye skrini ya Mwanzo</string>
-    <string name="glass_widget_ayah_label">Aya ya leo</string>
+    <string name="glass_widget_ayah_description">Aya ileile ya kutafakari inayoonekana kwenye skrini ya Mwanzo</string>
+    <string name="glass_widget_ayah_label">Aya ya kutafakari</string>
     <string name="glass_widget_clock_description">Saa yenye tarehe za Hijria na Gregori juu ya kioo chenye ukungu</string>
     <string name="glass_widget_clock_label">Saa na tarehe</string>
-    <string name="glass_widget_day_description">Salamu, siku, saa, tarehe za Hijria na Gregori pamoja na aya ya leo juu ya kioo chenye ukungu</string>
-    <string name="quran_calendar_widget_label">Kalenda na aya ya leo</string>
+    <string name="glass_widget_day_description">Salamu, siku, saa, tarehe za Hijria na Gregori pamoja na aya ya kutafakari juu ya kioo chenye ukungu</string>
+    <string name="quran_calendar_widget_label">Kalenda na aya ya kutafakari</string>
     <string name="madinah_ayah_tools">Zana za aya</string>
     <string name="madinah_current_page">Ukurasa %1$s</string>
     <string name="madinah_home_subtitle">Mushafi wa Madina</string>
@@ -377,7 +377,7 @@
     <string name="bookmark_save_failed">Imeshindikana kuhifadhi aya. Tafadhali jaribu tena.</string>
     <string name="bookmark_saved_hint">Aya imehifadhiwa kwenye alamisho</string>
     <string name="continue_listening">Endelea kusikiliza · %1$s</string>
-    <string name="daily_ayah">Aya ya leo</string>
+    <string name="daily_ayah">Aya ya kutafakari</string>
     <string name="daily_ayah_meta">%1$s • aya %2$s</string>
     <string name="daily_ayah_open">Nenda kwenye ukurasa</string>
     <string name="glass_widget_config_title">Mwonekano wa wijeti</string>
@@ -393,7 +393,7 @@
     <string name="sleep_surah">Mwisho wa sura</string>
     <string name="sleep_timer">Kipima muda cha kulala</string>
     <string name="whats_new">Mapya</string>
-    <string name="whats_new_body">Endelea kusikiliza kutoka Mwanzo, kipima muda cha kulala, kikumbusho cha kila siku cha hiari, shughuli za kusoma na wijeti ya kusoma. Gundua aya ya leo na uweke alamisho kwa aya kwa kushikilia namba yake.</string>
+    <string name="whats_new_body">Endelea kusikiliza kutoka Mwanzo, kipima muda cha kulala, kikumbusho cha kila siku cha hiari, shughuli za kusoma na wijeti ya kusoma. Gundua aya ya kutafakari na uweke alamisho kwa aya kwa kushikilia namba yake.</string>
     <string name="widget_page">Ukurasa %1$d</string>
     <string name="widget_reading">Endelea kusoma</string>
     <string name="wird_reminder">Kikumbusho cha wirdi ya kila siku</string>
