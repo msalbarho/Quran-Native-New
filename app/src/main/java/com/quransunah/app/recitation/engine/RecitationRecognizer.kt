@@ -4,7 +4,7 @@ package com.quransunah.app.recitation.engine
  * Pluggable speech recognizer used by the recitation trainer.
  * Implementations: [AndroidSpeechRecognizer] (system recognizer, ar-SA, live partial results)
  * [WhisperRecognizer] (on-device whisper.cpp running the Quran-tuned tarteel-ai/whisper-base-ar-quran)
- * and [ZipformerRecognizer] (on-device streaming phoneme recognizer Zipformer Quran 3.1 via sherpa-onnx; default).
+ * and [ZipformerRecognizer] (on-device streaming phoneme recognizer Zipformer Quran 3.2 via sherpa-onnx; default).
  */
 interface RecitationRecognizer {
     val id: String

@@ -12,9 +12,9 @@
     <string name="recitation_whisper_downloading">Téléchargement… %1$d%%</string>
     <string name="recitation_whisper_ready">Modèle prêt</string>
     <string name="recitation_whisper_delete">Supprimer le modèle</string>
-    <string name="recitation_license_model">Licence Zipformer Quran 3.1 (NPL-1.2)</string>
+    <string name="recitation_license_model">Licence Zipformer Quran 3.2 (NPL-1.2)</string>
     <string name="recitation_license_sherpa">Licence sherpa-onnx (Apache-2.0)</string>
-    <string name="recitation_zipformer_notice">L\'application écoute votre récitation sur votre appareil, sans Internet, et colore chaque mot au fur et à mesure, grâce au modèle Zipformer Quran 3.1 de Quran Lab.</string>
+    <string name="recitation_zipformer_notice">L\'application écoute votre récitation sur votre appareil, sans Internet, et colore chaque mot au fur et à mesure, grâce au modèle Zipformer Quran 3.2 de Quran Lab.</string>
     <string name="recitation_disclaimer">La vérification automatique de la récitation et du tajwid peut se tromper. Elle ne remplace pas un enseignant qualifié et ne constitue pas un avis religieux sur la récitation de quiconque.</string>
     <string name="recitation_understood">J\'ai compris</string>
     <string name="recitation_close">Fermer</string>

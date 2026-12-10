@@ -12,9 +12,9 @@
     <string name="recitation_whisper_downloading">ⴰⴳⵎⵎⵉ… %1$d%%</string>
     <string name="recitation_whisper_ready">ⴰⵎⴷⵢⴰ ⵉⵡⵊⴷ</string>
     <string name="recitation_whisper_delete">ⴽⴽⵙ ⴰⵎⴷⵢⴰ</string>
-    <string name="recitation_license_model">ⵜⵓⵔⴰⴳⵜ ⵏ Zipformer Quran 3.1 (NPL-1.2)</string>
+    <string name="recitation_license_model">ⵜⵓⵔⴰⴳⵜ ⵏ Zipformer Quran 3.2 (NPL-1.2)</string>
     <string name="recitation_license_sherpa">ⵜⵓⵔⴰⴳⵜ ⵏ sherpa-onnx (Apache-2.0)</string>
-    <string name="recitation_zipformer_notice">ⵜⴰⵙⵏⵙⵉⵡⵜ ⵜⵙⴼⵍⵍⵓⵙ ⵉ ⵜⵖⵓⵔⵉ ⵏⵏⴽ ⴳ ⵓⵙⴰⴳⴳⴰⵡ ⵏⵏⴽ ⴱⵍⴰ ⴰⵏⵜⵔⵏⵉⵜ ⵜⵙⵙⵉⵏⵖ ⴽⵓ ⴰⵡⴰⵍ ⵎⵏⵉⴷ ⵜⵏⵏⵉⵜ, ⵙ ⵓⵎⴷⵢⴰ Zipformer Quran 3.1 ⵏ Quran Lab.</string>
+    <string name="recitation_zipformer_notice">ⵜⴰⵙⵏⵙⵉⵡⵜ ⵜⵙⴼⵍⵍⵓⵙ ⵉ ⵜⵖⵓⵔⵉ ⵏⵏⴽ ⴳ ⵓⵙⴰⴳⴳⴰⵡ ⵏⵏⴽ ⴱⵍⴰ ⴰⵏⵜⵔⵏⵉⵜ ⵜⵙⵙⵉⵏⵖ ⴽⵓ ⴰⵡⴰⵍ ⵎⵏⵉⴷ ⵜⵏⵏⵉⵜ, ⵙ ⵓⵎⴷⵢⴰ Zipformer Quran 3.2 ⵏ Quran Lab.</string>
     <string name="recitation_disclaimer">ⴰⵙⵙⵉⴼⴹ ⴰⵡⵓⵔⵎⴰⵏ ⵏ ⵜⵖⵓⵔⵉ ⴷ ⵜⵊⵡⵉⴷ ⵉⵣⵎⵔ ⴰⴷ ⵉⵣⴳⵍ. ⵓⵔ ⵉⵙⵏⴼⴰⵍ ⴰⵙⵍⵎⴰⴷ ⵉⵎⵓⴽⵏⵏ ⵓⵔ ⵉⴳⵉ ⴰⵙⵖⵜ ⴰⴷⵉⵏⴰⵏ ⵅⴼ ⵜⵖⵓⵔⵉ ⵏ ⵃⴷⴷ.</string>
     <string name="recitation_understood">ⵙⵙⵏⵖ</string>
     <string name="recitation_close">ⵇⵇⵏ</string>

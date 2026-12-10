@@ -12,9 +12,9 @@
     <string name="recitation_whisper_downloading">ډاونلوډ کېږي… %1$d%%</string>
     <string name="recitation_whisper_ready">ماډل چمتو دی</string>
     <string name="recitation_whisper_delete">ماډل ړنګ کړئ</string>
-    <string name="recitation_license_model">د Zipformer Quran 3.1 جواز (NPL-1.2)</string>
+    <string name="recitation_license_model">د Zipformer Quran 3.2 جواز (NPL-1.2)</string>
     <string name="recitation_license_sherpa">د sherpa-onnx جواز (Apache-2.0)</string>
-    <string name="recitation_zipformer_notice">اپ ستاسو تلاوت ستاسو په وسیله کې پرته له انټرنېټه اوري او هره کلمه د ویلو پر مهال رنګوي، د Quran Lab د Zipformer Quran 3.1 ماډل په کارولو سره.</string>
+    <string name="recitation_zipformer_notice">اپ ستاسو تلاوت ستاسو په وسیله کې پرته له انټرنېټه اوري او هره کلمه د ویلو پر مهال رنګوي، د Quran Lab د Zipformer Quran 3.2 ماډل په کارولو سره.</string>
     <string name="recitation_disclaimer">د تلاوت او تجوید اتومات ارزونه ښايي تېروتنه وکړي. دا د وړ استاذ ځای نه نیسي او د هیچا د تلاوت په اړه شرعي حکم نه دی.</string>
     <string name="recitation_understood">پوه شوم</string>
     <string name="recitation_close">بندول</string>

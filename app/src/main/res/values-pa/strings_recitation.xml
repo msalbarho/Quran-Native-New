@@ -12,9 +12,9 @@
     <string name="recitation_whisper_downloading">ਡਾਊਨਲੋਡ ਹੋ ਰਿਹਾ ਹੈ… %1$d%%</string>
     <string name="recitation_whisper_ready">ਮਾਡਲ ਤਿਆਰ ਹੈ</string>
     <string name="recitation_whisper_delete">ਮਾਡਲ ਮਿਟਾਓ</string>
-    <string name="recitation_license_model">Zipformer Quran 3.1 ਲਾਇਸੈਂਸ (NPL-1.2)</string>
+    <string name="recitation_license_model">Zipformer Quran 3.2 ਲਾਇਸੈਂਸ (NPL-1.2)</string>
     <string name="recitation_license_sherpa">sherpa-onnx ਲਾਇਸੈਂਸ (Apache-2.0)</string>
-    <string name="recitation_zipformer_notice">ਐਪ Quran Lab ਦੇ Zipformer Quran 3.1 ਮਾਡਲ ਨਾਲ ਤੁਹਾਡੀ ਤਿਲਾਵਤ ਤੁਹਾਡੀ ਡਿਵਾਈਸ ਉੱਤੇ ਬਿਨਾਂ ਇੰਟਰਨੈੱਟ ਸੁਣਦੀ ਹੈ ਅਤੇ ਹਰ ਸ਼ਬਦ ਬੋਲਦੇ ਹੀ ਉਸਨੂੰ ਰੰਗ ਦਿੰਦੀ ਹੈ।</string>
+    <string name="recitation_zipformer_notice">ਐਪ Quran Lab ਦੇ Zipformer Quran 3.2 ਮਾਡਲ ਨਾਲ ਤੁਹਾਡੀ ਤਿਲਾਵਤ ਤੁਹਾਡੀ ਡਿਵਾਈਸ ਉੱਤੇ ਬਿਨਾਂ ਇੰਟਰਨੈੱਟ ਸੁਣਦੀ ਹੈ ਅਤੇ ਹਰ ਸ਼ਬਦ ਬੋਲਦੇ ਹੀ ਉਸਨੂੰ ਰੰਗ ਦਿੰਦੀ ਹੈ।</string>
     <string name="recitation_disclaimer">ਤਿਲਾਵਤ ਅਤੇ ਤਜਵੀਦ ਦੀ ਆਟੋਮੈਟਿਕ ਜਾਂਚ ਗਲਤ ਹੋ ਸਕਦੀ ਹੈ। ਇਹ ਕਿਸੇ ਯੋਗ ਉਸਤਾਦ ਦੀ ਥਾਂ ਨਹੀਂ ਲੈਂਦੀ ਅਤੇ ਕਿਸੇ ਦੀ ਤਿਲਾਵਤ ਬਾਰੇ ਧਾਰਮਿਕ ਫ਼ੈਸਲਾ ਨਹੀਂ ਹੈ।</string>
     <string name="recitation_understood">ਸਮਝ ਗਿਆ</string>
     <string name="recitation_close">ਬੰਦ ਕਰੋ</string>

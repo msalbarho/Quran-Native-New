@@ -12,9 +12,9 @@
     <string name="recitation_whisper_downloading">ডাউনলোড হচ্ছে… %1$d%%</string>
     <string name="recitation_whisper_ready">মডেল প্রস্তুত</string>
     <string name="recitation_whisper_delete">মডেল মুছুন</string>
-    <string name="recitation_license_model">Zipformer Quran 3.1 লাইসেন্স (NPL-1.2)</string>
+    <string name="recitation_license_model">Zipformer Quran 3.2 লাইসেন্স (NPL-1.2)</string>
     <string name="recitation_license_sherpa">sherpa-onnx লাইসেন্স (Apache-2.0)</string>
-    <string name="recitation_zipformer_notice">অ্যাপটি Quran Lab-এর Zipformer Quran 3.1 মডেল ব্যবহার করে আপনার ডিভাইসে ইন্টারনেট ছাড়াই আপনার তিলাওয়াত শোনে এবং প্রতিটি শব্দ বলার সাথে সাথে রঙিন করে।</string>
+    <string name="recitation_zipformer_notice">অ্যাপটি Quran Lab-এর Zipformer Quran 3.2 মডেল ব্যবহার করে আপনার ডিভাইসে ইন্টারনেট ছাড়াই আপনার তিলাওয়াত শোনে এবং প্রতিটি শব্দ বলার সাথে সাথে রঙিন করে।</string>
     <string name="recitation_disclaimer">তিলাওয়াত ও তাজবিদের স্বয়ংক্রিয় যাচাই ভুল হতে পারে। এটি যোগ্য শিক্ষকের বিকল্প নয় এবং কারও তিলাওয়াত সম্পর্কে ধর্মীয় রায় নয়।</string>
     <string name="recitation_understood">বুঝেছি</string>
     <string name="recitation_close">বন্ধ করুন</string>

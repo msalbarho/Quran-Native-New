@@ -12,9 +12,9 @@
     <string name="recitation_whisper_downloading">Waa la soo dejinayaa… %1$d%%</string>
     <string name="recitation_whisper_ready">Moodelku waa diyaar</string>
     <string name="recitation_whisper_delete">Tirtir moodelka</string>
-    <string name="recitation_license_model">Shatiga Zipformer Quran 3.1 (NPL-1.2)</string>
+    <string name="recitation_license_model">Shatiga Zipformer Quran 3.2 (NPL-1.2)</string>
     <string name="recitation_license_sherpa">Shatiga sherpa-onnx (Apache-2.0)</string>
-    <string name="recitation_zipformer_notice">Barnaamijku wuxuu dhegeystaa akhriskaaga qalabkaaga internet la\'aan wuxuuna midabeeyaa eray kasta markaad dhahdo, isagoo isticmaalaya moodelka Zipformer Quran 3.1 ee Quran Lab.</string>
+    <string name="recitation_zipformer_notice">Barnaamijku wuxuu dhegeystaa akhriskaaga qalabkaaga internet la\'aan wuxuuna midabeeyaa eray kasta markaad dhahdo, isagoo isticmaalaya moodelka Zipformer Quran 3.2 ee Quran Lab.</string>
     <string name="recitation_disclaimer">Hubinta tooska ah ee akhriska iyo tajwiidka way khaldami kartaa. Ma beddesho macallin aqoon leh mana aha xukun diimeed oo ku saabsan akhriska qof kasta.</string>
     <string name="recitation_understood">Waan fahmay</string>
     <string name="recitation_close">Xir</string>

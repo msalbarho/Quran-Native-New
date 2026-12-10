@@ -7,7 +7,7 @@ import java.io.File
 import java.util.zip.GZIPInputStream
 
 /**
- * Replays real Zipformer Quran 3.1 streaming transcripts (recorded with the same sherpa-onnx release and model as
+ * Replays real Zipformer Quran 3.2 streaming transcripts (recorded with the same sherpa-onnx release and model as
  * the app, fed in 100 ms chunks) through [PhonemeAligner] and measures colouring against ground truth.
  * Needs the private, git-ignored test data (model output timelines + word phonemes generated from the user's
  * licensed model files), so it is skipped when they are absent, e.g. in a clean checkout.

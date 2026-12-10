@@ -12,9 +12,9 @@
     <string name="recitation_whisper_downloading">Ana saukewa… %1$d%%</string>
     <string name="recitation_whisper_ready">Samfuri ya shirya</string>
     <string name="recitation_whisper_delete">Share samfuri</string>
-    <string name="recitation_license_model">Lasisin Zipformer Quran 3.1 (NPL-1.2)</string>
+    <string name="recitation_license_model">Lasisin Zipformer Quran 3.2 (NPL-1.2)</string>
     <string name="recitation_license_sherpa">Lasisin sherpa-onnx (Apache-2.0)</string>
-    <string name="recitation_zipformer_notice">Manhajar tana sauraron karatunka a kan na\'urarka ba tare da intanet ba kuma tana canza launin kowace kalma yayin da kake faɗinta, ta amfani da samfurin Zipformer Quran 3.1 na Quran Lab.</string>
+    <string name="recitation_zipformer_notice">Manhajar tana sauraron karatunka a kan na\'urarka ba tare da intanet ba kuma tana canza launin kowace kalma yayin da kake faɗinta, ta amfani da samfurin Zipformer Quran 3.2 na Quran Lab.</string>
     <string name="recitation_disclaimer">Duban karatu da tajwidi ta atomatik na iya kuskure. Ba ya maye gurbin ƙwararren malami kuma ba hukuncin addini ba ne kan karatun kowa.</string>
     <string name="recitation_understood">Na gane</string>
     <string name="recitation_close">Rufe</string>

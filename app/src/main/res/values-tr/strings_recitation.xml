@@ -12,9 +12,9 @@
     <string name="recitation_whisper_downloading">İndiriliyor… %%%1$d</string>
     <string name="recitation_whisper_ready">Model hazır</string>
     <string name="recitation_whisper_delete">Modeli sil</string>
-    <string name="recitation_license_model">Zipformer Quran 3.1 lisansı (NPL-1.2)</string>
+    <string name="recitation_license_model">Zipformer Quran 3.2 lisansı (NPL-1.2)</string>
     <string name="recitation_license_sherpa">sherpa-onnx lisansı (Apache-2.0)</string>
-    <string name="recitation_zipformer_notice">Uygulama, Quran Lab’in Zipformer Quran 3.1 modelini kullanarak tilavetinizi cihazınızda internetsiz dinler ve her kelimeyi söyledikçe renklendirir.</string>
+    <string name="recitation_zipformer_notice">Uygulama, Quran Lab’in Zipformer Quran 3.2 modelini kullanarak tilavetinizi cihazınızda internetsiz dinler ve her kelimeyi söyledikçe renklendirir.</string>
     <string name="recitation_disclaimer">Otomatik tilavet ve tecvit kontrolü yanılabilir. Yetkin bir hocanın yerini tutmaz ve kimsenin tilaveti hakkında dini bir hüküm değildir.</string>
     <string name="recitation_understood">Anladım</string>
     <string name="recitation_close">Kapat</string>

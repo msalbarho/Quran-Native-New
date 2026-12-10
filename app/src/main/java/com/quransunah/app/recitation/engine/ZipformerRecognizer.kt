@@ -25,7 +25,7 @@ import kotlin.concurrent.thread
 import kotlin.math.sqrt
 
 /**
- * Bundled Zipformer Quran 3.1 (Quran Lab, NPL-1.2) loaded through sherpa-onnx (Apache-2.0) from the APK assets,
+ * Bundled Zipformer Quran 3.2 (Quran Lab, NPL-1.2) loaded through sherpa-onnx (Apache-2.0) from the APK assets,
  * plus the per-word canonical phonemes of the whole mushaf. Loaded once, lazily, on a background thread.
  */
 class ZipformerEngine(private val context: Context) {
@@ -89,7 +89,7 @@ class ZipformerEngine(private val context: Context) {
 }
 
 /**
- * Streaming recitation checker: microphone → sherpa-onnx OnlineRecognizer (Zipformer Quran 3.1, cache-aware
+ * Streaming recitation checker: microphone → sherpa-onnx OnlineRecognizer (Zipformer Quran 3.2, cache-aware
  * streaming CTC, 0.48 s chunks) → [PhonemeAligner] → live word statuses.
  *
  * Everything heavy runs on a dedicated worker thread; only finished [LiveAlignment] snapshots are posted to the
@@ -102,7 +102,7 @@ class ZipformerRecognizer(
     private val input: () -> AudioInput = { MicInput() },
 ) : AligningRecognizer {
     override val id = "zipformer"
-    override val displayName = "Zipformer Quran 3.1 على الجهاز"
+    override val displayName = "Zipformer Quran 3.2 على الجهاز"
 
     private val main = Handler(Looper.getMainLooper())
     @Volatile private var running = false

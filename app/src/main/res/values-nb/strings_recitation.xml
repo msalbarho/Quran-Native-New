@@ -12,9 +12,9 @@
     <string name="recitation_whisper_downloading">Laster ned… %1$d%%</string>
     <string name="recitation_whisper_ready">Modellen er klar</string>
     <string name="recitation_whisper_delete">Slett modellen</string>
-    <string name="recitation_license_model">Lisens for Zipformer Quran 3.1 (NPL-1.2)</string>
+    <string name="recitation_license_model">Lisens for Zipformer Quran 3.2 (NPL-1.2)</string>
     <string name="recitation_license_sherpa">Lisens for sherpa-onnx (Apache-2.0)</string>
-    <string name="recitation_zipformer_notice">Appen lytter til resitasjonen din på enheten uten internett og fargelegger hvert ord mens du sier det, med modellen Zipformer Quran 3.1 fra Quran Lab.</string>
+    <string name="recitation_zipformer_notice">Appen lytter til resitasjonen din på enheten uten internett og fargelegger hvert ord mens du sier det, med modellen Zipformer Quran 3.2 fra Quran Lab.</string>
     <string name="recitation_disclaimer">Automatisk kontroll av resitasjon og tajwid kan ta feil. Den erstatter ikke en kvalifisert lærer og er ingen religiøs dom over noens resitasjon.</string>
     <string name="recitation_understood">Skjønner</string>
     <string name="recitation_close">Lukk</string>

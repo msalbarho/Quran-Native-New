@@ -12,9 +12,9 @@
     <string name="recitation_whisper_downloading">جارٍ التنزيل… %1$d%%</string>
     <string name="recitation_whisper_ready">النموذج جاهز</string>
     <string name="recitation_whisper_delete">حذف النموذج</string>
-    <string name="recitation_license_model">ترخيص Zipformer Quran 3.1 (NPL-1.2)</string>
+    <string name="recitation_license_model">ترخيص Zipformer Quran 3.2 (NPL-1.2)</string>
     <string name="recitation_license_sherpa">ترخيص sherpa-onnx (Apache-2.0)</string>
-    <string name="recitation_zipformer_notice">يستمع التطبيق إلى تلاوتك على جهازك دون إنترنت ويلوّن الكلمات فور نطقها باستخدام نموذج Zipformer Quran 3.1 من Quran Lab.</string>
+    <string name="recitation_zipformer_notice">يستمع التطبيق إلى تلاوتك على جهازك دون إنترنت ويلوّن الكلمات فور نطقها باستخدام نموذج Zipformer Quran 3.2 من Quran Lab.</string>
     <string name="recitation_disclaimer">التصحيح الآلي للتلاوة والتجويد قد يخطئ، ولا يغني عن معلّم متقن، وليس حكمًا شرعيًا على تلاوة أحد.</string>
     <string name="recitation_understood">فهمت</string>
     <string name="recitation_close">إغلاق</string>

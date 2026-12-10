@@ -17,7 +17,7 @@ import javax.inject.Singleton
 
 /** The three recitation checking engines, in the order shown in Settings. */
 enum class RecitationEngineId(val id: String) {
-    /** Zipformer Quran 3.1 (Quran Lab, NPL-1.2) via sherpa-onnx — bundled, offline, real-time phoneme check. Default. */
+    /** Zipformer Quran 3.2 (Quran Lab, NPL-1.2) via sherpa-onnx — bundled, offline, real-time phoneme check. Default. */
     ZIPFORMER("zipformer"),
     /** whisper.cpp + tarteel-ai/whisper-base-ar-quran, downloaded once on demand into app storage. */
     WHISPER("whisper"),

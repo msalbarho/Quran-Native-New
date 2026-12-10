@@ -12,9 +12,9 @@
     <string name="recitation_whisper_downloading">Yuklab olinmoqda… %1$d%%</string>
     <string name="recitation_whisper_ready">Model tayyor</string>
     <string name="recitation_whisper_delete">Modelni oʻchirish</string>
-    <string name="recitation_license_model">Zipformer Quran 3.1 litsenziyasi (NPL-1.2)</string>
+    <string name="recitation_license_model">Zipformer Quran 3.2 litsenziyasi (NPL-1.2)</string>
     <string name="recitation_license_sherpa">sherpa-onnx litsenziyasi (Apache-2.0)</string>
-    <string name="recitation_zipformer_notice">Ilova Quran Lab tomonidan yaratilgan Zipformer Quran 3.1 modeli yordamida tilovatingizni qurilmangizda internetsiz tinglaydi va har bir soʻzni aytganingizda rangga boʻyaydi.</string>
+    <string name="recitation_zipformer_notice">Ilova Quran Lab tomonidan yaratilgan Zipformer Quran 3.2 modeli yordamida tilovatingizni qurilmangizda internetsiz tinglaydi va har bir soʻzni aytganingizda rangga boʻyaydi.</string>
     <string name="recitation_disclaimer">Tilovat va tajvidni avtomatik tekshirish xato qilishi mumkin. U malakali ustoz oʻrnini bosmaydi va hech kimning tilovati haqida diniy hukm emas.</string>
     <string name="recitation_understood">Tushunarli</string>
     <string name="recitation_close">Yopish</string>

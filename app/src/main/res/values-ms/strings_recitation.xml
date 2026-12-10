@@ -12,9 +12,9 @@
     <string name="recitation_whisper_downloading">Memuat turun… %1$d%%</string>
     <string name="recitation_whisper_ready">Model sedia</string>
     <string name="recitation_whisper_delete">Padam model</string>
-    <string name="recitation_license_model">Lesen Zipformer Quran 3.1 (NPL-1.2)</string>
+    <string name="recitation_license_model">Lesen Zipformer Quran 3.2 (NPL-1.2)</string>
     <string name="recitation_license_sherpa">Lesen sherpa-onnx (Apache-2.0)</string>
-    <string name="recitation_zipformer_notice">Aplikasi mendengar bacaan anda pada peranti tanpa internet dan mewarnakan setiap perkataan semasa anda menyebutnya, menggunakan model Zipformer Quran 3.1 oleh Quran Lab.</string>
+    <string name="recitation_zipformer_notice">Aplikasi mendengar bacaan anda pada peranti tanpa internet dan mewarnakan setiap perkataan semasa anda menyebutnya, menggunakan model Zipformer Quran 3.2 oleh Quran Lab.</string>
     <string name="recitation_disclaimer">Semakan bacaan dan tajwid automatik boleh tersilap. Ia tidak menggantikan guru yang bertauliah dan bukan hukum agama terhadap bacaan sesiapa.</string>
     <string name="recitation_understood">Faham</string>
     <string name="recitation_close">Tutup</string>
