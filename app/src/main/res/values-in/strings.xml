@@ -8,8 +8,6 @@
     <string name="home_title">Al-Qur\'an</string>
     <string name="home_reading_title">Lanjutkan dari terakhir berhenti</string>
     <string name="home_last_page">%1$s • ayat %2$s</string>
-    <string name="home_training_title">Latihan dan hafalan</string>
-    <string name="home_listening_title">Mendengarkan</string>
     <string name="home_saved_places">Posisi tersimpan</string>
     <string name="home_settings">Pengaturan</string>
     <string name="hydration_retry">Coba lagi</string>
@@ -20,7 +18,6 @@
     <string name="auto_root_surahs">Surah</string>
     <string name="playback_from_local">Diputar lokal</string>
     <string name="playback_word_title">Pelafalan kata</string>
-    <string name="playback_ayah_title">%1$s · ayat %2$s</string>
     <string name="playback_surah_fallback">Surah %1$s</string>
     <string name="error_offline">Tanpa internet. Periksa koneksi.</string>
     <string name="error_ayah_offline">Ayat perlu internet.</string>
@@ -127,7 +124,6 @@
     <string name="training_hide_all">Sembunyikan semua</string>
     <string name="training_listen">Dengar</string>
     <string name="training_close">Tutup</string>
-    <string name="last_position_title">Posisi terakhir</string>
     <string name="training_tab">Latihan</string>
     <string name="bookmarks_saved">Simpanan</string>
     <string name="bookmarks_saved_count">Simpanan (%1$s)</string>
@@ -322,8 +318,6 @@
     <string name="video_preview_restart">Putar ulang</string>
     <string name="settings_scene_background">Latar masjid &amp; gerakan</string>
     <string name="settings_scene_background_hint">Latar bergambar dan gerakan gulir halus</string>
-    <string name="home_greeting_morning">Selamat pagi</string>
-    <string name="home_greeting_evening">Selamat malam</string>
     <string name="tab_home">Beranda</string>
     <string name="tab_reading_short">Mushaf</string>
     <string name="video_frame_star">Bintang</string>
@@ -342,7 +336,6 @@
     <string name="madinah_image_title">Bagikan ayat sebagai gambar</string>
     <string name="madinah_last_read">Terakhir dibaca</string>
     <string name="madinah_listening_title">Dengarkan Al-Qur’an</string>
-    <string name="madinah_reader_more">Alat membaca</string>
     <string name="madinah_search_title">Cari di Al-Qur’an</string>
     <string name="madinah_share_group">Bagikan ayat</string>
     <string name="madinah_study_group">Belajar dan penanda</string>

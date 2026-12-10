@@ -8,8 +8,6 @@
     <string name="home_title">Holy Quran</string>
     <string name="home_reading_title">Continue where you left off</string>
     <string name="home_last_page">%1$s • verse %2$s</string>
-    <string name="home_training_title">Training and memorization</string>
-    <string name="home_listening_title">Listening</string>
     <string name="home_saved_places">Saved positions</string>
     <string name="home_settings">Settings</string>
     <string name="hydration_retry">Retry</string>
@@ -20,7 +18,6 @@
     <string name="auto_root_surahs">Surahs</string>
     <string name="playback_from_local">Playing from local storage</string>
     <string name="playback_word_title">Word pronunciation</string>
-    <string name="playback_ayah_title">%1$s · ayah %2$s</string>
     <string name="playback_surah_fallback">Surah %1$s</string>
     <string name="error_offline">No internet connection. Check your connection and try again.</string>
     <string name="error_ayah_offline">Playing ayahs requires an internet connection.</string>
@@ -151,7 +148,6 @@
     <string name="training_history_started">Started: %1$s</string>
     <string name="training_history_ended">Ended: %1$s</string>
     <string name="training_history_active">In progress</string>
-    <string name="last_position_title">Saved positions</string>
     <string name="training_tab">Memorization</string>
     <string name="bookmarks_saved">Saved positions</string>
     <string name="bookmarks_saved_count">Saved positions (%1$s)</string>
@@ -350,7 +346,6 @@
     <string name="madinah_home_subtitle">Madinah Mushaf</string>
     <string name="madinah_last_read">Last read</string>
     <string name="madinah_current_page">Page %1$s</string>
-    <string name="madinah_reader_more">Reader tools</string>
     <string name="madinah_tajweed_off">Hide tajweed colors</string>
     <string name="madinah_tajweed_on">Show tajweed colors</string>
     <string name="madinah_ayah_tools">Ayah tools</string>
@@ -363,8 +358,6 @@
     <string name="madinah_image_preview_error">Image preview unavailable.</string>
     <string name="settings_scene_background">Mosque background &amp; motion</string>
     <string name="settings_scene_background_hint">Illustrated background and subtle scroll motion</string>
-    <string name="home_greeting_morning">Good morning</string>
-    <string name="home_greeting_evening">Good evening</string>
     <string name="tab_home">Home</string>
     <string name="tab_reading_short">Quran</string>
     <string name="video_frame_star">Star</string>

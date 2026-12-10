@@ -8,8 +8,6 @@
     <string name="home_title">ⵍⵇⵓⵔⴰⵏ ⴰⵎⵇⴷⴰⵙ</string>
     <string name="home_reading_title">ⴽⵎⵎⵍ ⵙⴳ ⵎⴰⵏⵉ ⵜⴱⴷⴷⵜ</string>
     <string name="home_last_page">%1$s • ⴰⵢⴰ %2$s</string>
-    <string name="home_training_title">ⴰⵙⵙⵍⵎⴷ ⴷ ⵓⵃⴹⵓ</string>
-    <string name="home_listening_title">ⴰⵙⴼⵍⴷ</string>
     <string name="home_saved_places">ⵉⴷⵖⴰⵔⵏ ⵉⵜⵜⵓⵙⴽⵍⵙⵏ</string>
     <string name="home_settings">ⵜⵉⵙⵖⵓⵏⵉⵏ</string>
     <string name="hydration_retry">ⴰⵔⵎ ⴷⴰⵖ</string>
@@ -20,7 +18,6 @@
     <string name="auto_root_surahs">ⵜⵙⵓⵔⵉⵏ</string>
     <string name="playback_from_local">ⵢⵜⵜⵓⵔⵏⵏⵓ ⵙⴳ ⵓⵙⴽⵍⵙ ⵏ ⵡⴰⵏⵙⴰ</string>
     <string name="playback_word_title">ⵜⵉⵏⵏⵉ ⵏ ⵓⵡⴰⵍ</string>
-    <string name="playback_ayah_title">%1$s · ⵜⴰⵢⴰⵜ %2$s</string>
     <string name="playback_surah_fallback">ⵜⵙⵓⵔⵜ %1$s</string>
     <string name="error_offline">ⵓⵔ ⵍⵍⵉⵏ ⵜⴰⵡⴰⵍⴰ ⵏ ⵉⵏⵜⵔⵏⵉⵜ. ⵙⵙⵉⵙⵜⵔ ⵜⴰⵡⴰⵍⴰ ⵏⵏⴽ ⴷ ⴰⵔⵎ ⴷⴰⵖ.</string>
     <string name="error_ayah_offline">ⴰⵔⵏⵏⵓ ⵏ ⵜⴰⵢⴰⵜⵉⵏ ⵉⵙⵔⴰ ⵜⴰⵡⴰⵍⴰ ⵏ ⵉⵏⵜⵔⵏⵉⵜ.</string>
@@ -127,7 +124,6 @@
     <string name="training_hide_all">ⴼⴼⵔ ⴽⵓⵍⵍⵓ</string>
     <string name="training_listen">ⵙⴼⵍⴷ</string>
     <string name="training_close">ⵔⴳⵍ</string>
-    <string name="last_position_title">ⴰⴷⵖⴰⵔ ⴰⵏⴳⴳⴰⵔⵓ</string>
     <string name="training_tab">ⴰⵙⵙⵍⵎⴷ</string>
     <string name="bookmarks_saved">ⵉⴷⵖⴰⵔⵏ ⵉⵜⵜⵓⵙⴽⵍⵙⵏ</string>
     <string name="bookmarks_saved_count">ⵉⴷⵖⴰⵔⵏ ⵉⵜⵜⵓⵙⴽⵍⵙⵏ (%1$s)</string>
@@ -322,8 +318,6 @@
     <string name="video_preview_restart">ⴰⵍⵙ ⵜⵉⵙⴽⴰⵏⵜ</string>
     <string name="settings_scene_background">ⴰⴳⵉⵍⴰⵍ ⵏ ⵜⵎⵣⴳⵉⴷⴰ</string>
     <string name="settings_scene_background_hint">ⴰⴳⵉⵍⴰⵍ ⴷ ⵜⵎⵓⵙⵙⵓ</string>
-    <string name="home_greeting_morning">ⵜⵉⴼⴰⵡⵉⵏ</string>
-    <string name="home_greeting_evening">ⵜⴰⵎⴷⴷⵉⴷⵜ ⵜⴰⵎⴰⵙⵜ</string>
     <string name="tab_home">ⴰⵙⵏⵓⴱⴳ</string>
     <string name="tab_reading_short">ⵍⵇⵓⵔⴰⵏ</string>
     <string name="video_frame_star">ⵉⵜⵔⵉ</string>
@@ -342,7 +336,6 @@
     <string name="madinah_image_title">ⴱⴹⵓ ⵜⵉⵢⴰⵜⵉⵏ ⴰⵎ ⵜⴰⵡⵍⴰⴼⵜ</string>
     <string name="madinah_last_read">ⵜⵉⵖⵔⵉ ⵜⴰⵏⴳⴳⴰⵔⵓⵜ</string>
     <string name="madinah_listening_title">ⵙⴼⵍⴷ ⵉ ⵍⵇⵓⵔⴰⵏ</string>
-    <string name="madinah_reader_more">ⵉⵎⴰⵙⵙⵏ ⵏ ⵜⵖⵔⵉ</string>
     <string name="madinah_search_title">ⵔⵣⵓ ⴳ ⵍⵇⵓⵔⴰⵏ</string>
     <string name="madinah_share_group">ⴱⴹⵓ ⵜⴰⵢⴰⵜ</string>
     <string name="madinah_study_group">ⴰⵙⵙⵍⵎⴷ ⴷ ⵉⵛⵔⴰⴹ</string>

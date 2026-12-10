@@ -8,8 +8,6 @@
     <string name="home_title">Saint Coran</string>
     <string name="home_reading_title">Reprendre là où vous vous êtes arrêté</string>
     <string name="home_last_page">%1$s • verset %2$s</string>
-    <string name="home_training_title">Entraînement et mémorisation</string>
-    <string name="home_listening_title">Écoute</string>
     <string name="home_saved_places">Positions enregistrées</string>
     <string name="home_settings">Paramètres</string>
     <string name="hydration_retry">Réessayer</string>
@@ -20,7 +18,6 @@
     <string name="auto_root_surahs">Sourates</string>
     <string name="playback_from_local">Lecture depuis le stockage local</string>
     <string name="playback_word_title">Prononciation du mot</string>
-    <string name="playback_ayah_title">%1$s · verset %2$s</string>
     <string name="playback_surah_fallback">Sourate %1$s</string>
     <string name="error_offline">Pas de connexion Internet. Vérifiez puis réessayez.</string>
     <string name="error_ayah_offline">La lecture des versets nécessite Internet.</string>
@@ -127,7 +124,6 @@
     <string name="training_hide_all">Tout masquer</string>
     <string name="training_listen">Écouter</string>
     <string name="training_close">Fermer</string>
-    <string name="last_position_title">Dernière position</string>
     <string name="training_tab">Entraînement</string>
     <string name="bookmarks_saved">Positions enregistrées</string>
     <string name="bookmarks_saved_count">Positions enregistrées (%1$s)</string>
@@ -322,8 +318,6 @@
     <string name="video_preview_restart">Rejouer</string>
     <string name="settings_scene_background">Fond mosquée et mouvement</string>
     <string name="settings_scene_background_hint">Fond illustré et léger effet de défilement</string>
-    <string name="home_greeting_morning">Bonjour</string>
-    <string name="home_greeting_evening">Bonsoir</string>
     <string name="tab_home">Accueil</string>
     <string name="tab_reading_short">Coran</string>
     <string name="video_frame_star">Étoile</string>
@@ -342,7 +336,6 @@
     <string name="madinah_image_title">Partager des versets en image</string>
     <string name="madinah_last_read">Dernière lecture</string>
     <string name="madinah_listening_title">Écouter le Coran</string>
-    <string name="madinah_reader_more">Outils de lecture</string>
     <string name="madinah_search_title">Rechercher dans le Coran</string>
     <string name="madinah_share_group">Partager le verset</string>
     <string name="madinah_study_group">Étude et signets</string>

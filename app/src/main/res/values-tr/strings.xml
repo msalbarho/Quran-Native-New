@@ -8,8 +8,6 @@
     <string name="home_title">Yüce Kur\'an</string>
     <string name="home_reading_title">Kaldığın yerden devam et</string>
     <string name="home_last_page">%1$s • ayet %2$s</string>
-    <string name="home_training_title">Egzersiz ve ezber</string>
-    <string name="home_listening_title">Dinleme</string>
     <string name="home_saved_places">Kayıtlı konumlar</string>
     <string name="home_settings">Ayarlar</string>
     <string name="hydration_retry">Tekrar dene</string>
@@ -20,7 +18,6 @@
     <string name="auto_root_surahs">Sureler</string>
     <string name="playback_from_local">Yerel depodan çalınıyor</string>
     <string name="playback_word_title">Kelime telaffuzu</string>
-    <string name="playback_ayah_title">%1$s · ayet %2$s</string>
     <string name="playback_surah_fallback">Sure %1$s</string>
     <string name="error_offline">İnternet yok. Bağlantını kontrol et.</string>
     <string name="error_ayah_offline">Ayetler için internet gerekir.</string>
@@ -127,7 +124,6 @@
     <string name="training_hide_all">Tümünü gizle</string>
     <string name="training_listen">Dinle</string>
     <string name="training_close">Kapat</string>
-    <string name="last_position_title">Son konum</string>
     <string name="training_tab">Egzersiz</string>
     <string name="bookmarks_saved">Kayıtlar</string>
     <string name="bookmarks_saved_count">Kayıtlar (%1$s)</string>
@@ -322,8 +318,6 @@
     <string name="video_preview_restart">Yeniden oynat</string>
     <string name="settings_scene_background">Cami arka planı ve hareket</string>
     <string name="settings_scene_background_hint">Resimli arka plan ve hafif kaydırma hareketi</string>
-    <string name="home_greeting_morning">Günaydın</string>
-    <string name="home_greeting_evening">İyi akşamlar</string>
     <string name="tab_home">Ana sayfa</string>
     <string name="tab_reading_short">Mushaf</string>
     <string name="video_frame_star">Yıldız</string>
@@ -342,7 +336,6 @@
     <string name="madinah_image_title">Ayetleri görsel olarak paylaş</string>
     <string name="madinah_last_read">Son okunan</string>
     <string name="madinah_listening_title">Kur’an dinle</string>
-    <string name="madinah_reader_more">Okuma araçları</string>
     <string name="madinah_search_title">Kur’an’da ara</string>
     <string name="madinah_share_group">Ayeti paylaş</string>
     <string name="madinah_study_group">Çalışma ve yer imleri</string>

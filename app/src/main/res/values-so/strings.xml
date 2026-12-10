@@ -8,8 +8,6 @@
     <string name="home_title">Qur\'aanka Kooduksan</string>
     <string name="home_reading_title">Ka sii wad meeshii aad joogsatay</string>
     <string name="home_last_page">%1$s • aayadda %2$s</string>
-    <string name="home_training_title">Tababarka iyo xafidka</string>
-    <string name="home_listening_title">Dhegaysi</string>
     <string name="home_saved_places">Meelaha kaydsan</string>
     <string name="home_settings">Dejinta</string>
     <string name="hydration_retry">Isku day mar kale</string>
@@ -20,7 +18,6 @@
     <string name="auto_root_surahs">Suuradaha</string>
     <string name="playback_from_local">Waxaa laga ciyaarayaa kaydka qalabka</string>
     <string name="playback_word_title">Codka erayga</string>
-    <string name="playback_ayah_title">%1$s · aayad %2$s</string>
     <string name="playback_surah_fallback">Suuradda %1$s</string>
     <string name="error_offline">Ma jiro xidhiidh internet. Xiriirkaaga fiiri oo isku day mar kale.</string>
     <string name="error_ayah_offline">Ciyaaridda aayaadka waxay u baahan tahay xidhiidh internet.</string>
@@ -127,7 +124,6 @@
     <string name="training_hide_all">Qari dhammaan</string>
     <string name="training_listen">Dhegayso</string>
     <string name="training_close">Xir</string>
-    <string name="last_position_title">Meeshii dambeysay</string>
     <string name="training_tab">Tababar</string>
     <string name="bookmarks_saved">Boosaska kaydsan</string>
     <string name="bookmarks_saved_count">Boosaska kaydsan (%1$s)</string>
@@ -322,8 +318,6 @@
     <string name="video_preview_restart">Dib u ciyaar</string>
     <string name="settings_scene_background">Asalka masjidka iyo dhaqdhaqaaqa</string>
     <string name="settings_scene_background_hint">Asal sawirro leh iyo dhaqdhaqaaq fudud</string>
-    <string name="home_greeting_morning">Subax wanaagsan</string>
-    <string name="home_greeting_evening">Fiid wanaagsan</string>
     <string name="tab_home">Bogga hore</string>
     <string name="tab_reading_short">Quraan</string>
     <string name="video_frame_star">Xiddig</string>
@@ -342,7 +336,6 @@
     <string name="madinah_image_title">La wadaag aayado sawir ahaan</string>
     <string name="madinah_last_read">Halkii ugu dambeysay ee la akhriyay</string>
     <string name="madinah_listening_title">Dhageyso Quraanka</string>
-    <string name="madinah_reader_more">Qalabka akhriska</string>
     <string name="madinah_search_title">Ka raadi Quraanka</string>
     <string name="madinah_share_group">La wadaag aayadda</string>
     <string name="madinah_study_group">Barasho iyo calaamadeyn</string>

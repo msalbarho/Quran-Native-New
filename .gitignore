@@ -52,3 +52,6 @@ _inspect_signing.py
 _inspect_*.py
 _bump_*.py
 
+
+# Copied from public/db by the syncPackagedDatabases task at preBuild
+/app/src/main/assets/databases/quran_unified.db

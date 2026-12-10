@@ -8,8 +8,6 @@
     <string name="home_title">القرآن الكريم</string>
     <string name="home_reading_title">تابع من حيث توقفت</string>
     <string name="home_last_page">%1$s • الآية %2$s</string>
-    <string name="home_training_title">التحفيظ</string>
-    <string name="home_listening_title">الاستماع</string>
     <string name="home_saved_places">المواضع المحفوظة</string>
     <string name="home_settings">الإعدادات</string>
     <string name="hydration_retry">إعادة المحاولة</string>
@@ -20,7 +18,6 @@
     <string name="auto_root_surahs">السور</string>
     <string name="playback_from_local">يُشغَّل من التخزين المحلي</string>
     <string name="playback_word_title">نطق الكلمة</string>
-    <string name="playback_ayah_title">%1$s · الآية %2$s</string>
     <string name="playback_surah_fallback">سورة %1$s</string>
     <string name="error_offline">لا يوجد اتصال بالإنترنت. تحقق من الاتصال ثم أعد المحاولة.</string>
     <string name="error_ayah_offline">تشغيل الآيات يتطلب اتصالًا بالإنترنت.</string>
@@ -151,7 +148,6 @@
     <string name="training_history_started">البداية: %1$s</string>
     <string name="training_history_ended">النهاية: %1$s</string>
     <string name="training_history_active">جارية</string>
-    <string name="last_position_title">المواضع المحفوظة</string>
     <string name="training_tab">التحفيظ</string>
     <string name="bookmarks_saved">المواضع المحفوظة</string>
     <string name="bookmarks_saved_count">المواضع المحفوظة (%1$s)</string>
@@ -348,7 +344,6 @@
     <string name="madinah_home_subtitle">مصحف المدينة النبوية</string>
     <string name="madinah_last_read">آخر قراءة</string>
     <string name="madinah_current_page">الصفحة %1$s</string>
-    <string name="madinah_reader_more">أدوات القراءة</string>
     <string name="madinah_tajweed_off">إخفاء ألوان التجويد</string>
     <string name="madinah_tajweed_on">إظهار ألوان التجويد</string>
     <string name="madinah_ayah_tools">أدوات الآية</string>
@@ -361,8 +356,6 @@
     <string name="madinah_image_preview_error">تعذّرت معاينة الصورة.</string>
     <string name="settings_scene_background">خلفية المسجد والحركة</string>
     <string name="settings_scene_background_hint">الخلفية المصوّرة وحركة التمرير الخفيفة</string>
-    <string name="home_greeting_morning">صباح الخير</string>
-    <string name="home_greeting_evening">مساء الخير</string>
     <string name="tab_home">الرئيسية</string>
     <string name="tab_reading_short">المصحف</string>
     <string name="video_frame_star">نجمي</string>

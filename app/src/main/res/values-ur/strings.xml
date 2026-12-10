@@ -8,8 +8,6 @@
     <string name="home_title">قرآن</string>
     <string name="home_reading_title">جہاں چھوڑا تھا وہیں سے</string>
     <string name="home_last_page">%1$s • آیت %2$s</string>
-    <string name="home_training_title">حفظ اور مشق</string>
-    <string name="home_listening_title">سماعت</string>
     <string name="home_saved_places">محفوظ مقامات</string>
     <string name="home_settings">ترتیبات</string>
     <string name="hydration_retry">دوبارہ کوشش کریں</string>
@@ -20,7 +18,6 @@
     <string name="auto_root_surahs">سورتیں</string>
     <string name="playback_from_local">مقامی چلایا گیا</string>
     <string name="playback_word_title">لفظ کا تلفظ</string>
-    <string name="playback_ayah_title">%1$s · آیت %2$s</string>
     <string name="playback_surah_fallback">سورۃ %1$s</string>
     <string name="error_offline">انٹرنیٹ نہیں۔ رابطہ چیک کریں۔</string>
     <string name="error_ayah_offline">آیت کو انٹرنیٹ درکار ہے۔</string>
@@ -127,7 +124,6 @@
     <string name="training_hide_all">سب چھپائیں</string>
     <string name="training_listen">سنیں</string>
     <string name="training_close">بند کریں</string>
-    <string name="last_position_title">آخری مقام</string>
     <string name="training_tab">مشق</string>
     <string name="bookmarks_saved">محفوظات</string>
     <string name="bookmarks_saved_count">محفوظات (%1$s)</string>
@@ -322,8 +318,6 @@
     <string name="video_preview_restart">دوبارہ چلائیں</string>
     <string name="settings_scene_background">مسجد کا پس منظر اور حرکت</string>
     <string name="settings_scene_background_hint">تصویری پس منظر اور ہلکی اسکرول حرکت</string>
-    <string name="home_greeting_morning">صبح بخیر</string>
-    <string name="home_greeting_evening">شام بخیر</string>
     <string name="tab_home">ہوم</string>
     <string name="tab_reading_short">مصحف</string>
     <string name="video_frame_star">ستارہ</string>
@@ -342,7 +336,6 @@
     <string name="madinah_image_title">آیات کو تصویر کے طور پر شیئر کریں</string>
     <string name="madinah_last_read">آخری بار پڑھا</string>
     <string name="madinah_listening_title">قرآن سنیں</string>
-    <string name="madinah_reader_more">پڑھنے کے ٹولز</string>
     <string name="madinah_search_title">قرآن میں تلاش کریں</string>
     <string name="madinah_share_group">آیت شیئر کریں</string>
     <string name="madinah_study_group">مطالعہ اور بُک مارکس</string>

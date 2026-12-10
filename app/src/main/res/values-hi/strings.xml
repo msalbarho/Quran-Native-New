@@ -8,8 +8,6 @@
     <string name="home_title">पवित्र क़ुरआन</string>
     <string name="home_reading_title">पढ़ना वहीं से जारी रखें</string>
     <string name="home_last_page">%1$s • आयत %2$s</string>
-    <string name="home_training_title">प्रशिक्षण और स्मरण</string>
-    <string name="home_listening_title">श्रवण</string>
     <string name="home_saved_places">सहेजे स्थान</string>
     <string name="home_settings">सेटिंग्स</string>
     <string name="hydration_retry">पुनः प्रयास करें</string>
@@ -20,7 +18,6 @@
     <string name="auto_root_surahs">सूरतें</string>
     <string name="playback_from_local">स्थानीय स्टोरेज से चल रहा है</string>
     <string name="playback_word_title">शब्द का उच्चारण</string>
-    <string name="playback_ayah_title">%1$s · आयत %2$s</string>
     <string name="playback_surah_fallback">सूरा %1$s</string>
     <string name="error_offline">इंटरनेट कनेक्शन नहीं है। अपना कनेक्शन जाँचें और पुनः प्रयास करें।</string>
     <string name="error_ayah_offline">आयतें चलाने के लिए इंटरनेट कनेक्शन आवश्यक है।</string>
@@ -127,7 +124,6 @@
     <string name="training_hide_all">सभी छिपाएँ</string>
     <string name="training_listen">सुनें</string>
     <string name="training_close">बंद करें</string>
-    <string name="last_position_title">अंतिम स्थान</string>
     <string name="training_tab">प्रशिक्षण</string>
     <string name="bookmarks_saved">सहेजे स्थान</string>
     <string name="bookmarks_saved_count">सहेजे स्थान (%1$s)</string>
@@ -322,8 +318,6 @@
     <string name="video_preview_restart">फिर चलाएँ</string>
     <string name="settings_scene_background">मस्जिद पृष्ठभूमि और गति</string>
     <string name="settings_scene_background_hint">चित्रित पृष्ठभूमि और हल्की स्क्रॉल गति</string>
-    <string name="home_greeting_morning">सुप्रभात</string>
-    <string name="home_greeting_evening">शुभ संध्या</string>
     <string name="tab_home">होम</string>
     <string name="tab_reading_short">क़ुरआन</string>
     <string name="video_frame_star">तारा</string>
@@ -342,7 +336,6 @@
     <string name="madinah_image_title">आयतों को चित्र के रूप में साझा करें</string>
     <string name="madinah_last_read">पिछली बार पढ़ा</string>
     <string name="madinah_listening_title">क़ुरआन सुनें</string>
-    <string name="madinah_reader_more">पढ़ने के टूल</string>
     <string name="madinah_search_title">क़ुरआन में खोजें</string>
     <string name="madinah_share_group">आयत साझा करें</string>
     <string name="madinah_study_group">अध्ययन और बुकमार्क</string>

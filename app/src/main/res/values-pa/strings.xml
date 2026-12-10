@@ -8,8 +8,6 @@
     <string name="home_title">ਪਵਿੱਤਰ ਕੁਰਆਨ</string>
     <string name="home_reading_title">ਜਿੱਥੇ ਛੱਡਿਆ ਸੀ ਉੱਥੋਂ</string>
     <string name="home_last_page">%1$s • ਆਇਤ %2$s</string>
-    <string name="home_training_title">ਸਿਖਲਾਈ ਅਤੇ ਹਿੱਫ਼ਜ਼</string>
-    <string name="home_listening_title">ਸੁਣਨਾ</string>
     <string name="home_saved_places">ਸੰਭਾਲੀਆਂ ਥਾਵਾਂ</string>
     <string name="home_settings">ਸੈਟਿੰਗਾਂ</string>
     <string name="hydration_retry">ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ</string>
@@ -20,7 +18,6 @@
     <string name="auto_root_surahs">ਸੂਰਹਾਂ</string>
     <string name="playback_from_local">ਲੋਕਲ ਸਟੋਰੇਜ਼ ਤੋਂ ਚੱਲ ਰਿਹਾ ਹੈ</string>
     <string name="playback_word_title">ਸ਼ਬਦ ਦਾ ਉਚਾਰ</string>
-    <string name="playback_ayah_title">%1$s · ਆਯਤ %2$s</string>
     <string name="playback_surah_fallback">ਸੂਰਹ %1$s</string>
     <string name="error_offline">ਇੰਟਰਨੈੱਟ ਕਨੈਕਸ਼ਨ ਨਹੀਂ ਹੈ। ਆਪਣਾ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ ਅਤੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
     <string name="error_ayah_offline">ਆਯਤਾਂ ਚਲਾਉਣ ਲਈ ਇੰਟਰਨੈੱਟ ਕਨੈਕਸ਼ਨ ਚਾਹੀਦਾ ਹੈ।</string>
@@ -127,7 +124,6 @@
     <string name="training_hide_all">ਸਭ ਲੁਕਾਓ</string>
     <string name="training_listen">ਸੁਣੋ</string>
     <string name="training_close">ਬੰਦ ਕਰੋ</string>
-    <string name="last_position_title">ਆਖ਼ਰੀ ਥਾਂ</string>
     <string name="training_tab">ਸਿਖਲਾਈ</string>
     <string name="bookmarks_saved">ਸੰਭਾਲੀਆਂ ਥਾਵਾਂ</string>
     <string name="bookmarks_saved_count">ਸੰਭਾਲੀਆਂ ਥਾਵਾਂ (%1$s)</string>
@@ -322,8 +318,6 @@
     <string name="video_preview_restart">ਮੁੜ ਚਲਾਓ</string>
     <string name="settings_scene_background">ਮਸਜਿਦ ਪਿਛੋਕੜ ਅਤੇ ਹਿਲਜੁਲ</string>
     <string name="settings_scene_background_hint">ਚਿੱਤਰਿਤ ਪਿਛੋਕੜ ਅਤੇ ਹਲਕੀ ਸਕ੍ਰੋਲ ਹਿਲਜੁਲ</string>
-    <string name="home_greeting_morning">ਸ਼ੁਭ ਸਵੇਰ</string>
-    <string name="home_greeting_evening">ਸ਼ੁਭ ਸ਼ਾਮ</string>
     <string name="tab_home">ਹੋਮ</string>
     <string name="tab_reading_short">ਕੁਰਆਨ</string>
     <string name="video_frame_star">ਤਾਰਾ</string>
@@ -342,7 +336,6 @@
     <string name="madinah_image_title">ਆਯਤਾਂ ਨੂੰ ਤਸਵੀਰ ਵਜੋਂ ਸਾਂਝਾ ਕਰੋ</string>
     <string name="madinah_last_read">ਆਖ਼ਰੀ ਵਾਰ ਪੜ੍ਹਿਆ</string>
     <string name="madinah_listening_title">ਕੁਰਆਨ ਸੁਣੋ</string>
-    <string name="madinah_reader_more">ਪੜ੍ਹਨ ਦੇ ਟੂਲ</string>
     <string name="madinah_search_title">ਕੁਰਆਨ ਵਿੱਚ ਲੱਭੋ</string>
     <string name="madinah_share_group">ਆਯਤ ਸਾਂਝੀ ਕਰੋ</string>
     <string name="madinah_study_group">ਅਧਿਐਨ ਅਤੇ ਬੁੱਕਮਾਰਕ</string>

@@ -8,8 +8,6 @@
     <string name="home_title">Quran Takatifu</string>
     <string name="home_reading_title">Endelea ulipoacha</string>
     <string name="home_last_page">%1$s • aya %2$s</string>
-    <string name="home_training_title">Mafunzo na kukariri</string>
-    <string name="home_listening_title">Kusikiliza</string>
     <string name="home_saved_places">Maeneo yaliyohifadhiwa</string>
     <string name="home_settings">Mipangilio</string>
     <string name="hydration_retry">Jaribu tena</string>
@@ -20,7 +18,6 @@
     <string name="auto_root_surahs">Surah</string>
     <string name="playback_from_local">Inachezwa kutoka hifadhi ya kifaa</string>
     <string name="playback_word_title">Matamshi ya neno</string>
-    <string name="playback_ayah_title">%1$s · aya %2$s</string>
     <string name="playback_surah_fallback">Surah %1$s</string>
     <string name="error_offline">Hakuna muunganisho wa intaneti. Angalia muunganisho wako kisha jaribu tena.</string>
     <string name="error_ayah_offline">Kucheza aya kunahitaji muunganisho wa intaneti.</string>
@@ -127,7 +124,6 @@
     <string name="training_hide_all">Ficha zote</string>
     <string name="training_listen">Sikiliza</string>
     <string name="training_close">Funga</string>
-    <string name="last_position_title">Nafasi ya mwisho</string>
     <string name="training_tab">Mafunzo</string>
     <string name="bookmarks_saved">Nafasi zilizohifadhiwa</string>
     <string name="bookmarks_saved_count">Nafasi zilizohifadhiwa (%1$s)</string>
@@ -322,8 +318,6 @@
     <string name="video_preview_restart">Cheza tena</string>
     <string name="settings_scene_background">Mandhari ya msikiti na mwendo</string>
     <string name="settings_scene_background_hint">Mandhari ya picha na mwendo mwepesi wa kusogeza</string>
-    <string name="home_greeting_morning">Habari za asubuhi</string>
-    <string name="home_greeting_evening">Habari za jioni</string>
     <string name="tab_home">Nyumbani</string>
     <string name="tab_reading_short">Msahafu</string>
     <string name="video_frame_star">Nyota</string>
@@ -342,7 +336,6 @@
     <string name="madinah_image_title">Shiriki aya kama picha</string>
     <string name="madinah_last_read">Ulichosoma mwisho</string>
     <string name="madinah_listening_title">Sikiliza Quran</string>
-    <string name="madinah_reader_more">Zana za kusoma</string>
     <string name="madinah_search_title">Tafuta ndani ya Quran</string>
     <string name="madinah_share_group">Shiriki aya</string>
     <string name="madinah_study_group">Masomo na alamisho</string>

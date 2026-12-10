@@ -8,8 +8,6 @@
     <string name="home_title">Коран</string>
     <string name="home_reading_title">Продолжить с места остановки</string>
     <string name="home_last_page">%1$s • аят %2$s</string>
-    <string name="home_training_title">Заучивание и тренировка</string>
-    <string name="home_listening_title">Слушать</string>
     <string name="home_saved_places">Сохранённые места</string>
     <string name="home_settings">Настройки</string>
     <string name="hydration_retry">Повторить</string>
@@ -20,7 +18,6 @@
     <string name="auto_root_surahs">Суры</string>
     <string name="playback_from_local">Локально</string>
     <string name="playback_word_title">Произношение слова</string>
-    <string name="playback_ayah_title">%1$s · аят %2$s</string>
     <string name="playback_surah_fallback">Сура %1$s</string>
     <string name="error_offline">Нет интернета. Проверьте соединение.</string>
     <string name="error_ayah_offline">Аят требует интернет.</string>
@@ -127,7 +124,6 @@
     <string name="training_hide_all">Скрыть все</string>
     <string name="training_listen">Слушать</string>
     <string name="training_close">Закрыть</string>
-    <string name="last_position_title">Последнее место</string>
     <string name="training_tab">Тренировка</string>
     <string name="bookmarks_saved">Сохранённое</string>
     <string name="bookmarks_saved_count">Сохранённое (%1$s)</string>
@@ -322,8 +318,6 @@
     <string name="video_preview_restart">Сначала</string>
     <string name="settings_scene_background">Фон с мечетью и движение</string>
     <string name="settings_scene_background_hint">Иллюстрированный фон и лёгкое движение при прокрутке</string>
-    <string name="home_greeting_morning">Доброе утро</string>
-    <string name="home_greeting_evening">Добрый вечер</string>
     <string name="tab_home">Главная</string>
     <string name="tab_reading_short">Коран</string>
     <string name="video_frame_star">Звезда</string>
@@ -342,7 +336,6 @@
     <string name="madinah_image_title">Поделиться аятами в виде изображения</string>
     <string name="madinah_last_read">Последнее чтение</string>
     <string name="madinah_listening_title">Слушать Коран</string>
-    <string name="madinah_reader_more">Инструменты чтения</string>
     <string name="madinah_search_title">Поиск по Корану</string>
     <string name="madinah_share_group">Поделиться аятом</string>
     <string name="madinah_study_group">Изучение и закладки</string>

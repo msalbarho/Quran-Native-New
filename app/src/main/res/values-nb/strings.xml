@@ -8,8 +8,6 @@
     <string name="home_title">Den hellige Quran</string>
     <string name="home_reading_title">Fortsett der du slapp</string>
     <string name="home_last_page">%1$s • vers %2$s</string>
-    <string name="home_training_title">Trening og memorering</string>
-    <string name="home_listening_title">Lytting</string>
     <string name="home_saved_places">Lagrede posisjoner</string>
     <string name="home_settings">Innstillinger</string>
     <string name="hydration_retry">Prøv på nytt</string>
@@ -20,7 +18,6 @@
     <string name="auto_root_surahs">Surahs</string>
     <string name="playback_from_local">Spiller fra lokal lagring</string>
     <string name="playback_word_title">Orduttale</string>
-    <string name="playback_ayah_title">%1$s · ayah %2$s</string>
     <string name="playback_surah_fallback">Surah %1$s</string>
     <string name="error_offline">Ingen internettforbindelse. Sjekk tilkoblingen og prøv igjen.</string>
     <string name="error_ayah_offline">Avspilling av ayahs krever internettforbindelse.</string>
@@ -127,7 +124,6 @@
     <string name="training_hide_all">Skjul alle</string>
     <string name="training_listen">Lytt</string>
     <string name="training_close">Lukk</string>
-    <string name="last_position_title">Siste posisjon</string>
     <string name="training_tab">Trening</string>
     <string name="bookmarks_saved">Lagrede posisjoner</string>
     <string name="bookmarks_saved_count">Lagrede posisjoner (%1$s)</string>
@@ -322,8 +318,6 @@
     <string name="video_preview_restart">Spill på nytt</string>
     <string name="settings_scene_background">Moskébakgrunn og bevegelse</string>
     <string name="settings_scene_background_hint">Illustrert bakgrunn og diskret rullebevegelse</string>
-    <string name="home_greeting_morning">God morgen</string>
-    <string name="home_greeting_evening">God kveld</string>
     <string name="tab_home">Hjem</string>
     <string name="tab_reading_short">Koranen</string>
     <string name="video_frame_star">Stjerne</string>
@@ -342,7 +336,6 @@
     <string name="madinah_image_title">Del vers som bilde</string>
     <string name="madinah_last_read">Sist lest</string>
     <string name="madinah_listening_title">Lytt til Koranen</string>
-    <string name="madinah_reader_more">Leseverktøy</string>
     <string name="madinah_search_title">Søk i Koranen</string>
     <string name="madinah_share_group">Del vers</string>
     <string name="madinah_study_group">Studier og bokmerker</string>

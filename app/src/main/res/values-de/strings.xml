@@ -8,8 +8,6 @@
     <string name="home_title">Heiliger Koran</string>
     <string name="home_reading_title">Weiter dort, wo du aufgehört hast</string>
     <string name="home_last_page">%1$s • Vers %2$s</string>
-    <string name="home_training_title">Training und Auswendiglernen</string>
-    <string name="home_listening_title">Anhören</string>
     <string name="home_saved_places">Gespeicherte Positionen</string>
     <string name="home_settings">Einstellungen</string>
     <string name="hydration_retry">Wiederholen</string>
@@ -20,7 +18,6 @@
     <string name="auto_root_surahs">Suren</string>
     <string name="playback_from_local">Wiedergabe aus lokalem Speicher</string>
     <string name="playback_word_title">Wortaussprache</string>
-    <string name="playback_ayah_title">%1$s · Vers %2$s</string>
     <string name="playback_surah_fallback">Sure %1$s</string>
     <string name="error_offline">Keine Internetverbindung. Prüfe die Verbindung.</string>
     <string name="error_ayah_offline">Die Wiedergabe von Versen braucht Internet.</string>
@@ -127,7 +124,6 @@
     <string name="training_hide_all">Alle ausblenden</string>
     <string name="training_listen">Anhören</string>
     <string name="training_close">Schließen</string>
-    <string name="last_position_title">Letzte Position</string>
     <string name="training_tab">Training</string>
     <string name="bookmarks_saved">Gespeicherte Positionen</string>
     <string name="bookmarks_saved_count">Gespeicherte Positionen (%1$s)</string>
@@ -322,8 +318,6 @@
     <string name="video_preview_restart">Erneut abspielen</string>
     <string name="settings_scene_background">Moschee-Hintergrund &amp; Bewegung</string>
     <string name="settings_scene_background_hint">Bildhintergrund und dezente Scrollbewegung</string>
-    <string name="home_greeting_morning">Guten Morgen</string>
-    <string name="home_greeting_evening">Guten Abend</string>
     <string name="tab_home">Startseite</string>
     <string name="tab_reading_short">Koran</string>
     <string name="video_frame_star">Stern</string>
@@ -342,7 +336,6 @@
     <string name="madinah_image_title">Verse als Bild teilen</string>
     <string name="madinah_last_read">Zuletzt gelesen</string>
     <string name="madinah_listening_title">Den Koran hören</string>
-    <string name="madinah_reader_more">Lesewerkzeuge</string>
     <string name="madinah_search_title">Im Koran suchen</string>
     <string name="madinah_share_group">Vers teilen</string>
     <string name="madinah_study_group">Lernen und Lesezeichen</string>

@@ -8,8 +8,6 @@
     <string name="home_title">قرآن مجید</string>
     <string name="home_reading_title">از جایی که ماندید ادامه دهید</string>
     <string name="home_last_page">%1$s • آیه %2$s</string>
-    <string name="home_training_title">تمرین و حفظ</string>
-    <string name="home_listening_title">شنیدن</string>
     <string name="home_saved_places">موقعیت‌های ذخیره‌شده</string>
     <string name="home_settings">تنظیمات</string>
     <string name="hydration_retry">تلاش دوباره</string>
@@ -20,7 +18,6 @@
     <string name="auto_root_surahs">سوره‌ها</string>
     <string name="playback_from_local">پخش از حافظهٔ محلی</string>
     <string name="playback_word_title">تلفظ واژه</string>
-    <string name="playback_ayah_title">%1$s · آیه %2$s</string>
     <string name="playback_surah_fallback">سوره %1$s</string>
     <string name="error_offline">اتصال اینترنت وجود ندارد. اتصال خود را بررسی کنید و دوباره تلاش کنید.</string>
     <string name="error_ayah_offline">پخش آیات به اتصال اینترنت نیاز دارد.</string>
@@ -127,7 +124,6 @@
     <string name="training_hide_all">پنهان کردن همه</string>
     <string name="training_listen">شنیدن</string>
     <string name="training_close">بستن</string>
-    <string name="last_position_title">آخرین موقعیت</string>
     <string name="training_tab">تمرین</string>
     <string name="bookmarks_saved">موقعیت‌های ذخیره‌شده</string>
     <string name="bookmarks_saved_count">موقعیت‌های ذخیره‌شده (%1$s)</string>
@@ -322,8 +318,6 @@
     <string name="video_preview_restart">پخش دوباره</string>
     <string name="settings_scene_background">پس‌زمینهٔ مسجد و حرکت</string>
     <string name="settings_scene_background_hint">پس‌زمینهٔ تصویری و حرکت ملایم پیمایش</string>
-    <string name="home_greeting_morning">صبح بخیر</string>
-    <string name="home_greeting_evening">عصر بخیر</string>
     <string name="tab_home">خانه</string>
     <string name="tab_reading_short">مصحف</string>
     <string name="video_frame_star">ستاره‌ای</string>
@@ -342,7 +336,6 @@
     <string name="madinah_image_title">اشتراک آیات به صورت تصویر</string>
     <string name="madinah_last_read">آخرین خوانده‌شده</string>
     <string name="madinah_listening_title">شنیدن قرآن</string>
-    <string name="madinah_reader_more">ابزارهای خواندن</string>
     <string name="madinah_search_title">جستجو در قرآن</string>
     <string name="madinah_share_group">اشتراک آیه</string>
     <string name="madinah_study_group">مطالعه و نشانک‌ها</string>

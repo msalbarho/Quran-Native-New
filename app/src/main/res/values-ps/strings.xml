@@ -8,8 +8,6 @@
     <string name="home_title">پاک قرآن</string>
     <string name="home_reading_title">له هغه ځایه چې درېدلي وئ</string>
     <string name="home_last_page">%1$s • آیت %2$s</string>
-    <string name="home_training_title">ښوونه او حفظ</string>
-    <string name="home_listening_title">غږول</string>
     <string name="home_saved_places">خوندي شیونې</string>
     <string name="home_settings">تنظیمات</string>
     <string name="hydration_retry">بیا هڅه کړئ</string>
@@ -20,7 +18,6 @@
     <string name="auto_root_surahs">سورې</string>
     <string name="playback_from_local">د ځایي ذخیرې څخه ږدېږي</string>
     <string name="playback_word_title">د کلمې ادا</string>
-    <string name="playback_ayah_title">%1$s · آیت %2$s</string>
     <string name="playback_surah_fallback">سوره %1$s</string>
     <string name="error_offline">انټرنیټ نه دی. خپل انټرنیټ وګورئ او بیا هڅه کړئ.</string>
     <string name="error_ayah_offline">د آیتونو لپاره انټرنیټ اړین دی.</string>
@@ -127,7 +124,6 @@
     <string name="training_hide_all">ټول پټ کړئ</string>
     <string name="training_listen">غږئ</string>
     <string name="training_close">تړلئ</string>
-    <string name="last_position_title">وروستی منزل</string>
     <string name="training_tab">ښوونه</string>
     <string name="bookmarks_saved">خوندي شیونې</string>
     <string name="bookmarks_saved_count">خوندي شیونې (%1$s)</string>
@@ -322,8 +318,6 @@
     <string name="video_preview_restart">بیا غږئ</string>
     <string name="settings_scene_background">د جومات شالید او خوځښت</string>
     <string name="settings_scene_background_hint">انځوریز شالید او نرم سکرول خوځښت</string>
-    <string name="home_greeting_morning">سهار مو پخير</string>
-    <string name="home_greeting_evening">ماښام مو پخير</string>
     <string name="tab_home">کور</string>
     <string name="tab_reading_short">مصحف</string>
     <string name="video_frame_star">ستوری</string>
@@ -342,7 +336,6 @@
     <string name="madinah_image_title">آیتونه د انځور په توګه شریک کړئ</string>
     <string name="madinah_last_read">وروستی لوستل شوی</string>
     <string name="madinah_listening_title">قرآن واورئ</string>
-    <string name="madinah_reader_more">د لوستلو وسایل</string>
     <string name="madinah_search_title">په قرآن کې ولټوئ</string>
     <string name="madinah_share_group">آیت شریک کړئ</string>
     <string name="madinah_study_group">زده کړه او نښې</string>

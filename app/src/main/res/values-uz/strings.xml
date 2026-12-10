@@ -8,8 +8,6 @@
     <string name="home_title">Muqaddas Qurʼon</string>
     <string name="home_reading_title">Toʻxtagan joyingizdan davom eting</string>
     <string name="home_last_page">%1$s • oyat %2$s</string>
-    <string name="home_training_title">Mashq va hifz</string>
-    <string name="home_listening_title">Tinglash</string>
     <string name="home_saved_places">Saqlangan joylar</string>
     <string name="home_settings">Sozlamalar</string>
     <string name="hydration_retry">Qayta urinib koʻring</string>
@@ -20,7 +18,6 @@
     <string name="auto_root_surahs">Suralar</string>
     <string name="playback_from_local">Mahalliy xotiradan ijro etilmoqda</string>
     <string name="playback_word_title">Soʻz talaffuzi</string>
-    <string name="playback_ayah_title">%1$s · %2$s-oyat</string>
     <string name="playback_surah_fallback">%1$s-sura</string>
     <string name="error_offline">Internet aloqasi yoʻq. Aloqangizni tekshirib, qayta urinib koʻring.</string>
     <string name="error_ayah_offline">Oyatlarni ijro etish uchun internet aloqasi kerak.</string>
@@ -127,7 +124,6 @@
     <string name="training_hide_all">Hammasini yashirish</string>
     <string name="training_listen">Tinglash</string>
     <string name="training_close">Yopish</string>
-    <string name="last_position_title">Oxirgi joy</string>
     <string name="training_tab">Mashq</string>
     <string name="bookmarks_saved">Saqlangan joylar</string>
     <string name="bookmarks_saved_count">Saqlangan joylar (%1$s)</string>
@@ -322,8 +318,6 @@
     <string name="video_preview_restart">Qaytadan</string>
     <string name="settings_scene_background">Masjid foni va harakat</string>
     <string name="settings_scene_background_hint">Rasmli fon va yengil aylantirish harakati</string>
-    <string name="home_greeting_morning">Xayrli tong</string>
-    <string name="home_greeting_evening">Xayrli kech</string>
     <string name="tab_home">Bosh sahifa</string>
     <string name="tab_reading_short">Mushaf</string>
     <string name="video_frame_star">Yulduz</string>
@@ -342,7 +336,6 @@
     <string name="madinah_image_title">Oyatlarni rasm sifatida ulashish</string>
     <string name="madinah_last_read">Oxirgi oʻqilgan</string>
     <string name="madinah_listening_title">Qurʼon tinglash</string>
-    <string name="madinah_reader_more">Oʻqish vositalari</string>
     <string name="madinah_search_title">Qurʼondan qidirish</string>
     <string name="madinah_share_group">Oyatni ulashish</string>
     <string name="madinah_study_group">Oʻrganish va xatchoʻplar</string>

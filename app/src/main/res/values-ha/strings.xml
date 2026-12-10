@@ -8,8 +8,6 @@
     <string name="home_title">Alkur\'ani Mai Tsarki</string>
     <string name="home_reading_title">Ci gaba daga inda ka tsaya</string>
     <string name="home_last_page">%1$s • aya %2$s</string>
-    <string name="home_training_title">Horo da hifzu</string>
-    <string name="home_listening_title">Sauraro</string>
     <string name="home_saved_places">Matsayayen da aka ajiya</string>
     <string name="home_settings">Saituna</string>
     <string name="hydration_retry">Sake gwadawa</string>
@@ -20,7 +18,6 @@
     <string name="auto_root_surahs">Suroje</string>
     <string name="playback_from_local">Ana tayarawa daga ajiyar gida</string>
     <string name="playback_word_title">Sautin kalma</string>
-    <string name="playback_ayah_title">%1$s · aya %2$s</string>
     <string name="playback_surah_fallback">Sura %1$s</string>
     <string name="error_offline">Babu haɗin yanar gizo. Duba haɗinka ka sake gwadawa.</string>
     <string name="error_ayah_offline">Ci gaba da karanta aya yana buƙatar haɗin yanar gizo.</string>
@@ -127,7 +124,6 @@
     <string name="training_hide_all">Boye duka</string>
     <string name="training_listen">Saurara</string>
     <string name="training_close">Rufe</string>
-    <string name="last_position_title">Matsayin nan baya</string>
     <string name="training_tab">Horo</string>
     <string name="bookmarks_saved">Matsayayen da aka ajiya</string>
     <string name="bookmarks_saved_count">Matsayayen da aka ajiya (%1$s)</string>
@@ -322,8 +318,6 @@
     <string name="video_preview_restart">Sake fara</string>
     <string name="settings_scene_background">Bangon masallaci da motsi</string>
     <string name="settings_scene_background_hint">Hoton bango da ɗan motsi yayin gungurawa</string>
-    <string name="home_greeting_morning">Barka da safiya</string>
-    <string name="home_greeting_evening">Barka da yamma</string>
     <string name="tab_home">Gida</string>
     <string name="tab_reading_short">Alƙur\'ani</string>
     <string name="video_frame_star">Tauraro</string>
@@ -342,7 +336,6 @@
     <string name="madinah_image_title">Raba ayoyi a matsayin hoto</string>
     <string name="madinah_last_read">Karatun ƙarshe</string>
     <string name="madinah_listening_title">Saurari Alƙur’ani</string>
-    <string name="madinah_reader_more">Kayan aikin karatu</string>
     <string name="madinah_search_title">Nemo cikin Alƙur’ani</string>
     <string name="madinah_share_group">Raba aya</string>
     <string name="madinah_study_group">Nazari da alamomi</string>

@@ -8,8 +8,6 @@
     <string name="home_title">Qur\'ana Pîroz</string>
     <string name="home_reading_title">Ji cihê ku rawestiyayî berdewam bike</string>
     <string name="home_last_page">%1$s • ayet %2$s</string>
-    <string name="home_training_title">Rahênan û jiberkirin</string>
-    <string name="home_listening_title">Guhdarî</string>
     <string name="home_saved_places">Cihên tomarkirî</string>
     <string name="home_settings">Mîheng</string>
     <string name="hydration_retry">Dîsa biceribîne</string>
@@ -20,7 +18,6 @@
     <string name="auto_root_surahs">Sûre</string>
     <string name="playback_from_local">Ji hilanîna herêmî tê lêdan</string>
     <string name="playback_word_title">Bilêvkirina peyvê</string>
-    <string name="playback_ayah_title">%1$s · ayet %2$s</string>
     <string name="playback_surah_fallback">Sûre %1$s</string>
     <string name="error_offline">Têkiliya înternetê tune. Têkiliya xwe kontrol bike û dîsa biceribîne.</string>
     <string name="error_ayah_offline">Lêdana ayetan têkiliya înternetê hewce dike.</string>
@@ -127,7 +124,6 @@
     <string name="training_hide_all">Hemû veşêre</string>
     <string name="training_listen">Guhdarî bike</string>
     <string name="training_close">Bigire</string>
-    <string name="last_position_title">Cihê dawî</string>
     <string name="training_tab">Rahênan</string>
     <string name="bookmarks_saved">Cihên tomarkirî</string>
     <string name="bookmarks_saved_count">Cihên tomarkirî (%1$s)</string>
@@ -322,8 +318,6 @@
     <string name="video_preview_restart">Ji nû ve</string>
     <string name="settings_scene_background">Paşxaneya mizgeftê û tevger</string>
     <string name="settings_scene_background_hint">Paşxaneya wêneyî û tevgera nerm a gerandinê</string>
-    <string name="home_greeting_morning">Rojbaş</string>
-    <string name="home_greeting_evening">Êvarbaş</string>
     <string name="tab_home">Destpêk</string>
     <string name="tab_reading_short">Quran</string>
     <string name="video_frame_star">Stêrk</string>
@@ -342,7 +336,6 @@
     <string name="madinah_image_title">Ayetan wek wêne parve bike</string>
     <string name="madinah_last_read">Xwendina dawî</string>
     <string name="madinah_listening_title">Guh bide Quranê</string>
-    <string name="madinah_reader_more">Amûrên xwendinê</string>
     <string name="madinah_search_title">Di Quranê de bigere</string>
     <string name="madinah_share_group">Ayetê parve bike</string>
     <string name="madinah_study_group">Lêkolîn û nîşankirin</string>
