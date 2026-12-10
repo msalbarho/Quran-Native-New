@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Indonesian is declared as "id" (BCP-47); Android resolves it to the legacy values-in folder.
+     Lint compares folder names only, hence tools:ignore="UnusedTranslation" on <application>. -->
 <locale-config xmlns:android="http://schemas.android.com/apk/res/android">
     <locale android:name="ar" />
     <locale android:name="en" />
