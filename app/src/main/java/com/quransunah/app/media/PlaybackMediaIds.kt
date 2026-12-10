@@ -143,6 +143,7 @@ object PlaybackMediaIds {
         subtitle: String?,
         extras: Bundle,
         artwork: Uri? = null,
+        trackNumber: Int? = null,
     ): MediaItem {
         val metadata = MediaMetadata.Builder()
             .setTitle(title)
@@ -154,6 +155,11 @@ object PlaybackMediaIds {
             .setMediaType(MediaMetadata.MEDIA_TYPE_MUSIC)
             .setArtworkUri(artwork)
             .setExtras(extras)
+            .apply {
+                if (trackNumber != null && trackNumber > 0) {
+                    setTrackNumber(trackNumber)
+                }
+            }
             .build()
         return MediaItem.Builder()
             .setMediaId(mediaId)

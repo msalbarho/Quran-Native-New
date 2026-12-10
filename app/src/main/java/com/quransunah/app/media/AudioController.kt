@@ -14,6 +14,7 @@ import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
 import com.quransunah.app.R
 import com.quransunah.app.core.AppConstants
+import com.quransunah.app.core.ArabicRtl
 import com.quransunah.app.core.EasternArabic
 import com.quransunah.app.core.SurahAyahCounts
 import com.quransunah.app.data.audio.AudioUrls
@@ -24,6 +25,7 @@ import com.quransunah.app.data.audio.SurahAudioStore
 import com.quransunah.app.data.catalog.AyahAudioType
 import com.quransunah.app.data.catalog.AyahReciter
 import com.quransunah.app.data.catalog.ReciterCatalog
+import com.quransunah.app.data.catalog.ReciterNames
 import com.quransunah.app.data.prefs.UserPreferences
 import com.quransunah.app.domain.model.AudioQuality
 import com.quransunah.app.domain.model.PlaybackDomain
@@ -33,6 +35,7 @@ import com.quransunah.app.domain.model.SleepTimerMode
 import com.quransunah.app.domain.model.SleepTimerState
 import com.quransunah.app.domain.repository.AudioPlayerRepository
 import com.quransunah.app.domain.repository.MushafRepository
+import com.quransunah.app.media.auto.AutoPresentation
 import com.quransunah.app.media.auto.SurahArabicNames
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
@@ -273,13 +276,14 @@ class AudioController @Inject constructor(
             }
             AudioUrls.wordCdnUri(surah, ayah, wordPosition)
         }
-        val title = context.getString(R.string.playback_word_title)
+        val title = AutoPresentation.rtlLabel(context.getString(R.string.playback_word_title))
+        val arabicName = surahName(surah)
         val extras = PlaybackMediaIds.extras(
             domain = PlaybackDomain.WORD,
-            reciterName = title,
+            reciterName = context.getString(R.string.playback_word_title),
             reciterId = "word",
             surah = surah,
-            surahName = surahName(surah),
+            surahName = arabicName,
             ayah = ayah,
             wordId = wordId,
             wordPosition = wordPosition,
@@ -289,10 +293,11 @@ class AudioController @Inject constructor(
             mediaId = PlaybackMediaIds.word(wordId, surah, ayah, wordPosition),
             uri = uri,
             title = title,
-            artist = surahName(surah),
+            artist = AutoPresentation.nowPlayingSurahTitle(sessionLanguageTag(), surah, arabicName),
             subtitle = if (hasAsset) context.getString(R.string.playback_from_local) else null,
             extras = extras,
             artwork = artworkUri,
+            trackNumber = surah,
         )
         playItems(
             listOf(item),
@@ -635,21 +640,18 @@ class AudioController @Inject constructor(
         return PlaybackMediaIds.mediaItem(
             mediaId = PlaybackMediaIds.surah(moshaf.id, surah),
             uri = uri,
-            title = name,
-            artist = reciterName,
+            title = AutoPresentation.nowPlayingSurahTitle(sessionLanguageTag(), surah, name),
+            artist = sessionReciterName(moshaf.reciterId.toString(), reciterName),
             subtitle = if (fromLocal) context.getString(R.string.playback_from_local) else moshaf.name,
             extras = extras,
             artwork = artworkUri,
+            trackNumber = surah,
         )
     }
 
     private suspend fun ayahMediaItem(reciter: AyahReciter, surah: Int, ayah: Int): MediaItem {
         val name = surahName(surah)
-        val title = context.getString(
-            R.string.playback_ayah_title,
-            name,
-            EasternArabic.format(ayah),
-        )
+        val title = AutoPresentation.nowPlayingAyahTitle(sessionLanguageTag(), surah, name, ayah)
         val extras = PlaybackMediaIds.extras(
             domain = PlaybackDomain.AYAH,
             reciterName = reciter.name,
@@ -679,10 +681,11 @@ class AudioController @Inject constructor(
             mediaId = PlaybackMediaIds.ayah(reciter.id, surah, ayah),
             uri = uri,
             title = title,
-            artist = reciter.name,
-            subtitle = name,
+            artist = sessionReciterName(reciter.id, reciter.name),
+            subtitle = AutoPresentation.sessionSurahLabel(sessionLanguageTag(), surah, name),
             extras = extras,
             artwork = artworkUri,
+            trackNumber = ayah,
         )
         if (timing == null) return item
         val clipping = MediaItem.ClippingConfiguration.Builder()
@@ -691,6 +694,13 @@ class AudioController @Inject constructor(
             .build()
         return item.buildUpon().setClippingConfiguration(clipping).build()
     }
+
+    private fun sessionLanguageTag(): String = ArabicRtl.currentTag(context)
+
+    private fun sessionReciterName(reciterId: String, arabicName: String): String =
+        AutoPresentation.rtlLabel(
+            ReciterNames.display(sessionLanguageTag(), reciterId, arabicName),
+        )
 
     private suspend fun surahName(surah: Int): String {
         if (surahNames.isEmpty()) {

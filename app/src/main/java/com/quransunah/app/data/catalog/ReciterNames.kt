@@ -1,5 +1,7 @@
 package com.quransunah.app.data.catalog
 
+import com.quransunah.app.core.LanguageRegistry
+
 /**
  * Display names for the bundled reciters.
  * Arabic-script locales keep the catalog Arabic name.
@@ -7,8 +9,6 @@ package com.quransunah.app.data.catalog
  * Names are not translated and are not produced by transliteration.
  */
 object ReciterNames {
-    private val arabicScriptLocales = setOf("ar", "ur", "fa", "fa-af", "ps", "ku")
-
     private val latinById = mapOf(
         "92" to "Yasser Al-Dosari",
         "5" to "Ahmed bin Ali Al-Ajmi",
@@ -37,12 +37,8 @@ object ReciterNames {
         "67" to "Abdulmohsen Al-Qasim",
     )
 
-    fun usesArabicScript(languageTag: String?): Boolean {
-        val tag = languageTag?.lowercase() ?: return true
-        if (tag in arabicScriptLocales) return true
-        val language = tag.substringBefore('-')
-        return language in arabicScriptLocales && language != "fa"
-    }
+    fun usesArabicScript(languageTag: String?): Boolean =
+        LanguageRegistry.isRtl(languageTag)
 
     fun display(languageTag: String?, reciterId: String, arabicName: String): String {
         if (usesArabicScript(languageTag)) return arabicName

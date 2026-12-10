@@ -78,4 +78,17 @@ object LanguageRegistry {
 
     /** Fallback used when the device language is not supported. */
     fun defaultTag(): String = "en"
+
+    /**
+     * RTL / Arabic-script UI languages shipped with the app.
+     * Regional tags such as fa-AF (Dari) follow the primary language.
+     */
+    private val rtlLanguages = setOf("ar", "ur", "fa", "ps", "ku")
+
+    fun isRtl(languageTag: String?): Boolean {
+        if (languageTag.isNullOrBlank()) return true
+        val tag = languageTag.lowercase()
+        if (tag in rtlLanguages || tag == "fa-af") return true
+        return tag.substringBefore('-') in rtlLanguages
+    }
 }
