@@ -3,14 +3,26 @@ package com.quransunah.app.share
 import android.graphics.Bitmap
 import android.media.MediaExtractor
 import android.media.MediaFormat
+import androidx.activity.ComponentActivity
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.quransunah.app.R
 import com.quransunah.app.data.catalog.ReciterCatalog
+import com.quransunah.app.ui.preview.PreviewTheme
+import com.quransunah.app.ui.study.ShareImagePreviewDialog
 import com.quransunah.app.fonts.QcfFontManager
 import com.quransunah.app.fonts.QpcV4Glyphs
 import java.io.File
+import java.util.concurrent.atomic.AtomicReference
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.*
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
@@ -161,5 +173,45 @@ class VideoMakerExportInstrumentedTest {
                 assertTrue("marker outside layout",markerBounds.left>=-1f && markerBounds.right<=width+1f)
             }
         }
+    }
+}
+
+@RunWith(AndroidJUnit4::class)
+class SilverImageShareInstrumentedTest {
+    @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
+
+    @Test fun alFatihah() = capture(1, 1, "الفاتحة", "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", "al-fatihah")
+
+    @Test fun aliImran() = capture(3, 50, "آل عمران", "الم", "ali-imran")
+
+    private fun capture(surah: Int, page: Int, name: String, verse: String, filename: String) {
+        val instrumentation = InstrumentationRegistry.getInstrumentation()
+        val context = instrumentation.targetContext
+        val output = File(context.getExternalFilesDir(null), "silver-image-share").apply { mkdirs() }
+        val exporter = AyahShareExporter(context, QcfFontManager(context, QpcV4Glyphs(context)), ReciterCatalog(context))
+        val content = AyahShareContent(surah, name, 1, 1, listOf(AyahShareVerse(1, page, "", verse)))
+        val shared = AtomicReference<File?>()
+        compose.setContent {
+            PreviewTheme {
+                val scope = rememberCoroutineScope()
+                ShareImagePreviewDialog(
+                    range = 1..1,
+                    load = { _, _ -> exporter.shareImagePreview(content) },
+                    onDismiss = {},
+                    onShare = { scope.launch { shared.set(exporter.makeShareImage(content)) } },
+                )
+            }
+        }
+        val title = compose.activity.getString(R.string.madinah_image_title)
+        val image = compose.onNodeWithContentDescription(title)
+        compose.waitUntil(30_000) { compose.onAllNodes(androidx.compose.ui.test.hasContentDescription(title)).fetchSemanticsNodes().isNotEmpty() }
+        image.assertExists()
+        compose.waitForIdle()
+        val screenshot = checkNotNull(instrumentation.uiAutomation.takeScreenshot())
+        File(output, "$filename.png").outputStream().use { assertTrue(screenshot.compress(Bitmap.CompressFormat.PNG, 100, it)) }
+        screenshot.recycle()
+        compose.onNodeWithText(compose.activity.getString(R.string.word_share_image)).performClick()
+        compose.waitUntil(30_000) { shared.get() != null }
+        requireNotNull(shared.get()).copyTo(File(output, "$filename.jpg"), overwrite = true)
     }
 }

@@ -37,7 +37,6 @@ object ShareMushafLayout {
     const val IMAGE_LINE_MULTIPLIER = 1.42f
     const val PAGE_WORD_GAP = 0.04f
     const val TEXT_WORD_GAP = 0.10f
-    const val TITLE_PAD_Y_FACTOR = 0.18f
     const val TRANSLATION_GAP_WIDTH = 0.018f
     const val TRACKING_BAND = 0
     const val TRACKING_CUMULATIVE = 1

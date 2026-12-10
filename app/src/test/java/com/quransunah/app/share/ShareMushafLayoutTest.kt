@@ -44,7 +44,6 @@ class ShareMushafLayoutTest {
         assertTrue(ShareMushafLayout.IMAGE_LINE_MULTIPLIER <= 1.50f)
         assertTrue(ShareMushafLayout.IMAGE_LINE_MULTIPLIER >= 1.30f)
         assertTrue(ShareMushafLayout.PAGE_WORD_GAP < ShareMushafLayout.TEXT_WORD_GAP)
-        assertTrue(ShareMushafLayout.TITLE_PAD_Y_FACTOR < 0.30f)
         val threeLines = 3 * ShareMushafLayout.arabicLineHeight(24f)
         val oldGappy = 3 * 24f * 1.45f
         assertTrue(threeLines < oldGappy)

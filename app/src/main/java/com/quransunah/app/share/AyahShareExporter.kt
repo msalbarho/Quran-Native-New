@@ -680,19 +680,8 @@ class AyahShareExporter @Inject constructor(
         if (!arabicTitle && title.isNotEmpty()) {
             titlePaint.textLocale = java.util.Locale.forLanguageTag(uiLanguage)
         }
-        val titleBounds = Rect()
         val titleFrameWidth = width * .90f
-        val titleFrameH = when {
-            !options.showTitle -> 0f
-            imageRange -> {
-                fitWidth(titlePaint, title, width * .62f, 16f)
-                applyTextEffects(titlePaint, options, width)
-                if (title.isNotEmpty()) titlePaint.getTextBounds(title, 0, title.length, titleBounds)
-                maxOf(titleBounds.height().toFloat(), width * .062f) *
-                    (1f + 2f * ShareMushafLayout.TITLE_PAD_Y_FACTOR)
-            }
-            else -> titleFrameWidth * (181f / 1586f)
-        }
+        val titleFrameH = if (options.showTitle) titleFrameWidth * (181f / 1586f) else 0f
         val heading = if (content.shouldShowBasmalah() && verse.ayah == content.verses.firstOrNull()?.ayah) {
             fontManager.displayBasmalahLigature()
         } else {
@@ -870,14 +859,11 @@ class AyahShareExporter @Inject constructor(
                 options.showTitle, options.translation,
             ).titleCenterY
             val x = width * options.titleX
-            if (imageRange) {
-                drawImageShareTitle(canvas, title, titlePaint, titleBounds, x, y, width)
-            } else {
-                drawVideoSurahTitle(
-                    canvas, title, titlePaint, x.coerceIn(titleFrameWidth / 2, width - titleFrameWidth / 2),
-                    y, VideoSurahFrame.fromId(options.titleFrame), titleFrameWidth, titleFrameH,
-                )
-            }
+            drawVideoSurahTitle(
+                canvas, title, titlePaint, x.coerceIn(titleFrameWidth / 2, width - titleFrameWidth / 2),
+                y, if (imageRange) VideoSurahFrame.Silver else VideoSurahFrame.fromId(options.titleFrame),
+                titleFrameWidth, titleFrameH,
+            )
         }
         val english = displayVerses.mapNotNull { it.englishTranslation }.joinToString("\n")
         if (!glyphsOnly && options.translation && english.isNotBlank()) {
@@ -1346,54 +1332,6 @@ class AyahShareExporter @Inject constructor(
         }
         paint.getTextBounds(title, 0, title.length, bounds)
         canvas.drawText(title, centerX - bounds.exactCenterX(), centerY - bounds.exactCenterY(), paint)
-    }
-
-    private fun drawImageShareTitle(
-        canvas: Canvas,
-        title: String,
-        paint: TextPaint,
-        bounds: Rect,
-        centerX: Float,
-        centerY: Float,
-        width: Int,
-    ) {
-        if (title.isEmpty()) return
-        val textW = paint.measureText(title)
-        val textH = maxOf(bounds.height().toFloat(), paint.textSize)
-        val padX = width * .03f
-        val padY = textH * ShareMushafLayout.TITLE_PAD_Y_FACTOR
-        val left = centerX - textW / 2f - padX
-        val right = centerX + textW / 2f + padX
-        val top = centerY - textH / 2f - padY
-        val bottom = centerY + textH / 2f + padY
-        val gold = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = AYAH_MARKER_ACCENT
-            style = Paint.Style.STROKE
-            strokeWidth = width * .0045f
-        }
-        val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0x66000000.toInt() }
-        val path = plaquePath(left, top, right, bottom)
-        canvas.drawPath(path, fill)
-        canvas.drawPath(path, gold)
-        gold.strokeWidth = width * .0022f
-        canvas.drawPath(plaquePath(left + width * .01f, top + width * .01f, right - width * .01f, bottom - width * .01f), gold)
-        canvas.drawText(title, centerX, centerY - (bounds.top + bounds.bottom) / 2f, paint)
-    }
-
-    private fun plaquePath(left: Float, top: Float, right: Float, bottom: Float): android.graphics.Path {
-        val h = (bottom - top).coerceAtLeast(1f)
-        val tip = h * 0.42f
-        val mid = (top + bottom) / 2f
-        return android.graphics.Path().apply {
-            moveTo(left, mid)
-            quadTo(left + tip * 0.35f, top, left + tip, top)
-            lineTo(right - tip, top)
-            quadTo(right - tip * 0.35f, top, right, mid)
-            quadTo(right - tip * 0.35f, bottom, right - tip, bottom)
-            lineTo(left + tip, bottom)
-            quadTo(left + tip * 0.35f, bottom, left, mid)
-            close()
-        }
     }
 
     private fun drawVignette(canvas: Canvas) {
