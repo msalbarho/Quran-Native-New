@@ -370,4 +370,5 @@
     <string name="video_frame_star">Star</string>
     <string name="video_frame_arch">Arch</string>
     <string name="video_marker_multicolor">Multicolor</string>
+    <string name="about_license_fonts">Font licences (SIL OFL 1.1)</string>
 </resources>

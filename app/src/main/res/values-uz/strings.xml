@@ -399,4 +399,5 @@
     <string name="wird_reminder">Kundalik vird eslatmasi</string>
     <string name="wird_reminder_body">Bugungi Qurʼon tilovati uchun osuda bir lahza ajrating.</string>
     <string name="wird_reminder_hint">Telefoningiz batareya sozlamalariga qarab, taxminan soat 9 da ixtiyoriy eslatma.</string>
+    <string name="about_license_fonts">Shrift litsenziyalari (SIL OFL 1.1)</string>
 </resources>

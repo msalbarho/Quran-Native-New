@@ -399,4 +399,5 @@
     <string name="wird_reminder">Rappel quotidien du wird</string>
     <string name="wird_reminder_body">Prenez un moment calme pour la lecture du Coran d’aujourd’hui.</string>
     <string name="wird_reminder_hint">Rappel facultatif vers 9 h, selon les réglages de batterie de votre téléphone.</string>
+    <string name="about_license_fonts">Licences des polices (SIL OFL 1.1)</string>
 </resources>

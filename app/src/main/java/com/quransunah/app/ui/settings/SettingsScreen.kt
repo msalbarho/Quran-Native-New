@@ -946,12 +946,17 @@ private fun AboutAppDialog(onClose: () -> Unit) {
                 val sherpaTitle = stringResource(R.string.recitation_license_sherpa)
                 AboutTextLink(modelTitle, bodyScript) { license = modelTitle to RecitationEngines.ZIPFORMER_LICENSE_ASSET }
                 AboutTextLink(sherpaTitle, bodyScript) { license = sherpaTitle to RecitationEngines.SHERPA_LICENSE_ASSET }
+                val fontsTitle = stringResource(R.string.about_license_fonts)
+                AboutTextLink(fontsTitle, bodyScript) { license = fontsTitle to FONTS_LICENSE_ASSET }
             }
         }
         }
     }
     license?.let { (title, asset) -> LicenseTextDialog(title, asset) { license = null } }
 }
+
+/** SIL OFL 1.1 notice for the bundled fonts (widget lettering, Amiri, Noto Naskh Arabic, IBM Plex Sans Arabic). */
+private const val FONTS_LICENSE_ASSET = "licenses/fonts-OFL.txt"
 
 /** Plain clickable text, same look as the privacy-policy / GitHub links. */
 @Composable

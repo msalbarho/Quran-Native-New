@@ -331,7 +331,7 @@ private fun DecorativeGreetingGlyph(
 ) {
     val context = LocalContext.current
     val typeface = remember(context) {
-        ResourcesCompat.getFont(context, R.font.quran_calendar_elgharib)
+        ResourcesCompat.getFont(context, R.font.widget_font)
     }
 
     Canvas(modifier) {

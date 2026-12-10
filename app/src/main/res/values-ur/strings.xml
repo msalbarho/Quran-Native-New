@@ -399,4 +399,5 @@
     <string name="wird_reminder">روزانہ ورد کی یاد دہانی</string>
     <string name="wird_reminder_body">آج کی تلاوتِ قرآن کے لیے ایک پُرسکون لمحہ نکالیں۔</string>
     <string name="wird_reminder_hint">اختیاری یاد دہانی صبح تقریباً 9 بجے، آپ کے فون کی بیٹری سیٹنگز کے مطابق۔</string>
+    <string name="about_license_fonts">فونٹ لائسنس (SIL OFL 1.1)</string>
 </resources>

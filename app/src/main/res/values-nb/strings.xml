@@ -399,4 +399,5 @@
     <string name="wird_reminder">Daglig wird-påminnelse</string>
     <string name="wird_reminder_body">Ta deg et rolig øyeblikk til dagens koranlesing.</string>
     <string name="wird_reminder_hint">Valgfri påminnelse rundt kl. 9, avhengig av batteriinnstillingene på telefonen.</string>
+    <string name="about_license_fonts">Skriftlisenser (SIL OFL 1.1)</string>
 </resources>

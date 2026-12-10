@@ -399,4 +399,5 @@
     <string name="wird_reminder">ⴰⵙⵎⵜⵜⵉ ⵏ ⵍⵡⵉⵔⴷ ⵏ ⵢⴰⵍ ⴰⵙⵙ</string>
     <string name="wird_reminder_body">ⴰⵡⵉ ⵢⴰⵜ ⵜⵉⵣⵉ ⵏ ⵜⵙⵔⵓⴼⵜ ⵉ ⵜⵖⵔⵉ ⵏ ⵍⵇⵓⵔⴰⵏ ⵏ ⵡⴰⵙⵙ ⴰ.</string>
     <string name="wird_reminder_hint">ⴰⵙⵎⵜⵜⵉ ⵙ ⵓⴼⵔⴰⵏ ⵖⵔ ⵜⴰⵙⵔⴰⴳⵜ 9 ⵏ ⵜⵉⴼⴰⵡⵜ, ⵏⵏⵉⴳ ⵜⵉⵙⵖⵓⵏⵉⵏ ⵏ ⵜⴱⴰⵜⵔⵉⵜ ⵏ ⵓⵜⵉⵍⵉⴼⵓⵏ ⵏⵏⴽ.</string>
+    <string name="about_license_fonts">ⵜⵓⵔⴰⴳⵉⵏ ⵏ ⵉⵙⴽⴽⵉⵍⵏ (SIL OFL 1.1)</string>
 </resources>

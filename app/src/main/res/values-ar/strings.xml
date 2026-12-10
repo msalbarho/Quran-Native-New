@@ -374,4 +374,5 @@
     <string name="glass_widget_day_description">التحية واليوم والساعة والتاريخان الهجري والميلادي مع آية للتدبّر على خلفية زجاجية</string>
     <string name="glass_widget_clock_description">ساعة وتاريخ هجري وميلادي على خلفية زجاجية</string>
     <string name="glass_widget_ayah_description">آية للتدبّر تتجدّد كل أربع ساعات، وهي نفسها التي تظهر في الصفحة الرئيسية</string>
+    <string name="about_license_fonts">تراخيص الخطوط (SIL OFL 1.1)</string>
 </resources>

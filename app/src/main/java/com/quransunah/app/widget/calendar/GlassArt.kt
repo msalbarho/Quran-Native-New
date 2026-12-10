@@ -177,7 +177,7 @@ internal object GlassArt {
         private val h = canvas.height.toFloat()
         private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
         private val bounds = Rect()
-        private val calendarFace = checkNotNull(ResourcesCompat.getFont(context, R.font.quran_calendar_elgharib))
+        private val calendarFace = checkNotNull(ResourcesCompat.getFont(context, R.font.widget_font))
         private val calligraphyPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG).apply {
             typeface = calendarFace
         }

@@ -399,4 +399,5 @@
     <string name="wird_reminder">Tägliche Wird-Erinnerung</string>
     <string name="wird_reminder_body">Nimm dir einen ruhigen Moment für die heutige Koranlesung.</string>
     <string name="wird_reminder_hint">Optionale Erinnerung gegen 9 Uhr, abhängig von den Akkueinstellungen deines Telefons.</string>
+    <string name="about_license_fonts">Schriftlizenzen (SIL OFL 1.1)</string>
 </resources>

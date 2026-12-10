@@ -399,4 +399,5 @@
     <string name="wird_reminder">Peringatan wirid harian</string>
     <string name="wird_reminder_body">Luangkan masa yang tenang untuk bacaan Al-Quran hari ini.</string>
     <string name="wird_reminder_hint">Peringatan pilihan sekitar jam 9 pagi, bergantung pada tetapan bateri telefon anda.</string>
+    <string name="about_license_fonts">Lesen fon (SIL OFL 1.1)</string>
 </resources>

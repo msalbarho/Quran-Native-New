@@ -399,4 +399,5 @@
     <string name="wird_reminder">দৈনিক ওয়ির্দ রিমাইন্ডার</string>
     <string name="wird_reminder_body">আজকের কুরআন পাঠের জন্য একটু শান্ত সময় বের করুন।</string>
     <string name="wird_reminder_hint">ঐচ্ছিক রিমাইন্ডার সকাল ৯টার কাছাকাছি, আপনার ফোনের ব্যাটারি সেটিংস অনুযায়ী।</string>
+    <string name="about_license_fonts">ফন্টের লাইসেন্স (SIL OFL 1.1)</string>
 </resources>
