@@ -400,4 +400,8 @@
     <string name="wird_reminder_body">আজকের কুরআন পাঠের জন্য একটু শান্ত সময় বের করুন।</string>
     <string name="wird_reminder_hint">ঐচ্ছিক রিমাইন্ডার সকাল ৯টার কাছাকাছি, আপনার ফোনের ব্যাটারি সেটিংস অনুযায়ী।</string>
     <string name="about_license_fonts">ফন্টের লাইসেন্স (SIL OFL 1.1)</string>
+    <string name="widget_greeting_overnight">আসসালামু আলাইকুম</string>
+    <string name="widget_greeting_morning">সুপ্রভাত</string>
+    <string name="widget_greeting_afternoon">শুভ অপরাহ্ন</string>
+    <string name="widget_greeting_evening">শুভ সন্ধ্যা</string>
 </resources>

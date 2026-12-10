@@ -8,6 +8,9 @@ import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 import android.util.Log
+import androidx.annotation.StringRes
+import com.quransunah.app.R
+import com.quransunah.app.core.ArabicRtl
 import kotlin.concurrent.thread
 import kotlin.math.max
 import kotlin.math.sqrt
@@ -58,10 +61,13 @@ class WhisperRecognizer(private val models: WhisperModelManager) : RecitationRec
 
     override fun isAvailable(): Boolean = WhisperLib.loaded && models.state.value == ModelState.Ready
 
+    /** User-facing message in the app language. */
+    private fun text(@StringRes id: Int, vararg args: Any): String = ArabicRtl.wrap(models.appContext).getString(id, *args)
+
     override fun start(listener: RecitationRecognizer.Listener) {
         if (running) return
         this.listener = listener
-        if (!isAvailable()) { listener.onError("نموذج Whisper غير محمّل. نزّله من الإعدادات.", true); return }
+        if (!isAvailable()) { listener.onError(text(R.string.recitation_error_whisper_missing), true); return }
         running = true
         val previousFlush = flushThread
         workerThread = thread(name = "whisper-worker", priority = Thread.MAX_PRIORITY) {
@@ -70,7 +76,7 @@ class WhisperRecognizer(private val models: WhisperModelManager) : RecitationRec
             committed.clear()
             synchronized(lock) { segLen = 0; silenceSamples = 0; voiced = false }
             synchronized(ctxLock) { if (ctx == 0L) ctx = WhisperLib.initContext(models.modelFile.absolutePath) }
-            if (ctx == 0L) { running = false; post { listener.onError("تعذّر تحميل نموذج Whisper", true) }; return@thread }
+            if (ctx == 0L) { running = false; post { listener.onError(text(R.string.recitation_error_whisper_load), true) }; return@thread }
             post { listener.onListeningChanged(true) }
             startRecording()
             var lastInferredLen = 0
@@ -159,7 +165,7 @@ class WhisperRecognizer(private val models: WhisperModelManager) : RecitationRec
                     AudioFormat.ENCODING_PCM_16BIT, maxOf(minBuf, SAMPLE_RATE / 2))
             } catch (e: Exception) { null }
             if (rec == null || rec.state != AudioRecord.STATE_INITIALIZED) {
-                running = false; post { listener?.onError("تعذّر فتح الميكروفون", true) }; return@thread
+                running = false; post { listener?.onError(text(R.string.recitation_error_mic_open), true) }; return@thread
             }
             rec.startRecording()
             val buf = ShortArray(FRAME) // 30 ms frames

@@ -400,4 +400,8 @@
     <string name="wird_reminder_body">Nimm dir einen ruhigen Moment für die heutige Koranlesung.</string>
     <string name="wird_reminder_hint">Optionale Erinnerung gegen 9 Uhr, abhängig von den Akkueinstellungen deines Telefons.</string>
     <string name="about_license_fonts">Schriftlizenzen (SIL OFL 1.1)</string>
+    <string name="widget_greeting_overnight">Friede sei mit dir</string>
+    <string name="widget_greeting_morning">Guten Morgen</string>
+    <string name="widget_greeting_afternoon">Guten Tag</string>
+    <string name="widget_greeting_evening">Guten Abend</string>
 </resources>

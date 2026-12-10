@@ -42,4 +42,15 @@
     <string name="training_legend_correct">Correct</string>
     <string name="training_legend_wrong">Wrong</string>
     <string name="training_legend_missing">Missing</string>
+    <string name="recitation_error_start">Couldn\'t start speech recognition.</string>
+    <string name="recitation_error_mic_permission">Microphone permission is required.</string>
+    <string name="recitation_error_needs_network">This recognition service needs the internet or the offline Arabic pack. Try the on-device Whisper engine in Settings.</string>
+    <string name="recitation_error_speech">Speech recognition error (%1$d).</string>
+    <string name="recitation_error_mic_open">Couldn\'t open the microphone.</string>
+    <string name="recitation_error_whisper_missing">The Whisper model isn\'t downloaded. Download it in Settings.</string>
+    <string name="recitation_error_whisper_load">Couldn\'t load the Whisper model.</string>
+    <string name="recitation_error_zipformer_unavailable">The Zipformer engine isn\'t available on this device.</string>
+    <string name="recitation_error_no_text">There\'s no expected text to check.</string>
+    <string name="recitation_error_zipformer_load">Couldn\'t load the Zipformer model: %1$s</string>
+    <string name="recitation_error_zipformer_failed">Zipformer engine error: %1$s</string>
 </resources>

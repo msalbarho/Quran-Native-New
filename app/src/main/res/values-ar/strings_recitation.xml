@@ -42,4 +42,15 @@
     <string name="training_legend_correct">صحيح</string>
     <string name="training_legend_wrong">خطأ</string>
     <string name="training_legend_missing">ناقص</string>
+    <string name="recitation_error_start">تعذّر بدء التعرف الصوتي.</string>
+    <string name="recitation_error_mic_permission">يلزم منح إذن الميكروفون.</string>
+    <string name="recitation_error_needs_network">خدمة التعرف تتطلب الإنترنت أو حزمة العربية دون اتصال. جرّب محرك Whisper المحلي من الإعدادات.</string>
+    <string name="recitation_error_speech">خطأ في التعرف الصوتي (%1$d).</string>
+    <string name="recitation_error_mic_open">تعذّر فتح الميكروفون.</string>
+    <string name="recitation_error_whisper_missing">نموذج Whisper غير محمّل. نزّله من الإعدادات.</string>
+    <string name="recitation_error_whisper_load">تعذّر تحميل نموذج Whisper.</string>
+    <string name="recitation_error_zipformer_unavailable">محرك Zipformer غير متوفر على هذا الجهاز.</string>
+    <string name="recitation_error_no_text">لا يوجد نص متوقع للتسميع.</string>
+    <string name="recitation_error_zipformer_load">تعذّر تحميل نموذج Zipformer: %1$s</string>
+    <string name="recitation_error_zipformer_failed">خطأ في محرك Zipformer: %1$s</string>
 </resources>

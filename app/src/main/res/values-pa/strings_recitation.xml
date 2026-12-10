@@ -42,4 +42,15 @@
     <string name="training_screen_description">ਚੁਣੋ ਕਿ ਕਿੰਨਾ ਪੜ੍ਹਨਾ ਹੈ, ਫਿਰ ਹਰ ਸ਼ਬਦ ਦੀ ਪ੍ਰਤੀਕਿਰਿਆ ਵੇਖੋ।</string>
     <string name="training_screen_title">ਅਭਿਆਸ ਅਤੇ ਤਿਲਾਵਤ</string>
     <string name="training_session_starting">ਤਿਲਾਵਤ ਸ਼ੁਰੂ ਹੋ ਰਹੀ ਹੈ…</string>
+    <string name="recitation_error_start">ਬੋਲੀ ਪਛਾਣ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋ ਸਕੀ।</string>
+    <string name="recitation_error_mic_permission">ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਦੀ ਇਜਾਜ਼ਤ ਲੋੜੀਂਦੀ ਹੈ।</string>
+    <string name="recitation_error_needs_network">ਇਸ ਪਛਾਣ ਸੇਵਾ ਨੂੰ ਇੰਟਰਨੈੱਟ ਜਾਂ ਆਫ਼ਲਾਈਨ ਅਰਬੀ ਪੈਕ ਦੀ ਲੋੜ ਹੈ। ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਡਿਵਾਈਸ ਵਾਲਾ Whisper ਇੰਜਣ ਅਜ਼ਮਾਓ।</string>
+    <string name="recitation_error_speech">ਬੋਲੀ ਪਛਾਣ ਵਿੱਚ ਗਲਤੀ (%1$d)।</string>
+    <string name="recitation_error_mic_open">ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਨਹੀਂ ਖੁੱਲ੍ਹ ਸਕਿਆ।</string>
+    <string name="recitation_error_whisper_missing">Whisper ਮਾਡਲ ਡਾਊਨਲੋਡ ਨਹੀਂ ਹੋਇਆ। ਇਸਨੂੰ ਸੈਟਿੰਗਾਂ ਤੋਂ ਡਾਊਨਲੋਡ ਕਰੋ।</string>
+    <string name="recitation_error_whisper_load">Whisper ਮਾਡਲ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ।</string>
+    <string name="recitation_error_zipformer_unavailable">ਇਸ ਡਿਵਾਈਸ ਉੱਤੇ Zipformer ਇੰਜਣ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।</string>
+    <string name="recitation_error_no_text">ਜਾਂਚਣ ਲਈ ਕੋਈ ਉਮੀਦ ਕੀਤਾ ਪਾਠ ਨਹੀਂ ਹੈ।</string>
+    <string name="recitation_error_zipformer_load">Zipformer ਮਾਡਲ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ: %1$s</string>
+    <string name="recitation_error_zipformer_failed">Zipformer ਇੰਜਣ ਵਿੱਚ ਗਲਤੀ: %1$s</string>
 </resources>

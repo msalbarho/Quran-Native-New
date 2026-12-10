@@ -400,4 +400,8 @@
     <string name="wird_reminder_body">Tenga muda wa utulivu kwa usomaji wa Quran wa leo.</string>
     <string name="wird_reminder_hint">Kikumbusho cha hiari karibu saa 3 asubuhi, kulingana na mipangilio ya betri ya simu yako.</string>
     <string name="about_license_fonts">Leseni za fonti (SIL OFL 1.1)</string>
+    <string name="widget_greeting_overnight">Amani iwe nawe</string>
+    <string name="widget_greeting_morning">Habari za asubuhi</string>
+    <string name="widget_greeting_afternoon">Habari za mchana</string>
+    <string name="widget_greeting_evening">Habari za jioni</string>
 </resources>

@@ -6,12 +6,14 @@ import android.icu.util.TimeZone
 import java.time.LocalDate
 import java.time.ZonedDateTime
 import java.util.Locale
+import androidx.annotation.StringRes
+import com.quransunah.app.R
 
-enum class Greeting(val label: String, val glyph: String, private val startHour: Int) {
-    OVERNIGHT("السلام عليكم", AndroidGlyphMap.PeaceBeUponYou, 0),
-    MORNING("صباح الخير", AndroidGlyphMap.GoodMorning, 5),
-    AFTERNOON("طاب نهارك", AndroidGlyphMap.GoodAfternoon, 12),
-    EVENING("مساء الخير", AndroidGlyphMap.GoodEvening, 17);
+enum class Greeting(@StringRes val labelRes: Int, val glyph: String, private val startHour: Int) {
+    OVERNIGHT(R.string.widget_greeting_overnight, AndroidGlyphMap.PeaceBeUponYou, 0),
+    MORNING(R.string.widget_greeting_morning, AndroidGlyphMap.GoodMorning, 5),
+    AFTERNOON(R.string.widget_greeting_afternoon, AndroidGlyphMap.GoodAfternoon, 12),
+    EVENING(R.string.widget_greeting_evening, AndroidGlyphMap.GoodEvening, 17);
 
     companion object {
         fun at(time: ZonedDateTime) = entries.last { time.hour >= it.startHour }

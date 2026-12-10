@@ -23,6 +23,8 @@ sealed class ModelState {
  * from Hugging Face once, then the recognizer works fully offline.
  */
 class WhisperModelManager(context: Context) {
+    /** Application context, used for user-facing messages. */
+    val appContext: Context = context.applicationContext
     val modelFile = File(context.filesDir, "models/ggml-whisper-base-ar-quran-q8_0.bin")
     private val _state = MutableStateFlow(initial())
     val state: StateFlow<ModelState> = _state.asStateFlow()

@@ -42,4 +42,15 @@
     <string name="training_screen_description">Qancha oʻqishni tanlang, soʻng har bir soʻz boʻyicha izohga amal qiling.</string>
     <string name="training_screen_title">Mashq va qiroat</string>
     <string name="training_session_starting">Qiroat boshlanmoqda…</string>
+    <string name="recitation_error_start">Nutqni aniqlashni boshlab boʻlmadi.</string>
+    <string name="recitation_error_mic_permission">Mikrofon ruxsati kerak.</string>
+    <string name="recitation_error_needs_network">Bu aniqlash xizmati internet yoki oflayn arab tili paketini talab qiladi. Sozlamalarda qurilmadagi Whisper dvigatelini sinab koʻring.</string>
+    <string name="recitation_error_speech">Nutqni aniqlashda xato (%1$d).</string>
+    <string name="recitation_error_mic_open">Mikrofonni ochib boʻlmadi.</string>
+    <string name="recitation_error_whisper_missing">Whisper modeli yuklab olinmagan. Uni Sozlamalardan yuklab oling.</string>
+    <string name="recitation_error_whisper_load">Whisper modelini yuklab boʻlmadi.</string>
+    <string name="recitation_error_zipformer_unavailable">Zipformer dvigateli bu qurilmada mavjud emas.</string>
+    <string name="recitation_error_no_text">Tekshirish uchun kutilgan matn yoʻq.</string>
+    <string name="recitation_error_zipformer_load">Zipformer modelini yuklab boʻlmadi: %1$s</string>
+    <string name="recitation_error_zipformer_failed">Zipformer dvigatelida xato: %1$s</string>
 </resources>

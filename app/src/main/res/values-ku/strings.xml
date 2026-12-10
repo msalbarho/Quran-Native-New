@@ -400,4 +400,8 @@
     <string name="wird_reminder_body">Ji bo xwendina Quranê ya îro demeke aram veqetîne.</string>
     <string name="wird_reminder_hint">Bîranîna bijarte nêzîkî saet 9ê sibê, li gorî mîhengên bataryaya telefona te.</string>
     <string name="about_license_fonts">Lîsansên fontan (SIL OFL 1.1)</string>
+    <string name="widget_greeting_overnight">Silav li we be</string>
+    <string name="widget_greeting_morning">Beyanî baş</string>
+    <string name="widget_greeting_afternoon">Rojbaş</string>
+    <string name="widget_greeting_evening">Êvarbaş</string>
 </resources>

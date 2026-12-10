@@ -42,4 +42,15 @@
     <string name="training_screen_description">Velg hvor mye du vil resitere, og følg deretter tilbakemeldingen for hvert ord.</string>
     <string name="training_screen_title">Øving og resitasjon</string>
     <string name="training_session_starting">Starter resitasjon…</string>
+    <string name="recitation_error_start">Kunne ikke starte talegjenkjenning.</string>
+    <string name="recitation_error_mic_permission">Mikrofontillatelse kreves.</string>
+    <string name="recitation_error_needs_network">Denne gjenkjenningstjenesten trenger Internett eller den arabiske frakoblede pakken. Prøv Whisper-motoren på enheten i Innstillinger.</string>
+    <string name="recitation_error_speech">Feil i talegjenkjenningen (%1$d).</string>
+    <string name="recitation_error_mic_open">Kunne ikke åpne mikrofonen.</string>
+    <string name="recitation_error_whisper_missing">Whisper-modellen er ikke lastet ned. Last den ned i Innstillinger.</string>
+    <string name="recitation_error_whisper_load">Kunne ikke laste inn Whisper-modellen.</string>
+    <string name="recitation_error_zipformer_unavailable">Zipformer-motoren er ikke tilgjengelig på denne enheten.</string>
+    <string name="recitation_error_no_text">Det finnes ingen forventet tekst å sjekke.</string>
+    <string name="recitation_error_zipformer_load">Kunne ikke laste inn Zipformer-modellen: %1$s</string>
+    <string name="recitation_error_zipformer_failed">Feil i Zipformer-motoren: %1$s</string>
 </resources>

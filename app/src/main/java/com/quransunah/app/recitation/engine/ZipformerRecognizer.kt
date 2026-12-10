@@ -21,6 +21,10 @@ import com.k2fsa.sherpa.onnx.OnlineZipformer2CtcModelConfig
 import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.TimeUnit
 import java.util.zip.GZIPInputStream
+import android.os.Build
+import androidx.annotation.StringRes
+import com.quransunah.app.R
+import com.quransunah.app.core.ArabicRtl
 import kotlin.concurrent.thread
 import kotlin.math.sqrt
 
@@ -28,7 +32,7 @@ import kotlin.math.sqrt
  * Bundled Zipformer Quran 3.2 (Quran Lab, NPL-1.2) loaded through sherpa-onnx (Apache-2.0) from the APK assets,
  * plus the per-word canonical phonemes of the whole mushaf. Loaded once, lazily, on a background thread.
  */
-class ZipformerEngine(private val context: Context) {
+class ZipformerEngine(internal val context: Context) {
     @Volatile private var recognizer: OnlineRecognizer? = null
     @Volatile private var lexicon: Map<Long, String>? = null
     private val lock = Object()
@@ -99,7 +103,9 @@ class ZipformerEngine(private val context: Context) {
 class ZipformerRecognizer(
     private val engine: ZipformerEngine,
     /** Audio source factory: the microphone, or injected PCM in on-device tests. */
-    private val input: () -> AudioInput = { MicInput() },
+    private val input: () -> AudioInput = {
+        MicInput(ArabicRtl.wrap(engine.context).getString(R.string.recitation_error_mic_open))
+    },
 ) : AligningRecognizer {
     override val id = "zipformer"
     override val displayName = "Zipformer Quran 3.2 على الجهاز"
@@ -123,6 +129,9 @@ class ZipformerRecognizer(
     @Volatile var debugObserver: ((LiveAlignment, String) -> Unit)? = null
 
     override fun isAvailable() = engine.isAvailable()
+
+    /** User-facing message in the app language. */
+    private fun text(@StringRes id: Int, vararg args: Any): String = ArabicRtl.wrap(engine.context).getString(id, *args)
     override fun warmUp() { if (isAvailable()) thread(name = "zipformer-warmup") { runCatching { engine.get() } } }
 
     override fun prepare(expected: List<Word>, strictness: Strictness) {
@@ -133,8 +142,8 @@ class ZipformerRecognizer(
     override fun start(listener: RecitationRecognizer.Listener) {
         if (running) return
         this.listener = listener
-        if (!isAvailable()) { listener.onError("محرك Zipformer غير متوفر في هذا الإصدار.", true); return }
-        if (expected.isEmpty()) { listener.onError("لا يوجد نص متوقع للتسميع.", true); return }
+        if (!isAvailable()) { listener.onError(text(R.string.recitation_error_zipformer_unavailable), true); return }
+        if (expected.isEmpty()) { listener.onError(text(R.string.recitation_error_no_text), true); return }
         running = true
         val my = ++session
         val q = LinkedBlockingQueue<FloatArray>(); queue = q
@@ -145,7 +154,7 @@ class ZipformerRecognizer(
             // a reused recognizer: let the previous session flush and release the microphone first
             previous?.join(2000)
             val (rec, lex) = try { engine.get() } catch (e: Throwable) {
-                running = false; post { listener.onError("تعذّر تحميل نموذج Zipformer: ${e.message}", true) }; return@thread
+                running = false; post { listener.onError(text(R.string.recitation_error_zipformer_load, e.message.orEmpty()), true) }; return@thread
             }
             val aligner = PhonemeAligner(
                 words.map { lex[it.verseId * 1000L + it.position] ?: "" },
@@ -201,7 +210,7 @@ class ZipformerRecognizer(
                 publish(aligner.finish())
             } catch (e: Throwable) {
                 Log.e("QuranZipformer", "worker", e)
-                post { listener.onError("خطأ في محرك Zipformer: ${e.message}", false) }
+                post { listener.onError(text(R.string.recitation_error_zipformer_failed, e.message.orEmpty()), false) }
             } finally {
                 stream.release()
                 src.stop()

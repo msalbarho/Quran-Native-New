@@ -42,4 +42,15 @@
     <string name="training_screen_description">Выберите, сколько читать, и следите за подсказками по каждому слову.</string>
     <string name="training_screen_title">Тренировка и чтение</string>
     <string name="training_session_starting">Запуск чтения…</string>
+    <string name="recitation_error_start">Не удалось запустить распознавание речи.</string>
+    <string name="recitation_error_mic_permission">Нужно разрешение на микрофон.</string>
+    <string name="recitation_error_needs_network">Этой службе распознавания нужен интернет или офлайн-пакет арабского языка. Попробуйте движок Whisper на устройстве в настройках.</string>
+    <string name="recitation_error_speech">Ошибка распознавания речи (%1$d).</string>
+    <string name="recitation_error_mic_open">Не удалось открыть микрофон.</string>
+    <string name="recitation_error_whisper_missing">Модель Whisper не загружена. Загрузите её в настройках.</string>
+    <string name="recitation_error_whisper_load">Не удалось загрузить модель Whisper.</string>
+    <string name="recitation_error_zipformer_unavailable">Движок Zipformer недоступен на этом устройстве.</string>
+    <string name="recitation_error_no_text">Нет ожидаемого текста для проверки.</string>
+    <string name="recitation_error_zipformer_load">Не удалось загрузить модель Zipformer: %1$s</string>
+    <string name="recitation_error_zipformer_failed">Ошибка движка Zipformer: %1$s</string>
 </resources>

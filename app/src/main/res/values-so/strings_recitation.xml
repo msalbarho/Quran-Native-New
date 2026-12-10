@@ -42,4 +42,15 @@
     <string name="training_screen_description">Dooro inta aad akhrinayso, kadibna raac jawaab celinta erayada.</string>
     <string name="training_screen_title">Tababar &amp; akhris</string>
     <string name="training_session_starting">Akhriska waa la bilaabayaa…</string>
+    <string name="recitation_error_start">Lama bilaabi karo aqoonsiga codka.</string>
+    <string name="recitation_error_mic_permission">Waxaa loo baahan yahay oggolaanshaha makarafoonka.</string>
+    <string name="recitation_error_needs_network">Adeegan aqoonsiga wuxuu u baahan yahay internet ama xirmada Carabiga ee aan khadka ahayn. Isku day mashiinka Whisper ee qalabka ku jira Dejinta.</string>
+    <string name="recitation_error_speech">Khalad ku yimid aqoonsiga codka (%1$d).</string>
+    <string name="recitation_error_mic_open">Lama furi karo makarafoonka.</string>
+    <string name="recitation_error_whisper_missing">Moodeelka Whisper lama soo dejin. Ka soo deji Dejinta.</string>
+    <string name="recitation_error_whisper_load">Lama soo gelin karo moodeelka Whisper.</string>
+    <string name="recitation_error_zipformer_unavailable">Mashiinka Zipformer kuma jiro qalabkan.</string>
+    <string name="recitation_error_no_text">Ma jiro qoraal la filayo oo la hubiyo.</string>
+    <string name="recitation_error_zipformer_load">Lama soo gelin karo moodeelka Zipformer: %1$s</string>
+    <string name="recitation_error_zipformer_failed">Khalad ku yimid mashiinka Zipformer: %1$s</string>
 </resources>

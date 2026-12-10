@@ -400,4 +400,8 @@
     <string name="wird_reminder_body">ⴰⵡⵉ ⵢⴰⵜ ⵜⵉⵣⵉ ⵏ ⵜⵙⵔⵓⴼⵜ ⵉ ⵜⵖⵔⵉ ⵏ ⵍⵇⵓⵔⴰⵏ ⵏ ⵡⴰⵙⵙ ⴰ.</string>
     <string name="wird_reminder_hint">ⴰⵙⵎⵜⵜⵉ ⵙ ⵓⴼⵔⴰⵏ ⵖⵔ ⵜⴰⵙⵔⴰⴳⵜ 9 ⵏ ⵜⵉⴼⴰⵡⵜ, ⵏⵏⵉⴳ ⵜⵉⵙⵖⵓⵏⵉⵏ ⵏ ⵜⴱⴰⵜⵔⵉⵜ ⵏ ⵓⵜⵉⵍⵉⴼⵓⵏ ⵏⵏⴽ.</string>
     <string name="about_license_fonts">ⵜⵓⵔⴰⴳⵉⵏ ⵏ ⵉⵙⴽⴽⵉⵍⵏ (SIL OFL 1.1)</string>
+    <string name="widget_greeting_overnight">ⴰⵣⵓⵍ ⴼⵍⵍⴰⵡⵏ</string>
+    <string name="widget_greeting_morning">ⵜⵉⴼⴰⵡⵉⵏ</string>
+    <string name="widget_greeting_afternoon">ⴰⵙⵙ ⵉⵖⵓⴷⴰⵏ</string>
+    <string name="widget_greeting_evening">ⵜⴰⵎⴷⴷⵉⵜ ⵜⴰⵎⵍⵍⴰⵍⵜ</string>
 </resources>

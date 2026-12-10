@@ -113,9 +113,9 @@ internal object GlassArt {
     }
 
     /** Screen-reader text; month names follow the widget's Levantine / يناير choice like the drawn glyphs. */
-    fun description(day: CalendarSnapshot, levantine: Boolean, showGreeting: Boolean): String =
+    fun description(context: Context, day: CalendarSnapshot, levantine: Boolean, showGreeting: Boolean): String =
         listOfNotNull(
-            day.greeting.label.takeIf { showGreeting }, WidgetText.weekdays[day.weekdayIndex],
+            context.getString(day.greeting.labelRes).takeIf { showGreeting }, WidgetText.weekdays[day.weekdayIndex],
             hijriLine(day), gregorianLine(day, levantine),
         ).joinToString("، ")
 

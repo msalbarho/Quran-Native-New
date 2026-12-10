@@ -400,4 +400,8 @@
     <string name="wird_reminder_body">Bugungi Qurʼon tilovati uchun osuda bir lahza ajrating.</string>
     <string name="wird_reminder_hint">Telefoningiz batareya sozlamalariga qarab, taxminan soat 9 da ixtiyoriy eslatma.</string>
     <string name="about_license_fonts">Shrift litsenziyalari (SIL OFL 1.1)</string>
+    <string name="widget_greeting_overnight">Assalomu alaykum</string>
+    <string name="widget_greeting_morning">Xayrli tong</string>
+    <string name="widget_greeting_afternoon">Xayrli kun</string>
+    <string name="widget_greeting_evening">Xayrli kech</string>
 </resources>

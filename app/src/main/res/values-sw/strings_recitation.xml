@@ -42,4 +42,15 @@
     <string name="training_screen_description">Chagua kiasi cha kusoma, kisha fuata maoni ya kila neno.</string>
     <string name="training_screen_title">Mazoezi na usomaji</string>
     <string name="training_session_starting">Inaanza kusoma…</string>
+    <string name="recitation_error_start">Imeshindwa kuanzisha utambuzi wa sauti.</string>
+    <string name="recitation_error_mic_permission">Ruhusa ya maikrofoni inahitajika.</string>
+    <string name="recitation_error_needs_network">Huduma hii ya utambuzi inahitaji intaneti au kifurushi cha Kiarabu cha nje ya mtandao. Jaribu injini ya Whisper kwenye kifaa katika Mipangilio.</string>
+    <string name="recitation_error_speech">Hitilafu ya utambuzi wa sauti (%1$d).</string>
+    <string name="recitation_error_mic_open">Imeshindwa kufungua maikrofoni.</string>
+    <string name="recitation_error_whisper_missing">Muundo wa Whisper haujapakuliwa. Upakue katika Mipangilio.</string>
+    <string name="recitation_error_whisper_load">Imeshindwa kupakia muundo wa Whisper.</string>
+    <string name="recitation_error_zipformer_unavailable">Injini ya Zipformer haipatikani kwenye kifaa hiki.</string>
+    <string name="recitation_error_no_text">Hakuna maandishi yanayotarajiwa ya kukagua.</string>
+    <string name="recitation_error_zipformer_load">Imeshindwa kupakia muundo wa Zipformer: %1$s</string>
+    <string name="recitation_error_zipformer_failed">Hitilafu ya injini ya Zipformer: %1$s</string>
 </resources>

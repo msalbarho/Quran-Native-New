@@ -42,4 +42,15 @@
     <string name="training_screen_description">Ne kadar okuyacağınızı seçin, ardından kelime geri bildirimini takip edin.</string>
     <string name="training_screen_title">Alıştırma ve kıraat</string>
     <string name="training_session_starting">Kıraat başlatılıyor…</string>
+    <string name="recitation_error_start">Konuşma tanıma başlatılamadı.</string>
+    <string name="recitation_error_mic_permission">Mikrofon izni gerekiyor.</string>
+    <string name="recitation_error_needs_network">Bu tanıma hizmeti internet veya çevrimdışı Arapça paketi gerektirir. Ayarlar’dan cihaz üzerindeki Whisper motorunu deneyin.</string>
+    <string name="recitation_error_speech">Konuşma tanıma hatası (%1$d).</string>
+    <string name="recitation_error_mic_open">Mikrofon açılamadı.</string>
+    <string name="recitation_error_whisper_missing">Whisper modeli indirilmedi. Ayarlar’dan indirin.</string>
+    <string name="recitation_error_whisper_load">Whisper modeli yüklenemedi.</string>
+    <string name="recitation_error_zipformer_unavailable">Zipformer motoru bu cihazda kullanılamıyor.</string>
+    <string name="recitation_error_no_text">Kontrol edilecek beklenen metin yok.</string>
+    <string name="recitation_error_zipformer_load">Zipformer modeli yüklenemedi: %1$s</string>
+    <string name="recitation_error_zipformer_failed">Zipformer motoru hatası: %1$s</string>
 </resources>

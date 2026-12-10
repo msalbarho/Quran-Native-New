@@ -375,4 +375,8 @@
     <string name="glass_widget_clock_description">ساعة وتاريخ هجري وميلادي على خلفية زجاجية</string>
     <string name="glass_widget_ayah_description">آية للتدبّر تتجدّد كل أربع ساعات، وهي نفسها التي تظهر في الصفحة الرئيسية</string>
     <string name="about_license_fonts">تراخيص الخطوط (SIL OFL 1.1)</string>
+    <string name="widget_greeting_overnight">السلام عليكم</string>
+    <string name="widget_greeting_morning">صباح الخير</string>
+    <string name="widget_greeting_afternoon">طاب نهارك</string>
+    <string name="widget_greeting_evening">مساء الخير</string>
 </resources>

@@ -42,4 +42,15 @@
     <string name="training_screen_description">Hilbijêre ka tu çiqas bixwînî, paşê li bersiva her peyvê binêre.</string>
     <string name="training_screen_title">Perwerde &amp; xwendin</string>
     <string name="training_session_starting">Xwendin dest pê dike…</string>
+    <string name="recitation_error_start">Naskirina dengê nehat destpêkirin.</string>
+    <string name="recitation_error_mic_permission">Destûra mîkrofonê pêwîst e.</string>
+    <string name="recitation_error_needs_network">Ev servîsa naskirinê înternet an pakêta erebî ya bê înternet dixwaze. Motora Whisper a li ser cîhazê ji Mîhengan biceribîne.</string>
+    <string name="recitation_error_speech">Çewtiya naskirina dengê (%1$d).</string>
+    <string name="recitation_error_mic_open">Mîkrofon nehat vekirin.</string>
+    <string name="recitation_error_whisper_missing">Modela Whisper nehatiye daxistin. Ji Mîhengan dakêşe.</string>
+    <string name="recitation_error_whisper_load">Modela Whisper nehat barkirin.</string>
+    <string name="recitation_error_zipformer_unavailable">Motora Zipformer li ser vê cîhazê tune.</string>
+    <string name="recitation_error_no_text">Ji bo kontrolê tu nivîsa çaverêkirî tune.</string>
+    <string name="recitation_error_zipformer_load">Modela Zipformer nehat barkirin: %1$s</string>
+    <string name="recitation_error_zipformer_failed">Çewtiya motora Zipformer: %1$s</string>
 </resources>

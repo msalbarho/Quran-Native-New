@@ -400,4 +400,8 @@
     <string name="wird_reminder_body">आज की क़ुरआन तिलावत के लिए एक शांत पल निकालें।</string>
     <string name="wird_reminder_hint">वैकल्पिक रिमाइंडर सुबह लगभग 9 बजे, आपके फ़ोन की बैटरी सेटिंग के अनुसार।</string>
     <string name="about_license_fonts">फ़ॉन्ट लाइसेंस (SIL OFL 1.1)</string>
+    <string name="widget_greeting_overnight">अस्सलामु अलैकुम</string>
+    <string name="widget_greeting_morning">सुप्रभात</string>
+    <string name="widget_greeting_afternoon">शुभ दोपहर</string>
+    <string name="widget_greeting_evening">शुभ संध्या</string>
 </resources>

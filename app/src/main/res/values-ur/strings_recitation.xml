@@ -42,4 +42,15 @@
     <string name="training_screen_description">منتخب کریں کہ کتنی تلاوت کرنی ہے، پھر ہر لفظ کی رائے پر عمل کریں۔</string>
     <string name="training_screen_title">مشق اور تلاوت</string>
     <string name="training_session_starting">تلاوت شروع ہو رہی ہے…</string>
+    <string name="recitation_error_start">آواز کی شناخت شروع نہیں ہو سکی۔</string>
+    <string name="recitation_error_mic_permission">مائیکروفون کی اجازت درکار ہے۔</string>
+    <string name="recitation_error_needs_network">اس شناختی سروس کو انٹرنیٹ یا آف لائن عربی پیک درکار ہے۔ ترتیبات سے ڈیوائس پر چلنے والا Whisper انجن آزمائیں۔</string>
+    <string name="recitation_error_speech">آواز کی شناخت میں خرابی (%1$d)۔</string>
+    <string name="recitation_error_mic_open">مائیکروفون نہیں کھل سکا۔</string>
+    <string name="recitation_error_whisper_missing">Whisper ماڈل ڈاؤن لوڈ نہیں ہوا۔ اسے ترتیبات سے ڈاؤن لوڈ کریں۔</string>
+    <string name="recitation_error_whisper_load">Whisper ماڈل لوڈ نہیں ہو سکا۔</string>
+    <string name="recitation_error_zipformer_unavailable">اس ڈیوائس پر Zipformer انجن دستیاب نہیں۔</string>
+    <string name="recitation_error_no_text">جانچنے کے لیے کوئی متوقع متن نہیں ہے۔</string>
+    <string name="recitation_error_zipformer_load">Zipformer ماڈل لوڈ نہیں ہو سکا: %1$s</string>
+    <string name="recitation_error_zipformer_failed">Zipformer انجن میں خرابی: %1$s</string>
 </resources>

@@ -42,4 +42,15 @@
     <string name="training_screen_description">Pilih berapa banyak yang ingin dibaca, lalu ikuti umpan balik per kata.</string>
     <string name="training_screen_title">Latihan &amp; tilawah</string>
     <string name="training_session_starting">Memulai tilawah…</string>
+    <string name="recitation_error_start">Tidak dapat memulai pengenalan suara.</string>
+    <string name="recitation_error_mic_permission">Izin mikrofon diperlukan.</string>
+    <string name="recitation_error_needs_network">Layanan pengenalan ini memerlukan internet atau paket bahasa Arab offline. Coba mesin Whisper di perangkat melalui Setelan.</string>
+    <string name="recitation_error_speech">Kesalahan pengenalan suara (%1$d).</string>
+    <string name="recitation_error_mic_open">Tidak dapat membuka mikrofon.</string>
+    <string name="recitation_error_whisper_missing">Model Whisper belum diunduh. Unduh di Setelan.</string>
+    <string name="recitation_error_whisper_load">Tidak dapat memuat model Whisper.</string>
+    <string name="recitation_error_zipformer_unavailable">Mesin Zipformer tidak tersedia di perangkat ini.</string>
+    <string name="recitation_error_no_text">Tidak ada teks yang diharapkan untuk diperiksa.</string>
+    <string name="recitation_error_zipformer_load">Tidak dapat memuat model Zipformer: %1$s</string>
+    <string name="recitation_error_zipformer_failed">Kesalahan mesin Zipformer: %1$s</string>
 </resources>

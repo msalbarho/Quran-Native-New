@@ -42,4 +42,15 @@
     <string name="training_screen_description">কতটুকু তিলাওয়াত করবেন বেছে নিন, তারপর প্রতিটি শব্দের প্রতিক্রিয়া অনুসরণ করুন।</string>
     <string name="training_screen_title">অনুশীলন ও তিলাওয়াত</string>
     <string name="training_session_starting">তিলাওয়াত শুরু হচ্ছে…</string>
+    <string name="recitation_error_start">স্পিচ রিকগনিশন চালু করা যায়নি।</string>
+    <string name="recitation_error_mic_permission">মাইক্রোফোনের অনুমতি প্রয়োজন।</string>
+    <string name="recitation_error_needs_network">এই শনাক্তকরণ সেবার জন্য ইন্টারনেট বা অফলাইন আরবি প্যাক প্রয়োজন। সেটিংস থেকে ডিভাইসের Whisper ইঞ্জিন ব্যবহার করে দেখুন।</string>
+    <string name="recitation_error_speech">স্পিচ রিকগনিশনে ত্রুটি (%1$d)।</string>
+    <string name="recitation_error_mic_open">মাইক্রোফোন চালু করা যায়নি।</string>
+    <string name="recitation_error_whisper_missing">Whisper মডেল ডাউনলোড করা হয়নি। সেটিংস থেকে ডাউনলোড করুন।</string>
+    <string name="recitation_error_whisper_load">Whisper মডেল লোড করা যায়নি।</string>
+    <string name="recitation_error_zipformer_unavailable">এই ডিভাইসে Zipformer ইঞ্জিন উপলভ্য নয়।</string>
+    <string name="recitation_error_no_text">যাচাই করার মতো কোনো প্রত্যাশিত পাঠ্য নেই।</string>
+    <string name="recitation_error_zipformer_load">Zipformer মডেল লোড করা যায়নি: %1$s</string>
+    <string name="recitation_error_zipformer_failed">Zipformer ইঞ্জিনে ত্রুটি: %1$s</string>
 </resources>

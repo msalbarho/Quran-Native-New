@@ -400,4 +400,8 @@
     <string name="wird_reminder_body">Ta deg et rolig øyeblikk til dagens koranlesing.</string>
     <string name="wird_reminder_hint">Valgfri påminnelse rundt kl. 9, avhengig av batteriinnstillingene på telefonen.</string>
     <string name="about_license_fonts">Skriftlisenser (SIL OFL 1.1)</string>
+    <string name="widget_greeting_overnight">Fred være med deg</string>
+    <string name="widget_greeting_morning">God morgen</string>
+    <string name="widget_greeting_afternoon">God ettermiddag</string>
+    <string name="widget_greeting_evening">God kveld</string>
 </resources>

@@ -400,4 +400,8 @@
     <string name="wird_reminder_body">لحظه‌ای آرام برای تلاوت امروز قرآن کنار بگذارید.</string>
     <string name="wird_reminder_hint">یادآور اختیاری حدود ساعت ۹ صبح، بسته به تنظیمات باتری گوشی شما.</string>
     <string name="about_license_fonts">مجوزهای قلم (SIL OFL 1.1)</string>
+    <string name="widget_greeting_overnight">سلام علیکم</string>
+    <string name="widget_greeting_morning">صبح بخیر</string>
+    <string name="widget_greeting_afternoon">روز بخیر</string>
+    <string name="widget_greeting_evening">عصر بخیر</string>
 </resources>

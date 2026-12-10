@@ -42,4 +42,15 @@
     <string name="training_screen_description">चुनें कि कितना पढ़ना है, फिर हर शब्द की प्रतिक्रिया देखें।</string>
     <string name="training_screen_title">अभ्यास और तिलावत</string>
     <string name="training_session_starting">तिलावत शुरू हो रही है…</string>
+    <string name="recitation_error_start">वाक् पहचान शुरू नहीं हो सकी।</string>
+    <string name="recitation_error_mic_permission">माइक्रोफ़ोन की अनुमति ज़रूरी है।</string>
+    <string name="recitation_error_needs_network">इस पहचान सेवा को इंटरनेट या ऑफ़लाइन अरबी पैक चाहिए। सेटिंग्स में डिवाइस पर चलने वाला Whisper इंजन आज़माएँ।</string>
+    <string name="recitation_error_speech">वाक् पहचान में त्रुटि (%1$d)।</string>
+    <string name="recitation_error_mic_open">माइक्रोफ़ोन नहीं खुल सका।</string>
+    <string name="recitation_error_whisper_missing">Whisper मॉडल डाउनलोड नहीं हुआ है। इसे सेटिंग्स से डाउनलोड करें।</string>
+    <string name="recitation_error_whisper_load">Whisper मॉडल लोड नहीं हो सका।</string>
+    <string name="recitation_error_zipformer_unavailable">इस डिवाइस पर Zipformer इंजन उपलब्ध नहीं है।</string>
+    <string name="recitation_error_no_text">जाँचने के लिए कोई अपेक्षित पाठ नहीं है।</string>
+    <string name="recitation_error_zipformer_load">Zipformer मॉडल लोड नहीं हो सका: %1$s</string>
+    <string name="recitation_error_zipformer_failed">Zipformer इंजन में त्रुटि: %1$s</string>
 </resources>

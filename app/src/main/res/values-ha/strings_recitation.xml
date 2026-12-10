@@ -42,4 +42,15 @@
     <string name="training_screen_description">Zaɓi yawan abin da za ka karanta, sannan ka bi bayanin kowace kalma.</string>
     <string name="training_screen_title">Horo &amp; karatu</string>
     <string name="training_session_starting">Ana fara karatu…</string>
+    <string name="recitation_error_start">Ba a iya fara gane murya ba.</string>
+    <string name="recitation_error_mic_permission">Ana bukatar izinin makirofo.</string>
+    <string name="recitation_error_needs_network">Wannan sabis na ganewa yana bukatar intanet ko fakitin Larabci na waje-layi. Gwada injin Whisper na na’ura a Saituna.</string>
+    <string name="recitation_error_speech">Kuskure wajen gane murya (%1$d).</string>
+    <string name="recitation_error_mic_open">Ba a iya buɗe makirofo ba.</string>
+    <string name="recitation_error_whisper_missing">Ba a sauke samfurin Whisper ba. Sauke shi a Saituna.</string>
+    <string name="recitation_error_whisper_load">Ba a iya loda samfurin Whisper ba.</string>
+    <string name="recitation_error_zipformer_unavailable">Injin Zipformer ba ya samuwa a wannan na’ura.</string>
+    <string name="recitation_error_no_text">Babu rubutun da ake tsammani da za a duba.</string>
+    <string name="recitation_error_zipformer_load">Ba a iya loda samfurin Zipformer ba: %1$s</string>
+    <string name="recitation_error_zipformer_failed">Kuskure a injin Zipformer: %1$s</string>
 </resources>

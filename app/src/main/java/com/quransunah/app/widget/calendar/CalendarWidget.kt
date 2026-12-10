@@ -299,7 +299,7 @@ internal object GlassWidgets {
         val description = if (kind.calendarLayout == null) {
             ayahText ?: frame.ayahLabel
         } else {
-            listOfNotNull(GlassArt.description(frame.snapshot, appearance.levantine, showGreeting = kind == GlassKind.DAY), ayahText)
+            listOfNotNull(GlassArt.description(ArabicRtl.wrap(context), frame.snapshot, appearance.levantine, showGreeting = kind == GlassKind.DAY), ayahText)
                 .joinToString("، ")
         }
         views.setContentDescription(R.id.glass_art, description)

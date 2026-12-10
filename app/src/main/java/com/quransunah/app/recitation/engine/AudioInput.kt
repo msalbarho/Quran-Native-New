@@ -15,7 +15,10 @@ interface AudioInput {
 }
 
 /** The microphone (VOICE_RECOGNITION source). */
-class MicInput : AudioInput {
+class MicInput(
+    /** Shown when the microphone cannot be opened; callers pass the localized text. */
+    private val openFailedMessage: String = "Couldn't open the microphone.",
+) : AudioInput {
     @Volatile private var running = false
     private var t: Thread? = null
 
@@ -28,7 +31,7 @@ class MicInput : AudioInput {
                 AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, SAMPLE_RATE, AudioFormat.CHANNEL_IN_MONO,
                     AudioFormat.ENCODING_PCM_16BIT, maxOf(minBuf, SAMPLE_RATE))
             } catch (e: Exception) { null }
-            if (rec == null || rec.state != AudioRecord.STATE_INITIALIZED) { running = false; onError("تعذّر فتح الميكروفون"); return@thread }
+            if (rec == null || rec.state != AudioRecord.STATE_INITIALIZED) { running = false; onError(openFailedMessage); return@thread }
             rec.startRecording()
             val buf = ShortArray(CHUNK)
             while (running) {

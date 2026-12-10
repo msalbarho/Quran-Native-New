@@ -400,4 +400,8 @@
     <string name="wird_reminder_body">Wakhti xasilloon u qoondee akhriska Quraanka maanta.</string>
     <string name="wird_reminder_hint">Xasuusiye ikhtiyaari ah qiyaastii 9-ka subaxnimo, iyadoo ku xiran dejinta batariga taleefankaaga.</string>
     <string name="about_license_fonts">Shatiyada farta (SIL OFL 1.1)</string>
+    <string name="widget_greeting_overnight">Assalaamu calaykum</string>
+    <string name="widget_greeting_morning">Subax wanaagsan</string>
+    <string name="widget_greeting_afternoon">Galab wanaagsan</string>
+    <string name="widget_greeting_evening">Fiid wanaagsan</string>
 </resources>

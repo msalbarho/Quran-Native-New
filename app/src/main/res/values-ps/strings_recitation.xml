@@ -42,4 +42,15 @@
     <string name="training_screen_description">وټاکئ چې څومره تلاوت کوئ، بیا د هرې کلمې غبرګون تعقیب کړئ.</string>
     <string name="training_screen_title">تمرین او تلاوت</string>
     <string name="training_session_starting">تلاوت پیلېږي…</string>
+    <string name="recitation_error_start">د غږ پېژندنه پیل نه شوه.</string>
+    <string name="recitation_error_mic_permission">د مایکروفون اجازه اړینه ده.</string>
+    <string name="recitation_error_needs_network">دا د پېژندنې خدمت انټرنېټ یا د عربي آفلاین کڅوړې ته اړتیا لري. په ترتیباتو کې په وسیله کې Whisper انجن وازمویئ.</string>
+    <string name="recitation_error_speech">د غږ پېژندنې تېروتنه (%1$d).</string>
+    <string name="recitation_error_mic_open">مایکروفون پرانیستل نه شو.</string>
+    <string name="recitation_error_whisper_missing">د Whisper ماډل نه دی ښکته شوی. له ترتیباتو یې ښکته کړئ.</string>
+    <string name="recitation_error_whisper_load">د Whisper ماډل بار نه شو.</string>
+    <string name="recitation_error_zipformer_unavailable">Zipformer انجن په دې وسیله کې شتون نه لري.</string>
+    <string name="recitation_error_no_text">د کتنې لپاره هېڅ تمه شوی متن نشته.</string>
+    <string name="recitation_error_zipformer_load">د Zipformer ماډل بار نه شو: %1$s</string>
+    <string name="recitation_error_zipformer_failed">د Zipformer انجن تېروتنه: %1$s</string>
 </resources>

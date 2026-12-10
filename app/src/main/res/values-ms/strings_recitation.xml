@@ -42,4 +42,15 @@
     <string name="training_screen_description">Pilih berapa banyak yang hendak dibaca, kemudian ikuti maklum balas setiap perkataan.</string>
     <string name="training_screen_title">Latihan &amp; bacaan</string>
     <string name="training_session_starting">Memulakan bacaan…</string>
+    <string name="recitation_error_start">Tidak dapat memulakan pengecaman pertuturan.</string>
+    <string name="recitation_error_mic_permission">Kebenaran mikrofon diperlukan.</string>
+    <string name="recitation_error_needs_network">Perkhidmatan pengecaman ini memerlukan internet atau pek bahasa Arab luar talian. Cuba enjin Whisper pada peranti dalam Tetapan.</string>
+    <string name="recitation_error_speech">Ralat pengecaman pertuturan (%1$d).</string>
+    <string name="recitation_error_mic_open">Tidak dapat membuka mikrofon.</string>
+    <string name="recitation_error_whisper_missing">Model Whisper belum dimuat turun. Muat turun dalam Tetapan.</string>
+    <string name="recitation_error_whisper_load">Tidak dapat memuatkan model Whisper.</string>
+    <string name="recitation_error_zipformer_unavailable">Enjin Zipformer tidak tersedia pada peranti ini.</string>
+    <string name="recitation_error_no_text">Tiada teks dijangka untuk disemak.</string>
+    <string name="recitation_error_zipformer_load">Tidak dapat memuatkan model Zipformer: %1$s</string>
+    <string name="recitation_error_zipformer_failed">Ralat enjin Zipformer: %1$s</string>
 </resources>

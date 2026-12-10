@@ -400,4 +400,8 @@
     <string name="wird_reminder_body">ਅੱਜ ਦੀ ਕੁਰਆਨ ਤਿਲਾਵਤ ਲਈ ਇੱਕ ਸ਼ਾਂਤ ਪਲ ਕੱਢੋ।</string>
     <string name="wird_reminder_hint">ਚੋਣਵੀਂ ਯਾਦ-ਦਹਾਨੀ ਸਵੇਰੇ ਲਗਭਗ 9 ਵਜੇ, ਤੁਹਾਡੇ ਫ਼ੋਨ ਦੀਆਂ ਬੈਟਰੀ ਸੈਟਿੰਗਾਂ ਅਨੁਸਾਰ।</string>
     <string name="about_license_fonts">ਫੌਂਟ ਲਾਇਸੈਂਸ (SIL OFL 1.1)</string>
+    <string name="widget_greeting_overnight">ਅੱਸਲਾਮੁ ਅਲੈਕੁਮ</string>
+    <string name="widget_greeting_morning">ਸ਼ੁਭ ਸਵੇਰ</string>
+    <string name="widget_greeting_afternoon">ਸ਼ੁਭ ਦੁਪਹਿਰ</string>
+    <string name="widget_greeting_evening">ਸ਼ੁਭ ਸ਼ਾਮ</string>
 </resources>

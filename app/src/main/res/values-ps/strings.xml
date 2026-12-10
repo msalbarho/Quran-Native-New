@@ -400,4 +400,8 @@
     <string name="wird_reminder_body">د نن ورځې د قرآن لوستلو لپاره یوه ارامه شېبه ځانګړې کړئ.</string>
     <string name="wird_reminder_hint">اختیاري یادونه د سهار شاوخوا ۹ بجې، ستاسو د تلیفون د بیټرۍ ترتیباتو سره سم.</string>
     <string name="about_license_fonts">د فونټ جوازونه (SIL OFL 1.1)</string>
+    <string name="widget_greeting_overnight">السلام علیکم</string>
+    <string name="widget_greeting_morning">سهار مو پخیر</string>
+    <string name="widget_greeting_afternoon">ورځ مو پخیر</string>
+    <string name="widget_greeting_evening">ماښام مو پخیر</string>
 </resources>

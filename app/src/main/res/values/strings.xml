@@ -371,4 +371,8 @@
     <string name="video_frame_arch">Arch</string>
     <string name="video_marker_multicolor">Multicolor</string>
     <string name="about_license_fonts">Font licences (SIL OFL 1.1)</string>
+    <string name="widget_greeting_overnight">Peace be upon you</string>
+    <string name="widget_greeting_morning">Good morning</string>
+    <string name="widget_greeting_afternoon">Good afternoon</string>
+    <string name="widget_greeting_evening">Good evening</string>
 </resources>

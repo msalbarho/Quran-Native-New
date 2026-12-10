@@ -8,6 +8,9 @@ import android.os.Looper
 import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
+import androidx.annotation.StringRes
+import com.quransunah.app.R
+import com.quransunah.app.core.ArabicRtl
 
 /**
  * Continuous recognition on top of the platform [SpeechRecognizer] (ar-SA) with partial results.
@@ -56,10 +59,13 @@ class AndroidSpeechRecognizer(private val context: Context) : RecitationRecogniz
         }
     }
 
+    /** User-facing message in the app language. */
+    private fun text(@StringRes id: Int, vararg args: Any): String = ArabicRtl.wrap(context).getString(id, *args)
+
     private fun startListening() {
         if (!active) return
         runCatching { recognizer?.startListening(intent()) }.onFailure {
-            listener?.onError("تعذّر بدء التعرف الصوتي", true)
+            listener?.onError(text(R.string.recitation_error_start), true)
         }
     }
 
@@ -86,15 +92,15 @@ class AndroidSpeechRecognizer(private val context: Context) : RecitationRecogniz
                     consecutiveErrors++
                     main.postDelayed({ startListening() }, if (error == SpeechRecognizer.ERROR_RECOGNIZER_BUSY) 400 else 100)
                 }
-                SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> { active = false; listener?.onError("يلزم منح إذن الميكروفون", true) }
+                SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> { active = false; listener?.onError(text(R.string.recitation_error_mic_permission), true) }
                 SpeechRecognizer.ERROR_NETWORK, SpeechRecognizer.ERROR_NETWORK_TIMEOUT, SpeechRecognizer.ERROR_SERVER -> {
                     consecutiveErrors++
-                    if (consecutiveErrors > 3) { active = false; listener?.onError("خدمة التعرف تتطلب الإنترنت أو حزمة العربية دون اتصال. جرّب محرك Whisper المحلي من الإعدادات.", true) }
+                    if (consecutiveErrors > 3) { active = false; listener?.onError(text(R.string.recitation_error_needs_network), true) }
                     else main.postDelayed({ startListening() }, 600)
                 }
                 else -> {
                     consecutiveErrors++
-                    if (consecutiveErrors > 5) { active = false; listener?.onError("خطأ في التعرف الصوتي ($error)", true) }
+                    if (consecutiveErrors > 5) { active = false; listener?.onError(text(R.string.recitation_error_speech, error), true) }
                     else main.postDelayed({ startListening() }, 300)
                 }
             }

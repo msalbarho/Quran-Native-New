@@ -42,4 +42,15 @@
     <string name="training_screen_description">مقدار تلاوت را انتخاب کنید، سپس بازخورد هر واژه را دنبال کنید.</string>
     <string name="training_screen_title">تمرین و تلاوت</string>
     <string name="training_session_starting">در حال آغاز تلاوت…</string>
+    <string name="recitation_error_start">شروع تشخیص گفتار ممکن نشد.</string>
+    <string name="recitation_error_mic_permission">اجازهٔ میکروفون لازم است.</string>
+    <string name="recitation_error_needs_network">این سرویس تشخیص به اینترنت یا بستهٔ عربی آفلاین نیاز دارد. موتور Whisper روی دستگاه را از تنظیمات امتحان کنید.</string>
+    <string name="recitation_error_speech">خطا در تشخیص گفتار (%1$d).</string>
+    <string name="recitation_error_mic_open">باز کردن میکروفون ممکن نشد.</string>
+    <string name="recitation_error_whisper_missing">مدل Whisper دانلود نشده است. آن را از تنظیمات دانلود کنید.</string>
+    <string name="recitation_error_whisper_load">بارگذاری مدل Whisper ممکن نشد.</string>
+    <string name="recitation_error_zipformer_unavailable">موتور Zipformer روی این دستگاه در دسترس نیست.</string>
+    <string name="recitation_error_no_text">متن مورد انتظاری برای بررسی وجود ندارد.</string>
+    <string name="recitation_error_zipformer_load">بارگذاری مدل Zipformer ممکن نشد: %1$s</string>
+    <string name="recitation_error_zipformer_failed">خطا در موتور Zipformer: %1$s</string>
 </resources>

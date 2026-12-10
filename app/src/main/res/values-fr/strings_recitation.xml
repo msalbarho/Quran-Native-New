@@ -42,4 +42,15 @@
     <string name="training_screen_description">Choisissez la quantité à réciter, puis suivez le retour sur chaque mot.</string>
     <string name="training_screen_title">Entraînement &amp; récitation</string>
     <string name="training_session_starting">Démarrage de la récitation…</string>
+    <string name="recitation_error_start">Impossible de démarrer la reconnaissance vocale.</string>
+    <string name="recitation_error_mic_permission">L’autorisation du micro est nécessaire.</string>
+    <string name="recitation_error_needs_network">Ce service de reconnaissance nécessite Internet ou le pack arabe hors ligne. Essayez le moteur Whisper sur l’appareil dans les réglages.</string>
+    <string name="recitation_error_speech">Erreur de reconnaissance vocale (%1$d).</string>
+    <string name="recitation_error_mic_open">Impossible d’ouvrir le micro.</string>
+    <string name="recitation_error_whisper_missing">Le modèle Whisper n’est pas téléchargé. Téléchargez-le dans les réglages.</string>
+    <string name="recitation_error_whisper_load">Impossible de charger le modèle Whisper.</string>
+    <string name="recitation_error_zipformer_unavailable">Le moteur Zipformer n’est pas disponible sur cet appareil.</string>
+    <string name="recitation_error_no_text">Aucun texte attendu à vérifier.</string>
+    <string name="recitation_error_zipformer_load">Impossible de charger le modèle Zipformer : %1$s</string>
+    <string name="recitation_error_zipformer_failed">Erreur du moteur Zipformer : %1$s</string>
 </resources>

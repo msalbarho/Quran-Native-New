@@ -400,4 +400,8 @@
     <string name="wird_reminder_body">آج کی تلاوتِ قرآن کے لیے ایک پُرسکون لمحہ نکالیں۔</string>
     <string name="wird_reminder_hint">اختیاری یاد دہانی صبح تقریباً 9 بجے، آپ کے فون کی بیٹری سیٹنگز کے مطابق۔</string>
     <string name="about_license_fonts">فونٹ لائسنس (SIL OFL 1.1)</string>
+    <string name="widget_greeting_overnight">السلام علیکم</string>
+    <string name="widget_greeting_morning">صبح بخیر</string>
+    <string name="widget_greeting_afternoon">سہ پہر بخیر</string>
+    <string name="widget_greeting_evening">شام بخیر</string>
 </resources>

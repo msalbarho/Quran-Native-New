@@ -400,4 +400,8 @@
     <string name="wird_reminder_body">Bugünkü Kur’an okuman için sakin bir an ayır.</string>
     <string name="wird_reminder_hint">Telefonunuzun pil ayarlarına bağlı olarak sabah 9 civarında isteğe bağlı hatırlatma.</string>
     <string name="about_license_fonts">Yazı tipi lisansları (SIL OFL 1.1)</string>
+    <string name="widget_greeting_overnight">Selamün aleyküm</string>
+    <string name="widget_greeting_morning">Günaydın</string>
+    <string name="widget_greeting_afternoon">Tünaydın</string>
+    <string name="widget_greeting_evening">İyi akşamlar</string>
 </resources>

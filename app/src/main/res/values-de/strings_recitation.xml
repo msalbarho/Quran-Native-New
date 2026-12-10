@@ -42,4 +42,15 @@
     <string name="training_screen_description">Wähle, wie viel du rezitieren möchtest, und folge dann der Rückmeldung zu jedem Wort.</string>
     <string name="training_screen_title">Training &amp; Rezitation</string>
     <string name="training_session_starting">Rezitation wird gestartet…</string>
+    <string name="recitation_error_start">Die Spracherkennung konnte nicht gestartet werden.</string>
+    <string name="recitation_error_mic_permission">Die Mikrofonberechtigung wird benötigt.</string>
+    <string name="recitation_error_needs_network">Dieser Erkennungsdienst braucht Internet oder das Offline-Arabischpaket. Probiere in den Einstellungen die Whisper-Engine auf dem Gerät.</string>
+    <string name="recitation_error_speech">Fehler bei der Spracherkennung (%1$d).</string>
+    <string name="recitation_error_mic_open">Das Mikrofon konnte nicht geöffnet werden.</string>
+    <string name="recitation_error_whisper_missing">Das Whisper-Modell ist nicht heruntergeladen. Lade es in den Einstellungen herunter.</string>
+    <string name="recitation_error_whisper_load">Das Whisper-Modell konnte nicht geladen werden.</string>
+    <string name="recitation_error_zipformer_unavailable">Die Zipformer-Engine ist auf diesem Gerät nicht verfügbar.</string>
+    <string name="recitation_error_no_text">Es gibt keinen erwarteten Text zum Prüfen.</string>
+    <string name="recitation_error_zipformer_load">Das Zipformer-Modell konnte nicht geladen werden: %1$s</string>
+    <string name="recitation_error_zipformer_failed">Fehler in der Zipformer-Engine: %1$s</string>
 </resources>

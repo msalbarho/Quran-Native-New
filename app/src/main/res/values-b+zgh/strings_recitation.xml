@@ -42,4 +42,15 @@
     <string name="training_screen_description">ⴼⵔⵏ ⵎⵏⵛⴽ ⴰⴷ ⵜⵖⵔⴷ, ⵙ ⵓⵎⵓⵔ ⴹⴼⵓⵔ ⴰⵔⵔⴰ ⵏ ⵢⴰⵍ ⴰⵡⴰⵍ.</string>
     <string name="training_screen_title">ⴰⵙⵙⵍⵎⴷ &amp; ⵜⴰⵖⵓⵔⵉ</string>
     <string name="training_session_starting">ⵜⴰⵖⵓⵔⵉ ⴰⵔ ⵜⵙⵏⵜⵉ…</string>
+    <string name="recitation_error_start">ⵓⵔ ⵉⵣⵎⵉⵔ ⴰⴷ ⵉⴱⴷⵓ ⵓⵙⵙⵏ ⵏ ⵜⵉⵖⵔⵉ.</string>
+    <string name="recitation_error_mic_permission">ⵉⵇⵇⴰⵏ ⵓⵙⵓⵔⴳ ⵏ ⵓⵎⵉⴽⵔⵓⴼⵓⵏ.</string>
+    <string name="recitation_error_needs_network">ⵜⴰⵏⴰⴼⵓⵜ ⴰⴷ ⵜⵙⵙⵓⵜⵔ ⴰⵏⵜⵔⵏⵉⵜ ⵏⵖ ⵜⴰⴽⵔⵓⵙⵜ ⵏ ⵜⴰⵄⵔⴰⴱⵜ ⴱⵍⴰ ⴰⵙⴰⵖⵓⵍ. ⴰⵔⵎ ⴰⵎⴰⵙⵙⴰⵏ Whisper ⴳ ⵜⵙⵖⵓⴷⵉⵡⵉⵏ.</string>
+    <string name="recitation_error_speech">ⵜⴰⴽⴽⵯⴰⵢⵜ ⴳ ⵓⵙⵙⵏ ⵏ ⵜⵉⵖⵔⵉ (%1$d).</string>
+    <string name="recitation_error_mic_open">ⵓⵔ ⵉⵣⵎⵉⵔ ⴰⴷ ⵉⵕⵥⵎ ⵓⵎⵉⴽⵔⵓⴼⵓⵏ.</string>
+    <string name="recitation_error_whisper_missing">ⴰⵎⴷⵢⴰ Whisper ⵓⵔ ⵉⵜⵜⵓⵙⴰⴳⵎ. ⵙⴰⴳⵎ ⵜ ⴳ ⵜⵙⵖⵓⴷⵉⵡⵉⵏ.</string>
+    <string name="recitation_error_whisper_load">ⵓⵔ ⵉⵣⵎⵉⵔ ⴰⴷ ⵉⵙⴰⴳⵎ ⴰⵎⴷⵢⴰ Whisper.</string>
+    <string name="recitation_error_zipformer_unavailable">ⴰⵎⴰⵙⵙⴰⵏ Zipformer ⵓⵔ ⵉⵍⵍⵉ ⴳ ⵓⵙⵎⴰⵔⵙ ⴰⴷ.</string>
+    <string name="recitation_error_no_text">ⵓⵔ ⵉⵍⵍⵉ ⴽⵔⴰ ⵏ ⵓⴹⵕⵉⵚ ⵏ ⵓⵙⵎⵓⵇⵇⵍ.</string>
+    <string name="recitation_error_zipformer_load">ⵓⵔ ⵉⵣⵎⵉⵔ ⴰⴷ ⵉⵙⴰⴳⵎ ⴰⵎⴷⵢⴰ Zipformer: %1$s</string>
+    <string name="recitation_error_zipformer_failed">ⵜⴰⴽⴽⵯⴰⵢⵜ ⴳ ⵓⵎⴰⵙⵙⴰⵏ Zipformer: %1$s</string>
 </resources>

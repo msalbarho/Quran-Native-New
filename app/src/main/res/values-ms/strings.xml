@@ -400,4 +400,8 @@
     <string name="wird_reminder_body">Luangkan masa yang tenang untuk bacaan Al-Quran hari ini.</string>
     <string name="wird_reminder_hint">Peringatan pilihan sekitar jam 9 pagi, bergantung pada tetapan bateri telefon anda.</string>
     <string name="about_license_fonts">Lesen fon (SIL OFL 1.1)</string>
+    <string name="widget_greeting_overnight">Assalamualaikum</string>
+    <string name="widget_greeting_morning">Selamat pagi</string>
+    <string name="widget_greeting_afternoon">Selamat tengah hari</string>
+    <string name="widget_greeting_evening">Selamat petang</string>
 </resources>

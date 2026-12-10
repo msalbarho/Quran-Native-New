@@ -400,4 +400,8 @@
     <string name="wird_reminder_body">Prenez un moment calme pour la lecture du Coran d’aujourd’hui.</string>
     <string name="wird_reminder_hint">Rappel facultatif vers 9 h, selon les réglages de batterie de votre téléphone.</string>
     <string name="about_license_fonts">Licences des polices (SIL OFL 1.1)</string>
+    <string name="widget_greeting_overnight">Que la paix soit sur vous</string>
+    <string name="widget_greeting_morning">Bonjour</string>
+    <string name="widget_greeting_afternoon">Bon après-midi</string>
+    <string name="widget_greeting_evening">Bonsoir</string>
 </resources>
