@@ -11,6 +11,7 @@ under the SIL Open Font License 1.1 (notice in app/src/main/assets/licenses/font
 
 from pathlib import Path
 import argparse
+import copy
 
 from fontTools.fontBuilder import FontBuilder
 from fontTools.misc.roundTools import otRound
@@ -22,6 +23,11 @@ from fontTools.ttLib import TTFont
 ROOT = Path(__file__).resolve().parents[1]
 FONT_NAME = "widget_font.ttf"
 GREETINGS = (0xE11F, 0xE120)
+# Month-name lettering: Hijri (U+E007..E012), Levantine (U+E013..E01E) and Gregorian (U+E01F..E02A).
+# Each is stretched vertically by MONTH_HEIGHT_SCALE about its own top edge (width and advance unchanged),
+# so the tashkeel at the top stays put and the extra height grows downward.
+MONTH_CODEPOINTS = tuple(range(0xE007, 0xE02B))
+MONTH_HEIGHT_SCALE = 1.22
 
 FAMILY = "Quran Widget Font"
 VERSION = "2.0"
@@ -55,6 +61,16 @@ def import_glyph(font, cp, upem):
     return pen.glyph(), otRound(font["hmtx"][name][0] * scale)
 
 
+def stretch_month_glyph(glyph):
+    """Scale the outline vertically by MONTH_HEIGHT_SCALE keeping its top (yMax) fixed; x is untouched."""
+    glyph.recalcBounds(None)
+    top = glyph.yMax
+    coords = glyph.coordinates
+    for i, (x, y) in enumerate(coords):
+        coords[i] = (x, otRound(top + (y - top) * MONTH_HEIGHT_SCALE))
+    glyph.recalcBounds(None)
+
+
 def build(source_path, greeting_font_path, output_path):
     source = TTFont(source_path)
     greetings = TTFont(greeting_font_path)
@@ -67,16 +83,24 @@ def build(source_path, greeting_font_path, output_path):
         cmap[cp] = name
         glyphs[name], widths[name] = import_glyph(greetings, cp, upem)
 
+    for cp in MONTH_CODEPOINTS:
+        name = cmap[cp]
+        glyphs[name] = copy.deepcopy(glyphs[name])  # leave the source font's own tables untouched
+        stretch_month_glyph(glyphs[name])
+
     metrics = {}
     for name, glyph in glyphs.items():
         glyph.recalcBounds(glyphs)
         metrics[name] = (widths[name], glyph.xMin if glyph.numberOfContours else 0)
+    # The stretched months reach below the old descent; widen the descent so nothing sits outside it.
+    lowest = min(glyph.yMin for glyph in glyphs.values() if glyph.numberOfContours)
+    descent = max(200, -(-(-lowest) // 10) * 10)
     font = FontBuilder(upem, isTTF=True)
     font.setupGlyphOrder(list(glyphs))
     font.setupCharacterMap(cmap)
     font.setupGlyf(glyphs)
     font.setupHorizontalMetrics(metrics)
-    font.setupHorizontalHeader(ascent=800, descent=-200)
+    font.setupHorizontalHeader(ascent=800, descent=-descent)
     font.setupNameTable({
         "copyright": COPYRIGHT,
         "familyName": FAMILY,
@@ -91,7 +115,7 @@ def build(source_path, greeting_font_path, output_path):
         "licenseDescription": ofl_text(source),
         "licenseInfoURL": OFL_URL,
     })
-    font.setupOS2(sTypoAscender=800, sTypoDescender=-200, usWinAscent=800, usWinDescent=200,
+    font.setupOS2(sTypoAscender=800, sTypoDescender=-descent, usWinAscent=800, usWinDescent=descent,
                   achVendID="MALB", fsType=0)
     font.setupPost()
     font.font["head"].fontRevision = float(VERSION)

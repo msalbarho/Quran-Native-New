@@ -93,6 +93,8 @@ internal object GlassArt {
     }
 
     private const val AYAH_TEXT_SCALE = .88f
+    /** Must match MONTH_HEIGHT_SCALE in tools/build_widget_font.py: the month glyphs are drawn this much taller. */
+    private const val MONTH_HEIGHT_SCALE = 1.22f
     // Matches the TextClock weight in glass_widget_clock_slot.xml.
     const val CLOCK_DIGIT_WIDTH = .48f
     const val CLOCK_DIGIT_PADDING_DP = 2f
@@ -274,7 +276,11 @@ internal object GlassArt {
             val first = box.top + rowHeight
             val second = first + rowHeight
             calligraphy(dayNumber.toString().arabicDigits(), RectF(left, box.top + rowHeight * .20f, right, first - rowHeight * .20f))
-            calligraphy(month, RectF(left, first + rowHeight * .08f, right, second - rowHeight * .08f))
+            // The month lettering is drawn 22% taller than its row slot (see MONTH_HEIGHT_SCALE in tools/build_widget_font.py);
+            // the slot grows with it, about its centre, so the fit-to-box scaling does not cancel the taller glyphs.
+            val monthBox = RectF(left, first + rowHeight * .08f, right, second - rowHeight * .08f)
+                .apply { inset(0f, -height() * (MONTH_HEIGHT_SCALE - 1f) / 2f) }
+            calligraphy(month, monthBox)
             calligraphy(year.toString().arabicDigits(), RectF(left, second + rowHeight * .22f, right, box.bottom - rowHeight * .22f))
         }
 
