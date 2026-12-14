@@ -16,7 +16,7 @@
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_weight="31" />
+            android:layout_weight="34" />
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
@@ -29,11 +29,11 @@
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_weight="27" />
+            android:layout_weight="26" />
         <FrameLayout
             android:id="@+id/glass_ayah_hit"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_weight="28" />
+            android:layout_weight="26" />
     </LinearLayout>
 </FrameLayout>

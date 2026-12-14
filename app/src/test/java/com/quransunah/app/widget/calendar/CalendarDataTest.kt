@@ -20,6 +20,14 @@ class CalendarDataTest {
         assertEquals("\uE120", Greeting.at(berlin(23, 59)).glyph)
     }
 
+    @Test fun widgetUsesTheLongGreetingWhileHomeKeepsTheShortOne() {
+        assertEquals("\uE124", Greeting.OVERNIGHT.widgetGlyph)
+        assertEquals("\uE121", Greeting.MORNING.widgetGlyph)
+        assertEquals("\uE122", Greeting.AFTERNOON.widgetGlyph)
+        assertEquals("\uE123", Greeting.EVENING.widgetGlyph)
+        assertEquals(listOf("\uE033", "\uE11F", "\uE032", "\uE120"), Greeting.entries.map { it.glyph })
+    }
+
     @Test fun greetingUsesLocalTimeForTheSameInstant() {
         val noon = berlin(12)
         assertEquals(Greeting.AFTERNOON, Greeting.at(noon))

@@ -2,7 +2,9 @@
 
 The calendar, greeting and clock lettering was designed by Mahmoud Albarho for the
 app's widgets. Most glyphs come from public/fonts/widget_font_source.ttf; the morning
-and evening greetings (U+E11F, U+E120) are carried over from the current widget_font.ttf.
+and evening greetings (U+E11F, U+E120) are carried over from the current widget_font.ttf, and the long widget
+greetings (U+E121..E124) come from public/fonts/widget_long_greetings_source.ttf, traced from his artwork in
+tools/art/widget_long_greetings.png by tools/trace_long_greetings.py.
 Digits and ornate parentheses come from Amiri, so the font as a whole is distributed
 under the SIL Open Font License 1.1 (notice in app/src/main/assets/licenses/fonts-OFL.txt).
 
@@ -23,6 +25,9 @@ from fontTools.ttLib import TTFont
 ROOT = Path(__file__).resolve().parents[1]
 FONT_NAME = "widget_font.ttf"
 GREETINGS = (0xE11F, 0xE120)
+# Long greetings for the home-screen widget (the Home page keeps the short ones above and U+E032/E033):
+# U+E121 صباح الخير, U+E122 طاب نهارك, U+E123 مساء الخير, U+E124 السلام عليكم.
+LONG_GREETINGS = (0xE121, 0xE122, 0xE123, 0xE124)
 # Month-name lettering: Hijri (U+E007..E012), Levantine (U+E013..E01E) and Gregorian (U+E01F..E02A).
 # Each is stretched vertically by MONTH_HEIGHT_SCALE about its own top edge (width and advance unchanged),
 # so the tashkeel at the top stays put and the extra height grows downward.
@@ -71,9 +76,10 @@ def stretch_month_glyph(glyph):
     glyph.recalcBounds(None)
 
 
-def build(source_path, greeting_font_path, output_path):
+def build(source_path, greeting_font_path, long_greeting_font_path, output_path):
     source = TTFont(source_path)
     greetings = TTFont(greeting_font_path)
+    long_greetings = TTFont(long_greeting_font_path)
     upem = source["head"].unitsPerEm
     cmap = dict(source.getBestCmap())
     widths = {name: metrics[0] for name, metrics in source["hmtx"].metrics.items()}
@@ -82,6 +88,10 @@ def build(source_path, greeting_font_path, output_path):
         name = f"uni{cp:04X}"
         cmap[cp] = name
         glyphs[name], widths[name] = import_glyph(greetings, cp, upem)
+    for cp in LONG_GREETINGS:
+        name = f"uni{cp:04X}"
+        cmap[cp] = name
+        glyphs[name], widths[name] = import_glyph(long_greetings, cp, upem)
 
     for cp in MONTH_CODEPOINTS:
         name = cmap[cp]
@@ -130,6 +140,8 @@ if __name__ == "__main__":
     parser.add_argument("--source", type=Path, default=ROOT / "public/fonts/widget_font_source.ttf")
     parser.add_argument("--greetings", type=Path, default=ROOT / "app/src/main/res/font" / FONT_NAME,
                         help="font that already holds the morning/evening greeting glyphs")
+    parser.add_argument("--long-greetings", type=Path, default=ROOT / "public/fonts/widget_long_greetings_source.ttf",
+                        help="font that holds the long widget greetings (made by tools/trace_long_greetings.py)")
     parser.add_argument("--output", type=Path, default=ROOT / "app/src/main/res/font" / FONT_NAME)
     args = parser.parse_args()
-    build(args.source, args.greetings, args.output)
+    build(args.source, args.greetings, args.long_greetings, args.output)

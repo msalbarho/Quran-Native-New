@@ -37,6 +37,11 @@ object AndroidGlyphMap {
     const val GoodEvening = "\uE120"
     const val GoodAfternoon = "\uE032"
     const val PeaceBeUponYou = "\uE033"
+    // Long versions of the greetings for the day widget; the Home page keeps the short ones above.
+    const val GoodMorningLong = "\uE121"
+    const val GoodAfternoonLong = "\uE122"
+    const val GoodEveningLong = "\uE123"
+    const val PeaceBeUponYouLong = "\uE124"
     val gregorian = listOf(January, February, March, April, May, June, July, August, September, October, November, December)
     val levantine = listOf(KanunThani, Shubat, Adhar, Nisan, Ayyar, Haziran, Tammuz, Ab, Aylul, TishrinAwwal, TishrinThani, KanunAwwal)
     val weekdays = listOf(Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday)

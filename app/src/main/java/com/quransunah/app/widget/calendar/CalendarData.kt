@@ -9,11 +9,17 @@ import java.util.Locale
 import androidx.annotation.StringRes
 import com.quransunah.app.R
 
-enum class Greeting(@StringRes val labelRes: Int, val glyph: String, private val startHour: Int) {
-    OVERNIGHT(R.string.widget_greeting_overnight, AndroidGlyphMap.PeaceBeUponYou, 0),
-    MORNING(R.string.widget_greeting_morning, AndroidGlyphMap.GoodMorning, 5),
-    AFTERNOON(R.string.widget_greeting_afternoon, AndroidGlyphMap.GoodAfternoon, 12),
-    EVENING(R.string.widget_greeting_evening, AndroidGlyphMap.GoodEvening, 17);
+/** [glyph] is the compact lettering for the Home page; [widgetGlyph] is the long version drawn in the day widget. */
+enum class Greeting(
+    @StringRes val labelRes: Int,
+    val glyph: String,
+    val widgetGlyph: String,
+    private val startHour: Int,
+) {
+    OVERNIGHT(R.string.widget_greeting_overnight, AndroidGlyphMap.PeaceBeUponYou, AndroidGlyphMap.PeaceBeUponYouLong, 0),
+    MORNING(R.string.widget_greeting_morning, AndroidGlyphMap.GoodMorning, AndroidGlyphMap.GoodMorningLong, 5),
+    AFTERNOON(R.string.widget_greeting_afternoon, AndroidGlyphMap.GoodAfternoon, AndroidGlyphMap.GoodAfternoonLong, 12),
+    EVENING(R.string.widget_greeting_evening, AndroidGlyphMap.GoodEvening, AndroidGlyphMap.GoodEveningLong, 17);
 
     companion object {
         fun at(time: ZonedDateTime) = entries.last { time.hour >= it.startHour }
