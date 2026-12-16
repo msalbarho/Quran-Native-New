@@ -65,8 +65,8 @@ internal enum class GlassLayout(
     val clockEnd: Float,
     val ayahStart: Float?,
 ) {
-    // The long widget greeting (about 5.5:1) shares the day name's horizontal box; its band is about 0.8x the day
-    // name's glyph height, so both fit by height and the greeting comes out about as wide as the day name below it.
+    // The long widget greeting (about 5.5:1) shares the day name's horizontal box and is drawn 12% smaller than
+    // its band (see calendar()), so it comes out slightly narrower than the day name below it.
     WITH_GREETING(.14f, .34f, .48f, .74f),
     WITHOUT_GREETING(0f, .24f, .40f, null),
 }
@@ -134,7 +134,11 @@ internal object GlassArt {
         art.glass(tint, density)
         if (layout.greetingEnd > 0f) {
             art.frostCard(RectF(w * .05f, h * .017f, w * .95f, h * (layout.greetingEnd + .008f)))
-            art.calligraphy(day.greeting.widgetGlyph, RectF(w * .075f, h * .025f, w * .925f, h * layout.greetingEnd))
+            // Drawn 12% smaller than its band, centred, so it is slightly narrower than the day name below it.
+            val greetingBox = RectF(w * .075f, h * .025f, w * .925f, h * layout.greetingEnd).apply {
+                inset(width() * .06f, height() * .06f)
+            }
+            art.calligraphy(day.greeting.widgetGlyph, greetingBox)
         }
         val dayTop = h * (layout.greetingEnd + .025f)
         val dayBottom = h * (layout.clockStart - .016f)
